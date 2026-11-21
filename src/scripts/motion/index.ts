@@ -13,7 +13,6 @@
 import { MOTION_HOOKS, D, S } from "./tokens";
 import { dirSign } from "./dir";
 import type { Cond } from "./effects/types";
-import "./tokens.css";
 
 type GsapMod = typeof import("./gsap");
 type MM = ReturnType<GsapMod["gsap"]["matchMedia"]>;

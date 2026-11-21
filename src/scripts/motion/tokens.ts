@@ -1,14 +1,15 @@
 /**
  * Motion tokens (MOTION_GUIDELINES §2.2). Must stay identical to the CSS
- * custom properties in ./tokens.css (§2.1).
+ * custom properties in src/styles/tokens.css.
  */
 /** Durations, seconds. */
 export const D = {
   instant: 0.08,
   fast: 0.16,
-  base: 0.24,
+  base: 0.28,
   medium: 0.4,
-  slow: 0.7,
+  slow: 0.52,
+  cinematic: 0.8,
   slower: 0.9,
 } as const;
 
@@ -32,7 +33,7 @@ export const EASES = {
   "wj.flow": "M0,0 C0.16,1 0.3,1 1,1",
   "wj.inOut": "M0,0 C0.65,0 0.35,1 1,1",
   "wj.in": "M0,0 C0.4,0 0.9,0.4 1,1",
-  "wj.soft": "M0,0 C0.25,0.1 0.25,1 1,1",
+  "wj.soft": "M0,0 C0.45,0.05 0.25,1 1,1",
 } as const;
 
 /** Total stagger for a group of n items, capped at S.max. */

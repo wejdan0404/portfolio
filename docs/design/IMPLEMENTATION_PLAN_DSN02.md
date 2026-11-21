@@ -17,7 +17,7 @@ Each step below ends with the same gate: `npm run build` passes (page count unch
 | A2 | Headline font = the one Hamdan/Wejdan pick in the canvas switcher; until then **Noto Naskh Arabic 700** (AR) and **Source Serif 4 700** (EN). Thmanyah stays `local()` only | One token change: `--font-display-ar` / `--font-display-en` |
 | A3 | Aceternity is not used; 21st.dev only if the original repo has an open licence | — |
 | A4 | Hero sky = React Bits **Galaxy** as one `client:only` island, idle-loaded after LCP; fall back to the zero-React port if Lighthouse mobile < 90 | Step 9 decides |
-| A5 | The official W comes from the studio repo (`docs/design/identity-assets/`), replacing the non-official `public/brand/W*.svg` | — |
+| A5 | ~~Replace the W~~ — checked 2026-11-21: portfolio `lib/logo.ts` path and the studio file render the same mark (only framing differs). Keep the existing path. | — |
 | A6 | The 9 other case-study pages stay untouched and unlinked (D011) | — |
 
 ---

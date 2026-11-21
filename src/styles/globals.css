@@ -17,7 +17,7 @@
     scroll-behavior: smooth;
     /* Native scrollbars, form controls and the UA's own surfaces follow the
        theme. The <meta name="color-scheme"> tag alone does not do this. */
-    color-scheme: light dark;
+    color-scheme: dark;
     /* Kill the 300ms double-tap delay and the default iOS tap flash. */
     -webkit-tap-highlight-color: transparent;
   }

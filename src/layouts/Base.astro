@@ -7,6 +7,8 @@ import "@fontsource/ibm-plex-sans-arabic/400.css";
 import "@fontsource/ibm-plex-sans-arabic/500.css";
 import "@fontsource/ibm-plex-sans-arabic/600.css";
 import "@fontsource/ibm-plex-sans-arabic/700.css";
+import "@fontsource/noto-naskh-arabic/arabic-700.css";
+import "@fontsource/source-serif-4/latin-700.css";
 import "../styles/globals.css";
 
 import Header from "../components/sections/Header.astro";
@@ -39,8 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <!-- Browser chrome matches the page surface in each theme -->
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e121c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0e121c" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <!-- SVG first for browsers that take it; .ico is the fallback for the ones

@@ -1,0 +1,12 @@
+---
+// Glow = radial gradient fading out at 70 %, never CSS blur (IDENTITY_EXTRACT §glow).
+// One light source per composition. Content in the slot sits at the centre (star at 48 %).
+export interface Props { size?: string; class?: string; style?: string; }
+const { size = "240px", class: cls = "", style = "" } = Astro.props;
+---
+<div class={`wj-halo ${cls}`} style={`--halo-size:${size};${style}`} aria-hidden="true"><slot /></div>
+<style>
+  .wj-halo { width: var(--halo-size); aspect-ratio: 1; border-radius: 999px; background: var(--halo);
+    display: flex; align-items: center; justify-content: center; }
+  .wj-halo :global(.wj-star) { width: 48%; height: 48%; }
+</style>

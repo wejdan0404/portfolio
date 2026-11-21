@@ -66,3 +66,8 @@ Next: IMPLEMENTATION_PLAN_DSN02.md — file-by-file build plan for when the owne
 ## Update 2026-11-21 03:40 — cycle 0011 — WAITING FOR OWNER
 Done: docs/design/IMPLEMENTATION_PLAN_DSN02.md (10 steps, one commit each, gates, budget, A1–A6 assumptions).
 Every remaining task is either code (blocked until Hamdan approves DSN-02) or needs owner input. Loop paused: no follow-up scheduled, so the loop does not burn cycles on nothing. Resume when Hamdan replies (approval → start step 1 of the plan).
+
+## Update 2026-11-21 13:05 — cycle 0012 — BUILD STARTED
+Owner said "كمل الدوره" (13:00) — taken as go-ahead to build what exists in Claude Design (DSN-02).
+Step 1 done (foundations): dark default theme (OS media block removed, toggle + theme-color updated); identity tokens (aurora, halo dark/light, star gradient, sheet, hairline, grain); spacing/radius/--header-h; per-language type scales; display fonts Noto Naskh Arabic 700 + Source Serif 4 700 (@fontsource, OFL); motion tokens consolidated into tokens.css (scripts/motion/tokens.css removed, tokens.ts mirrored: base .28, slow .52, cinematic .8, ease-soft); Star/Halo/Grain components. W check: portfolio W == studio W (agent claim was wrong) → no replacement. Build 36 pages; AR/EN screenshots checked.
+Next: step 2 shell (Header/Footer per HomeDark, mobile menu, FIX-12 copy delegation).
