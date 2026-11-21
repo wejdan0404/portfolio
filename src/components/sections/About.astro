@@ -66,6 +66,10 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
       </h2>
     </header>
 
+    <svg class="about-arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="about-arc-g" x1="1" x2="0"><stop offset="0" stop-color="var(--star-b)"/><stop offset="1" stop-color="var(--brand-primary)" stop-opacity=".2"/></linearGradient></defs>
+      <path d="M1190 70 C 900 0, 300 0, 40 60" fill="none" stroke="url(#about-arc-g)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
     <ul class="princ-grid" role="list">
       {principles.map((p, i) => (
         <li class="princ" data-reveal data-reveal-delay={i + 1}>
@@ -120,11 +124,9 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
 </section>
 
 <style>
-  .about {
-    padding-block: clamp(44px, 5.5vw, 80px);
-    background: var(--surface-subtle);
-    border-block: 1px solid var(--border-subtle);
-  }
+  .about { padding-block: var(--space-section); }
+  .about-arc { display: block; width: 100%; height: 64px; margin-block-end: var(--space-4); }
+  html[dir="ltr"] .about-arc { transform: scaleX(-1); }
 
   .about-head {
     display: grid;
@@ -133,7 +135,7 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
     max-width: 48ch;
   }
   .about-headline {
-    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
+    font-size: var(--fs-h1);
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.14;
@@ -151,11 +153,12 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
     grid-template-columns: 1fr;
   }
   @media (min-width: 640px) { .princ-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .princ-grid { grid-template-columns: repeat(4, 1fr); } }
 
   .princ {
-    background: var(--surface-default);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    background: linear-gradient(180deg, var(--sheet) 0%, var(--sheet-deep) 100%);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-l);
     padding: clamp(1.25rem, 2.4vw, 1.75rem);
     display: grid;
     gap: 0.75rem;
@@ -166,9 +169,9 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
     height: 44px;
     display: grid;
     place-items: center;
-    color: var(--brand-primary);
-    background: color-mix(in oklab, var(--brand-secondary) 36%, transparent);
-    border-radius: 12px;
+    color: var(--star-b);
+    background: color-mix(in oklab, var(--star-b) 10%, transparent);
+    border-radius: var(--radius-m);
   }
   .princ-title {
     font-size: 1.125rem;

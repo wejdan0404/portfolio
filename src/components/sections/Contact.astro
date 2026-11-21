@@ -1,7 +1,8 @@
 ---
 import { type Locale } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
-import Pattern from "../brand/Pattern.astro";
+import Grain from "../brand/Grain.astro";
+import Star from "../brand/Star.astro";
 
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -28,9 +29,8 @@ const labels = {
 ---
 
 <section class="contact" aria-labelledby="contact-title">
-  <!-- § 05 Patterns: "Star Dotted Line — contextual rhythm" at Subtle,
-       the density Level 1 allows for a body page. -->
-  <Pattern family="star-dotted-line" level={1} fade={true} class="contact-pattern" />
+  <Grain />
+  <span class="contact-halo" aria-hidden="true"><Star size={120} /></span>
   <div class="container-wide contact-inner">
     <header class="contact-head">
       <span class="type-eyebrow">{pick(strings.home.contactEyebrow, locale)}</span>
@@ -132,9 +132,13 @@ const labels = {
 <style>
   .contact { position: relative; isolation: isolate; }
   .contact-inner { position: relative; z-index: 1; }
-  .contact {
-    padding-block: clamp(44px, 5.5vw, 80px);
-  }
+  .contact { padding-block: var(--space-11); overflow: hidden; background: var(--aurora); }
+  :global(:root[data-theme="light"]) .contact { background: linear-gradient(180deg, #f2f7fe 0%, #dfeaf9 100%); }
+  /* One light source, at the inline-end, clear of the text column. Hidden where the text spans the full width. */
+  .contact-halo { position: absolute; z-index: 0; top: 50%; inset-inline-end: 6%; transform: translateY(-50%);
+    width: 380px; aspect-ratio: 1; border-radius: 999px; background: var(--halo); display: none; place-items: center; }
+  .contact-halo :global(.wj-star) { width: 48%; height: 48%; }
+  @media (min-width: 1200px) { .contact-halo { display: grid; } .contact-head, .email-row, .secondary { max-width: 52%; } }
 
   .contact-head {
     display: grid;
@@ -167,7 +171,7 @@ const labels = {
     flex-wrap: wrap;
     gap: 1rem 1.25rem;
     padding-block: clamp(1rem, 2vw, 1.5rem);
-    border-block: 1px solid var(--border-strong);
+    border-block: 1px solid var(--hairline);
   }
 
   .email-link {

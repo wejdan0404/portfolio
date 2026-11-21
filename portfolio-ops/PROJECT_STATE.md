@@ -90,3 +90,8 @@ Next: step 5 tools orbit + marquee.
 ## Update 2026-11-21 13:18 — cycle 0016
 Step 5 done (tools orbit): ToolsOrbit.astro replaces Capabilities on home (Capabilities stays on /services). 12 verified tools from src/data/featured.ts (TOOLS + per-project `tools`). Orbit is CSS only: ring-sized boxes rotate, chips counter-rotate (first attempt with cqw radius put chips off the rings — fixed). Project filter is pure CSS (radio + :has), verified in AR/EN. Small screens and reduced motion: static chip cloud, marquee stops. Zero JS added.
 Next: step 6 (How I work cards + arc, About strip, Contact on aurora with halo star at inline-end).
+
+## Update 2026-11-21 13:21 — cycle 0017
+Step 6 done: home order is now Hero → Explorer → Tools orbit → How I work (About) → Contact. Chain removed from home: it duplicated "كيف أشتغل" (About already carries the owner's four principles from source-copy.md); Chain.astro kept unused. About → dark sheet cards (4 columns ≥1100), gradient arc above. Contact → aurora + grain, one halo star at the inline-end only ≥1200 px where the text column is capped at 52 % (never behind text). All copy unchanged (owner sources). AR/EN desktop + AR mobile checked.
+Open item unchanged: LinkedIn handle in Contact still unconfirmed (FIX-03).
+Next: step 7 case studies — content JSON for wejdan-studio / ittisaq / masar (+ rafiq update) from SOURCE files, shared case layout, then interactive pieces (Masar quiz first).
