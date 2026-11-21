@@ -13,8 +13,8 @@ const t = (en: string, ar: string): Bi => ({ en, ar });
 
 // Short bio — the "who" paragraph
 const whoPara = t(
-  "I’m Wejdan Almalki. I earned a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University’s College of Computing, Software Engineering Department, in 2026. I graduated with a 3.59/4.00 GPA, an Excellent rating, and Second Honors.",
-  "أنا وجدان المالكي، حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب (HCI) من جامعة أم القرى، كلية الحاسبات، قسم هندسة البرمجيات. تخرجت عام 2026 بمعدل 3.59 من 4.00، بتقدير ممتاز ومرتبة الشرف الثانية.",
+  "I’m Wejdan. I earned a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University’s College of Computing, Software Engineering Department, in 2026. I graduated with a 3.59/4.00 GPA, an Excellent rating, and Second Honors.",
+  "أنا وجدان، حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب (HCI) من جامعة أم القرى، كلية الحاسبات، قسم هندسة البرمجيات. تخرجت عام 2026 بمعدل 3.59 من 4.00، بتقدير ممتاز ومرتبة الشرف الثانية.",
 );
 const interestsPara = t(
   "My professional interests include UI/UX design, UX research, product design, human–AI interaction, and customer experience (CX). I’m interested in digital experiences that start with understanding people before designing the interface.",
@@ -84,7 +84,7 @@ const principles = [
       <header class="about-hero">
         <span class="type-eyebrow">{pick(strings.about.pageTitle, locale)}</span>
         <h1 class="type-display-l about-h1">
-          {locale === "ar" ? "عن وجدان المالكي." : "About Wejdan Almalki."}
+          {locale === "ar" ? "عن وجدان." : "About Wejdan."}
         </h1>
         <p class="about-lede">{pick(whoPara, locale)}</p>
         <p class="about-lede">{pick(interestsPara, locale)}</p>
