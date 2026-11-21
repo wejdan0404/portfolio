@@ -230,3 +230,9 @@ Skills used: verification-before-completion, wejdan-brand-system, arabic-uiux-ma
 - False alarm (mine): suspected reversed guillemets around «Contextual Journey»; a direct render test showed both forms render identically and correctly → code change reverted, the guard rule I added was removed (it flagged correct text). Harmless <bdi> left in 2 canvas boards.
 - Not changed (owner copy) → OWN-06 / OWN-07 for Hamdan.
 - Verified: build 42 · astro check 0 · guards 0 · reflow 200% clean · pixel diff = only pages whose text changed · axe 0/24.
+
+## Cycle 0039 — 2026-11-21 — delivery summary + Lighthouse
+Skills used: verification-before-completion, diff-reporting, wejdan-brand-system.
+- Lighthouse mobile on home + 4 cases, AR/EN: a11y/BP/SEO 100 everywhere; perf 97–100 on cases and EN home. AR home first run 81 was a cold server start; 3 reruns 92–93, LCP ≈3.1 s (EN 2.3 s) → new item PERF-AR.
+- docs/DELIVERY_SUMMARY.md written for Hamdan: built / verified (with commands) / waiting on whom / restore + preview / why production stays untouched. Each claim checked against the repo (deploy on push to main, 8 pages with visible placeholders, 52 commits over main).
+- Verified: build 42 · astro check 0 · guards 0. No visible change this cycle (docs only).
