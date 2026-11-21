@@ -211,6 +211,46 @@ export const CASES: Record<string, CaseData> = {
       planned: [{ ar: "[تُؤكّد من وجدان: تأملها في التجربة، وهل بُني أي إصلاح بعد التقرير]", en: "[To confirm with Wejdan: her reflection, and whether any fix was built after the report]" }],
     },
   },
+  "nusuk-accessibility": {
+    slug: "nusuk-accessibility", index: "10", next: "",
+    title: { ar: "تدقيق إمكانية الوصول لموقع Nusuk", en: "Nusuk accessibility audit" },
+    lede: {
+      ar: "مراجعة إمكانية وصول لموقع خدمي يستخدمه جمهور واسع. قارنت المراجعة مخرجات ثلاث أدوات، ثم حوّلتها إلى تحسينات واضحة للتباين والتسميات والعناوين والتنقل بلوحة المفاتيح.",
+      en: "An accessibility review of a public-facing service website. The review compared the output of three tools, then turned it into clear fixes for contrast, labels, headings and keyboard navigation.",
+    },
+    chips: [{ ar: "تدقيق إمكانية الوصول", en: "Accessibility audit" }, { ar: "موقع ويب", en: "Website" }, { ar: "2024", en: "2024" }],
+    status: { ar: "مراجعة بأدوات آلية · الأعداد من تقارير الأدوات · وثيقة المصدر غير مرفقة هنا", en: "Tool-based review · counts as reported by the tools · source report not attached here" },
+    facts: [
+      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "مراجعة لتجربة خدمية عامة", en: "A review of a public-facing service journey" } },
+      { k: { ar: "المعيار", en: "Standard" }, v: { ar: "توصيات وفق WCAG 2.2 AA", en: "Recommendations against WCAG 2.2 AA" } },
+      { k: { ar: "الأدوات", en: "Tools" }, v: { ar: "WAVE وSilktide وAccessibility Cloud Lite", en: "WAVE, Silktide and Accessibility Cloud Lite" } },
+    ],
+    artifactsTitle: { ar: "ما أنتجته المراجعة", en: "What the review produced" },
+    artifacts: [
+      { t: { ar: "مقارنة بين ثلاث أدوات", en: "Three tools compared" }, d: { ar: "قارنت المراجعة نتائج WAVE وSilktide وAccessibility Cloud Lite بدل الاعتماد على أداة واحدة.", en: "The review compared results from WAVE, Silktide and Accessibility Cloud Lite instead of relying on a single tool." } },
+      { t: { ar: "من مخرجات الأدوات إلى إصلاحات", en: "From tool output to fixes" }, d: { ar: "تُرجمت النتائج إلى تحسينات عملية: رفع تباين النص، وتسمية الأزرار والحقول، ونصوص بديلة مفيدة، وترتيب العناوين والقوائم، وتنقل مناسب للوحة المفاتيح.", en: "Findings became practical fixes: stronger text contrast, labelled buttons and fields, useful alternative text, better heading and list structure, and keyboard-friendly navigation." } },
+      { t: { ar: "تركيز على الوصول وإتمام المهمة", en: "Focus on access and task completion" }, d: { ar: "ركّز التدقيق على المشكلات التي تؤثر مباشرة في الوصول وإتمام المهمة لمن يعتمد على لوحة المفاتيح أو قارئ الشاشة.", en: "The audit focused on issues that directly affect access and task completion for people who rely on a keyboard or a screen reader." } },
+    ],
+    artifactsNote: { ar: "لا توجد لقطات شاشة مرفقة بهذه الدراسة.", en: "No screenshots are attached to this case study." },
+    checkedTitle: { ar: "ما سجّلته الأدوات", en: "What the tools reported" },
+    checked: [
+      { t: { ar: "حالة تباين منخفض في WAVE", en: "Low-contrast instances in WAVE" }, d: { ar: "85", en: "85" } },
+      { t: { ar: "زر فارغ في تقرير WAVE", en: "Empty buttons in the WAVE report" }, d: { ar: "30", en: "30" } },
+      { t: { ar: "حقل بلا تسمية حسب Silktide", en: "Fields without a label per Silktide" }, d: { ar: "32", en: "32" } },
+    ],
+    decisionsTitle: { ar: "كيف قُرئت النتائج", en: "How the findings were read" },
+    decisions: [
+      { t: { ar: "الأعداد ليست الهدف", en: "The counts are not the point" }, d: { ar: "قيمة الدراسة في تحويل نتائج التدقيق إلى قرارات تصميم وتطوير تجعل التجربة أوضح وأسهل استخدامًا لعدد أكبر من الناس، لا في عدد الأخطاء وحده.", en: "The value of this case is in turning audit findings into design and front-end decisions that make the experience usable for more people, not in the number of issues alone." } },
+      { t: { ar: "أدوات آلية فقط", en: "Automated tools only" }, d: { ar: "الأدوات الآلية تكشف جزءًا من مشكلات الوصول. هذه المراجعة لا تدّعي اختبارًا مع مستخدمي قارئ الشاشة.", en: "Automated tools catch only part of accessibility problems. This review does not claim testing with screen-reader users." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
+      built: [{ ar: "مقارنة ثلاث أدوات", en: "Three-tool comparison" }, { ar: "توصيات إصلاح", en: "Fix recommendations" }],
+      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
+      draft: [{ ar: "وثيقة التقرير الأصلية وتاريخ التدقيق", en: "The original report and the audit date" }, { ar: "دور وجدان بكلماتها", en: "Wejdan’s own role, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
+      planned: [],
+    },
+  },
   petcare: {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },
