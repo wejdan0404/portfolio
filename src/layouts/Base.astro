@@ -28,6 +28,16 @@ export interface Props {
 }
 
 const { locale, title, description, path = "", noindex = false } = Astro.props;
+// Structured data: Person on the home page, CreativeWork on the 4 featured case studies (facts only, no claims).
+const SITE = Astro.site ?? new URL("https://wejdan.info");
+const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejdan", url: new URL(`/${locale}`, SITE).toString(),
+  jobTitle: locale === "ar" ? "مصممة تجربة مستخدم وواجهات" : "UI & UX designer",
+  alumniOf: { "@type": "CollegeOrUniversity", name: locale === "ar" ? "جامعة أم القرى" : "Umm Al-Qura University" } };
+const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|ittisaq|masar)$/);
+const jsonLd = noindex ? null
+  : path === "" ? { "@context": "https://schema.org", ...person }
+  : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(`/${locale}${path}`, SITE).toString() }
+  : null;
 const dir = dirOf(locale);
 const pageTitle = title
   ? `${title} · ${pick(strings.siteTitle, locale)}`
@@ -43,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
     {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic400} crossorigin />}
     {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic600} crossorigin />}
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!-- Browser chrome matches the page surface in each theme -->
     <meta name="theme-color" content="#0e121c" />
@@ -70,7 +80,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(withBase("/og.png"), Astro.site ?? "https://wejdan.info").toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={locale === "ar" ? "علامة وجدان W على خلفية متدرجة داكنة" : "Wejdan’s W mark on a dark gradient"} />
+    <meta property="og:locale" content={locale === "ar" ? "ar_SA" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <!-- Pre-paint theme application. Runs on initial load AND before every
          view-transition page swap so the theme never flashes during navigation. -->
     <script is:inline>

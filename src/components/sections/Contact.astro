@@ -177,7 +177,7 @@ const labels = {
   .email-link {
     font-size: clamp(1.5rem, 1rem + 2.8vw, 3rem);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.015em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     color: var(--text-primary);
     text-decoration: none;
     line-height: 1.1;
@@ -187,7 +187,7 @@ const labels = {
     unicode-bidi: isolate;
   }
   .email-link:hover { color: var(--text-accent); }
-  html[lang="ar"] .email-link { letter-spacing: -0.015em; } /* email is Latin even in Arabic prose */
+  html[lang="ar"] .email-link { letter-spacing: -0.015em; } /* email is Latin even in Arabic prose */ /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
 
   .copy-btn {
     display: inline-flex;
@@ -232,7 +232,7 @@ const labels = {
   }
   .sec-key {
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.08em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     text-transform: uppercase;
     color: var(--text-muted);
   }

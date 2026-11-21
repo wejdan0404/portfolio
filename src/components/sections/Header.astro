@@ -65,6 +65,8 @@ const nav = [
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
     border-bottom-color: var(--hairline);
   }
+  /* viewport-fit=cover: keep the bar clear of the notch / Dynamic Island */
+  .site-header { padding-top: env(safe-area-inset-top, 0px); }
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--header-h); }
   .primary-nav { display: none; gap: var(--space-6); align-items: center; }
   @media (min-width: 900px) { .primary-nav { display: flex; } }

@@ -22,7 +22,7 @@ const { locale, size = 32, withWordmark = false } = Astro.props;
     </svg>
   </span>
   {withWordmark && (
-    <span class="font-semibold tracking-tight" style="color: var(--text-primary); font-size: 1.0625rem;">
+    <span class={locale === "ar" ? "font-semibold" : "font-semibold tracking-tight"} style="color: var(--text-primary); font-size: 1.0625rem;">
       {locale === "ar" ? "وجدان" : "Wejdan"}
     </span>
   )}

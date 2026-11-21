@@ -127,3 +127,13 @@ Next: step 10 QA with those skills.
 ## Update 2026-11-21 13:51 — cycle 0024 — step 10 QA (part 1: accessibility)
 docs/audit/ACCESSIBILITY_2026-11-21.md: axe on 12 pages × dark/light → 4 serious issues (label-in-name on the email link; 3 contrast cases with brand violet / success green on light surfaces), all fixed, re-scan 0. Keyboard walk logical with visible focus everywhere; no horizontal scroll at 320 px on any page; reduced motion verified.
 Skills used: design:accessibility-review (+ verification-before-completion practice: every fix re-scanned). Skipped this cycle: rtl-ui, arabic-uiux-master, break-ui, mobile-native, seo-check → next cycle.
+
+## Update 2026-11-21 13:59 — cycle 0025 — step 10 QA (part 2)
+- rtl-ui: checker 0 errors; 13 letter-spacing/inset warnings on live pages verified in the browser (no Arabic text has tracking) and marked with reasons; remaining 9 warnings are in components no page uses (Chain, SelectedWork). Logo wordmark tracking scoped to EN.
+- arabic-uiux-master: copy review of new strings — one change («ما تم التحقق منه» → «ما فُحص فعلًا»); terms consistent (منفّذ / دراسة تصميم / الملف), Latin tokens isolated, Western digits throughout.
+- break-ui (Studio editor = the one place users type; Ittisaq empty state): found 2 breaks at 320 px — URL bar wrapped and dots squished (flex-shrink), and the post card shrank so far the sample text overflowed. Fixed: bar nowrap + ellipsis; card keeps its real 360×450 proportions and zooms to fit like the real studio; overflow ends on a whole line. Worst cases tried: empty, 90-char URL, emoji, mixed AR/Latin, unbroken word — all hold at 320/390/1440. Ittisaq all-"later" shows its empty state.
+- mobile-native: hover effects that stick on touch gated behind (hover:hover) and (pointer:fine); :active press feedback on CTAs, tabs, quiz options; viewport-fit=cover + safe-area padding on the header. Needs a real phone to confirm.
+- seo-check: one h1 per page, no skipped levels, canonical, alt on every image ✓. Added og:image (1200×630 brand image, public/og.png), og:locale, summary_large_image, JSON-LD (Person on home, CreativeWork on the 4 case pages). BUG found and fixed: new pages passed path without a leading slash → hreflang pointed to /enwork/…; now correct.
+- Re-verified: build 42 pages, axe 0 violations on 24 runs.
+Skills used: anthropic-skills:rtl-ui, anthropic-skills:arabic-uiux-master, anthropic-skills:break-ui, anthropic-skills:mobile-native, searchfit-seo:seo-check (+ verification practice). Skipped: none from the plan.
+Next: step 10 part 3 — ux-heuristics-review + design:design-critique on the 4 case pages vs the canvas, engineering:code-review on the new components, then the hand-back package (diff report, owner checklist).

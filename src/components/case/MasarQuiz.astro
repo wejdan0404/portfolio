@@ -76,7 +76,9 @@ const t = {
   .mq-opt { min-height: 52px; padding: 12px 18px; border-radius: var(--radius-m); text-align: start; font: inherit; font-size: 1.0625rem; color: var(--text-primary);
     background: var(--sheet-deep); border: 1px solid var(--hairline); cursor: pointer; }
   .mq-opt:disabled { cursor: default; }
-  .mq-opt:not(:disabled):hover { border-color: var(--star-b); }
+  .mq-opt:not(:disabled):active, .mq-next:active, .mq-again:active { transform: scale(.98); }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .mq-opt:not(:disabled):hover { border-color: var(--star-b); } }
   .mq-opt[data-state="right"] { border-color: var(--status-success); background: color-mix(in oklab, var(--status-success) 12%, transparent); }
   .mq-opt[data-state="right"]::after { content: "  ✓"; }
   .mq-opt[data-state="wrong"] { border-color: var(--status-error); background: color-mix(in oklab, var(--status-error) 12%, transparent); }

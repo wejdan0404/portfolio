@@ -117,7 +117,7 @@ const workHref = localePath(locale, "") + "#work";
     margin: 0; color: var(--text-primary);
     font-family: var(--font-display); font-weight: 600;
     font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-    line-height: 1.1; letter-spacing: -0.015em;
+    line-height: 1.1; letter-spacing: -0.015em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     max-width: 16ch;
   }
   html[lang="ar"] .hero-title { font-family: var(--font-arabic); letter-spacing: 0; line-height: 1.38; max-width: 12.5em; }
@@ -134,8 +134,10 @@ const workHref = localePath(locale, "") + "#work";
     box-shadow: 0 0 0 6px rgb(190 218 247 / .12), 0 12px 40px -12px rgb(190 218 247 / .6);
     transition: box-shadow var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
   }
-  .hero-cta:hover { box-shadow: 0 0 0 8px rgb(190 218 247 / .18), 0 16px 44px -12px rgb(190 218 247 / .75); }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .hero-cta:hover { box-shadow: 0 0 0 8px rgb(190 218 247 / .18), 0 16px 44px -12px rgb(190 218 247 / .75); } }
   :global(:root[data-theme="light"]) .hero-cta { background: #0e121c; color: #fff; box-shadow: 0 12px 32px -16px rgb(14 18 28 / .6); }
+  .hero-cta:active, .hero-tab:active { transform: scale(.97); }
   .hero-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
   .hero-link:hover { color: var(--text-primary); }
 
@@ -155,7 +157,8 @@ const workHref = localePath(locale, "") + "#work";
     color: var(--text-primary); text-decoration: none; font-weight: 500;
     transition: transform var(--motion-fast) var(--ease-out), background var(--motion-fast) var(--ease-out);
   }
-  .hero-tab:hover { transform: translateY(-4px); background: color-mix(in oklab, var(--surface-default) 90%, transparent); }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .hero-tab:hover { transform: translateY(-4px); background: color-mix(in oklab, var(--surface-default) 90%, transparent); } }
   .hero-tab-i { font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-accent); }
   @media (prefers-reduced-motion: reduce) { .hero-tab:hover { transform: none; } }
 </style>

@@ -8,7 +8,7 @@ export function getStaticPaths() { return [{ params: { locale: "ar" } }, { param
 const locale = Astro.params.locale as Locale;
 const data = CASES.rafiq;
 ---
-<Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="work/rafiq">
+<Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/rafiq">
   <CaseLayout locale={locale} data={data} demoTitle={{ ar: "لحظة واحدة، ثلاث شاشات", en: "One moment, three screens" }}>
     <RafiqRoles locale={locale} />
   </CaseLayout>

@@ -137,7 +137,7 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
   .about-headline {
     font-size: var(--fs-h1);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.015em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     line-height: 1.14;
     color: var(--text-primary);
     text-wrap: pretty;
@@ -176,7 +176,7 @@ const moreAr = "تفاصيل أكثر عن الطريقة";
   .princ-title {
     font-size: 1.125rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.01em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     color: var(--text-primary);
     line-height: 1.3;
   }

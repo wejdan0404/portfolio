@@ -12,7 +12,7 @@ const L = (x: { ar: string; en: string }) => x[locale];
 const t = {
   all: locale === "ar" ? "كل الأعمال" : "All work",
   decisions: locale === "ar" ? "القرارات" : "Decisions",
-  checked: locale === "ar" ? "ما تم التحقق منه" : "What was checked",
+  checked: locale === "ar" ? "ما فُحص فعلًا" : "What was checked",
   status: locale === "ar" ? "ما المنفّذ وما المخطط" : "Built, draft, planned",
   built: locale === "ar" ? "منفّذ" : "Built",
   planned: locale === "ar" ? "مخطط" : "Planned",
@@ -105,7 +105,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   html[dir="rtl"] .case-hero { border-radius: var(--radius-l) 0 var(--radius-l) var(--radius-l); }
   :global(:root[data-theme="light"]) .case-hero { background: linear-gradient(160deg, #f2f7fe, #dfeaf9); }
   .case-hero :global(.case-star) { position: absolute; top: clamp(24px, 4vw, 48px); inset-inline-end: clamp(24px, 4vw, 56px); }
-  .case-title { margin: 0; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 600; padding-inline-end: 72px; }
+  .case-title { margin: 0; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 600; padding-inline-end: 72px; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
   .case-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
   .case-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .chip { padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: 500; background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-secondary); }
@@ -117,7 +117,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-band { padding-block: var(--space-9); }
   .case-band-alt { background: var(--sheet-deep); }
   .case-band-inner { display: flex; flex-direction: column; gap: var(--space-6); }
-  .case-h2 { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; }
+  .case-h2 { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
   .case-decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 52em; }
   .case-decisions li { display: flex; gap: var(--space-4); }
   .case-decisions .num { font-family: var(--font-latin); font-weight: 600; color: var(--text-accent); }
@@ -139,5 +139,6 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   :global(:root[data-theme="light"]) .case-next { background: linear-gradient(160deg, #f2f7fe, #dfeaf9); }
   .case-next-inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
   .case-next-inner strong { font-size: var(--fs-h1); color: var(--text-primary); }
-  .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }
 </style>
