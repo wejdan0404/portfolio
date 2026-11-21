@@ -32,9 +32,9 @@ async function init() {
   st = ScrollTrigger;
 
   const hasSplit = !!root.querySelector("[data-split]");
-  const hasExplorer = !!root.querySelector("[data-explorer]");
+  // The explorer is plain TS + WAAPI (src/scripts/explorer.ts), so Flip is not loaded for it.
   const [Flip, SplitText] = await Promise.all([
-    hasExplorer ? loadFlip() : Promise.resolve(null),
+    Promise.resolve(null),
     hasSplit ? loadSplit() : Promise.resolve(null),
   ]);
   const [{ reveal }, count] = await Promise.all([
@@ -42,7 +42,7 @@ async function init() {
     import("./effects/count"),
   ]);
   if (gen !== generation) return;
-  void Flip; // explorer effect is not built yet; the chunk is loaded only where it will be used.
+  void Flip; void loadFlip;
 
   mm = gsap.matchMedia();
   mm.add(

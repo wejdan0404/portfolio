@@ -80,3 +80,9 @@ Next: step 3 hero (aurora, CSS star field, W + halo, fold tabs for the 4 project
 Step 3 done (hero): aurora field + grain + 12-star CSS sky (kept out of the text column; small screens limit the sky to the W band); W free on the halo (no box); owner copy kept verbatim (source-copy.md); CTA gradient pill → #work, CV link; 4 project tabs at the fold from src/data/featured.ts (new single source for the 4 projects). Light theme variant checked. Hero pulls under the transparent header.
 Correction: serif display NOT applied — source-copy.md has an owner spec "IBM Plex Sans SemiBold (not Serif)" for the hero; plan A2 updated; serif tokens stay available for the owner's pick.
 Next: step 4 explorer (server markup for 4 sheets, #work, then TS + GSAP enhancement).
+
+## Update 2026-11-21 13:14 — cycle 0015
+Step 4 done (explorer): new Explorer.astro (#work) replaces SelectedWork on home; data from src/data/featured.ts (facts from SOURCE files). No-JS: 4 full sheets stacked, rows link to sheets (verified: 4 visible with JS off). Enhanced: one sheet, select on click / focus / hover (fine pointer), WAAPI entrance 280 ms, pointer spotlight (ported idea, credit in explorer.ts); reduced motion respected. Flip no longer loaded (explorer does not need it). Latin tokens in Arabic wrapped in <bdi>.
+S-09 partly done: real screenshots captured with Playwright from the live sites — Wejdan Studio home, Masar weeks + quiz (no BMW marks in frame) → public/img/projects/{wejdan-studio,masar}/. Ittisaq has no live build, so its sheet says so.
+"Open the file" shows only for Rafiq (the only existing case page); others show "File in progress" until step 7.
+Next: step 5 tools orbit + marquee.
