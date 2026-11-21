@@ -5,7 +5,12 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | ID | Task | Owner | Status | Gate |
 |----|------|-------|--------|------|
 | B006 | Baseline build + page inventory + BASELINE.md | A20 | DONE (887ecdd) | 36 pages build OK |
-| B006b | Architecture + docs-vs-code audit | A17 | DOING | docs/audit/ARCHITECTURE_BASELINE.md |
+| B006b | Architecture + docs-vs-code audit | A17 | DONE | docs/audit/ARCHITECTURE_BASELINE.md |
+| FIX-10 | Font subsets: ship only arabic + latin subsets actually used | A18 | TODO | CSS gz drops |
+| FIX-11 | .gitignore guard for Thmanyah font files | A17 | TODO | — |
+| FIX-12 | Verify Contact copy buttons after ClientRouter navigation | A19 | TODO | browser |
+| FIX-13 | Tokenise spacing, radii (10+ in use), motion | A05 | TODO | build |
+| FIX-14 | Update stale CLAUDE.md/README to match the code | A17 | TODO | — |
 | B006c | Content truth audit of 11 case studies (tested/planned/exploratory) | A14 | DONE | docs/audit/CONTENT_AUDIT.md |
 | FIX-04 | Remove surname "Almalki/المالكي" from Hero, Logo, [locale]/index, strings.ts, pages/index (owner rule 2026-10-03: public name is "Wejdan/وجدان" only) | A15 | TODO | grep dist = 0 hits |
 | FIX-05 | Evidence labels: VUI "90%" is a target, Rafiq 4/6/11 are design counts — restyle as non-results; nusuk/mental-health/fairmont/flynas re-label from `tested` to audit/survey type | A14 | TODO | build + visual |
@@ -27,7 +32,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | P1 | Hero redesign (W mark preserved, word-level Arabic reveal) | A10 | TODO | build + screenshot |
 | P2 | Interactive case-study viewer (TOC, progress, gallery, evidence) | A13 | TODO | build + screenshot |
 | P3 | Token/system consolidation | A05/A06 | TODO | build |
-| P4a | Services page + pricing config (unpublished) | A16 | TODO | build; no prices rendered |
+| P4a | Services page; pricing.ts holds **structure only, no numbers** (repo is public) | A16 | TODO | build; grep no SAR amounts |
 | P4b | About + skills map linked to projects | A15 | TODO | build |
 | P4c | Header/mobile nav/toggles polish | A11 | TODO | keyboard check |
 | P5 | SEO JSON-LD, hreflang, OG | A18 | TODO | build output check |

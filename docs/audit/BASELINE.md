@@ -24,6 +24,11 @@ Owner: A20 quality-gate-engineer · Commit measured: `67bde30` (main) on branch 
 3. `ClientRouter` is in use — note for later: Astro's built-in CSP is incompatible with `<ClientRouter />` (relevant only when the commerce/CSP phase starts).
 4. There is no About route in the build output (`/about/` missing) — About content lives in sections on the home page. A03 to decide whether a dedicated About page is needed.
 
+## Corrections from A17 (ARCHITECTURE_BASELINE.md)
+- Finding 1 corrected: the 143 KB React runtime is emitted but **no page loads it**; real JS per page ≈ 6 KB gz.
+- Finding 4 corrected: an About route does exist.
+- CSS weight is mostly unneeded font subsets (~21 KB gz global CSS).
+
 ## Pending audits (running this cycle)
 - docs/audit/CONTENT_AUDIT.md — A14
 - docs/audit/LINK_AUDIT.md — A14b
