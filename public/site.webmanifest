@@ -1,6 +1,13 @@
 {
   "name": "Wejdan",
   "short_name": "Wejdan",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/ar/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0e121c",
+  "background_color": "#0e121c",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -17,8 +24,5 @@
       "sizes": "any",
       "type": "image/svg+xml"
     }
-  ],
-  "theme_color": "#0e121c",
-  "background_color": "#ffffff",
-  "display": "standalone"
+  ]
 }

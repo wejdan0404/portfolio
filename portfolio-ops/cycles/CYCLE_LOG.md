@@ -285,3 +285,9 @@ Skills used: verification-before-completion, seo-check, schema-markup.
 - Reviewed og.png: 1200×630, W monogram only on the brand gradient, on-brand. Sitemap lists 41 URLs (incl. the 9 legacy pages, pending Hamdan's keep/delete).
 - Flag, not changed: CreativeWork `author` = Wejdan on the 4 case pages. True for Studio/Masar/Ittisaq per sources; for Rafiq it depends on OWN-07 (solo or team) — revisit when answered.
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · robots.txt served 200.
+
+## Cycle 0047 — 2026-11-21 — reduced motion + web manifest
+Skills used: verification-before-completion, motion-performance-and-accessibility, mobile-native.
+- Reduced-motion audit: counted running animations/transitions (document.getAnimations) on 7 pages. With prefers-reduced-motion: reduce → 0 everywhere. Without it, only the home page animates (counter, marquee, orbit, star twinkle); case pages have none at rest. Nothing to fix.
+- Manifest: had no start_url, lang, dir or scope, and a white splash background against a dark default theme. Added start_url /ar/, scope /, lang ar, dir rtl, background_color #0e121c. Manifest only; no page changes (pixel diff not re-run).
+- Verified: build 42 · astro check 0 · guards 0 · manifest served with new fields.
