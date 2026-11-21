@@ -167,8 +167,7 @@
     "contentRequired": [
       "reflection",
       "running_flutter_screens",
-      "figma_design_system_board_export",
-      "supervisor_or_instructor_name"
+      "figma_design_system_board_export"
     ],
     "ownerDecisions": [
       "Figma link printed in the report (figma.com/design/VKjezUKAiLfsbT0jBgmesK/) — confirm it still works and may be public before linking",

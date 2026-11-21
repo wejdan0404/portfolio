@@ -146,7 +146,7 @@ const labels = {
   :global(:root[data-theme="light"]) .contact { background: linear-gradient(180deg, #f2f7fe 0%, #dfeaf9 100%); }
   /* One light source, at the inline-end, clear of the text column. Hidden where the text spans the full width. */
   .contact-halo { position: absolute; z-index: 0; top: 50%; inset-inline-end: 6%; transform: translateY(-50%);
-    width: 380px; aspect-ratio: 1; border-radius: 999px; background: var(--halo); display: none; place-items: center; }
+    width: 380px; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--halo); display: none; place-items: center; }
   .contact-halo :global(.wj-star) { width: 48%; height: 48%; }
   @media (min-width: 1200px) { .contact-halo { display: grid; } .contact-head, .email-row, .secondary { max-width: 52%; } }
 
@@ -206,7 +206,7 @@ const labels = {
     gap: 0.5rem;
     padding: 0.6rem 1rem;
     min-height: 44px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
     background: transparent;
     color: var(--text-primary);

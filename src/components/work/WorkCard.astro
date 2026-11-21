@@ -190,7 +190,7 @@ const screens = posterScreens.slice(0, screenCount);
     isolation: isolate;
   }
   .wcard-lead .wcard-frame { aspect-ratio: 7 / 5; border-radius: 22px; }
-  .wcard-small .wcard-frame { aspect-ratio: 4 / 3; border-radius: 16px; }
+  .wcard-small .wcard-frame { aspect-ratio: 4 / 3; border-radius: var(--radius-m); }
 
   /* ---------- Poster composition ---------- */
   .poster {
@@ -455,7 +455,7 @@ const screens = posterScreens.slice(0, screenCount);
     z-index: 10;
     background: color-mix(in oklab, var(--surface-default) 92%, transparent);
     border: 1px solid var(--border-subtle);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     padding: 0.2rem 0.5rem;
     display: inline-flex;
     align-items: center;

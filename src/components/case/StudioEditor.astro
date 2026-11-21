@@ -85,8 +85,8 @@ const t = {
 
   .se-frame, .se-real { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--hairline); background: var(--sheet-deep); box-shadow: 0 40px 80px -40px rgb(97 114 181 / .6); }
   .se-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 14px; background: var(--sheet); border-block-end: 1px solid var(--hairline); }
-  .se-bar i { flex-shrink: 0; width: 10px; height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--text-muted) 50%, transparent); }
-  .se-bar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-inline: 12px; padding-inline: 10px; height: 24px; display: flex; align-items: center; border-radius: 8px; background: var(--surface-default); font-family: var(--font-latin); font-size: 12px; color: var(--text-muted); }
+  .se-bar i { flex-shrink: 0; width: 10px; height: 10px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--text-muted) 50%, transparent); }
+  .se-bar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-inline: 12px; padding-inline: 10px; height: 24px; display: flex; align-items: center; border-radius: var(--radius-s); background: var(--surface-default); font-family: var(--font-latin); font-size: 12px; color: var(--text-muted); }
   .se-stage { padding: clamp(16px, 3vw, 32px); display: flex; justify-content: center; }
   .se-card { width: 360px; flex: 0 0 auto; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 28px; border-radius: 32px; display: flex; flex-direction: column; gap: 12px; }
   .se-card[data-mode="dark"] { background: var(--aurora); color: #fff; --se-sub: #d1d2d5; --halo-c: var(--halo-dark); --star-a: #fff; }
@@ -94,7 +94,7 @@ const t = {
   .se-head, .se-sig { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--se-sub); }
   .se-sig { font-size: 11px; font-family: var(--font-latin); }
   .se-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
-  .se-halo { width: 112px; aspect-ratio: 1; flex: 0 0 auto; border-radius: 999px; background: var(--halo-c); display: grid; place-items: center; }
+  .se-halo { width: 112px; aspect-ratio: 1; flex: 0 0 auto; border-radius: var(--radius-pill); background: var(--halo-c); display: grid; place-items: center; }
   .se-halo :global(.wj-star) { width: 48%; height: 48%; }
   .se-text { margin: 0; max-height: 190px; overflow: hidden; font-weight: 700; line-height: 1.5; font-size: 30px; overflow-wrap: anywhere; }
   .se-card[lang="ar"] .se-text { font-family: var(--font-arabic); line-height: 1.6; }

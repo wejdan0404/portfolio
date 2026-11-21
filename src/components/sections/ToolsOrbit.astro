@@ -87,15 +87,15 @@ const filterCss = FEATURED.map((f) =>
   .tools-filter input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
   .orbit { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1; margin-inline: auto; }
-  .ring { position: absolute; border-radius: 999px; border: 1px solid var(--hairline); }
+  .ring { position: absolute; border-radius: var(--radius-pill); border: 1px solid var(--hairline); }
   .ring-outer { inset: 8%; }
   .ring-inner { inset: 26%; }
-  .core { position: absolute; inset: 38%; border-radius: 999px; background: var(--halo); display: grid; place-items: center; }
+  .core { position: absolute; inset: 38%; border-radius: var(--radius-pill); background: var(--halo); display: grid; place-items: center; }
   .core :global(.wj-star) { width: 48%; height: 48%; }
   .orbit-list { list-style: none; margin: 0; padding: 0; }
   /* Each chip rides an invisible box the size of its ring; the box rotates, the chip counter-rotates
      so its label stays upright. Pure percentages, so the chips sit exactly on the drawn rings. */
-  .orb { position: absolute; border-radius: 999px; pointer-events: none;
+  .orb { position: absolute; border-radius: var(--radius-pill); pointer-events: none;
     animation: orbit var(--t) linear infinite; animation-delay: calc(var(--phase) * var(--t) * -1); }
   .orb-inner { inset: 26%; --t: 50s; }
   .orb-outer { inset: 8%; --t: 70s; }

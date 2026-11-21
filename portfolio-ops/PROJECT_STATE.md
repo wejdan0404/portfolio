@@ -1,35 +1,32 @@
 # PROJECT STATE — WEJDAN.INFO Redesign
 
-Single source of truth for the continuous loop. Every cycle reads this first and updates it last.
+Current snapshot only (overwritten each cycle). History lives in `portfolio-ops/cycles/CYCLE_LOG.md`; tasks in `MASTER_BACKLOG.md`; decisions in `DECISION_REGISTER.md`.
 
 ## Run status
-- Status: RUNNING
-- Stop rule: owner says "وقف" / STOP, or file `portfolio-ops/controls/STOP_REQUESTED` exists → do not schedule the next cycle.
-- Branch: `feature/redesign-v2` (local only — push access to GitHub was refused by the environment; delivery is a git bundle/patch until the owner attaches the repo with push access)
+- Status: RUNNING — project manager: Claude (owner: Hamdan, 2026-11-21)
+- Last cycle: 0034 · last commit: see `git log -1`
+- Branch: `feature/redesign-v2` (local only; no push access). Backup: full git bundle sent to the owner each time a cycle ends with new commits worth keeping.
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
-## Current cycle
-- Cycle: 0005
-- Phase: 2/3 — Define + four-project source audits
-- Next task: FIX-13 tokens (spacing/radii/motion/--header-h, Arabic type scale) per ART_DIRECTION §7.2–7.3 → explorer server markup (no-JS) for the 4 projects → explorer enhancement. Build follows the Claude Design canvas.
-- Skills rule (owner, 2026-11-21): every cycle loads the applicable installed skills from portfolio-ops/SKILLS_REGISTER.md BEFORE working, follows them, and logs "Skills used: …" in its update. Always: verification-before-completion, wejdan-brand-system, systematic-debugging (when something breaks).
-Loop rule (owner, 2026-11-21): **no fixed 5-minute timer.** The next cycle starts only after the current reply has fully finished:
-  1. While background agents are running, schedule nothing — each agent's completion notification is what resumes work.
-  2. When a cycle ends with no agents running, schedule ONE follow-up with send_later delay 1 minute; it is delivered only after the reply ends and never interrupts a running reply.
-  3. If a leftover timed trigger fires while agents are still running, just collect results and do not schedule another.
+## Loop rules (owner)
+1. The loop runs until the owner says «وقف» or `portfolio-ops/controls/STOP_REQUESTED` exists. Claude never adds its own stop condition. When owner-free work runs out, take the next open row in MASTER_BACKLOG; if none is left, propose the next improvement instead of stopping.
+2. Exactly one scheduled follow-up exists at any time: schedule it as the last step of a cycle (send_later, 1 minute).
+3. Each cycle has a number. If a scheduled message arrives for a cycle number already in CYCLE_LOG (because the owner's message triggered that work first), it is a duplicate: do no work, only make sure one follow-up is scheduled.
+4. An owner message mid-cycle takes priority: answer it, then continue the loop from the backlog.
+5. Every cycle loads the applicable skills from SKILLS_REGISTER.md and logs "Skills used: …".
 
-## Completed
-- B001 Environment inspection — repo cloned, Node 22, npm 10, Astro ^5.14, Tailwind 3, React 18, 11 case-study JSON files, GitHub Pages deploy workflow
-- B002 Ops structure created (this folder)
+## Cycle checklist (every cycle, before commit)
+1. `npm run build` (42 pages) and `npx astro check` (0 errors)
+2. `python3 scripts/qa-guards.py` → surname 0 · price 0 · bmw 0 · gendered-imperative 0
+3. `python3 scripts/pxshots.py <dir>` before/after + `python3 scripts/pxdiff.py` → only intended changes
+4. `scripts/axe_run.py` → 0 violations (needs axe-core in /tmp/axe)
+5. Commit, append to CYCLE_LOG, update this snapshot, schedule the next cycle
+6. Design-first: anything visible that is new or changed exists in Claude Design before code
 
-## Blocked / needs owner
-- Push access to wejdan0404/portfolio (needed to open the Draft PR)
-- Identity of "عمر" reference portfolio
-- 4th featured engineering project
-- Freelance document FL-383639302 validity (before any payment work)
-- Price approval (no price numbers in the public repo)
-- Per-project role/year/team/'My contribution' in Wejdan's words (launch blocker for featured cases)
-- Approved CV file for /cv
+## Now
+- Next owner-free work: FIX-13b proposal in Claude Design (off-scale radii/spacing), then whatever D014 needs once the font files arrive.
+- Waiting on Hamdan: Thmanyah font files + heading family (D014), push access, DSN-02/03 approval, LinkedIn URL, legacy pages, BMW in Masar name.
+- Waiting on Wejdan: per-project role/contribution, CV PDF, Arabic review, fixes in her repos.
 
 ## Research references (Claude Project docs)
 - portfolio/2026-11-21-master-execution-plan.md
@@ -37,153 +34,3 @@ Loop rule (owner, 2026-11-21): **no fixed 5-minute timer.** The next cycle start
 - portfolio/2026-11-21-saudi-designers-and-references.md
 - portfolio/2026-11-21-project-analysis-and-research.md
 
-
-## Update 2026-11-21 03:10 — D013
-Next task: S-05 deep study of the identity (studio guide sections 01–16, studio editor designs, Figma 733-174) → licence check of React Bits / Magic UI / Aceternity / 21st.dev / Motion / R3F → DSN-02 rich canvas (dark-first, stars, glow, grain, library components mapped per section) → owner review → code. FIX-13 paused until DSN-02 is approved.
-
-## Update 2026-11-21 03:17 — cycle 0006
-Done: S-05 (IDENTITY_EXTRACT.md), component licence map (COMPONENT_LIBRARY_MAP.md), DSN-02 artboard HomeDark.dc.html published (artifact version 1795231014-2e2d).
-Decisions taken by ORCH (reversible, owner may override): Aceternity dropped (licence forbids redistributing source in a public repo); 21st.dev only when the original repo has an open licence; gradient-text ban kept.
-Next (design only, no code until owner approves DSN-02): QA HomeDark at 100% zoom (orbit chips, fold tabs, contrast), then dark versions of the mobile home and the Rafiq case, then the three other case-study presentations (Studio editor, Ittisaq assembler, Masar quiz).
-Waiting on owner: approve DSN-02 direction; pick the headline font from the switcher.
-
-## Update 2026-11-21 03:22 — cycle 0007
-QA of HomeDark at 100% in play mode: fixed orbit (chips were stacked: % radius on a 0-size box → px radius), marquee drift direction, contact star sat behind the headline (identity rule: stars never behind text) → moved to the inline-end. Canvas notes moved off the board titles. Published 1795231261-2220. Local: outer orbit radius 262→236 (JavaScript chip clipped at the edge) — unpublished, ships with the next publish.
-Next: MobileDark.dc.html (390 wide), RafiqCase dark pass, then StudioCase / IttisaqCase / MasarCase artboards.
-
-## Update 2026-11-21 03:27 — cycle 0008
-Done: MobileDark.dc.html (390, menu toggle, 4 stacked dark project cards, aurora hero with W + halo) and RafiqDark.dc.html (dark pass of the role-switcher case, aurora hero sheet). Both checked in play mode at 100%. Published 1795231507-f53e (also carries the orbit radius fix).
-Next: StudioCase.dc.html (live template editor demo inside a browser frame), IttisaqCase.dc.html (rule-based day assembler, "ليش اليوم؟"), MasarCase.dc.html (3-question quiz with circular progress). Each: honest status label, [ ] owner slots, checked in play mode.
-
-## Update 2026-11-21 03:31 — cycle 0009
-Done: StudioCase (live template editor in a browser frame: type/presets, dark/light, auto-fit with shrink warning), IttisaqCase (2 questions → rule-based day with «ليش اليوم؟», accept/later), MasarCase (3 real questions copied verbatim from data/course.json with circular progress). Each has honest status grid (implemented / draft or needs-fix / planned) and [ ] owner slots. All checked in play mode. Published 1795231850-a34c. Canvas sources snapshotted to docs/design/canvas-snapshots/.
-DSN-02 now covers: home desktop, home mobile, and all 4 case studies.
-Next (design only while waiting for owner approval): English/LTR version of the home hero + explorer (check mirroring), then S-08 skills map content check against the 4 SOURCE files.
-
-## Update 2026-11-21 03:36 — cycle 0010
-Done: HomeDarkEN.dc.html (English LTR; Plex Sans / Source Serif 4 switcher; EN tracking/leading per ART_DIRECTION §7.3) — checked in play mode, layout mirrors correctly (explorer list left, sheet right; orbit and marquee fine). Orbit tool list now matches the SOURCE files only: Figma, HTML, CSS, JavaScript, React, TypeScript, PWA, IndexedDB, Python, Design system, Watch UI, Feature research ("user research" removed — Rafiq has a feature-research page but no study with users). Published 1795232087-8e03.
-Next: IMPLEMENTATION_PLAN_DSN02.md — file-by-file build plan for when the owner approves (no code before approval).
-
-## Update 2026-11-21 03:40 — cycle 0011 — WAITING FOR OWNER
-Done: docs/design/IMPLEMENTATION_PLAN_DSN02.md (10 steps, one commit each, gates, budget, A1–A6 assumptions).
-Every remaining task is either code (blocked until Hamdan approves DSN-02) or needs owner input. Loop paused: no follow-up scheduled, so the loop does not burn cycles on nothing. Resume when Hamdan replies (approval → start step 1 of the plan).
-
-## Update 2026-11-21 13:05 — cycle 0012 — BUILD STARTED
-Owner said "كمل الدوره" (13:00) — taken as go-ahead to build what exists in Claude Design (DSN-02).
-Step 1 done (foundations): dark default theme (OS media block removed, toggle + theme-color updated); identity tokens (aurora, halo dark/light, star gradient, sheet, hairline, grain); spacing/radius/--header-h; per-language type scales; display fonts Noto Naskh Arabic 700 + Source Serif 4 700 (@fontsource, OFL); motion tokens consolidated into tokens.css (scripts/motion/tokens.css removed, tokens.ts mirrored: base .28, slow .52, cinematic .8, ease-soft); Star/Halo/Grain components. W check: portfolio W == studio W (agent claim was wrong) → no replacement. Build 36 pages; AR/EN screenshots checked.
-Next: step 2 shell (Header/Footer per HomeDark, mobile menu, FIX-12 copy delegation).
-
-## Update 2026-11-21 13:08 — cycle 0013
-Step 2 done (shell): header transparent over content, surface + hairline after scroll (and while the mobile menu is open); W 40 px; nav Work·About·Services·Contact with aria-current underline (CV removed from the desktop nav per design; still in the mobile menu, footer and hero); 44/48 px targets; Escape closes the menu and returns focus. Footer transparent with hairline. FIX-12 done: copy button uses one delegated listener — verified with Playwright after a client-side navigation ("Copied"). Also fixed the skip-link peeking at the top edge (pre-existing; visible now on dark).
-Next: step 3 hero (aurora, CSS star field, W + halo, fold tabs for the 4 projects).
-
-## Update 2026-11-21 13:11 — cycle 0014
-Step 3 done (hero): aurora field + grain + 12-star CSS sky (kept out of the text column; small screens limit the sky to the W band); W free on the halo (no box); owner copy kept verbatim (source-copy.md); CTA gradient pill → #work, CV link; 4 project tabs at the fold from src/data/featured.ts (new single source for the 4 projects). Light theme variant checked. Hero pulls under the transparent header.
-Correction: serif display NOT applied — source-copy.md has an owner spec "IBM Plex Sans SemiBold (not Serif)" for the hero; plan A2 updated; serif tokens stay available for the owner's pick.
-Next: step 4 explorer (server markup for 4 sheets, #work, then TS + GSAP enhancement).
-
-## Update 2026-11-21 13:14 — cycle 0015
-Step 4 done (explorer): new Explorer.astro (#work) replaces SelectedWork on home; data from src/data/featured.ts (facts from SOURCE files). No-JS: 4 full sheets stacked, rows link to sheets (verified: 4 visible with JS off). Enhanced: one sheet, select on click / focus / hover (fine pointer), WAAPI entrance 280 ms, pointer spotlight (ported idea, credit in explorer.ts); reduced motion respected. Flip no longer loaded (explorer does not need it). Latin tokens in Arabic wrapped in <bdi>.
-S-09 partly done: real screenshots captured with Playwright from the live sites — Wejdan Studio home, Masar weeks + quiz (no BMW marks in frame) → public/img/projects/{wejdan-studio,masar}/. Ittisaq has no live build, so its sheet says so.
-"Open the file" shows only for Rafiq (the only existing case page); others show "File in progress" until step 7.
-Next: step 5 tools orbit + marquee.
-
-## Update 2026-11-21 13:18 — cycle 0016
-Step 5 done (tools orbit): ToolsOrbit.astro replaces Capabilities on home (Capabilities stays on /services). 12 verified tools from src/data/featured.ts (TOOLS + per-project `tools`). Orbit is CSS only: ring-sized boxes rotate, chips counter-rotate (first attempt with cqw radius put chips off the rings — fixed). Project filter is pure CSS (radio + :has), verified in AR/EN. Small screens and reduced motion: static chip cloud, marquee stops. Zero JS added.
-Next: step 6 (How I work cards + arc, About strip, Contact on aurora with halo star at inline-end).
-
-## Update 2026-11-21 13:21 — cycle 0017
-Step 6 done: home order is now Hero → Explorer → Tools orbit → How I work (About) → Contact. Chain removed from home: it duplicated "كيف أشتغل" (About already carries the owner's four principles from source-copy.md); Chain.astro kept unused. About → dark sheet cards (4 columns ≥1100), gradient arc above. Contact → aurora + grain, one halo star at the inline-end only ≥1200 px where the text column is capped at 52 % (never behind text). All copy unchanged (owner sources). AR/EN desktop + AR mobile checked.
-Open item unchanged: LinkedIn handle in Contact still unconfirmed (FIX-03).
-Next: step 7 case studies — content JSON for wejdan-studio / ittisaq / masar (+ rafiq update) from SOURCE files, shared case layout, then interactive pieces (Masar quiz first).
-
-## Update 2026-11-21 13:26 — cycle 0018
-Step 7a done (Masar): src/data/cases.ts (case content, facts traced to masar-bmw-SOURCE.md; owner slots in [ ]), shared CaseLayout.astro (aurora hero sheet, facts row, demo slot, decisions, "What was checked" from the repo's own passing tests, built/draft/planned grid, contribution slot, next project), MasarQuiz.astro (3 questions verbatim from course.json, progress ring, instant rationale; no-JS fallback = 3 <details> — verified). New static route /[locale]/work/masar (38 pages). Explorer now links Masar. Playwright: AR/EN desktop, AR mobile, full quiz run (3/3 answered, 2 right, done panel).
-Next: step 7b Rafiq — dark case page with the pilgrim/leader/watch role switcher (RafiqDark artboard), replacing the old ProjectView route for rafiq.
-
-## Update 2026-11-21 13:30 — cycle 0019
-Step 7b done (Rafiq): new static route /[locale]/work/rafiq on CaseLayout (legacy [slug] now excludes the 4 featured slugs). CASES.rafiq from rafiq-SOURCE.md (status "design study · demo data · not tested with users"; grid label "Designed in Figma" instead of "Built"; missing: watch "location unavailable" state, prototype re-linking; planned: cinematic video, user testing not done). RafiqRoles.astro: ARIA tablist (arrow keys follow writing direction, Home/End), V6 screens; no-JS shows all 3 role panels and hides the tabs (verified). AR/EN desktop + AR mobile checked. 38 pages.
-Next: step 7c Wejdan Studio (template editor demo in a browser frame).
-
-## Update 2026-11-21 13:34 — cycle 0020
-Step 7c done (Wejdan Studio): /[locale]/work/wejdan-studio (40 pages). CASES["wejdan-studio"] from wejdan-studio-SOURCE.md (220 designs, 11×20, 40 archetypes, PNG/PDF export, static, no server; needs-fix: meta says 200, guide [CONTENT REQUIRED] items; no tests exist, so no "What was checked" block). StudioEditor.astro: textarea + short/medium/long presets + dark/light; fit steps the type down a ladder by measuring overflow, warns when shrunk a lot / still too long (aria-live). No-JS: the sample template + the real studio screenshot, controls hidden (verified). Typed test data = "test". AR/EN desktop + AR mobile checked.
-Next: step 7d Ittisaq (two questions → rule-based day with «ليش اليوم؟»), then step 8.
-
-## Update 2026-11-21 13:39 — cycle 0021
-Step 7d done (Ittisaq): /[locale]/work/ittisaq (42 pages). CASES.ittisaq from ittisaq-SOURCE.md: status "built · personal use · no live demo right now"; "What was checked" = 849 tests passing in 77 files, type check clean, 36 day-engine tests (all RAN by A14); needs-fix: blank published build, logic without UI; planned: Ittisaq name in app, version for everyone, 4 tabs, English UI. No live-demo link and no repo link (S-13/S-14). IttisaqDay.astro: energy (قليلة/متوسطة/زينة, the app's own labels) × time → capped generic items with «ليش اليوم؟», accept/later; labelled as a simplified demo, not the engine or owner data. Bug found and fixed: JS-created items missed Astro-scoped styles → component style made global (unique id- prefix). AR/EN desktop + AR mobile checked; no-JS shows 2 static items.
-All 4 featured case pages exist; explorer links all 4.
-Next: /work index (header "Work" still lists the 11 legacy projects — should show the 4 featured, FIX-07; legacy pages stay reachable by URL per D011), then step 9 performance gate.
-
-## Update 2026-11-21 13:47 — cycle 0022
-/work now shows only the 4 featured projects (Explorer, h1 page heading); the 9 legacy pages stay by URL only (D011); old listing kept in docs/design/canvas-snapshots/legacy-work-index.astro.txt.
-Step 9 (performance gate) PASSED — see docs/audit/LIGHTHOUSE_2026-11-21.md: every measured page perf 92–100, a11y 100, best practices 100, SEO 100; CLS ≤ 0.016. Galaxy WebGL island NOT added: the CSS star sky meets the design and keeps home at 92 (adding ~50 KB React would risk the ≥90 gate) — plan A4 resolved as "zero-React".
-FIX-10 done (font subsets).
-
-## Update 2026-11-21 13:49 — cycle 0023 — skills rule adopted
-Owner asked: inventory every installed skill, use the relevant ones on every cycle of this project, and write that into the cycle. Done: portfolio-ops/SKILLS_REGISTER.md (always / by task type / log format); rule added at the top of this file and into the loop prompt.
-Retro note (honest): cycles 0012–0022 built steps 1–9 WITHOUT loading skills; step 10 QA re-checks that work with the QA skills (accessibility-review, web-design-guidelines, rtl-ui, arabic-uiux-master, break-ui, mobile-native, ux-heuristics-review, seo-check, code-review).
-Next: step 10 QA with those skills.
-
-## Update 2026-11-21 13:51 — cycle 0024 — step 10 QA (part 1: accessibility)
-docs/audit/ACCESSIBILITY_2026-11-21.md: axe on 12 pages × dark/light → 4 serious issues (label-in-name on the email link; 3 contrast cases with brand violet / success green on light surfaces), all fixed, re-scan 0. Keyboard walk logical with visible focus everywhere; no horizontal scroll at 320 px on any page; reduced motion verified.
-Skills used: design:accessibility-review (+ verification-before-completion practice: every fix re-scanned). Skipped this cycle: rtl-ui, arabic-uiux-master, break-ui, mobile-native, seo-check → next cycle.
-
-## Update 2026-11-21 13:59 — cycle 0025 — step 10 QA (part 2)
-- rtl-ui: checker 0 errors; 13 letter-spacing/inset warnings on live pages verified in the browser (no Arabic text has tracking) and marked with reasons; remaining 9 warnings are in components no page uses (Chain, SelectedWork). Logo wordmark tracking scoped to EN.
-- arabic-uiux-master: copy review of new strings — one change («ما تم التحقق منه» → «ما فُحص فعلًا»); terms consistent (منفّذ / دراسة تصميم / الملف), Latin tokens isolated, Western digits throughout.
-- break-ui (Studio editor = the one place users type; Ittisaq empty state): found 2 breaks at 320 px — URL bar wrapped and dots squished (flex-shrink), and the post card shrank so far the sample text overflowed. Fixed: bar nowrap + ellipsis; card keeps its real 360×450 proportions and zooms to fit like the real studio; overflow ends on a whole line. Worst cases tried: empty, 90-char URL, emoji, mixed AR/Latin, unbroken word — all hold at 320/390/1440. Ittisaq all-"later" shows its empty state.
-- mobile-native: hover effects that stick on touch gated behind (hover:hover) and (pointer:fine); :active press feedback on CTAs, tabs, quiz options; viewport-fit=cover + safe-area padding on the header. Needs a real phone to confirm.
-- seo-check: one h1 per page, no skipped levels, canonical, alt on every image ✓. Added og:image (1200×630 brand image, public/og.png), og:locale, summary_large_image, JSON-LD (Person on home, CreativeWork on the 4 case pages). BUG found and fixed: new pages passed path without a leading slash → hreflang pointed to /enwork/…; now correct.
-- Re-verified: build 42 pages, axe 0 violations on 24 runs.
-Skills used: anthropic-skills:rtl-ui, anthropic-skills:arabic-uiux-master, anthropic-skills:break-ui, anthropic-skills:mobile-native, searchfit-seo:seo-check (+ verification practice). Skipped: none from the plan.
-Next: step 10 part 3 — ux-heuristics-review + design:design-critique on the 4 case pages vs the canvas, engineering:code-review on the new components, then the hand-back package (diff report, owner checklist).
-
-## Update 2026-11-21 14:05 — cycle 0026 — step 10 QA (part 3) + hand-back
-UX heuristics: "Open the file" → "Read the case study" (H2); Ittisaq demo gets «أرجِع المؤجَّل (n)» (H3); feminine visitor address on Contact flagged for owner (H4). Design critique vs canvas: home + 4 cases match; biggest gap = About/Services/Contact/CV not designed in the canvas. Code review: Masar quiz stole focus on page load — fixed and verified; set:html only on our own static strings; astro check 26 errors all in untouched legacy files. axe re-run 0. Reports: docs/audit/UX_DESIGN_CODE_REVIEW_2026-11-21.md, docs/HANDBACK_DSN02_2026-11-21.md.
-Skills used: anthropic-skills:ux-heuristics-review, design:design-critique, engineering:code-review, anthropic-skills:diff-reporting (+ verification practice).
-STEPS 1–10 OF IMPLEMENTATION_PLAN_DSN02 DONE.
-Next (design-first rule): DSN-03 — design About, Services, Contact, CV in the Claude Design canvas in the DSN-02 identity, then build them. Skills for that cycle: wejdan-brand-system, design:design-system, design:design-critique, arabic-uiux-master, design:ux-copy.
-
-## Update 2026-11-21 14:10 — cycle 0027 — DSN-03 designed (owner said "كمل")
-Claude Design canvas (published 1795270124-7b65): AboutPage, ServicesPage, ContactPage, CVPage artboards in the DSN-02 identity, owner copy from the live pages.
-Findings that changed content:
-- wejdan-brand-system rule "Neutral voice — no gendered imperatives": Contact «تواصلي معي» → «للتواصل، البريد أسهل طريق.»; CV «كلّمني… وأرسل لك» → «تكفي رسالة قصيرة بالبريد وتصلك نسخة مناسبة»; my own imperatives in the build (اختر/اكتب/جرّب/اختصر) must become neutral too — do it in the build cycle.
-- Services listed legacy projects (Mishkat, Nusuk, mental-health, WRAF) as proof — contradicts D009. Design now links only Rafiq (UI/UX) and Wejdan Studio (design systems); research service says honestly that none of the 4 has a published test with users. No prices (a line says cost is agreed by email per scope).
-Checked by rendering the artboard files locally with Playwright (Chrome extension not reachable from the owner's phone session).
-Skills used: anthropic-skills:wejdan-brand-system, anthropic-skills:arabic-uiux-master (loaded earlier this session, applied to the copy), design:design-critique principles. Skipped: design:design-system (the tokens already exist from step 1; nothing new to define).
-Next: build DSN-03 pages (about, services, contact, cv) on the existing tokens + the neutral-voice pass across new components.
-
-## Cycle 0028 — 2026-11-21 — DSN-03 built
-Skills used: wejdan-brand-system, no-redesign-strict-mode, arabic-uiux-master, rtl-ui, accessibility-review, verification-before-completion.
-- Built about, services, contact, cv per the DSN-03 artboards (PageHero/Section/Cards components on existing tokens; owner copy kept).
-- Services: proof links only Rafiq + Wejdan Studio (D009); research service carries the honest "no published user test" note; no prices (D003).
-- Neutral-voice pass: contact heading/body, CV, ToolsOrbit, IttisaqDay, StudioEditor warnings, Explorer/strings CTA («دراسة الحالة»), RafiqRoles label, case demo titles, featured Ittisaq signature.
-- Contact: GitHub added; LinkedIn marked unverified.
-- Verified: build 42 pages · axe 0 on 24 runs (12 pages × dark/light) · rtl_check 0/0 · no horizontal overflow at 1440/390.
-- Open: Arabic copy authored by Claude is unreviewed (native review pending); CV PDF + "Experience" content wait on Wejdan.
-Next: owner review of DSN-03 pages; then the legacy-pages decision (9 pages) and astro-check cleanup of legacy files.
-
-## Cycle 0029 — 2026-11-21 — legacy type errors cleared
-Skills used: no-redesign-strict-mode, systematic-debugging, verification-before-completion.
-- `astro check`: 26 errors → 0. All 26 were in 5 components no page imports anymore (services/HonestyBlock, PrincipleGrid, ProcessStrip, ServiceBlock; work/WorkGrid). Removed with git rm (history keeps them). No rendered output changed.
-- Verified: build 42 pages · axe 0 on 24 runs · key routes 200.
-Next: work that doesn't need the owner is done. Waiting on the owner: DSN-03 review, the decision on the 9 legacy pages, push access. Waiting on Wejdan: per-project role/year/contribution, CV PDF.
-
-## Cycle 0030 — 2026-11-21 — Lighthouse + 320px stress on DSN-03
-Skills used: break-ui, mobile-native, no-redesign-strict-mode, accessibility-review, verification-before-completion.
-- Lighthouse mobile, 8 pages (about/services/contact/cv × AR/EN): perf 97–100 · a11y 100 · BP 100 · SEO 100 · CLS 0.
-- 320px + text at 200%: long email/URL strings pushed Contact, CV and the footer past the edge (grid items with min-content width). Fix: `min-width: 0` on grid items + `overflow-wrap: anywhere` on the links; nothing renders differently at normal size (pixel diff at 1440/390 identical on about/contact/cv).
-- Regression from cycle 0028 found and fixed: `<bdi>` inside the inline-flex proof link dropped the space ("work:Rafiq"); the gap now comes from margin-inline-start on the bdi.
-- Contact link hover gated behind (hover:hover) and (pointer:fine).
-- axe 0 on 24 runs · build 42 pages.
-Loop paused: everything left needs Hamdan or Wejdan (list sent to Hamdan).
-
-## Cycle 0031 — 2026-11-21 — loop resumed; FIX-02/12/14 + surname leak
-Note: cycle 0030 paused the loop on a stop condition I added myself; the owner's rule is "loop until وقف". Rule restored: never schedule-stop without the owner's word; when the owner-free backlog runs low, pick the next open MASTER_BACKLOG item.
-Skills used: wejdan-brand-system, no-redesign-strict-mode, systematic-debugging, verification-before-completion.
-- **Surname leak fixed:** «Wejdan Almalki» was shown on the Studio demo template card (/work/wejdan-studio, AR+EN). Fixed in Claude Design first (canvas v1795273735-5364), then code; dist grep = 0. Also removed from README, CLAUDE.md §1 and the quoted source doc.
-- FIX-02: email + profile links now come from src/lib/site.ts (5 files); output unchanged; LinkedIn "unverified" note driven by `verified: false`.
-- FIX-12: copy button verified after soft navigation and back navigation.
-- FIX-14: README rewritten to match the code (no React runtime, 4 projects, structure, rules).
-- Verified: astro check 0 errors · build 42 · axe 0/24.
-Next open (owner-free): FIX-10 font subsets audit, FIX-13 tokenise remaining raw spacing/radii, P4c lang toggle keeps #anchor, P6 ACCESSIBILITY report refresh, FIX-06.

@@ -99,7 +99,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
 <style>
   .case-top { padding-block: var(--space-6) var(--space-7); }
   .case-back { display: inline-flex; min-height: 44px; align-items: center; color: var(--text-accent); text-decoration: none; margin-block-end: var(--space-4); }
-  .case-tab { display: inline-block; padding: 10px 18px; border-radius: 16px 16px 0 0; background: var(--sheet); border: 1px solid var(--hairline); border-block-end: 0; font-size: var(--fs-label); color: var(--text-accent); }
+  .case-tab { display: inline-block; padding: 10px 18px; border-radius: var(--radius-m) 16px 0 0; background: var(--sheet); border: 1px solid var(--hairline); border-block-end: 0; font-size: var(--fs-label); color: var(--text-accent); }
   .case-hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l);
     background: var(--aurora); border: 1px solid var(--hairline); padding: clamp(28px, 4.5vw, 56px); display: flex; flex-direction: column; gap: var(--space-5); }
   html[dir="rtl"] .case-hero { border-radius: var(--radius-l) 0 var(--radius-l) var(--radius-l); }
