@@ -6,7 +6,14 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 |----|------|-------|--------|------|
 | B006 | Baseline build + page inventory + BASELINE.md | A20 | DONE (887ecdd) | 36 pages build OK |
 | B006b | Architecture + docs-vs-code audit | A17 | DOING | docs/audit/ARCHITECTURE_BASELINE.md |
-| B006c | Content truth audit of 11 case studies (tested/planned/exploratory) | A14 | DOING | docs/audit/CONTENT_AUDIT.md |
+| B006c | Content truth audit of 11 case studies (tested/planned/exploratory) | A14 | DONE | docs/audit/CONTENT_AUDIT.md |
+| FIX-04 | Remove surname "Almalki/المالكي" from Hero, Logo, [locale]/index, strings.ts, pages/index (owner rule 2026-10-03: public name is "Wejdan/وجدان" only) | A15 | TODO | grep dist = 0 hits |
+| FIX-05 | Evidence labels: VUI "90%" is a target, Rafiq 4/6/11 are design counts — restyle as non-results; nusuk/mental-health/fairmont/flynas re-label from `tested` to audit/survey type | A14 | TODO | build + visual |
+| FIX-06 | Remove `supervisor_or_instructor_name` from rafiq/arcadea contentRequired | A14 | TODO | grep |
+| FIX-07 | Fix duplicate `order` values; Featured = Mishkat, Arcadea, Rafiq, WRAF (VUI fallback) | A14 | TODO | home shows set |
+| FIX-08 | WRAF note contradicts existing screens — reconcile wording | A14 | TODO | — |
+| FIX-09 | manifest.json rafiq leader-dashboard size 503×956 → 402×874 | A20 | TODO | — |
+| OWN-01 | Role, year and team size per project (no file has them) | owner | BLOCKED | Wejdan supplies |
 | B006d | Link audit (LinkedIn variants, GitHub, X, email, CV) | A14b | DONE | docs/audit/LINK_AUDIT.md |
 | FIX-01 | 404 page links to non-existent /404/, /ar/404, /en/404 + lang toggle | A11 | TODO | build + grep dist |
 | FIX-02 | Centralise email/socials (hard-coded in 6+ files) into one config | A17 | TODO | build |
