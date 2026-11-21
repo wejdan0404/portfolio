@@ -18,13 +18,13 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | FIX-07 | Fix duplicate `order` values; Featured = Mishkat, Arcadea, Rafiq, WRAF (VUI fallback) | A14 | TODO | home shows set |
 | FIX-08 | WRAF note contradicts existing screens — reconcile wording | A14 | TODO | — |
 | FIX-09 | manifest.json rafiq leader-dashboard size 503×956 → 402×874 | A20 | TODO | — |
-| OWN-01 | Role, year and team size per project (no file has them) | owner | BLOCKED | Wejdan supplies |
+| OWN-01 | Role, year, team size + 'My contribution' statement per featured project — required before launch | owner | BLOCKED | Wejdan supplies, in her words |
 | B006d | Link audit (LinkedIn variants, GitHub, X, email, CV) | A14b | DONE | docs/audit/LINK_AUDIT.md |
 | FIX-01 | 404 page links to non-existent /404/, /ar/404, /en/404 + lang toggle | A11 | DONE | 0 dead 404 links, noindex |
 | FIX-02 | Centralise email/socials (hard-coded in 6+ files) into one config | A17 | TODO | build |
 | FIX-03 | LinkedIn `wejdan-uiux`: live link on home vs 'not verified' on /contact — make consistent | A14 | BLOCKED | owner confirms URL |
 | B008 | Art direction decision (3 directions → 1) | A04 | DONE — Direction 3 'Open Archive' (31/35) | docs/design/ART_DIRECTION.md |
-| B009 | IA + recruiter/client journeys | A03 | DOING | docs/strategy/INFORMATION_ARCHITECTURE.md |
+| B009 | IA + recruiter/client journeys | A03 | DONE | docs/strategy/INFORMATION_ARCHITECTURE.md |
 | B009b | Motion language spec (GSAP only, reduced-motion) | A07 | DONE | docs/design/MOTION_GUIDELINES.md |
 | FIX-15 | `[data-reveal]` hides content before JS + permanent will-change; reveal.ts double-init on first load — fix per MOTION_GUIDELINES | A08 | TODO | content visible with JS off |
 | DSN-01 | Owner design-first rule: mock Open Archive homepage + Explorer + case study in Claude Design before code (P0/P1/P2 build follows the approved design) | A04/ORCH | TODO | Design artifact exists |
@@ -36,7 +36,9 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | P3 | Token/system consolidation | A05/A06 | TODO | build |
 | P4a | Services page; pricing.ts holds **structure only, no numbers** (repo is public) | A16 | TODO | build; grep no SAR amounts |
 | P4b | About + skills map linked to projects | A15 | TODO | build |
-| P4c | Header/mobile nav/toggles polish | A11 | TODO | keyboard check |
+| P4c | Header/mobile nav/toggles polish — add active-page state; lang toggle must keep ?cat/?ev filters and #anchor | A11 | TODO | keyboard check |
+| FIX-16 | Project order hard-coded in 4 disagreeing places → single source (content `order`) | A17 | TODO | build |
+| FIX-17 | /cv is a placeholder — no Download button until the approved CV file exists | A15 | BLOCKED | owner CV file |
 | P5 | SEO JSON-LD, hreflang, OG | A18 | TODO | build output check |
 | P6 | WCAG 2.2 AA + mobile pass | A19 | TODO | docs/qa/ACCESSIBILITY_REPORT.md |
 | P7 | Final QA + delivery bundle | A20 | TODO | docs/DELIVERY_SUMMARY.md |

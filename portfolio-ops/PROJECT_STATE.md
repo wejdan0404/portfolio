@@ -11,7 +11,7 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 ## Current cycle
 - Cycle: 0002
 - Phase: 2 — Define (design direction, IA, motion)
-- Next task: collect A04/A03/A07 reports → then F001 (GSAP + motion utilities) and P0-1 Project Explorer (A12)
+- Next task: DSN-01 — mock Open Archive (home + Explorer + one case study) in Claude Design; in parallel A08 FIX-15 + F001 (install GSAP, motion utilities)
 - Loop: send_later every 5 min (first scheduled 02:33 UTC)
 
 ## Completed
@@ -23,7 +23,9 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 - Identity of "عمر" reference portfolio
 - 4th featured engineering project
 - Freelance document FL-383639302 validity (before any payment work)
-- Price approval (prices stay in config, unpublished)
+- Price approval (no price numbers in the public repo)
+- Per-project role/year/team/'My contribution' in Wejdan's words (launch blocker for featured cases)
+- Approved CV file for /cv
 
 ## Research references (Claude Project docs)
 - portfolio/2026-11-21-master-execution-plan.md
