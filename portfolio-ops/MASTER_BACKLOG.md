@@ -27,7 +27,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | B009 | IA + recruiter/client journeys | A03 | DONE | docs/strategy/INFORMATION_ARCHITECTURE.md |
 | B009b | Motion language spec (GSAP only, reduced-motion) | A07 | DONE | docs/design/MOTION_GUIDELINES.md |
 | FIX-15 DONE | `[data-reveal]` hides content before JS + permanent will-change; reveal.ts double-init on first load — fix per MOTION_GUIDELINES | A08 | TODO | content visible with JS off |
-| DSN-01 | Owner design-first rule: mock Open Archive homepage + Explorer + case study in Claude Design before code (P0/P1/P2 build follows the approved design) | A04/ORCH | TODO | Design artifact exists |
+| DSN-01 | Owner design-first rule: mock Open Archive homepage + Explorer + case study in Claude Design before code | A04/ORCH | DONE — https://claude.ai/artifact/SWqUP5HtMaYHJn9hXcWYfn (Main desktop interactive, Mobile, Rafiq case + role switcher) | Design artifact exists |
 | F001 | Add GSAP dependency + motion utilities with matchMedia reduced-motion | A17/A08 | DONE | build + headless checks (JS on/off/reduced) |
 | P0-1 | Interactive Project Explorer (filter + Flip, keyboard, touch, deep links) | A12 | TODO | build + browser check |
 | P0-2 | Explorer ↔ case-study transition | A12/A08 | TODO | browser check |

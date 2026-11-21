@@ -22,3 +22,7 @@
 - Done: A08 motion system committed (6f9887f); S-03 Ittisaq record; FIX-09 manifest image size
 - Running: A04 S-06 four project presentations → its notification resumes work
 - Not scheduling a timed follow-up (owner rule)
+
+## Cycle 0005 — 2026-11-21 02:58 UTC
+- Done: S-06 presentations (A04); DSN-01 Claude Design canvas "WEJDAN.INFO — Open Archive" built on the Wejdan design system (3 artboards; Rafiq real V6 screens; owner slots marked [ ])
+- Next: tokens → explorer markup

@@ -9,9 +9,9 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
 ## Current cycle
-- Cycle: 0003
+- Cycle: 0005
 - Phase: 2/3 — Define + four-project source audits
-- Next task: collect S-03 Ittisaq + A08 motion utilities (running) → review/commit A08 diff → S-06 four distinct project presentations (A04) → DSN-01 Claude Design mock
+- Next task: FIX-13 tokens (spacing/radii/motion/--header-h, Arabic type scale) per ART_DIRECTION §7.2–7.3 → explorer server markup (no-JS) for the 4 projects → explorer enhancement. Build follows the Claude Design canvas.
 - Loop rule (owner, 2026-11-21): **no fixed 5-minute timer.** The next cycle starts only after the current reply has fully finished:
   1. While background agents are running, schedule nothing — each agent's completion notification is what resumes work.
   2. When a cycle ends with no agents running, schedule ONE follow-up with send_later delay 1 minute; it is delivered only after the reply ends and never interrupts a running reply.
