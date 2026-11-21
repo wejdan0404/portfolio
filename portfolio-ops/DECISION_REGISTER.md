@@ -14,3 +14,8 @@
 | D010 | 2026-11-21 | Life OS and Ittisaq are the same product → ONE case study titled Ittisaq (Life OS as internal/project origin) | Owner decisions 2026-11-09 (public name اتّساق/Ittisaq, "OS" internal only) + 2026-11-10 (repo wejdan-os renamed to ittisaq) | Prevents duplication |
 | D011 | 2026-11-21 | Existing 9 other case-study pages are left untouched (not deleted) and dropped from the featured/explorer set pending owner answer | ORCH | No deletion without owner approval |
 | D012 | 2026-11-21 | With 4 projects: no /work filters, no 'rest of archive' shelf; no star/spark anywhere (none of the 4 has a measured user finding); test counts shown as 'What was checked' facts; old rafiq.json bracelet content and pre-V6 images not used | A04 PROJECT_PRESENTATIONS §0 | Evidence rule |
+
+## D013 — Direction change: rich identity, not quiet (owner, 2026-11-21)
+Owner: the portfolio must use Wejdan's identity the way Wejdan Studio and the Figma file do (dark ink surfaces, glowing four-point stars, grain, glow, the W with stars, strong display type) and must use the rich interactive component libraries he sent (React Bits, Magic UI, Aceternity UI, 21st.dev, Motion, react-three-fiber) — "not plain".
+Supersedes the restraint rules in ART_DIRECTION §6 (no glow, stars only for measured findings, one rich object per page) and D012's "no stars anywhere". Honesty rules stay: no fake metrics, status labels stay.
+Consequences: S-05 (study Figma 733-174 + studio guide) becomes the first task; canvas DSN-01 is redone as DSN-02 before any code; React islands become the motion layer (supersedes D002 for rich components); each copied component's licence is checked before use (Aceternity has free and paid tiers).
