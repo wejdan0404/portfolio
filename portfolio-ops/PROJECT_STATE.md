@@ -49,3 +49,7 @@ Waiting on owner: approve DSN-02 direction; pick the headline font from the swit
 ## Update 2026-11-21 03:22 — cycle 0007
 QA of HomeDark at 100% in play mode: fixed orbit (chips were stacked: % radius on a 0-size box → px radius), marquee drift direction, contact star sat behind the headline (identity rule: stars never behind text) → moved to the inline-end. Canvas notes moved off the board titles. Published 1795231261-2220. Local: outer orbit radius 262→236 (JavaScript chip clipped at the edge) — unpublished, ships with the next publish.
 Next: MobileDark.dc.html (390 wide), RafiqCase dark pass, then StudioCase / IttisaqCase / MasarCase artboards.
+
+## Update 2026-11-21 03:27 — cycle 0008
+Done: MobileDark.dc.html (390, menu toggle, 4 stacked dark project cards, aurora hero with W + halo) and RafiqDark.dc.html (dark pass of the role-switcher case, aurora hero sheet). Both checked in play mode at 100%. Published 1795231507-f53e (also carries the orbit radius fix).
+Next: StudioCase.dc.html (live template editor demo inside a browser frame), IttisaqCase.dc.html (rule-based day assembler, "ليش اليوم؟"), MasarCase.dc.html (3-question quiz with circular progress). Each: honest status label, [ ] owner slots, checked in play mode.
