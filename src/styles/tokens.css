@@ -232,6 +232,8 @@
   --halo-light: radial-gradient(circle, rgb(190 218 247 / 0.95) 0%, rgb(221 235 252 / 0.6) 42%, rgb(0 0 0 / 0) 70%);
   --halo: var(--halo-dark);
   --star-a: #ffffff; --star-b: #bedaf7;
+  /* Informative graphics (icons, progress strokes): must reach 3:1 on their surface in both themes. */
+  --accent-graphic: #bedaf7;
   --sheet: #181c26; --sheet-deep: #12161f;
   --hairline: rgb(190 218 247 / 0.16);
   /* Grain recipe is a proposal: Figma's texture component values are UNVERIFIED. */
@@ -240,6 +242,7 @@
 :root[data-theme="light"] {
   --halo: var(--halo-light);
   --star-a: #6172b5; --star-b: #bedaf7;
+  --accent-graphic: #6172b5;
   --sheet: #e9f2fc; --sheet-deep: #f2f7fe;
   --hairline: #bedaf7;
 }

@@ -243,3 +243,11 @@ Skills used: verification-before-completion, systematic-debugging, no-redesign-s
 - Variant A (kept): no latin-400 preload on AR pages → LCP 3.21→2.96 s avg, perf 93→94 (3 runs each).
 - Variant B (rejected): also no arabic-600 preload → only ~80 ms more, CLS 0.001→0.003, headline font flash.
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · axe 0/24 · EN home perf unchanged (96).
+
+## Cycle 0041 — 2026-11-21 — light theme visual review
+Skills used: verification-before-completion, rtl-ui, break-ui, design-critique.
+- Shot 11 pages × 2 widths in light (localStorage wj-theme=light) and reviewed by eye: hierarchy, toggle, demos readable. Contrast computed from tokens.
+- Fixed (clear problems): home method-card icons were #BEDAF7 on a pale tile (~1.2:1, near invisible) and the Masar score-ring fill #BEDAF7 on white (~1.4:1). New token `--accent-graphic` (dark = #BEDAF7 unchanged, light = #6172B5); used by `.princ-mark` and the quiz `.bar`. Checked in light after the fix: icons and ring clearly visible.
+- Not fixed, logged as LIGHT-1: Studio textarea border (1.3:1 light / 1.5:1 dark) and border-default 1.8:1 on chips. Visible token change → needs Claude Design first; no light-theme home board exists. The score-ring track is also faint but the score is stated as text.
+- Design-first note: the change only restores legibility using an existing brand colour; the board gap is recorded rather than hidden.
+- Verified: build 42 · astro check 0 · guards 0 · dark pixel diff 0/22 vs rebuilt HEAD baseline · axe 0 on 24 runs (dark+light).

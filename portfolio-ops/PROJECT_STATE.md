@@ -4,7 +4,7 @@ Current snapshot only (overwritten each cycle). History lives in `portfolio-ops/
 
 ## Run status
 - Status: RUNNING — project manager: Claude (owner: Hamdan, 2026-11-21)
-- Last cycle: 0040 · last commit: see `git log -1`
+- Last cycle: 0041 · last commit: see `git log -1`
 - Branch: `feature/redesign-v2` (local only; no push access). Backup: full git bundle sent to the owner each time a cycle ends with new commits worth keeping.
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
