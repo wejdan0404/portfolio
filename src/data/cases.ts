@@ -29,7 +29,7 @@ export const CASES: Record<string, CaseData> = {
       { k: { ar: "الاسم", en: "Name" }, v: { ar: "«اتّساق» اسم المستودع؛ التطبيق ما زال باسم «وجدان»", en: "“Ittisaq” is the repo name; the app is still called “Wejdan”" } },
     ],
     decisions: [
-      { t: { ar: "اقتراح لا فرض", en: "Suggest, don’t impose" }, d: { ar: "لا يدخل شيء يومك إلا إذا اخترته؛ كل بند يُقبل أو يذهب إلى «بعدين».", en: "Nothing enters the day unless chosen; every item is accepted or moved to “later”." } },
+      { t: { ar: "اقتراح لا فرض", en: "Suggest, don’t impose" }, d: { ar: "افتراضيًا لا يدخل شيء اليوم إلا باختيار صاحبته؛ كل بند يُقبل أو يُرفض أو يؤجَّل إلى «بعدين».", en: "By default nothing enters the day unless chosen; every item is accepted, declined or moved to “later”." } },
       { t: { ar: "لكل اقتراح سبب", en: "Every suggestion has a reason" }, d: { ar: "«ليش اليوم؟» تشرح القاعدة التي أظهرت البند.", en: "“Why today?” explains the rule that surfaced the item." } },
       { t: { ar: "الطاقة تحدد الحجم", en: "Energy sets the size" }, d: { ar: "ثلاث حالات طاقة تغيّر عدد البنود وحجمها، و«النسخة الصغيرة تكفي» هي حدّ الإنجاز.", en: "Three energy states change how many items appear and how big they are; “the small version is enough” is the done bar." } },
       { t: { ar: "لا فشل أحمر", en: "No red failure" }, d: { ar: "العادة «ترتاح» بدل أن تفشل، والسلسلة مرنة واختيارية.", en: "A habit “rests” instead of failing; the streak is flexible and optional." } },
@@ -54,7 +54,7 @@ export const CASES: Record<string, CaseData> = {
       ],
       planned: [
         { ar: "اسم «اتّساق» داخل التطبيق ونسخة للجميع", en: "The “Ittisaq” name in the app, and a version for everyone" },
-        { ar: "أربعة تبويبات بتصميم جديد، وواجهة إنجليزية", en: "Four tabs in a new design, and an English UI" },
+        { ar: "أربعة تبويبات بتصميم جديد", en: "Four tabs in a new design" },
       ],
     },
   },
@@ -62,7 +62,7 @@ export const CASES: Record<string, CaseData> = {
     slug: "wejdan-studio", index: "01", next: "rafiq",
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
     lede: {
-      ar: "استوديو محتوى لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بهوية وجدان: 220 تصميمًا بالعربي والإنجليزي، فاتح وداكن. تفتح التصميم، تضغط على النص نفسه وتعدّله، ثم تحمّله.",
+      ar: "استوديو محتوى لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بهوية وجدان: 220 تصميمًا بالعربي والإنجليزي، فاتح وداكن. يُفتح التصميم، ويُعدَّل النص بالضغط عليه مباشرة، ثم يُحمَّل.",
       en: "A content studio for LinkedIn and X posts in Wejdan’s identity: 220 designs in Arabic and English, light and dark. Open a design, click the text itself to edit it, then download it.",
     },
     chips: [{ ar: "أداة ويب", en: "Web tool" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
@@ -75,10 +75,10 @@ export const CASES: Record<string, CaseData> = {
     ],
     decisions: [
       { t: { ar: "التنسيق ثابت، الكلام فقط يتغيّر", en: "Fixed layout, only the words change" }, d: { ar: "التحرير نص خام فقط: لا تنسيق ولا لصق منسّق، فلا يخرج منشور عن الهوية.", en: "Editing is plain text only — no formatting, no rich paste — so no post leaves the identity." } },
-      { t: { ar: "النص يلائم مساحته تلقائيًا", en: "Text fits its space automatically" }, d: { ar: "يصغّر الخط درجة درجة، ثم يضيّق المسافات، ثم يخفي السطر الثانوي، وينبّه بلطف في كل حالة.", en: "It steps the type down, then tightens spacing, then hides a secondary line, with a polite warning each time." } },
+      { t: { ar: "النص يلائم مساحته تلقائيًا", en: "Text fits its space automatically" }, d: { ar: "يصغّر الخط درجة درجة، ثم يضيّق المسافات، ثم يخفي السطر الثانوي، وينبّه بلطف عند تصغير كبير أو إخفاء سطر.", en: "It steps the type down, then tightens spacing, then hides a secondary line, with a polite warning when the type shrinks a lot or a line is hidden." } },
       { t: { ar: "مستويان للتحرير", en: "Two levels of editing" }, d: { ar: "محتوى الفئة يُطبَّق على تصاميمها العشرين، والتعديل على التصميم نفسه يخصّه وحده.", en: "Category content applies to its 20 designs; an edit on the design itself applies to that design only." } },
       { t: { ar: "عربي أولًا", en: "Arabic first" }, d: { ar: "سلّم خطوط منفصل للعربي بارتفاعات أسطر أعلى، وخصائص CSS منطقية في كل مكان.", en: "A separate Arabic type ladder with taller line heights, and logical CSS properties throughout." } },
-      { t: { ar: "خط ثمانية لا يُضمَّن", en: "Thmanyah is never shipped" }, d: { ar: "يُستخدم فقط إن كان مثبّتًا على الجهاز، احترامًا لرخصته.", en: "Used only if installed on the device, respecting its licence." } },
+      { t: { ar: "خط ثمانية لا يُضمَّن", en: "Thmanyah is never shipped" }, d: { ar: "يُستخدم فقط إن كان مثبّتًا على الجهاز.", en: "Used only if installed on the device." } },
     ],
     grid: {
       built: [
@@ -108,13 +108,13 @@ export const CASES: Record<string, CaseData> = {
     status: { ar: "دراسة تصميم · بيانات تجريبية · لم يُختبر مع مستخدمين", en: "Design study · demo data · not tested with users" },
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "الحج والعمرة، مجموعات بقائد", en: "Hajj and Umrah, groups with a leader" } },
-      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "جوال (فاتح وداكن) + ساعة · 11 إطارًا في V6", en: "Phone (light and dark) + watch · 11 frames in V6" } },
+      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "جوال + ساعة · 10 شاشات (12 إطارًا مع الفاتح والداكن) في V6", en: "Phone + watch · 10 screens (12 frames with light/dark) in V6" } },
       { k: { ar: "المصدر", en: "Source" }, v: { ar: "ملف Figma لوجدان — الإصدار V6", en: "Wejdan’s Figma file — version V6" } },
       { k: { ar: "الاتجاه", en: "Direction" }, v: { ar: "«Contextual Journey» اختير من مصفوفة مقارنة", en: "“Contextual Journey”, chosen from a comparison matrix" } },
     ],
     decisions: [
       { t: { ar: "الأمان أولًا في الرئيسية", en: "Safety first on home" }, d: { ar: "«أحتاج مساعدة» و«أنا بخير» هما الإجراءان الأساسيان في الشاشة الأولى.", en: "“I need help” and “I’m fine” are the two primary actions on the first screen." } },
-      { t: { ar: "صدق في عدم اليقين", en: "Honest uncertainty" }, d: { ar: "الموقع «غير متاح الآن» عند الحاج، و«غير مؤكد» عند القائد، بدل «آمن» كاذبة.", en: "Location shows “unavailable now” to the pilgrim and “unconfirmed” to the leader, instead of a false “safe”." } },
+      { t: { ar: "صدق في عدم اليقين", en: "Honest uncertainty" }, d: { ar: "الموقع «غير متاح الآن» عند الحاج، و«غير مؤكد» عند القائد، بدل حالة «آمن» كاذبة.", en: "Location shows “unavailable now” to the pilgrim and “unconfirmed” to the leader, instead of a false “safe”." } },
       { t: { ar: "المحاكاة معلنة", en: "Simulation stated" }, d: { ar: "نموذج المساعدة يقول إنه محاكاة قبل الإرسال.", en: "The help form says it is a simulation before sending." } },
       { t: { ar: "لا إغلاق صامت", en: "No silent close" }, d: { ar: "صندوق القائد يفصل الجديد عن المحسوم، وشاشة المراجعة تفرض نتيجة واضحة قبل إغلاق حالة غير مؤكدة.", en: "The leader inbox separates new from resolved, and the review screen forces a clear outcome before closing an unconfirmed case." } },
       { t: { ar: "رحلة واحدة على كل الأجهزة", en: "One journey on every device" }, d: { ar: "نفس الرحلة على الجوال (فاتح وداكن) والساعة.", en: "The same journey on phone (light and dark) and watch." } },
@@ -122,8 +122,8 @@ export const CASES: Record<string, CaseData> = {
     grid: {
       builtLabel: { ar: "مصمّم في Figma", en: "Designed in Figma" },
       built: [
-        { ar: "11 إطارًا للحاج والقائد والساعة (V6)", en: "11 frames for pilgrim, leader and watch (V6)" },
-        { ar: "الوضعان الفاتح والداكن", en: "Light and dark modes" },
+        { ar: "10 شاشات للحاج والقائد والساعة (V6)", en: "10 screens for pilgrim, leader and watch (V6)" },
+        { ar: "الوضعان الفاتح والداكن للرئيسية والساعة", en: "Light and dark modes for home and watch" },
         { ar: "مقارنة الاتجاهات، قبل وبعد، ومواصفات الميزات", en: "Direction comparison, before/after, feature specs" },
         { ar: "نظام تصميم وصفحة تسليم", en: "Design system and a handoff page" },
       ],
@@ -156,13 +156,13 @@ export const CASES: Record<string, CaseData> = {
     decisions: [
       { t: { ar: "الصدق في حالة المحتوى", en: "Honest content status" }, d: { ar: "كل درس موسوم «غير جاهز للنشر» وكل سؤال «ليس سؤال اختبار رسمي».", en: "Every lesson is marked “not ready to publish” and every question “not an official exam question”." } },
       { t: { ar: "تقدّم لا يعاقب", en: "Progress that doesn’t punish" }, d: { ar: "الفيديو غير المتوفر لا يُحسب ضمن التقدّم، والنجوم اختيارية بلا خسارة عند الراحة.", en: "A missing video doesn’t count against progress, and the stars are optional with nothing lost on a rest day." } },
-      { t: { ar: "تسمية لا تبالغ", en: "Labels that don’t overclaim" }, d: { ar: "مؤشر «ثبات أولي» صار «إجابات صحيحة متكررة» حتى لا يدّعي إتقانًا.", en: "The indicator “early mastery” was renamed “repeated correct answers” so it doesn’t claim mastery." } },
+      { t: { ar: "تسمية لا تبالغ", en: "Labels that don’t overclaim" }, d: { ar: "مؤشر «ثبات أولي» صار «إجابات صحيحة متكررة» حتى لا يدّعي إتقانًا.", en: "The indicator “initial consolidation” was renamed “repeated correct answers” so it doesn’t claim mastery." } },
       { t: { ar: "على الجهاز فقط", en: "On the device only" }, d: { ar: "التقدّم والملاحظات وملفات PDF الشخصية لا تغادر المتصفح، والفيديو لا يُحمَّل إلا بنقرة.", en: "Progress, notes and personal PDFs never leave the browser; video loads only on click." } },
     ],
     checked: [
       { t: { ar: "فحص البيانات", en: "Dataset check" }, d: { ar: "6 من 6", en: "6 of 6" } },
       { t: { ar: "فحص المسارات", en: "Smoke test" }, d: { ar: "28 من 28", en: "28 of 28" } },
-      { t: { ar: "اختبار المتصفح الكامل", en: "Browser end-to-end" }, d: { ar: "ناجح، يشمل التباين في الوضع الفاتح والعمل دون اتصال", en: "Pass, including light-mode contrast samples and offline load" } },
+      { t: { ar: "اختبار المتصفح الكامل", en: "Browser end-to-end" }, d: { ar: "ناجح، يشمل عيّنات تباين في الوضع الفاتح والعمل دون اتصال", en: "Pass, including light-mode contrast samples and offline load" } },
     ],
     grid: {
       built: [

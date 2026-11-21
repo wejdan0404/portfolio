@@ -9,7 +9,7 @@ Components / Design System · UI Screens · LinkedIn Banner ×2 · RAFIQ 00 Foun
 Cover text (quoted): «رفيق كمنتج iOS متماسك» · «الاتجاه المختار: Contextual Journey — الحالة، الخريطة، والمساعدة في تكوين واحد.» · «V5 محفوظة • V6 مستقلة • Mock only • Arabic RTL • Light + Dark + Watch»
 Handoff note (quoted): Contextual Journey chosen via a comparison matrix; prototype links need re-linking inside V6; «لا توجد وظائف جديدة أو بيانات حقيقية أو خدمة تشغيلية.»
 
-### Two roles, 11 V6 frames
+### Two roles, 10 V6 screens (12 frames: P_HOME and W_SAFE each have light + dark)
 | Role | Frame | Node |
 |------|-------|------|
 | Pilgrim | P_HOME light / dark (status card, today shortcuts, journey now, "أحتاج مساعدة" / "أنا بخير") | 5635:624 / 5635:657 |

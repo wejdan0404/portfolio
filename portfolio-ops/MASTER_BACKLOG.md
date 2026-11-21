@@ -20,6 +20,8 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | FIX-03 | LinkedIn `wejdan-uiux` — shown with "not confirmed" note until he confirms | URL |
 | OWN-05 | Keep or delete the 9 legacy case-study pages (FIX-05 and FIX-08 only matter if kept) | decision |
 | OWN-02 | Keep "BMW" in Masar's public name? | decision |
+| OWN-06 | Owner copy on About/Services that the sources don't back (cycle 0038 audit): "Accessibility pass to WCAG 2.2 AA"; methods listed (semi-structured interviews, heuristic evaluation + competitive benchmark, thematic analysis/coding, task analysis); "Available for freelance"; About principle 1 AR/EN say different things; EN "Screens that hold up under research" implies tested work. Keep, rephrase or remove? | owner decision |
+| OWN-07 | Rafiq: CLAUDE.md §7 describes a different version (safety bracelet + app, team of 3) from the Figma V6 study — which one does the case study present, and solo or team? | owner/Wejdan |
 | C1 | Commerce (Moyasar/Supabase/Cloudflare) — no prices in this public repo | approval + freelance document |
 
 ## Blocked — waiting on Wejdan
@@ -66,5 +68,6 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | S-09 | Wejdan Studio screenshots | public/img/projects/wejdan-studio |
 | S-11 | No BMW marks | qa-guards bmw 0 |
 | S-15 | GSAP chunk 49 KB gz kept: loaded by dynamic import, Lighthouse perf 92–100 (decided by PM, cycle 0034) | Lighthouse |
+| COPY-1 | Case copy aligned with sources (Rafiq 10 screens/12 frames, card no longer claims a watch frame that doesn't exist; Ittisaq default mode + decline, English UI removed from plans; Studio warning condition, licence rationale removed; Masar one status, translation fix); neutral voice in Studio lede/card | cycle 0038, design-first (canvas v1795285179-c8f7) |
 | A11Y-2 | Masar result announced; Ittisaq buttons named per item + count announced; guard widened (data-* text, more imperatives); 3 gendered imperatives fixed design-first | cycle 0036, docs/audit/KEYBOARD_AND_IMAGES_2026-11-21.md |
 | REACT | Unused React integration removed (46 KB gz dead chunk no longer emitted; build 12s→4s) | cycle 0034, 0 visual change |

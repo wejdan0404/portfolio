@@ -15,10 +15,10 @@ export const FEATURED: Featured[] = [
     status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },
     type: { ar: "أداة ويب", en: "Web tool" },
     sub: {
-      ar: "استوديو محتوى: 220 تصميمًا (11 فئة × 20) لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بالعربي والإنجليزي، تعدّل النص على التصميم نفسه وتحمّله.",
+      ar: "استوديو محتوى: 220 تصميمًا (11 فئة × 20) لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بالعربي والإنجليزي؛ النص يُعدَّل على التصميم نفسه ثم يُحمَّل.",
       en: "A content studio: 220 LinkedIn and X designs (11 categories × 20) in Arabic and English. Edit the text on the design itself and download it.",
     },
-    signature: { ar: "قالب صغير تعدّل نصّه وتشاهده يتكيّف مع المساحة.", en: "A small template: edit its text and watch it fit the space." },
+    signature: { ar: "قالب صغير يتكيّف نصّه مع المساحة أثناء الكتابة.", en: "A small template: edit its text and watch it fit the space." },
     shots: [{ src: "/img/projects/wejdan-studio/home.webp", w: 1440, h: 900, kind: "browser",
       alt: { ar: "الصفحة الرئيسية لاستوديو وجدان: فلاتر المنصة والفئة وبطاقات التصاميم", en: "Wejdan Studio home: platform and category filters with design cards" } }],
   },
@@ -31,11 +31,11 @@ export const FEATURED: Featured[] = [
       ar: "رفيق للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة.",
       en: "Rafiq for Hajj and Umrah: reassurance and asking for help between pilgrim and group leader, on phone and watch.",
     },
-    signature: { ar: "لحظة واحدة — «الموقع غير متاح» — من شاشة الحاج والقائد والساعة.", en: "One moment — “location unavailable” — from the pilgrim, the leader and the watch." },
+    signature: { ar: "لحظة «الموقع غير متاح» من شاشة الحاج وشاشة القائد، مع حالة الساعة.", en: "The “location unavailable” moment from the pilgrim and the leader, with the watch’s state." },
     shots: [
       { src: R + "home-light.webp", w: 402, h: 874, kind: "phone", alt: { ar: "رفيق — الرئيسية للحاج", en: "Rafiq — pilgrim home" } },
       { src: R + "leader-home-light.webp", w: 402, h: 874, kind: "phone", alt: { ar: "رفيق — لوحة القائد", en: "Rafiq — leader dashboard" } },
-      { src: R + "watch-safe-light.webp", w: 310, h: 390, kind: "watch", alt: { ar: "رفيق — الساعة: أنت بخير", en: "Rafiq — watch: you’re safe" } },
+      { src: R + "watch-safe-light.webp", w: 310, h: 390, kind: "watch", alt: { ar: "رفيق — الساعة: أنت بخير", en: "Rafiq — watch: you’re okay" } },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const FEATURED: Featured[] = [
   {
     slug: "masar", hasPage: true, tools: ["HTML", "CSS", "JavaScript", "PWA", "IndexedDB", "Python"],
     title: { ar: "مِسار", en: "Masar" },
-    status: { ar: "منفّذ · الدروس قيد المراجعة", en: "Built · lessons in review" },
+    status: { ar: "منفّذ · المحتوى مسودة", en: "Built · content in draft" },
     type: { ar: "موقع تعليمي", en: "Learning site" },
     sub: {
       ar: "مذاكرة القيادة النظرية في السعودية خلال 16 أسبوعًا: 48 درسًا وأسئلة تقييم ومراجعة، والتقدّم محفوظ على الجهاز.",

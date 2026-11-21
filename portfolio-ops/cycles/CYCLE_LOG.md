@@ -220,3 +220,13 @@ Skills used: verification-before-completion, break-ui, rtl-ui, arabic-uiux-maste
 - 404: bilingual, noindex, links ok; English heading/link marked lang="en" (pixel-identical).
 - EN/AR review Contact + CV: Contact body I wrote had a spelling error («أقرا») and an unverifiable promise ("I read every email myself") → replaced in Claude Design (v1795284699-634a) then code with «رسالة قصيرة عن المنتج والسؤال تكفي للبداية.» / "A short note about the product and the question is enough to start."
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 2/22 (Contact only, intended) · axe 0/24.
+
+## Cycle 0038 — 2026-11-21 — copy audit against sources
+Skills used: verification-before-completion, wejdan-brand-system, arabic-uiux-master, no-redesign-strict-mode, systematic-debugging.
+- Read-only audit delegated to an agent (owner rule: investigation goes to an agent). Every finding re-checked against the SOURCE docs before acting.
+- Rejected from the audit: "Hajj and Umrah is unsupported" — owner stated Rafiq is for Hajj & Umrah; kept.
+- Fixed (Claude Design first, v1795285179-c8f7 on 7 boards, then code): Rafiq counts (10 screens / 12 frames; source doc heading corrected), project card no longer claims the watch shows "location unavailable" (only W_SAFE exists), EN alt "you're safe"→"you're okay"; Ittisaq "by default", decline added, English UI removed from plans (not a sourced plan); Studio warning condition per source, licence rationale removed (source Gap 9), neutral voice in lede/card/sub; Masar one status string, "early mastery"→"initial consolidation"; AR "sampled" contrast.
+- My replace hit an unrelated Studio line (substring match) → caught by checking every occurrence, restored.
+- False alarm (mine): suspected reversed guillemets around «Contextual Journey»; a direct render test showed both forms render identically and correctly → code change reverted, the guard rule I added was removed (it flagged correct text). Harmless <bdi> left in 2 canvas boards.
+- Not changed (owner copy) → OWN-06 / OWN-07 for Hamdan.
+- Verified: build 42 · astro check 0 · guards 0 · reflow 200% clean · pixel diff = only pages whose text changed · axe 0/24.
