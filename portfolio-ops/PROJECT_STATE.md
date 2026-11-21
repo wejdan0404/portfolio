@@ -53,3 +53,8 @@ Next: MobileDark.dc.html (390 wide), RafiqCase dark pass, then StudioCase / Itti
 ## Update 2026-11-21 03:27 — cycle 0008
 Done: MobileDark.dc.html (390, menu toggle, 4 stacked dark project cards, aurora hero with W + halo) and RafiqDark.dc.html (dark pass of the role-switcher case, aurora hero sheet). Both checked in play mode at 100%. Published 1795231507-f53e (also carries the orbit radius fix).
 Next: StudioCase.dc.html (live template editor demo inside a browser frame), IttisaqCase.dc.html (rule-based day assembler, "ليش اليوم؟"), MasarCase.dc.html (3-question quiz with circular progress). Each: honest status label, [ ] owner slots, checked in play mode.
+
+## Update 2026-11-21 03:31 — cycle 0009
+Done: StudioCase (live template editor in a browser frame: type/presets, dark/light, auto-fit with shrink warning), IttisaqCase (2 questions → rule-based day with «ليش اليوم؟», accept/later), MasarCase (3 real questions copied verbatim from data/course.json with circular progress). Each has honest status grid (implemented / draft or needs-fix / planned) and [ ] owner slots. All checked in play mode. Published 1795231850-a34c. Canvas sources snapshotted to docs/design/canvas-snapshots/.
+DSN-02 now covers: home desktop, home mobile, and all 4 case studies.
+Next (design only while waiting for owner approval): English/LTR version of the home hero + explorer (check mirroring), then S-08 skills map content check against the 4 SOURCE files.

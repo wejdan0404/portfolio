@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وجدان — الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#4E5C96}a:hover{color:#0E121C}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; color: #0E121C; background: #FFFFFF; width: 100%">
+
+<header style="height: 72px; display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(24px, 5vw, 80px); border-bottom: 1px solid #BEDAF7; max-width: 1360px; margin-inline: auto; box-sizing: border-box">
+<a href="#" aria-label="وجدان — الرئيسية" style="display: flex; align-items: center"><img src="/_blob/5af6e0aa9177d2ce4f67dcc556862082" alt="" style="width: 40px; height: 40px"></a>
+<nav aria-label="القائمة الرئيسية" style="display: flex; gap: 32px; align-items: center; font-size: 16px; font-weight: 500">
+<a href="#work" style="color: #0E121C; text-decoration: none; padding-block: 12px; border-bottom: 2px solid #6172B5">الأعمال</a>
+<a href="#" style="color: #2B3358; text-decoration: none; padding-block: 12px">عنّي</a>
+<a href="#" style="color: #2B3358; text-decoration: none; padding-block: 12px">الخدمات</a>
+<a href="#" style="color: #2B3358; text-decoration: none; padding-block: 12px">تواصل</a>
+</nav>
+<div style="display: flex; gap: 8px">
+<button type="button" style="min-width: 44px; height: 44px; border: 1px solid #BEDAF7; background: #FFFFFF; border-radius: 999px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; color: #0E121C; padding-inline: 14px">EN</button>
+<button type="button" aria-label="تبديل المظهر" style="width: 44px; height: 44px; border: 1px solid #BEDAF7; background: #FFFFFF; border-radius: 999px; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E121C" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</div>
+</header>
+
+<section style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; padding-block: 96px 48px">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #4E5C96">وجدان · تفاعل الإنسان مع الحاسب</p>
+<h1 style="margin: 0; font-size: 68px; line-height: 1.32; font-weight: 600; max-width: 13em">أصمّم منتجات رقمية عربية أولاً، وأوصلها من الفكرة إلى واجهة تعمل.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.85; color: #2B3358; max-width: 34em">خريجة تفاعل الإنسان مع الحاسب من جامعة أم القرى. أربعة أعمال مختارة: أدوات منفّذة، ودراسة تصميم لتجربة الحج.</p>
+<a href="#work" style="font-size: 17px; font-weight: 500; color: #4E5C96; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; min-height: 44px">تصفّح الأعمال <span aria-hidden="true">↓</span></a>
+</div>
+<div style="grid-column: span 5; display: flex; justify-content: flex-end">
+<div style="width: 100%; max-width: 440px; aspect-ratio: 1 / 1; border-radius: 28px; background: #0E121C; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; width: 70%; height: 70%; border-radius: 999px; background: #6172B5; opacity: .35; filter: blur(60px)"></div>
+<img src="/_blob/5af6e0aa9177d2ce4f67dcc556862082" alt="" style="width: 60%; height: 60%; position: relative; filter: invert(1)">
+</div>
+</div>
+</section>
+
+<section id="work" aria-labelledby="work-h" style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 48px 128px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px">
+<h2 id="work-h" style="margin: 0; font-size: 40px; line-height: 1.45; font-weight: 600">أعمال مختارة</h2>
+<p style="margin: 0; font-size: 16px; color: #50545C">4 مشاريع</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+<ol style="grid-column: span 4; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #BEDAF7">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="4">
+<li style="border-bottom: 1px solid #BEDAF7">
+<button type="button" onClick="{{row.pick}}" onMouseEnter="{{row.pick}}" aria-current="{{row.current}}" style="{{row.rowStyle}}">
+<span style="font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; color: {{row.indexColor}}; font-variant-numeric: tabular-nums; min-width: 24px">{{row.index}}</span>
+<span style="display: flex; flex-direction: column; gap: 4px; text-align: start">
+<span style="font-size: 21px; font-weight: 600; color: #0E121C">{{row.title}}</span>
+<span style="font-size: 14px; color: #50545C">{{row.status}}</span>
+</span>
+</button>
+</li>
+</sc-for>
+</ol>
+<div style="grid-column: span 8; position: relative">
+<div aria-hidden="true" style="display: flex; gap: 8px; padding-inline-start: 24px; margin-bottom: -1px">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
+<div style="{{tab.tabStyle}}">{{tab.label}}</div>
+</sc-for>
+</div>
+<article style="border-radius: 0 28px 28px 28px; background: #E9F2FC; border: 1px solid #BEDAF7; box-shadow: 0 1px 0 #BEDAF7, 0 12px 32px -20px rgba(14,18,28,.35); padding: 40px; display: flex; flex-direction: column; gap: 24px; min-height: 560px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500">
+<span style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; color: #2B3358">{{active.type}}</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; color: #2B3358">{{active.year}}</span>
+<span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #6172B5; color: #2B3358">{{active.status}}</span>
+</div>
+<h3 style="margin: 0; font-size: 34px; line-height: 1.45; font-weight: 600">{{active.title}}</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #2B3358; max-width: 40em">{{active.sub}}</p>
+<div style="display: flex; gap: 16px; align-items: flex-end; min-height: 300px">
+<sc-if value="{{active.hasScreens}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{active.screens}}" as="s" hint-placeholder-count="3">
+<img src="{{s.src}}" alt="{{s.alt}}" style="{{s.style}}">
+</sc-for>
+</sc-if>
+<sc-if value="{{active.noScreens}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; height: 300px; border-radius: 16px; border: 1px dashed #6172B5; display: flex; align-items: center; justify-content: center; color: #4E5C96; font-size: 16px; background: #FFFFFF">لقطة شاشة حقيقية تُلتقط من الموقع المنشور</div>
+</sc-if>
+</div>
+<p style="margin: 0; font-size: 15px; color: #50545C"><span style="font-weight: 600; color: #0E121C">التجربة داخل الملف: </span>{{active.signature}}</p>
+<a href="RafiqCase.dc.html" style="align-self: flex-start; font-size: 17px; font-weight: 600; color: #FFFFFF; background: #6172B5; padding: 12px 24px; border-radius: 999px; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">افتح الملف</a>
+</article>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="how-h" style="background: #F2F7FE">
+<div style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 128px; display: flex; flex-direction: column; gap: 48px">
+<h2 id="how-h" style="margin: 0; font-size: 40px; line-height: 1.45; font-weight: 600">كيف أشتغل</h2>
+<div style="position: relative">
+<svg aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" style="width: 100%; height: 80px; display: block"><path d="M1190 70 C 900 0, 300 0, 40 60" fill="none" stroke="#6172B5" stroke-width="2"/></svg>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 500; color: #4E5C96">01 · أفهم</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">من الموقف قبل الشاشة</h3><p style="margin: 0; font-size: 17px; line-height: 1.85; color: #2B3358">[جملة من وجدان عن طريقتها في فهم المستخدم والسياق]</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 500; color: #4E5C96">02 · أقرر</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">قرار واضح وسببه مكتوب</h3><p style="margin: 0; font-size: 17px; line-height: 1.85; color: #2B3358">[جملة من وجدان عن كيف توثّق قراراتها]</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 500; color: #4E5C96">03 · أبني</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">واجهة تعمل، لا صورة فقط</h3><p style="margin: 0; font-size: 17px; line-height: 1.85; color: #2B3358">[جملة من وجدان عن التنفيذ والاختبار]</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="about-h" style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 128px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 16px">
+<h2 id="about-h" style="margin: 0; font-size: 40px; line-height: 1.45; font-weight: 600">عنّي</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #2B3358">بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى، 2026. تدريب تعاوني في تجربة الضيوف والجودة في فيرمونت مكة.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #2B3358">[ما تريد وجدان أن تعمل عليه بعد ذلك — بكلماتها]</p>
+<div style="display: flex; gap: 24px"><a href="#" style="font-size: 17px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">المزيد عنّي</a><a href="#" style="font-size: 17px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">السيرة الذاتية</a></div>
+</div>
+<div style="grid-column: span 5; aspect-ratio: 4 / 5; border-radius: 28px; background: #F2F7FE; border: 1px dashed #6172B5; display: flex; align-items: center; justify-content: center; color: #4E5C96; font-size: 16px">[صورة شخصية — اختيارية]</div>
+</section>
+
+<section aria-labelledby="contact-h" style="background: #0E121C; color: #FFFFFF">
+<div style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 128px; display: flex; flex-direction: column; gap: 32px">
+<h2 id="contact-h" style="margin: 0; font-size: 48px; line-height: 1.38; font-weight: 600; max-width: 14em">عندك منتج أو فرصة؟ خلّنا نتكلم.</h2>
+<svg aria-hidden="true" viewBox="0 0 600 60" style="width: 420px; height: 42px"><path d="M590 10 C 420 70, 200 -10, 10 40" fill="none" stroke="#BEDAF7" stroke-width="2"/></svg>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<span dir="ltr" style="font-family: 'IBM Plex Sans', sans-serif; font-size: 24px; font-weight: 500">wejdan4458@gmail.com</span>
+<button type="button" onClick="{{copy}}" style="min-height: 44px; padding-inline: 20px; border-radius: 999px; border: 1px solid #BEDAF7; background: transparent; color: #FFFFFF; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 16px">{{copyLabel}}</button>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 32px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #50545C">
+<div style="display: flex; gap: 12px; align-items: center"><img src="/_blob/5af6e0aa9177d2ce4f67dcc556862082" alt="" style="width: 24px; height: 24px"><span>وجدان · 2026</span></div>
+<div style="display: flex; gap: 24px"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">X</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { active: 0, copied: false }; }
+  renderVals() {
+    const R = {
+      home: '/_blob/e16cb0949e38f9b99725fe1870174bc2',
+      leader: '/_blob/4ce500dde90392d134ff909fa88bcc4b',
+      watch: '/_blob/6ad8e371ec638a94b2e13ee8aabba73f'
+    };
+    const phone = 'width: 170px; height: auto; border-radius: 16px; box-shadow: 0 12px 32px -20px rgba(14,18,28,.45)';
+    const P = [
+      { title: 'Wejdan Studio', type: 'أداة ويب', year: '[السنة]', status: 'منفّذ · موقع منشور',
+        sub: 'استوديو محتوى: 220 تصميمًا (11 فئة × 20) لـ LinkedIn وX بالعربي والإنجليزي، تعدّل النص على التصميم نفسه وتصدّره PNG.',
+        signature: 'قالب صغير تعدّل نصّه وتشاهده يتكيّف مع المساحة.', screens: [] },
+      { title: 'رفيق', type: 'تطبيق جوال وساعة', year: '[السنة]', status: 'دراسة تصميم · بيانات تجريبية',
+        sub: 'رفيق للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة.',
+        signature: 'لحظة واحدة — «الموقع غير متاح» — من شاشة الحاج والقائد والساعة.',
+        screens: [
+          { src: R.home, alt: 'رفيق — الرئيسية للحاج', style: phone },
+          { src: R.leader, alt: 'رفيق — لوحة القائد', style: phone },
+          { src: R.watch, alt: 'رفيق — الساعة: أنت بخير', style: 'width: 150px; height: auto; border-radius: 28px; box-shadow: 0 12px 32px -20px rgba(14,18,28,.45)' }
+        ] },
+      { title: 'اتّساق', type: 'تطبيق ويب PWA', year: '[السنة]', status: 'منفّذ · استخدام شخصي',
+        sub: 'يوم يُرتَّب بقواعد واضحة، ومع كل اقتراح سببه «ليش اليوم؟». البيانات تبقى على الجهاز.',
+        signature: 'تجاوب على سؤالين وتشوف القواعد ترتّب يومًا مع سبب لكل بند (عرض توضيحي).', screens: [] },
+      { title: 'مِسار', type: 'موقع تعليمي', year: '[السنة]', status: 'منفّذ · الدروس قيد المراجعة',
+        sub: 'دراسة نظرية القيادة السعودية في 16 أسبوعًا: 48 درسًا و84 سؤالًا مع تتبّع التقدّم.',
+        signature: 'اختبار قصير من ثلاثة أسئلة بشريط تقدّم.', screens: [] }
+    ];
+    const a = this.state.active;
+    const rows = P.map((p, i) => {
+      const on = i === a;
+      return {
+        index: '0' + (i + 1), title: p.title, status: p.status,
+        current: on ? 'true' : 'false',
+        indexColor: on ? '#6172B5' : '#50545C',
+        rowStyle: 'width: 100%; min-height: 72px; padding: 16px; display: flex; gap: 16px; align-items: center; background: ' + (on ? '#F2F7FE' : 'transparent') + '; border: 0; border-inline-start: 2px solid ' + (on ? '#6172B5' : 'transparent') + '; cursor: pointer; font-family: inherit; text-align: start',
+        pick: () => this.setState({ active: i })
+      };
+    });
+    const tabs = P.map((p, i) => ({
+      label: '0' + (i + 1) + ' · ' + p.title,
+      tabStyle: 'padding: 10px 18px; border-radius: 16px 16px 0 0; font-size: 14px; font-weight: 500; border: 1px solid #BEDAF7; border-bottom: 0; background: ' + (i === a ? '#E9F2FC' : '#FFFFFF') + '; color: ' + (i === a ? '#0E121C' : '#50545C')
+    }));
+    const p = P[a];
+    return {
+      rows, tabs,
+      active: Object.assign({}, p, { hasScreens: p.screens.length > 0, noScreens: p.screens.length === 0 }),
+      copy: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'تم النسخ ✓' : 'نسخ البريد'
+    };
+  }
+}
+</script>
+</body>
+</html>
