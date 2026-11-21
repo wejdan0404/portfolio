@@ -12,8 +12,8 @@
     "ar": "مساعد صوتي لخدمة السيارات"
   },
   "sub": {
-    "en": "A drive-thru voice ordering scenario.",
-    "ar": "سيناريو طلب صوتي للـDrive-Thru."
+    "en": "An academic concept for a drive-thru voice assistant: a design specification and a test plan.",
+    "ar": "تصوّر أكاديمي لمساعد صوتي في خدمة السيارات: مواصفة تصميم وخطة اختبار."
   },
   "problem": {
     "en": "Drive-thru ordering gets harder during peak times when staff load, unclear speech, customizations, and interruptions increase mistakes.",
@@ -92,8 +92,8 @@
     }
   ],
   "closing": {
-    "en": "The project is best shown without extra visuals: its strength is conversation design and the logic of a complete ordering scenario.",
-    "ar": "الأفضل عرضه بدون صور كثيرة؛ قوته في تصميم المحادثة ومنطق سيناريو طلب كامل."
+    "en": "The report describes no prototype and records no test sessions, so no results are claimed.",
+    "ar": "لا يصف التقرير نموذجًا أوليًا ولا يسجّل جلسات اختبار، لذا لا تُدَّعى نتائج."
   },
   "images": [
     {
