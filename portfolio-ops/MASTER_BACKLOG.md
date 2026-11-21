@@ -13,9 +13,9 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | FIX-14 | Update stale CLAUDE.md/README to match the code | A17 | TODO | — |
 | B006c | Content truth audit of 11 case studies (tested/planned/exploratory) | A14 | DONE | docs/audit/CONTENT_AUDIT.md |
 | FIX-04 | DONE (3f4abad) — Remove surname "Almalki/المالكي" from Hero, Logo, [locale]/index, strings.ts, pages/index (owner rule 2026-10-03: public name is "Wejdan/وجدان" only) | A15 | TODO | grep dist = 0 hits |
-| FIX-05 | Evidence labels: VUI "90%" is a target, Rafiq 4/6/11 are design counts — restyle as non-results; nusuk/mental-health/fairmont/flynas re-label from `tested` to audit/survey type | A14 | TODO | build + visual |
+| FIX-05 (scope D009: only if page kept) | Evidence labels: VUI "90%" is a target, Rafiq 4/6/11 are design counts — restyle as non-results; nusuk/mental-health/fairmont/flynas re-label from `tested` to audit/survey type | A14 | TODO | build + visual |
 | FIX-06 | Remove `supervisor_or_instructor_name` from rafiq/arcadea contentRequired | A14 | TODO | grep |
-| FIX-07 | Fix duplicate `order` values; Featured = Mishkat, Arcadea, Rafiq, WRAF (VUI fallback) | A14 | TODO | home shows set |
+| FIX-07 | Featured/explorer set = the 4 scoped projects only (D009) | A14 | TODO | home shows 4 |
 | FIX-08 | WRAF note contradicts existing screens — reconcile wording | A14 | TODO | — |
 | FIX-09 | manifest.json rafiq leader-dashboard size 503×956 → 402×874 | A20 | TODO | — |
 | OWN-01 | Role, year, team size + 'My contribution' statement per featured project — required before launch | owner | BLOCKED | Wejdan supplies, in her words |
@@ -43,3 +43,15 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | P6 | WCAG 2.2 AA + mobile pass | A19 | TODO | docs/qa/ACCESSIBILITY_REPORT.md |
 | P7 | Final QA + delivery bundle | A20 | TODO | docs/DELIVERY_SUMMARY.md |
 | C1 | Commerce (Moyasar/Supabase/Cloudflare) | A16/A17 | BLOCKED | owner approval + freelance doc |
+
+## Scope D009 — four projects
+| ID | Task | Owner | Status | Gate |
+|----|------|-------|--------|------|
+| S-01 | Source audit: Wejdan Studio (repo + live site + guide) | A14 | DOING | docs/projects/wejdan-studio-SOURCE.md |
+| S-02 | Source audit: Masar BMW (repo + live) | A14 | DOING | docs/projects/masar-bmw-SOURCE.md |
+| S-03 | Source audit: Ittisaq (repo + live) | A14 | DOING | docs/projects/ittisaq-SOURCE.md |
+| S-04 | Source audit: Rafiq (Figma eBB57KVtfUSkxgEYv56Idc + existing repo content/images) | ORCH (Figma MCP) | TODO | docs/projects/rafiq-SOURCE.md |
+| S-05 | Brand source: Figma pei6kBFtNKDcYAwPBG1gTN node 733-174 (Portfolio Content) + wejdan-studio guide → tokens check | A05 | TODO | docs/design/BRAND_SOURCES.md |
+| S-06 | Per-project presentation concept (4 distinct experiences inside Open Archive) | A04 | TODO | docs/design/PROJECT_PRESENTATIONS.md |
+| S-07 | Bilingual case studies ×4 (implemented vs experimental vs planned) | A13/A15 | TODO | content files |
+| S-08 | Skills ↔ project map for the 4 projects | A15 | TODO | — |
