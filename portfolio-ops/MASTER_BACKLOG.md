@@ -52,7 +52,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | S-03 | Source audit: Ittisaq (repo + live) | A14 | DONE — 849/849 tests pass; code is personal Life OS (5 tabs), Ittisaq plans not yet in code | docs/projects/ittisaq-SOURCE.md |
 | S-04 | Source audit: Rafiq (Figma eBB57KVtfUSkxgEYv56Idc + existing repo content/images) | ORCH (Figma MCP) | DONE — 7 V6 screens exported | docs/projects/rafiq-SOURCE.md |
 | S-05 | Brand source: Figma pei6kBFtNKDcYAwPBG1gTN node 733-174 (Portfolio Content) + wejdan-studio guide → tokens check | A05 | TODO | docs/design/BRAND_SOURCES.md |
-| S-06 | Per-project presentation concept (4 distinct experiences inside Open Archive) | A04 | TODO | docs/design/PROJECT_PRESENTATIONS.md |
+| S-06 | Per-project presentation concept (4 distinct experiences inside Open Archive) | A04 | DONE | docs/design/PROJECT_PRESENTATIONS.md |
 | S-07 | Bilingual case studies ×4 (implemented vs experimental vs planned) | A13/A15 | TODO | content files |
 | S-09 | Capture Wejdan Studio screenshots from live site (repo has none) — needs browser | A20 | TODO | images in public/img/projects/wejdan-studio |
 | S-10 | Wejdan Studio meta description says 200 designs; actual 220 (11×20) — tell owner (her repo) | ORCH | TODO | note to owner |
@@ -62,4 +62,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | S-14 | Ittisaq live build is blank (base path still /wejdan-os/) — tell owner | ORCH | TODO | note |
 | S-15 | Motion: GSAP chunk 49.1 KB gz > 45 KB target (CustomEase kept) — accept or drop CustomEase | A07/A18 | TODO | decision |
 | S-16 | Check "Transition was aborted… Snapshot capture failed" on soft nav — baseline vs new | A20 | TODO | browser |
+| S-17 | Rafiq: design the missing watch frame for 'location unavailable' in Figma (owner's file — needs owner OK to edit) | owner/A04 | BLOCKED | Figma frame |
+| S-18 | Build order: shell (S) → Masar quiz (S–M) → Rafiq switcher (M) → Studio editor (M) → Ittisaq assembler (L) | A12/A13 | TODO | per item build + browser |
+| OWN-02 | Names: keep 'BMW' in Masar's public name? Public title 'اتّساق' while code says Wejdan Life OS? Honest note on AI-agent authorship in 'My contribution' | owner | BLOCKED | owner answers |
 | S-08 | Skills ↔ project map for the 4 projects | A15 | TODO | — |
