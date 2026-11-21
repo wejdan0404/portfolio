@@ -23,9 +23,9 @@ Repo file list: `.nojekyll`, `README.md`, `index.html` (8.5 KB), `guide/index.ht
 ## 1. What it is, who it is for, the problem it solves
 
 **What it is.** The README (English half) says:
-> "A static design site for LinkedIn and X posts in Wejdan Almalki's identity: 220 designs across 11 categories (including threads with images and a QR code), Arabic and English, light and dark."
+> "A static design site for LinkedIn and X posts in Wejdan's identity [surname omitted per site rule]: 220 designs across 11 categories (including threads with images and a QR code), Arabic and English, light and dark."
 
-The Arabic half says the same: "موقع تصاميم ثابت لمنشورات LinkedIn و X بهوية وجدان المالكي: ٢٢٠ تصميمًا في ١١ فئة …"
+The Arabic half says the same: "موقع تصاميم ثابت لمنشورات LinkedIn و X بهوية وجدان [حُذف اسم العائلة]: ٢٢٠ تصميمًا في ١١ فئة …"
 
 **Core promise** (README, "Use"):
 > "The layout is fixed — only the words change. Text re-fits automatically to stay inside its space, with a gentle warning when it shrinks a lot or a secondary line has to hide."

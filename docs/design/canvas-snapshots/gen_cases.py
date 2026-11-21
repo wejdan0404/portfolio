@@ -84,7 +84,7 @@ demo=f'''<div style="display: grid; grid-template-columns: repeat(12, minmax(0,1
 <div aria-hidden="true" style="width: 120px; height: 120px; border-radius: 999px; background: {{{{halo}}}}; display: flex; align-items: center; justify-content: center"><svg viewBox="0 0 24 24" style="width: 48%; height: 48%"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{{{starA}}}}"/><stop offset="1" stop-color="#BEDAF7"/></linearGradient></defs><path d="{STAR}" fill="url(#cg)"/></svg></div>
 <p style="{{{{hStyle}}}}">{{{{headline}}}}</p>
 </div>
-<div style="font-size: 11px; color: {{{{sub}}}}; display: flex; justify-content: space-between"><span>Wejdan Almalki</span><span dir="ltr">@wejdan404ui</span></div>
+<div style="font-size: 11px; color: {{{{sub}}}}; display: flex; justify-content: space-between"><span>Wejdan</span><span dir="ltr">@wejdan404ui</span></div>
 </div></div>
 </div>
 </div>'''

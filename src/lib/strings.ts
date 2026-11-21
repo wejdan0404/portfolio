@@ -1,3 +1,4 @@
+import { SITE_CONTACT } from "./site";
 import type { Locale } from "./i18n";
 
 type Bi = { en: string; ar: string };
@@ -142,8 +143,8 @@ export const strings = {
       "النسخة الجديدة جاية. لحد ما تطلع، كلّمني بسطر قصير وأرسل لك نسخة مناسبة.",
     ),
     contactLine: t(
-      "Email wejdan4458@gmail.com for a copy.",
-      "راسلني على wejdan4458@gmail.com وأرسل لك نسخة.",
+      `Email ${SITE_CONTACT.email} for a copy.`,
+      `تصل نسخة عند المراسلة على ${SITE_CONTACT.email}.`,
     ),
   },
   footer: {

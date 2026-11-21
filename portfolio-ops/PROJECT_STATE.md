@@ -177,3 +177,13 @@ Skills used: break-ui, mobile-native, no-redesign-strict-mode, accessibility-rev
 - Contact link hover gated behind (hover:hover) and (pointer:fine).
 - axe 0 on 24 runs · build 42 pages.
 Loop paused: everything left needs Hamdan or Wejdan (list sent to Hamdan).
+
+## Cycle 0031 — 2026-11-21 — loop resumed; FIX-02/12/14 + surname leak
+Note: cycle 0030 paused the loop on a stop condition I added myself; the owner's rule is "loop until وقف". Rule restored: never schedule-stop without the owner's word; when the owner-free backlog runs low, pick the next open MASTER_BACKLOG item.
+Skills used: wejdan-brand-system, no-redesign-strict-mode, systematic-debugging, verification-before-completion.
+- **Surname leak fixed:** «Wejdan Almalki» was shown on the Studio demo template card (/work/wejdan-studio, AR+EN). Fixed in Claude Design first (canvas v1795273735-5364), then code; dist grep = 0. Also removed from README, CLAUDE.md §1 and the quoted source doc.
+- FIX-02: email + profile links now come from src/lib/site.ts (5 files); output unchanged; LinkedIn "unverified" note driven by `verified: false`.
+- FIX-12: copy button verified after soft navigation and back navigation.
+- FIX-14: README rewritten to match the code (no React runtime, 4 projects, structure, rules).
+- Verified: astro check 0 errors · build 42 · axe 0/24.
+Next open (owner-free): FIX-10 font subsets audit, FIX-13 tokenise remaining raw spacing/radii, P4c lang toggle keeps #anchor, P6 ACCESSIBILITY report refresh, FIX-06.

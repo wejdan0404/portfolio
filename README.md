@@ -1,84 +1,54 @@
 # Wejdan Portfolio
 
-Bilingual (Arabic / English) portfolio for Wejdan Almalki (وجدان المالكي) at **https://wejdan.info**.
-Built with Astro 5, Tailwind CSS, and React islands.
+Bilingual (Arabic RTL by default, English LTR) portfolio for Wejdan (وجدان) at **https://wejdan.info**.
+Built with Astro 5 (static output), Tailwind CSS 3, GSAP for motion and plain TypeScript for interaction. No React runtime ships to the browser.
 
-Full build brief lives in `CLAUDE.md` — read that before changing anything substantive. Content for the six case studies lives under `src/content/case-studies/*.json`.
+Read `CLAUDE.md` (brief) and `portfolio-ops/PROJECT_STATE.md` (current state and decisions) before changing anything substantive. Decisions are recorded in `portfolio-ops/DECISION_REGISTER.md`.
 
 ## Local development
 
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-```
-
-## Build
-
-```bash
-npm run build      # emits ./dist
+npm run build      # emits ./dist (42 pages)
 npm run preview    # serve ./dist locally
+npx astro check    # type check (0 errors expected)
 ```
-
-Static output. No server runtime required.
 
 ## Deploy
 
-Push to `main` auto-deploys via the GitHub Actions workflow in `.github/workflows/deploy.yml` to GitHub Pages. Custom domain is wired through `public/CNAME` (`wejdan.info`).
+Deployment is owner-only. Do not push to `main` or deploy from an agent session.
+Pushing to `main` deploys via `.github/workflows/deploy.yml` to GitHub Pages (custom domain in `public/CNAME`).
 
-For the first deploy from a fresh clone of `wejdan0404/portfolio`:
-1. In the repo, open **Settings → Pages** and set **Source = GitHub Actions**.
-2. Push to `main` (or run the workflow manually from the Actions tab).
-3. The workflow builds Astro, uploads `./dist` as a Pages artifact, and deploys it. First deploy takes ~2 minutes.
+## Scope
 
-### GoDaddy DNS — exact records to change
-
-The domain `wejdan.info` currently points to a GoDaddy WebsiteBuilder stub. To hand control to GitHub Pages:
-
-1. **Delete** the current `A @ WebsiteBuilder Site` record.
-2. **Add four A records** on host `@`, each pointing to GitHub Pages:
-   - `185.199.108.153`
-   - `185.199.109.153`
-   - `185.199.110.153`
-   - `185.199.111.153`
-3. **Change** the existing `CNAME www` record from `wejdan.info.` to `wejdan0404.github.io.`.
-4. **Leave untouched:** the NS, SOA, and DMARC/TXT records.
-
-GitHub Pages typically verifies the custom domain within a few minutes once DNS propagates. Enable **Enforce HTTPS** in the repo's Pages settings after that.
+The site shows exactly four projects, in this order (single source: `src/data/featured.ts`):
+Wejdan Studio, Rafiq, Ittisaq, Masar. Case-study content lives in `src/data/cases.ts`.
+No prices are stored in this repo (it is public).
 
 ## Project structure
 
 ```
 src/
-  content/case-studies/   JSON content, loaded by src/content.config.ts
-  layouts/Base.astro      shell layout (head, header, footer, locale/dir)
-  lib/                    i18n helpers, string table
+  data/                   featured.ts (the 4 projects), cases.ts (case-study content)
+  lib/                    i18n helpers, strings.ts, site.ts (email + profile links, single source)
+  layouts/Base.astro      head, header, footer, locale/dir, theme, JSON-LD
   components/
-    brand/                Logo, LangToggle, ThemeToggle
-    sections/             Header, Footer, section partials
-    work/                 WorkGrid, WorkCard, EvidenceDot
-  pages/
-    index.astro           root redirects to /ar
-    404.astro             bilingual 404
-    [locale]/             /ar/* and /en/* routes
-  styles/
-    tokens.css            design tokens (CLAUDE.md §3, verbatim)
-    globals.css           reset + typography + components
-public/
-  CNAME                   custom domain
-  favicon.svg             W-mark favicon
-  brand/W.svg             placeholder W monogram
-  case-studies/<slug>/    per-case-study imagery
+    brand/                Logo (W only), Star, Halo, Grain, toggles
+    sections/             Header, Hero, ToolsOrbit, About, Contact, Footer
+    work/                 Explorer (project drawer)
+    case/                 CaseLayout + one interactive demo per project
+    page/                 PageHero, Section, Cards (About/Services/CV pages)
+  pages/[locale]/         /ar/* and /en/* routes
+  scripts/                explorer.ts and other client scripts
+  styles/tokens.css       design tokens (dark default, light opt-in)
+docs/                     design canvas snapshots, audits, handback reports
+portfolio-ops/            state, backlog, decisions, skills register
 ```
 
-## Deviations from `CLAUDE.md` — flagged, not silently applied
+## Content rules
 
-1. **Digits are Western (0–9) throughout**, overriding CLAUDE.md §5.8's default of Eastern Arabic-Indic in Arabic prose. This matches the current Figma brand system (file `pei6kBFtNKDcYAwPBG1gTN`, which uses Western digits). Revisit if the brand system itself changes.
-2. **Display face is IBM Plex Sans in both Latin and Arabic headings** — not IBM Plex Serif. CLAUDE.md §4 and §12.4 explicitly flag the Serif licence as unconfirmed, so headings use Plex Sans (SemiBold 600) until the licence is resolved.
-3. **Deploy target is GitHub Pages, not Firebase Hosting.** CLAUDE.md §8/§9 recommend Firebase (one account covers hosting + the contact-form Firestore write). Pages gets v1 live without a new account; the contact form backend is deferred and can migrate to Firebase (or any serverless endpoint) later without changing the rest of the stack.
-
-## Open items passed through to other agents
-
-- Case-study prose and media for all six slugs (`src/content/case-studies/*.json`).
-- Home / Services / Work / About / Contact / CV page content.
-- Real W monogram SVG export from Figma (`pei6kBFtNKDcYAwPBG1gTN`, node `404:5855`) replacing the placeholder in `public/brand/W.svg` and `public/favicon.svg`.
-- Reflections for each case study (none exist yet; see CLAUDE.md §7).
+- Public name is "Wejdan / وجدان" only — no surname anywhere.
+- Western digits (0–9) in both languages; Arabic text gets no letter-spacing.
+- Neutral voice in Arabic UI copy (no gendered imperatives).
+- No invented numbers, roles or outcomes; status labels say what was actually tested.

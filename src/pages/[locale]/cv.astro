@@ -1,5 +1,6 @@
 ---
 // DSN-03 CV — neutral voice; PDF slot waits for Wejdan's file.
+import { SITE_CONTACT } from "../../lib/site";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import Section from "../../components/page/Section.astro";
@@ -8,7 +9,7 @@ import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
-const email = "wejdan4458@gmail.com";
+const email = SITE_CONTACT.email;
 const subject = encodeURIComponent(ar ? "طلب نسخة من السيرة الذاتية" : "CV copy request");
 const items = ar
   ? [{ k: "01", t: "التعليم", d: "بكالوريوس تفاعل الإنسان مع الحاسب، جامعة أم القرى، 2026." },

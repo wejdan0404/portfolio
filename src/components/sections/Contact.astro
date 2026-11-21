@@ -1,4 +1,5 @@
 ---
+import { SITE_CONTACT } from "../../lib/site";
 import { type Locale } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
 import Grain from "../brand/Grain.astro";
@@ -15,11 +16,11 @@ const body = level === "h1" ? (locale === "ar" ? "أقرا كل رسالة بن�
    Email as prominent typographic line with copy affordance.
    No prices, no response time (CLAUDE.md § 11, § 12). */
 
-const email = "wejdan4458@gmail.com";
-const linkedinUrl = "https://linkedin.com/in/wejdan-uiux";
-const linkedinHandle = "linkedin.com/in/wejdan-uiux";
-const xUrl = "https://x.com/Wejdan404ui";
-const xHandle = "@Wejdan404ui";
+const email = SITE_CONTACT.email;
+const linkedinUrl = SITE_CONTACT.linkedin.url;
+const linkedinHandle = SITE_CONTACT.linkedin.handle;
+const xUrl = SITE_CONTACT.x.url;
+const xHandle = SITE_CONTACT.x.handle;
 const siteHandle = "wejdan.info";
 
 const labels = {
@@ -76,7 +77,7 @@ const labels = {
         <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" dir="ltr" class="sec-link">
           {linkedinHandle}
         </a>
-        <span class="sec-note">{pick(labels.unverified, locale)}</span>
+        {!SITE_CONTACT.linkedin.verified && <span class="sec-note">{pick(labels.unverified, locale)}</span>}
       </li>
       <li>
         <span class="sec-key">{pick(labels.x, locale)}</span>
@@ -86,7 +87,7 @@ const labels = {
       </li>
       <li>
         <span class="sec-key">{pick(labels.github, locale)}</span>
-        <a href="https://github.com/wejdan0404" target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">github.com/wejdan0404</a>
+        <a href={SITE_CONTACT.github.url} target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">{SITE_CONTACT.github.handle}</a>
       </li>
       <li>
         <span class="sec-key">{pick(labels.thisSite, locale)}</span>

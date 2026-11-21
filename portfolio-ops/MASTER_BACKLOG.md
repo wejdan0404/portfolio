@@ -8,9 +8,9 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | B006b | Architecture + docs-vs-code audit | A17 | DONE | docs/audit/ARCHITECTURE_BASELINE.md |
 | FIX-10 | Font subsets: ship only arabic + latin subsets actually used | A18 | TODO | CSS gz drops |
 | FIX-11 | .gitignore guard for Thmanyah font files | A17 | DONE (3f4abad) | — |
-| FIX-12 | Verify Contact copy buttons after ClientRouter navigation | A19 | TODO | browser |
+| FIX-12 | Verify Contact copy buttons after ClientRouter navigation | A19 | DONE (cycle 0031: soft-nav + back-nav, clipboard verified) | browser |
 | FIX-13 | Tokenise spacing, radii (10+ in use), motion | A05 | TODO | build |
-| FIX-14 | Update stale CLAUDE.md/README to match the code | A17 | TODO | — |
+| FIX-14 | Update stale CLAUDE.md/README to match the code | A17 | DONE (cycle 0031: README rewritten; surname removed from README/CLAUDE.md) | — |
 | B006c | Content truth audit of 11 case studies (tested/planned/exploratory) | A14 | DONE | docs/audit/CONTENT_AUDIT.md |
 | FIX-04 | DONE (3f4abad) — Remove surname "Almalki/المالكي" from Hero, Logo, [locale]/index, strings.ts, pages/index (owner rule 2026-10-03: public name is "Wejdan/وجدان" only) | A15 | TODO | grep dist = 0 hits |
 | FIX-05 (scope D009: only if page kept) | Evidence labels: VUI "90%" is a target, Rafiq 4/6/11 are design counts — restyle as non-results; nusuk/mental-health/fairmont/flynas re-label from `tested` to audit/survey type | A14 | TODO | build + visual |
@@ -21,7 +21,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | OWN-01 | Role, year, team size + 'My contribution' statement per featured project — required before launch | owner | BLOCKED | Wejdan supplies, in her words |
 | B006d | Link audit (LinkedIn variants, GitHub, X, email, CV) | A14b | DONE | docs/audit/LINK_AUDIT.md |
 | FIX-01 | 404 page links to non-existent /404/, /ar/404, /en/404 + lang toggle | A11 | DONE | 0 dead 404 links, noindex |
-| FIX-02 | Centralise email/socials (hard-coded in 6+ files) into one config | A17 | TODO | build |
+| FIX-02 | Centralise email/socials (hard-coded in 6+ files) into one config | A17 | DONE (cycle 0031: src/lib/site.ts) | build |
 | FIX-03 | LinkedIn `wejdan-uiux`: live link on home vs 'not verified' on /contact — make consistent | A14 | BLOCKED | owner confirms URL |
 | B008 | Art direction decision (3 directions → 1) | A04 | DONE — Direction 3 'Open Archive' (31/35) | docs/design/ART_DIRECTION.md |
 | B009 | IA + recruiter/client journeys | A03 | DONE | docs/strategy/INFORMATION_ARCHITECTURE.md |
