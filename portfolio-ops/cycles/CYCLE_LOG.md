@@ -612,3 +612,6 @@ Board published; existing JSON only; status line says expert heuristic evaluatio
 
 ## Cycle 0127 — 2026-11-21 — fairmont-training rebuilt (9 of 10 on shared shell)
 Board published; existing JSON only; "5 page groups" attributed to the report; labelled evaluation/analysis, no user testing, source not attached; axe 0 (4 runs); qa-guards clean. Remaining: smart-farm-srs. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master.
+
+## Cycle 0128 — 2026-11-21 — smart-farm-srs rebuilt (10 of 10 on shared shell)
+Board published; existing JSON only; labelled planned/requirements-only, no design/test/results; axe 0 (4 runs); qa-guards clean. LEG-1 complete. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master.

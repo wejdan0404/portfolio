@@ -367,6 +367,40 @@ export const CASES: Record<string, CaseData> = {
       planned: [],
     },
   },
+  "smart-farm-srs": {
+    slug: "smart-farm-srs", index: "14", next: "",
+    title: { ar: "توثيق متطلبات Smart Farm", en: "Smart Farm SRS" },
+    lede: {
+      ar: "مواصفة متطلبات برمجية (SRS) لتطبيق جوال يساعد في إدارة المحاصيل والتنبيهات الزراعية. وثيقة متطلبات فقط: التفكير في المنتج قبل تصميم الواجهة.",
+      en: "A Software Requirements Specification (SRS) for a mobile app that supports crop management and agricultural alerts. A requirements document only: product thinking before interface design.",
+    },
+    chips: [{ ar: "هندسة المتطلبات", en: "Requirements engineering" }, { ar: "تطبيق جوال", en: "Mobile app" }, { ar: "2024", en: "2024" }],
+    status: { ar: "وثيقة متطلبات · لا تصميم ولا اختبار ولا نتائج · وثيقة المصدر غير مرفقة هنا", en: "Requirements document · no design, testing or results · source document not attached here" },
+    facts: [
+      { k: { ar: "النوع", en: "Type" }, v: { ar: "مواصفة متطلبات برمجية (SRS)", en: "Software Requirements Specification" } },
+      { k: { ar: "المجال", en: "Domain" }, v: { ar: "إدارة مزرعة والتنبيهات الزراعية", en: "Farm management and agricultural alerts" } },
+      { k: { ar: "الحالة", en: "Status" }, v: { ar: "مخطّط: لم يُنفَّذ ولم يُختبر", en: "Planned: not built and not tested" } },
+    ],
+    artifactsTitle: { ar: "ما تحدده الوثيقة", en: "What the document defines" },
+    artifacts: [
+      { t: { ar: "الحاجة", en: "The need" }, d: { ar: "تحتاج إدارة المزرعة تذكيرات واضحة ومعلومات للمحاصيل وسياق GPS وحالة الطقس، وإمكانية استخدام بدون اتصال لأن الإنترنت قد يكون محدودًا في المناطق الزراعية.", en: "Farm management needs clear reminders, crop information, GPS context, weather awareness and offline use, because connectivity can be limited in agricultural areas." } },
+      { t: { ar: "النطاق والوظائف", en: "Scope and functions" }, d: { ar: "تحدد الوثيقة النطاق ووظائف المنتج ومتطلبات الواجهات والقيود.", en: "The document defines scope, product functions, interface requirements and constraints." } },
+      { t: { ar: "التوطين والوصول والعمل دون اتصال", en: "Localization, accessibility and offline" }, d: { ar: "تغطي التوطين وإمكانية الوصول والعمل دون اتصال، واحتياج الاتصال بقاعدة البيانات وGPS، قبل البدء بالواجهة.", en: "It covers localization, accessibility, offline behaviour and database and GPS communication needs, before any interface work." } },
+    ],
+    artifactsNote: { ar: "لا توجد لقطات شاشة: لا يوجد تصميم واجهة لهذا المشروع.", en: "No screenshots: there is no interface design for this project." },
+    decisionsTitle: { ar: "ما تُظهره الدراسة", en: "What this case shows" },
+    decisions: [
+      { t: { ar: "التفكير قبل الواجهة", en: "Thinking before the interface" }, d: { ar: "تُظهر الدراسة التفكير في المنتج قبل تصميم الواجهة، خصوصًا القيود والحالات الطرفية.", en: "The case shows product thinking before interface work, especially around constraints and edge conditions." } },
+      { t: { ar: "حدود الدراسة", en: "Limits of the case" }, d: { ar: "هذه حالة متطلبات فقط: لا نموذج أولي ولا اختبار مستخدمين ولا نتائج.", en: "This is a requirements case only: no prototype, no user testing and no results." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
+      built: [{ ar: "متطلبات وظيفية", en: "Functional requirements" }, { ar: "قيود العمل دون اتصال", en: "Offline-first constraints" }],
+      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
+      draft: [{ ar: "وثيقة SRS الأصلية", en: "The original SRS document" }, { ar: "دور وجدان ومدة العمل بكلماتها", en: "Wejdan’s role and the duration, in her words" }],
+      planned: [{ ar: "تصميم الواجهة والنموذج الأولي", en: "Interface design and a prototype" }],
+    },
+  },
   petcare: {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },
