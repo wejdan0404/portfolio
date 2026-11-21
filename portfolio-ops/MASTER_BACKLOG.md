@@ -11,13 +11,14 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | P7 | Delivery summary | DONE (cycle 0039) — docs/DELIVERY_SUMMARY.md; update again after D014 | doc |
 | PERF-AR | Arabic home LCP: cause = font swap of the hero paragraph (render delay), AR preloaded 3 fonts vs EN 1. Latin-400 preload dropped on AR pages → LCP ≈3.2→3.0 s, perf 93→94 (3 runs each), 0 visual change. Dropping the 600 preload too gave ~80 ms more but CLS 0.001→0.003 and a headline font flash → rejected. Further cut would need glyph subsetting, unsafe because the Studio demo accepts any typed text | DONE (cycle 0040) | Lighthouse 3 runs before/after |
 | LIGHT-1 | Light theme, non-text contrast. DONE (0041): method-card icons + Masar ring via `--accent-graphic`. DONE (0042): Studio textarea border now `--border-strong` (light 4.3:1, dark ≈5:1), which the DS file already specifies for input borders; `--border-default` stays decorative (DS says so). OPEN, low: a light-theme home board in Claude Design (none exists), and `accent-graphic` is a code token not in tokens.json (closest DS token: brand-primary) | DONE for code; board gap logged | — |
+| LIGHT-2 | Light theme: the selected row in the work explorer (`.explorer-row[aria-current]`) is marked only by a 9% tint of #BEDAF7 (≈1.1:1) and a 1.4:1 border, so which project is selected is hard to see; hover is equally faint. Proposal: selected row border + a 2px inline-start bar in `--accent-graphic`. Visible → add to the Claude Design work board first | TODO (found cycle 0049) | pixel diff dark 0 + light screenshot |
 | IMG-1 | Optional: 720w srcset for wejdan-studio/home.webp (≈35 KB saved on mobile) | TODO — low value, perf already 92–100 | pixel diff + Lighthouse |
 | QA-RS | Real screen-reader + real-phone pass (VoiceOver / TalkBack) | TODO — needs a person on a device | notes in docs/audit |
 
 ## Blocked — waiting on Hamdan
 | ID | Task | Needed |
 |----|------|--------|
-| OWN-03 | Push access (or he pushes the bundle) — 50+ commits exist only in this environment | push access |
+| OWN-03 | Push access (or he pushes the bundle) — 50+ commits exist only in this environment | push access (GRANTED 0049: branch feature/redesign-v2 pushed to origin; main untouched) |
 | OWN-04 | Approve DSN-02 + DSN-03 designs | review |
 | FIX-03 | LinkedIn `wejdan-uiux` — shown with "not confirmed" note until he confirms | URL |
 | OWN-05 | Keep or delete the 9 legacy case-study pages (FIX-05 and FIX-08 only matter if kept) | decision |

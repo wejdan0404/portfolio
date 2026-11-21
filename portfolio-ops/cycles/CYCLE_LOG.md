@@ -296,3 +296,9 @@ Skills used: verification-before-completion, motion-performance-and-accessibilit
 Skills used: verification-before-completion, accessibility-review.
 - Tabbed up to 160 times through 10 pages + a 404 URL (home, work, 4 cases incl. Studio/Masar/Ittisaq demos, about, services, contact, cv): focus reached the footer on all, no stuck element, no invisible focus target. No code change.
 - Still open for a person with a device: QA-RS (real screen reader / phone).
+
+## Cycle 0049 — 2026-11-21 — GitHub access + light hover/selected state
+Skills used: verification-before-completion, design-critique.
+- Hamdan asked to give full GitHub control. add_repo (push) on wejdan0404/portfolio succeeded; pushed branch feature/redesign-v2 (114+ commits) to origin. main NOT touched: deploy.yml publishes on push to main, so merge/deploy stays Hamdan's explicit call («ادمج وانشر»).
+- Light hover check on the work explorer: hover and selected row differ from the rest only by a very faint tint → logged LIGHT-2 with a proposal (design first).
+- No code change. Verified: preview up; branch visible on origin.
