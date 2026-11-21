@@ -50,8 +50,8 @@
     "ar": "مِشكاة"
   },
   "sub": {
-    "en": "Arabic mental wellness support for gifted students.",
-    "ar": "دعم نفسي عربي وخفيف للطلبة الموهوبين."
+    "en": "An Arabic-first wellness app concept for gifted students, implemented and tested academically.",
+    "ar": "تطبيق عافية عربي أولًا للطلبة الموهوبين، منفَّذ ومُختبَر في إطار أكاديمي."
   },
   "problem": {
     "en": "Gifted students often avoid wellness apps that feel clinical, exposed, or too demanding. Mishkat focuses on privacy, low effort, and Arabic-first support.",
@@ -126,8 +126,8 @@
     }
   ],
   "closing": {
-    "en": "Mishkat is strongest as a full HCI case: research, Arabic UX, iterative testing, accessibility, and an implemented mobile experience.",
-    "ar": "قوة مِشكاة أنه دراسة HCI كاملة: بحث، تجربة عربية، اختبار وتكرار، إمكانية وصول، وتجربة موبايل قابلة للاستخدام."
+    "en": "The evaluation measured usability with six students, not well-being; accessibility checks are partly done.",
+    "ar": "قاس التقييم قابلية الاستخدام مع ست طالبات لا أثر التطبيق على العافية، والتحقق من إمكانية الوصول جزئي."
   },
   "images": [
     {
