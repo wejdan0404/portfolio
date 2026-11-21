@@ -13,11 +13,12 @@ const t = {
   e: ar ? ["قليلة", "متوسطة", "زينة"] : ["Low", "Medium", "Good"],
   tm: ar ? ["قليل", "متوسط"] : ["Little", "Some"],
   today: ar ? "اليوم" : "Today",
-  count: ar ? "اقتراحات · تقرّر أنت" : "suggestions · you decide",
+  count: ar ? "اقتراحات · القرار لك" : "suggestions · you decide",
+  announce: ar ? "عدد الاقتراحات اليوم: " : "Suggestions for today: ",
   why: ar ? "ليش اليوم؟ " : "Why today? ",
   accept: ar ? "أقبل" : "Accept", done: ar ? "تمّ ✓" : "Added ✓", later: ar ? "بعدين" : "Later",
   note: ar ? "عرض توضيحي بقواعد مبسّطة وبنود عامة، وليس محرك التطبيق ولا بيانات صاحبته. صيغتا «يوم رايق — نسخة صغيرة تكفي اليوم» و«رجعتي — وهذا أهم جزء» مقتبستان من الكود." : "A demo with simplified rules and generic items — not the app’s engine and not its owner’s data. Two reason lines are quoted from the code (in Arabic).",
-  restore: ar ? "أرجِع المؤجَّل" : "Bring back later items",
+  restore: ar ? "إرجاع المؤجَّل" : "Bring back later items",
   empty: ar ? "كل البنود صارت في «بعدين». يومك فاضي، وهذا مقبول." : "Everything moved to “later”. An empty day is fine.",
 };
 const items = [
@@ -52,6 +53,7 @@ const items = [
     </ul>
     <p class="id-empty" data-empty hidden>{t.empty}</p>
     <button type="button" class="id-restore" data-restore hidden></button>
+    <p class="sr-only" aria-live="polite" data-live></p>
   </div>
 </div>
 <style is:global>
@@ -104,6 +106,8 @@ const items = [
       const count = root.querySelector<HTMLElement>("[data-count]")!;
       const empty = root.querySelector<HTMLElement>("[data-empty]")!;
       const restore = root.querySelector<HTMLButtonElement>("[data-restore]")!;
+      const live = root.querySelector<HTMLElement>("[data-live]")!;
+      let first = true;
       restore.addEventListener("click", () => { later.clear(); render(true); });
       const done = new Set<string>(), later = new Set<string>();
       const val = (n: string) => Number(root.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)?.value ?? 0);
@@ -125,8 +129,9 @@ const items = [
           li.querySelector(".id-why")!.append(x.why[e]);
           const ok = li.querySelector<HTMLButtonElement>(".id-ok")!; ok.textContent = done.has(x.id) ? t.done : t.accept;
           ok.setAttribute("aria-pressed", String(done.has(x.id)));
+          ok.setAttribute("aria-label", `${ok.textContent}: ${x.t}`);
           ok.addEventListener("click", () => { done.has(x.id) ? done.delete(x.id) : done.add(x.id); render(); });
-          const lt = li.querySelector<HTMLButtonElement>(".id-later")!; lt.textContent = t.later;
+          const lt = li.querySelector<HTMLButtonElement>(".id-later")!; lt.textContent = t.later; lt.setAttribute("aria-label", `${t.later}: ${x.t}`);
           lt.addEventListener("click", () => { later.add(x.id); done.delete(x.id); render(); });
           return li;
         }));
@@ -134,6 +139,8 @@ const items = [
         empty.hidden = shown.length > 0;
         restore.hidden = later.size === 0;
         restore.textContent = `${t.restore} (${later.size})`;
+        if (!first) live.textContent = `${t.announce}${shown.length}`;
+        first = false;
       };
       root.querySelectorAll<HTMLInputElement>("input[type=radio]").forEach((r) => r.addEventListener("change", () => { later.clear(); render(true); }));
       render();

@@ -4,7 +4,7 @@ Current snapshot only (overwritten each cycle). History lives in `portfolio-ops/
 
 ## Run status
 - Status: RUNNING — project manager: Claude (owner: Hamdan, 2026-11-21)
-- Last cycle: 0035 · last commit: see `git log -1`
+- Last cycle: 0036 · last commit: see `git log -1`
 - Branch: `feature/redesign-v2` (local only; no push access). Backup: full git bundle sent to the owner each time a cycle ends with new commits worth keeping.
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
@@ -16,7 +16,7 @@ Current snapshot only (overwritten each cycle). History lives in `portfolio-ops/
 5. Every cycle loads the applicable skills from SKILLS_REGISTER.md and logs "Skills used: …".
 
 ## Cycle checklist (every cycle, before commit)
-1. `npm run build` (42 pages) and `npx astro check` (0 errors)
+1. `npm run build` (42 pages), `npx astro check` (0 errors), `scripts/ensure-preview.sh` (server on :4321)
 2. `python3 scripts/qa-guards.py` → surname 0 · price 0 · bmw 0 · gendered-imperative 0
 3. `python3 scripts/pxshots.py <dir>` before/after + `python3 scripts/pxdiff.py` → only intended changes
 4. `scripts/axe_run.py` → 0 violations (needs axe-core in /tmp/axe)

@@ -9,6 +9,7 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | D014 | Typography: Thmanyah for headings only, IBM Plex for the rest, fewer weights. Claude Design first, then code | BLOCKED — waiting for the Thmanyah font files + heading family from Hamdan | pixel diff reviewed, axe, Lighthouse |
 | FIX-13b | Two off-brand radii on live pages: 28→32 (12 large surfaces) and 14→12 (3 notes/frames). Watch image 36px kept (device shape). Legacy-only values (10/18/22/14) wait on OWN-05 | BLOCKED — proposal board in Claude Design (RadiusProposal), waiting for Hamdan's approval | approval, then pixel diff of the intended change only |
 | P7 | Delivery summary (docs/DELIVERY_SUMMARY.md) once D014 lands | TODO | doc |
+| IMG-1 | Optional: 720w srcset for wejdan-studio/home.webp (≈35 KB saved on mobile) | TODO — low value, perf already 92–100 | pixel diff + Lighthouse |
 | QA-RS | Real screen-reader + real-phone pass (VoiceOver / TalkBack) | TODO — needs a person on a device | notes in docs/audit |
 
 ## Blocked — waiting on Hamdan
@@ -65,4 +66,5 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | S-09 | Wejdan Studio screenshots | public/img/projects/wejdan-studio |
 | S-11 | No BMW marks | qa-guards bmw 0 |
 | S-15 | GSAP chunk 49 KB gz kept: loaded by dynamic import, Lighthouse perf 92–100 (decided by PM, cycle 0034) | Lighthouse |
+| A11Y-2 | Masar result announced; Ittisaq buttons named per item + count announced; guard widened (data-* text, more imperatives); 3 gendered imperatives fixed design-first | cycle 0036, docs/audit/KEYBOARD_AND_IMAGES_2026-11-21.md |
 | REACT | Unused React integration removed (46 KB gz dead chunk no longer emitted; build 12s→4s) | cycle 0034, 0 visual change |

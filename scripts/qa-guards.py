@@ -11,11 +11,11 @@ RULES = {
     "price": r"ريال|ر\.س|\bSAR\b|﷼",
     "bmw": r"\bBMW\b",
     # gendered / second-person imperatives the brand rule bans (whole Arabic words only)
-    "gendered-imperative": rf"(?<![{AR}])(اختر|اختاري|اكتب|اكتبي|جرّب|جرب|جرّبي|جربي|اختصر|تبي|تشوف|تشوفين|اقرأ|اقرئي|تواصلي|اضغط|اضغطي|انقر|شوف|شوفي|حمّلي|ارسلي)(?![{AR}])",
+    "gendered-imperative": rf"(?<![{AR}])(اختر|اختاري|اكتب|اكتبي|جرّب|جرب|جرّبي|جربي|اختصر|تبي|تشوف|تشوفين|اقرأ|اقرئي|تواصلي|اضغط|اضغطي|انقر|شوف|شوفي|حمّلي|ارسلي|أعد|أعيدي|أرجع|أرجِع|أرجعي|ابدأ|ابدئي|اعرض|اعرضي|حمّل|حمل|انسخ|انسخي|أرسل|أرسلي|ارسل|اطلب|اطلبي|تصفّح|تصفح|استكشف|ادخل|سجّل|اكتشف|خذ|خذي|تعال|تعالي|راسل|راسلي|راسلني|اتصل|اتصلي)(?![{AR}])",
 }
 def text_of(raw):
     raw = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", raw, flags=re.S | re.I)
-    attrs = " ".join(re.findall(r'(?:alt|aria-label|title|content)="([^"]*)"', raw))
+    attrs = " ".join(re.findall(r'(?:alt|aria-label|title|content|placeholder|data-[a-z-]+)="([^"]*)"', raw))
     return html.unescape(re.sub(r"<[^>]+>", " ", raw) + " " + attrs)
 fail = 0
 for name, pat in RULES.items():

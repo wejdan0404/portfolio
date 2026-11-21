@@ -20,7 +20,9 @@ const t = {
   result: locale === "ar" ? "النتيجة" : "Result",
   done: locale === "ar" ? "انتهى الاختبار القصير" : "Quiz complete",
   doneBody: locale === "ar" ? "في مِسار يُحفظ التقدّم على الجهاز، وتعود الأسئلة التي أخطأت فيها في المراجعة." : "In Masar, progress is saved on the device and missed questions come back in review.",
-  again: locale === "ar" ? "أعد المحاولة" : "Try again",
+  again: locale === "ar" ? "محاولة جديدة" : "Try again",
+  saidRight: locale === "ar" ? "إجابة صحيحة." : "Correct.",
+  saidWrong: locale === "ar" ? "إجابة غير صحيحة. الصحيحة: " : "Not quite. The right answer: ",
   right: locale === "ar" ? "صحيح" : "correct",
 };
 ---
@@ -52,6 +54,7 @@ const t = {
       <button type="button" class="mq-again" data-again>{t.again}</button>
     </div>
     <p class="mq-note">{t.note}</p>
+    <p class="sr-only" aria-live="polite" data-live data-right-label={t.saidRight} data-wrong-label={t.saidWrong}></p>
   </div>
 </div>
 
@@ -136,6 +139,10 @@ const t = {
           const k = Number(b.dataset.k);
           opts.forEach((o) => { o.disabled = true; if (Number(o.dataset.k) === c) o.dataset.state = "right"; });
           if (k !== c) b.dataset.state = "wrong"; else right++;
+          const live = root.querySelector<HTMLElement>("[data-live]")!;
+          const rightText = opts.find((o) => Number(o.dataset.k) === c)?.textContent?.trim() ?? "";
+          if (k === c) live.textContent = live.dataset.rightLabel!;
+          else { const ans = document.createElement("span"); ans.lang = "ar"; ans.dir = "rtl"; ans.textContent = rightText; live.replaceChildren(live.dataset.wrongLabel!, ans); }
           answered++; paint();
           (q.querySelector("[data-why]") as HTMLDetailsElement).open = true;
           const nx = q.querySelector<HTMLButtonElement>("[data-next]")!; nx.hidden = false; nx.focus({ preventScroll: true });

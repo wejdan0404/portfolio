@@ -203,3 +203,12 @@ Skills used: verification-before-completion, no-redesign-strict-mode, wejdan-bra
 - Part B (design-first, not applied): Claude Design board "RadiusProposal" — 28→32 on 12 large surfaces, 14→12 on 3 notes/frames, watch image 36px kept as device shape. Canvas v1795283534-d583. Board's own text checked: Western digits, no internal IDs. Canvas note about Thmanyah updated to D014.
 - 4 unused components removed. Fonts: no Thmanyah files received yet → D014 untouched.
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · axe 0/24.
+
+## Cycle 0036 — 2026-11-21 — keyboard pass, images, neutral voice
+Skills used: verification-before-completion, accessibility-review, arabic-uiux-master, wejdan-brand-system, no-redesign-strict-mode, systematic-debugging.
+- Preview server died again → scripts/ensure-preview.sh added to the checklist.
+- Images: all sized (no CLS), 5–58 KB; one oversized on mobile recorded as IMG-1 (optional).
+- Keyboard: tab order + visible focus pass on explorer and all 4 demos; Rafiq tablist arrows correct in RTL.
+- Fixed (no visual change): Masar result now announced (live region, Arabic answer marked lang=ar on EN page); Ittisaq buttons named per item, new count announced.
+- Guard gap: 3 gendered imperatives slipped past (data-* text not scanned, words missing). Guard widened; fixed in Claude Design (v1795283953-3c75) then code: «طلب نسخة بالبريد», «محاولة جديدة», «إرجاع المؤجَّل», «القرار لك».
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 4/22 = exactly the CV button + Ittisaq count line (intended) · axe 0/24.
