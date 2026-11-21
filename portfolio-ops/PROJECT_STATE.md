@@ -168,3 +168,12 @@ Skills used: no-redesign-strict-mode, systematic-debugging, verification-before-
 - `astro check`: 26 errors → 0. All 26 were in 5 components no page imports anymore (services/HonestyBlock, PrincipleGrid, ProcessStrip, ServiceBlock; work/WorkGrid). Removed with git rm (history keeps them). No rendered output changed.
 - Verified: build 42 pages · axe 0 on 24 runs · key routes 200.
 Next: work that doesn't need the owner is done. Waiting on the owner: DSN-03 review, the decision on the 9 legacy pages, push access. Waiting on Wejdan: per-project role/year/contribution, CV PDF.
+
+## Cycle 0030 — 2026-11-21 — Lighthouse + 320px stress on DSN-03
+Skills used: break-ui, mobile-native, no-redesign-strict-mode, accessibility-review, verification-before-completion.
+- Lighthouse mobile, 8 pages (about/services/contact/cv × AR/EN): perf 97–100 · a11y 100 · BP 100 · SEO 100 · CLS 0.
+- 320px + text at 200%: long email/URL strings pushed Contact, CV and the footer past the edge (grid items with min-content width). Fix: `min-width: 0` on grid items + `overflow-wrap: anywhere` on the links; nothing renders differently at normal size (pixel diff at 1440/390 identical on about/contact/cv).
+- Regression from cycle 0028 found and fixed: `<bdi>` inside the inline-flex proof link dropped the space ("work:Rafiq"); the gap now comes from margin-inline-start on the bdi.
+- Contact link hover gated behind (hover:hover) and (pointer:fine).
+- axe 0 on 24 runs · build 42 pages.
+Loop paused: everything left needs Hamdan or Wejdan (list sent to Hamdan).

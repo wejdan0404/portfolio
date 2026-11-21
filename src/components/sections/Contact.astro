@@ -239,6 +239,7 @@ const labels = {
   .secondary li {
     display: grid;
     gap: 0.2rem;
+    min-width: 0;
   }
   .sec-key {
     font-size: 0.75rem;
@@ -262,7 +263,9 @@ const labels = {
     border-block-end: 1px solid currentColor;
     padding-block-end: 2px;
     width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     line-height: 1.4;
   }
-  .sec-link:hover { color: var(--text-accent); }
+  @media (hover: hover) and (pointer: fine) { .sec-link:hover { color: var(--text-accent); } }
 </style>

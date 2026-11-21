@@ -35,7 +35,7 @@ const process = ar
   : [{ k: "01", t: "Observe", d: "Moderated sessions, task analysis, heuristic review." }, { k: "02", t: "Synthesize", d: "Thematic coding that separates evidence from opinion." }, { k: "03", t: "Decide", d: "Short, actionable findings — not a long report that gets ignored." }];
 const L = {
   out: ar ? "المخرج" : "Output", free: ar ? "متاحة للمشاريع الحرة" : "Available for freelance",
-  proof: ar ? "مثال من الأعمال: " : "Example from the work: ",
+  proof: ar ? "مثال من الأعمال:" : "Example from the work:",
   noPrice: ar ? "لا أسعار في هذه الصفحة. التفاصيل والتكلفة تُتّفق عليها بالبريد حسب نطاق المشروع." : "No prices on this page. Details and cost are agreed by email according to the project’s scope.",
 };
 ---
@@ -80,6 +80,7 @@ const L = {
   .svc-out span { font-size: var(--fs-small); color: var(--text-accent); }
   .svc-out p { margin: 6px 0 0; font-size: var(--fs-body); line-height: var(--lh-body); }
   .svc-proof { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--text-accent); text-decoration: underline; text-underline-offset: 5px; }
+  .svc-proof bdi { margin-inline-start: 0.3em; }
   .svc-none { margin: 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-small); line-height: var(--lh-small); }
   .svc-free { padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--star-b); color: var(--text-accent); font-size: var(--fs-label); }
   .no-price { margin: 0; max-width: 52em; color: var(--text-muted); font-size: var(--fs-small); }
