@@ -50,8 +50,8 @@
     "ar": "Arcadea"
   },
   "sub": {
-    "en": "A personal game backlog and status tracker.",
-    "ar": "تطبيق ينظم قائمة الألعاب الشخصية."
+    "en": "A personal game-tracker prototype: Figma design, Flutter build, tested with five participants.",
+    "ar": "نموذج أولي لمتتبّع ألعاب شخصي: تصميم في Figma وتنفيذ بـ Flutter، اختُبر مع خمسة مشاركين."
   },
   "problem": {
     "en": "Casual gamers often keep game lists scattered across notes, memories, and different platforms. Arcadea brings them into one trackable library.",
@@ -126,8 +126,8 @@
     }
   ],
   "closing": {
-    "en": "The case shows the move from Figma prototype to Flutter implementation while keeping one visual system across screens.",
-    "ar": "المشروع يوضح الانتقال من نموذج Figma إلى تنفيذ Flutter مع الحفاظ على نظام بصري واحد عبر الشاشات."
+    "en": "A course prototype with in-memory data, tested once on an emulator; no fix from the test is built.",
+    "ar": "نموذج أولي دراسي ببيانات في الذاكرة، اختُبر مرة واحدة على محاكٍ، ولم يُنفَّذ أي إصلاح من الاختبار."
   },
   "images": [
     {
