@@ -289,6 +289,46 @@ export const CASES: Record<string, CaseData> = {
       planned: [],
     },
   },
+  "mental-health-platforms": {
+    slug: "mental-health-platforms", index: "12", next: "",
+    title: { ar: "تقييم منصات الصحة النفسية", en: "Mental health platforms evaluation" },
+    lede: {
+      ar: "تقييم مقارن لمسارات الحجز في ثلاث منصات: Labayh وTetamman وEstenarh. في خدمات الصحة النفسية لا يكون الحجز مهمة محايدة، فقد يصل المستخدم متوترًا أو قلقًا على خصوصيته.",
+      en: "A comparative evaluation of the booking flows on three platforms: Labayh, Tetamman and Estenarh. In mental health services booking is not a neutral task: users may arrive stressed or worried about privacy.",
+    },
+    chips: [{ ar: "تقييم قابلية الاستخدام", en: "Usability evaluation" }, { ar: "منصات ويب", en: "Web platforms" }, { ar: "2024", en: "2024" }],
+    status: { ar: "تقييم خبير بالاستدلال (Heuristic) · لا اختبار مع مستخدمين · وثيقة المصدر غير مرفقة هنا", en: "Expert heuristic evaluation · no user testing · source report not attached here" },
+    facts: [
+      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "حجز موعد والحجز الفوري", en: "Appointment booking and immediate booking" } },
+      { k: { ar: "المنصات", en: "Platforms" }, v: { ar: "Labayh وTetamman وEstenarh", en: "Labayh, Tetamman and Estenarh" } },
+      { k: { ar: "الإطار", en: "Framework" }, v: { ar: "استدلالات Nielsen وتصنيف الشدة", en: "Nielsen heuristics and severity ratings" } },
+    ],
+    artifactsTitle: { ar: "ما قدّمه التقييم", en: "What the evaluation produced" },
+    artifacts: [
+      { t: { ar: "مهام حجز أساسية", en: "Key booking tasks" }, d: { ar: "قورنت المنصات الثلاث من خلال مهام حجز أساسية بدل مراجعة الشاشات منفصلة.", en: "The three platforms were compared through key booking tasks instead of reviewing screens in isolation." } },
+      { t: { ar: "كل مشكلة مربوطة بإطار", en: "Each issue tied to a framework" }, d: { ar: "رُبطت كل مشكلة باستدلال من Nielsen ودرجة شدة وتوصية عملية.", en: "Each issue was mapped to a Nielsen heuristic, a severity rating and a practical recommendation." } },
+      { t: { ar: "توصيات قابلة للتنفيذ", en: "Actionable recommendations" }, d: { ar: "توضيح شريط التقدم، وزر رجوع، وتحقق أفضل من الحقول، وإظهار تفاصيل الدفع، وإرشاد للمستخدم الجديد.", en: "Clearer progress labels, a previous-step control, better field validation, visible payment details and help for first-time users." } },
+    ],
+    artifactsNote: { ar: "لا توجد لقطات شاشة مرفقة بهذه الدراسة.", en: "No screenshots are attached to this case study." },
+    checkedTitle: { ar: "ما سجّله التقييم", en: "What the evaluation recorded" },
+    checked: [
+      { t: { ar: "منصات قورنت", en: "Platforms compared" }, d: { ar: "3", en: "3" } },
+      { t: { ar: "نطاق شدة أبرز مشكلات الحجز (كما في التقرير)", en: "Severity range of the major booking issues (as reported)" }, d: { ar: "3–4", en: "3–4" } },
+    ],
+    decisionsTitle: { ar: "ما كشفه التقييم", en: "What the evaluation found" },
+    decisions: [
+      { t: { ar: "أبرز مشكلات الحجز", en: "The major booking issues" }, d: { ar: "شملت وضوح تفاصيل الدفع، والتعافي من الخطأ، وغياب الرجوع الآمن.", en: "They included unclear payment details, weak error recovery and a missing safe back control." } },
+      { t: { ar: "ارتباطها بالاستدلالات", en: "Link to the heuristics" }, d: { ar: "ارتبطت الملاحظات بوضوح حالة النظام، ومنع الأخطاء، وتحكم المستخدم، والمساعدة والتوثيق.", en: "Findings tied to visibility of system status, error prevention, user control and help and documentation." } },
+      { t: { ar: "حدود التقييم", en: "Limits of the evaluation" }, d: { ar: "هذا تقييم خبير لا اختبار مع مستخدمين، ولا يدّعي قياس ما يشعر به مستخدمو هذه الخدمات.", en: "This is an expert evaluation, not user testing, and it does not claim to measure how users of these services feel." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
+      built: [{ ar: "تقييم مقارن لثلاث منصات", en: "A comparison of three platforms" }, { ar: "توصيات قابلة للتنفيذ", en: "Actionable recommendations" }],
+      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
+      draft: [{ ar: "وثيقة التقرير الأصلية وجدول المشكلات", en: "The original report and the issue table" }, { ar: "دور وجدان بكلماتها", en: "Wejdan’s own role, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
+      planned: [],
+    },
+  },
   petcare: {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },
