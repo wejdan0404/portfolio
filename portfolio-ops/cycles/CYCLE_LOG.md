@@ -440,3 +440,9 @@ Skills used: verification-before-completion, rtl-ui, design-critique.
 ## Cycle 0074 — 2026-11-21 — no change
 - No STOP file, no duplicate. No new owner messages; no new portfolio source docs. No site change.
 - Skills used: verification-before-completion.
+
+## Owner audit — 2026-11-21 (requested: «راجع كل شي وحدق»)
+- Live: 42 pages build clean (astro check 0 errors; 2 hints), last deploy success, main == deployed, branch is 18 log-only commits ahead. All 14 work pages x ar/en return 200. qa-guards 0/0/0/0. axe: no violations on the audited pages.
+- RISK (public, unverified): nusuk-accessibility, flynas-redesign, mental-health-platforms, fairmont-training are labelled "tested" and show numbers (Nusuk 85/30/32, Flynas 42 responses, mental-health platform names and severity) with no source in the project. Owner must confirm with Wejdan or downgrade the labels.
+- Minor: wejdan-studio page shows an open-items list that mentions [CONTENT REQUIRED] and 200 vs 220 designs. Draft PR #2 (Codex, Nov 12, company-os) is stale. portfolio-ops (6 files) is tracked in the public repo.
+- Skills used: verification-before-completion, accessibility-review.
