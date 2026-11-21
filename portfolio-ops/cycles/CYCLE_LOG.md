@@ -597,3 +597,6 @@ No STOP file, no duplicate, no owner reply. Skills used: verification-before-com
 
 ## Cycle 0122 — 2026-11-21 — no change
 No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0123 — 2026-11-21 — owner request done: 10 older projects relisted
+Design board WorkMore in Claude Design; MoreProjects.astro on /work (AR+EN); PR #10 merged, deployed. Axe 0. Remaining: rebuild 5 pages (nusuk, flynas, mental-health, fairmont, smart-farm) from existing content only. Skills used: verification-before-completion, rtl-ui, mobile-native.
