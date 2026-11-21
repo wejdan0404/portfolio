@@ -474,3 +474,6 @@ Skills used: verification-before-completion, rtl-ui, design-critique.
 ## Cycle 0081 — 2026-11-21 — no change
 - No STOP file, no duplicate. No owner answer to the audit question; no new source docs. No site change.
 - Skills used: verification-before-completion.
+
+## Cycle 0082 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply, no new case-study sources. Four unsourced pages still await owner decision. Skills used: verification-before-completion.
