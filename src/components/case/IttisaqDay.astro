@@ -7,7 +7,7 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 const t = {
-  intro: ar ? "اتّساق لا يفرض اليوم. القواعد تقترح، ومع كل اقتراح سببه «ليش اليوم؟»، وأنت تقرّر. اختر طاقتك ووقتك:" : "Ittisaq doesn’t impose the day. The rules suggest, each suggestion comes with “why today?”, and you decide. Pick your energy and time:",
+  intro: ar ? "اتّساق لا يفرض اليوم. القواعد تقترح، ومع كل اقتراح سببه «ليش اليوم؟»، والقرار للمستخدم. الطاقة والوقت المتاح:" : "Ittisaq doesn’t impose the day. The rules suggest, each suggestion comes with “why today?”, and you decide. Pick your energy and time:",
   energy: ar ? "كيف طاقتك اليوم؟" : "How is your energy today?",
   time: ar ? "كم وقتك؟" : "How much time do you have?",
   e: ar ? ["قليلة", "متوسطة", "زينة"] : ["Low", "Medium", "Good"],

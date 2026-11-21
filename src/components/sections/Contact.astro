@@ -4,8 +4,12 @@ import { strings, pick } from "../../lib/strings";
 import Grain from "../brand/Grain.astro";
 import Star from "../brand/Star.astro";
 
-export interface Props { locale: Locale; }
-const { locale } = Astro.props;
+export interface Props { locale: Locale; level?: "h1" | "h2"; }
+const { locale, level = "h2" } = Astro.props;
+const H = level;
+// Page variant (/contact) carries its own neutral-voice heading (DSN-03 ContactPage artboard).
+const heading = level === "h1" ? (locale === "ar" ? "للتواصل، البريد أسهل طريق." : "Email is the easiest way to reach me.") : pick(strings.home.contactHeading, locale);
+const body = level === "h1" ? (locale === "ar" ? "أقرا كل رسالة بنفسي. الرسائل القصيرة ترد عليها قصيرة، والمشاريع المفصّلة ترد عليها مفصّلة." : "I read every email myself. Short notes get short replies; longer briefs get longer ones.") : pick(strings.home.contactBody, locale);
 
 /* Source: /home/claude/brand/source-copy.md — Page 27.
    Email as prominent typographic line with copy affordance.
@@ -24,6 +28,8 @@ const labels = {
   linkedin: { en: "LinkedIn", ar: "لينكدإن" },
   x: { en: "X", ar: "إكس" },
   thisSite: { en: "This site", ar: "هذا الموقع" },
+  github: { en: "GitHub", ar: "GitHub" },
+  unverified: { en: "Handle not verified yet.", ar: "رابط الحساب غير مؤكد حاليًا." },
   openEmail: { en: "Open email client", ar: "فتح البريد" },
 };
 ---
@@ -34,10 +40,8 @@ const labels = {
   <div class="container-wide contact-inner">
     <header class="contact-head">
       <span class="type-eyebrow">{pick(strings.home.contactEyebrow, locale)}</span>
-      <h2 id="contact-title" class="contact-heading">
-        {pick(strings.home.contactHeading, locale)}
-      </h2>
-      <p class="contact-body">{pick(strings.home.contactBody, locale)}</p>
+      <H id="contact-title" class="contact-heading">{heading}</H>
+      <p class="contact-body">{body}</p>
     </header>
 
     <div class="email-row">
@@ -72,12 +76,17 @@ const labels = {
         <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" dir="ltr" class="sec-link">
           {linkedinHandle}
         </a>
+        <span class="sec-note">{pick(labels.unverified, locale)}</span>
       </li>
       <li>
         <span class="sec-key">{pick(labels.x, locale)}</span>
         <a href={xUrl} target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">
           {xHandle}
         </a>
+      </li>
+      <li>
+        <span class="sec-key">{pick(labels.github, locale)}</span>
+        <a href="https://github.com/wejdan0404" target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">github.com/wejdan0404</a>
       </li>
       <li>
         <span class="sec-key">{pick(labels.thisSite, locale)}</span>
@@ -189,6 +198,7 @@ const labels = {
   .email-link:hover { color: var(--text-accent); }
   html[lang="ar"] .email-link { letter-spacing: -0.015em; } /* email is Latin even in Arabic prose */ /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
 
+  .sec-note { display: block; color: var(--text-muted); font-size: var(--fs-label); }
   .copy-btn {
     display: inline-flex;
     align-items: center;

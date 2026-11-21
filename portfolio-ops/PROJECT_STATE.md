@@ -152,3 +152,13 @@ Findings that changed content:
 Checked by rendering the artboard files locally with Playwright (Chrome extension not reachable from the owner's phone session).
 Skills used: anthropic-skills:wejdan-brand-system, anthropic-skills:arabic-uiux-master (loaded earlier this session, applied to the copy), design:design-critique principles. Skipped: design:design-system (the tokens already exist from step 1; nothing new to define).
 Next: build DSN-03 pages (about, services, contact, cv) on the existing tokens + the neutral-voice pass across new components.
+
+## Cycle 0028 — 2026-11-21 — DSN-03 built
+Skills used: wejdan-brand-system, no-redesign-strict-mode, arabic-uiux-master, rtl-ui, accessibility-review, verification-before-completion.
+- Built about, services, contact, cv per the DSN-03 artboards (PageHero/Section/Cards components on existing tokens; owner copy kept).
+- Services: proof links only Rafiq + Wejdan Studio (D009); research service carries the honest "no published user test" note; no prices (D003).
+- Neutral-voice pass: contact heading/body, CV, ToolsOrbit, IttisaqDay, StudioEditor warnings, Explorer/strings CTA («دراسة الحالة»), RafiqRoles label, case demo titles, featured Ittisaq signature.
+- Contact: GitHub added; LinkedIn marked unverified.
+- Verified: build 42 pages · axe 0 on 24 runs (12 pages × dark/light) · rtl_check 0/0 · no horizontal overflow at 1440/390.
+- Open: Arabic copy authored by Claude is unreviewed (native review pending); CV PDF + "Experience" content wait on Wejdan.
+Next: owner review of DSN-03 pages; then the legacy-pages decision (9 pages) and astro-check cleanup of legacy files.

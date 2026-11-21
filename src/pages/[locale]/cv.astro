@@ -1,99 +1,41 @@
 ---
+// DSN-03 CV — neutral voice; PDF slot waits for Wejdan's file.
 import Base from "../../layouts/Base.astro";
-import { type Locale, LOCALES } from "../../lib/i18n";
-import { strings, pick } from "../../lib/strings";
-
-export function getStaticPaths() {
-  return LOCALES.map((l) => ({ params: { locale: l } }));
-}
+import PageHero from "../../components/page/PageHero.astro";
+import Section from "../../components/page/Section.astro";
+import Cards from "../../components/page/Cards.astro";
+import { type Locale, LOCALES, localePath } from "../../lib/i18n";
+export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
 const locale = Astro.params.locale as Locale;
-
-const EMAIL = "wejdan4458@gmail.com";
-
-// Honest copy: no fake download button, no fake dates.
-const headline = {
-  en: "The CV is being updated.",
-  ar: "السيرة الذاتية بالتحديث.",
-};
-const body = {
-  en: "A fresh version is on the way. Meanwhile, drop me a short note and I'll send a tailored copy.",
-  ar: "النسخة الجديدة جاية. لحد ما تطلع، كلّمني بسطر قصير وأرسل لك نسخة مناسبة.",
-};
+const ar = locale === "ar";
+const email = "wejdan4458@gmail.com";
+const subject = encodeURIComponent(ar ? "طلب نسخة من السيرة الذاتية" : "CV copy request");
+const items = ar
+  ? [{ k: "01", t: "التعليم", d: "بكالوريوس تفاعل الإنسان مع الحاسب، جامعة أم القرى، 2026." },
+     { k: "02", t: "الأعمال", d: "المشاريع الأربعة المعروضة بحالاتها.", href: localePath(locale, "work") },
+     { k: "03", t: "الخبرة والتدريب", d: "[بانتظار وجدان: كما تكتبها في ملفها]" }]
+  : [{ k: "01", t: "Education", d: "B.Sc. Human-Computer Interaction, Umm Al-Qura University, 2026." },
+     { k: "02", t: "Work", d: "The four projects shown, each with its status.", href: localePath(locale, "work") },
+     { k: "03", t: "Experience and training", d: "[Waiting for Wejdan: as she writes it in her file]" }];
 ---
-
-<Base locale={locale} path="/cv" title={pick(strings.cv.pageTitle, locale)}>
-  <section class="cv-page">
-    <div class="container-wide cv-inner">
-      <span class="type-eyebrow">{pick(strings.cv.pageTitle, locale)}</span>
-      <h1 class="cv-headline">{pick(headline, locale)}</h1>
-      <p class="cv-body">{pick(body, locale)}</p>
-      <p class="cv-contact">
-        <!-- Mixed-direction content: isolate the email so bidi doesn't reorder it -->
-        {locale === "ar" ? (
-          <>
-            راسلني على <a href={`mailto:${EMAIL}?subject=CV%20Request`} dir="ltr" class="cv-mail"><bdi>{EMAIL}</bdi></a> وأرسل لك نسخة.
-          </>
-        ) : (
-          <>
-            Email <a href={`mailto:${EMAIL}?subject=CV%20Request`} dir="ltr" class="cv-mail"><bdi>{EMAIL}</bdi></a> for a copy.
-          </>
-        )}
-      </p>
+<Base locale={locale} path="/cv" title={ar ? "السيرة الذاتية" : "CV"} description={ar ? "السيرة الذاتية لوجدان قيد التحديث؛ تصل نسخة بالبريد عند الطلب." : "Wejdan’s CV is being updated; a copy is available by email."}>
+  <PageHero kicker={ar ? "السيرة الذاتية" : "CV"} title={ar ? "السيرة الذاتية قيد التحديث." : "The CV is being updated."}
+    lede={ar ? "النسخة الجديدة قيد الإعداد. حتى تُنشر، تكفي رسالة قصيرة بالبريد وتصلك نسخة مناسبة." : "A fresh version is on the way. Meanwhile, a short email is enough to get a tailored copy."}>
+    <div class="cv-cta">
+      <a class="cv-btn" href={`mailto:${email}?subject=${subject}`}>{ar ? "اطلب نسخة بالبريد" : "Request a copy by email"}</a>
+      <span dir="ltr" class="cv-mail">{email}</span>
     </div>
-  </section>
+  </PageHero>
+  <Section title={ar ? "ما سيكون في الملف" : "What the file will cover"} id="cv-content">
+    <Cards items={items} cols={3} />
+    <p class="cv-slot">{ar ? "زر التحميل يظهر هنا عندما يصل ملف PDF من وجدان." : "The download button appears here once Wejdan’s PDF arrives."}</p>
+  </Section>
 </Base>
-
 <style>
-  .cv-page {
-    padding-block: clamp(3rem, 6vw, 5rem);
-    display: grid;
-    place-items: start;
-  }
-  .cv-inner {
-    max-width: 760px;
-    text-align: start;
-    position: relative;
-    display: grid;
-    gap: 1.25rem;
-  }
-  .cv-headline {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
-    margin-block-start: 0.75rem;
-    max-width: 18ch;
-  }
-  html[lang="ar"] .cv-headline { letter-spacing: 0; line-height: 1.25; }
-  .cv-body {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    max-width: 56ch;
-  }
-  html[lang="ar"] .cv-body { font-size: 1.15rem; line-height: 1.85; }
-  .cv-contact {
-    margin-block-start: 0.5rem;
-    padding: 1rem 1.25rem;
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-subtle);
-    border-inline-start: 3px solid var(--brand-primary);
-    border-radius: 0 10px 10px 0;
-    font-size: 1.0625rem;
-    color: var(--text-primary);
-    max-width: 56ch;
-    line-height: 1.6;
-  }
-  html[dir="rtl"] .cv-contact { border-radius: 10px 0 0 10px; }
-  html[lang="ar"] .cv-contact { font-size: 1.15rem; line-height: 1.85; }
-  .cv-mail {
-    /* 44px minimum tap target */
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--text-accent);
-    text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
-    font-weight: 500;
-  }
-  .cv-mail:hover { color: var(--action-hover); }
+  .cv-cta { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .cv-btn { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 24px; border-radius: var(--radius-pill); background: linear-gradient(180deg, #fff, #bedaf7); color: #0e121c; font-weight: 600; text-decoration: none; }
+  :global(:root[data-theme="light"]) .cv-btn { background: #0e121c; color: #fff; }
+  .cv-btn:active { transform: scale(.97); }
+  .cv-mail { font-family: var(--font-latin); }
+  .cv-slot { margin: 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-small); max-width: 40em; }
 </style>

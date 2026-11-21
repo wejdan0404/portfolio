@@ -9,7 +9,7 @@ const locale = Astro.params.locale as Locale;
 const data = CASES.ittisaq;
 ---
 <Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/ittisaq">
-  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "جرّبها: يوم يُرتَّب أمامك مع سببه", en: "Try it: a day arranged in front of you, with reasons" }}>
+  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: يوم يُرتَّب مع سبب كل بند", en: "Try it: a day arranged in front of you, with reasons" }}>
     <IttisaqDay locale={locale} />
   </CaseLayout>
 </Base>

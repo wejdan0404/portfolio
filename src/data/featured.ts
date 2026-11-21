@@ -47,7 +47,7 @@ export const FEATURED: Featured[] = [
       ar: "يوم يُرتَّب بقواعد واضحة، ومع كل اقتراح سببه «ليش اليوم؟». البيانات تبقى على الجهاز.",
       en: "A day arranged by clear rules, each suggestion with its reason, “why today?”. Data stays on the device.",
     },
-    signature: { ar: "تجاوب على سؤالين وتشوف القواعد ترتّب يومًا مع سبب لكل بند (عرض توضيحي).", en: "Answer two questions and watch the rules arrange a day, with a reason per item (demo)." },
+    signature: { ar: "سؤالان، ثم ترتّب القواعد يومًا مع سبب لكل بند (عرض توضيحي).", en: "Answer two questions and watch the rules arrange a day, with a reason per item (demo)." },
     shots: [],
   },
   {

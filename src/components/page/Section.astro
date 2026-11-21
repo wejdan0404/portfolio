@@ -1,0 +1,16 @@
+---
+export interface Props { title?: string; alt?: boolean; id?: string; }
+const { title, alt = false, id } = Astro.props;
+---
+<section class={`ps ${alt ? "ps-alt" : ""}`} aria-labelledby={title && id ? id : undefined}>
+  <div class="container-wide ps-in">
+    {title && <h2 id={id} class="ps-h">{title}</h2>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ps { padding-block: var(--space-9); }
+  .ps-alt { background: var(--sheet-deep); }
+  .ps-in { display: flex; flex-direction: column; gap: var(--space-6); }
+  .ps-h { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — token is 0 in Arabic */
+</style>

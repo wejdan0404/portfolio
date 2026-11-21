@@ -1,0 +1,27 @@
+---
+// DSN-03 page hero: aurora sheet + grain + one gradient star at the inline-end (never behind text).
+import Grain from "../brand/Grain.astro";
+import Star from "../brand/Star.astro";
+export interface Props { kicker: string; title: string; lede?: string; }
+const { kicker, title, lede } = Astro.props;
+---
+<section class="container-wide ph-wrap">
+  <div class="ph">
+    <Grain />
+    <Star size={48} class="ph-star" />
+    <p class="ph-kicker">{kicker}</p>
+    <h1 class="ph-title">{title}</h1>
+    {lede && <p class="ph-lede" set:html={lede} />}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph-wrap { padding-block: var(--space-6) var(--space-7); }
+  .ph { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-l); border: 1px solid var(--hairline);
+    background: var(--aurora); padding: clamp(28px, 4.5vw, 56px); display: flex; flex-direction: column; gap: var(--space-5); }
+  :global(:root[data-theme="light"]) .ph { background: linear-gradient(160deg, #f2f7fe, #dfeaf9); }
+  .ph :global(.ph-star) { position: absolute; top: clamp(24px, 4vw, 48px); inset-inline-end: clamp(24px, 4vw, 56px); }
+  .ph-kicker { margin: 0; font-size: var(--fs-small); font-weight: 500; color: var(--text-accent); }
+  .ph-title { margin: 0; max-width: 14em; padding-inline-end: 64px; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — token is 0 in Arabic */
+  .ph-lede { margin: 0; max-width: 38em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
+</style>
