@@ -162,3 +162,9 @@ Skills used: wejdan-brand-system, no-redesign-strict-mode, arabic-uiux-master, r
 - Verified: build 42 pages · axe 0 on 24 runs (12 pages × dark/light) · rtl_check 0/0 · no horizontal overflow at 1440/390.
 - Open: Arabic copy authored by Claude is unreviewed (native review pending); CV PDF + "Experience" content wait on Wejdan.
 Next: owner review of DSN-03 pages; then the legacy-pages decision (9 pages) and astro-check cleanup of legacy files.
+
+## Cycle 0029 — 2026-11-21 — legacy type errors cleared
+Skills used: no-redesign-strict-mode, systematic-debugging, verification-before-completion.
+- `astro check`: 26 errors → 0. All 26 were in 5 components no page imports anymore (services/HonestyBlock, PrincipleGrid, ProcessStrip, ServiceBlock; work/WorkGrid). Removed with git rm (history keeps them). No rendered output changed.
+- Verified: build 42 pages · axe 0 on 24 runs · key routes 200.
+Next: work that doesn't need the owner is done. Waiting on the owner: DSN-03 review, the decision on the 9 legacy pages, push access. Waiting on Wejdan: per-project role/year/contribution, CV PDF.
