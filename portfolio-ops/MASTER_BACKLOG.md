@@ -17,7 +17,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | FIX-06 | Remove `supervisor_or_instructor_name` from rafiq/arcadea contentRequired | A14 | TODO | grep |
 | FIX-07 | Featured/explorer set = the 4 scoped projects only (D009) | A14 | TODO | home shows 4 |
 | FIX-08 | WRAF note contradicts existing screens — reconcile wording | A14 | TODO | — |
-| FIX-09 | manifest.json rafiq leader-dashboard size 503×956 → 402×874 | A20 | TODO | — |
+| FIX-09 | manifest.json rafiq leader-dashboard size 503×956 → 402×874 | A20 | DONE | — |
 | OWN-01 | Role, year, team size + 'My contribution' statement per featured project — required before launch | owner | BLOCKED | Wejdan supplies, in her words |
 | B006d | Link audit (LinkedIn variants, GitHub, X, email, CV) | A14b | DONE | docs/audit/LINK_AUDIT.md |
 | FIX-01 | 404 page links to non-existent /404/, /ar/404, /en/404 + lang toggle | A11 | DONE | 0 dead 404 links, noindex |

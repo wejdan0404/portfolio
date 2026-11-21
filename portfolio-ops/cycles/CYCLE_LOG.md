@@ -17,3 +17,8 @@
 - Done: GSAP installed (c942faa); source records Wejdan Studio, Masar BMW, Rafiq (Figma V6, 7 screens exported)
 - Running: S-03 Ittisaq audit, A08 motion utilities + FIX-15
 - Build: 36 pages OK
+
+## Cycle 0004 — 2026-11-21 02:51 UTC (leftover timed trigger, handled under new loop rule)
+- Done: A08 motion system committed (6f9887f); S-03 Ittisaq record; FIX-09 manifest image size
+- Running: A04 S-06 four project presentations → its notification resumes work
+- Not scheduling a timed follow-up (owner rule)
