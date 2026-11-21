@@ -1,13 +1,14 @@
+import { SITE_CONTACT } from "./site";
 import type { Locale } from "./i18n";
 
 type Bi = { en: string; ar: string };
 const t = (en: string, ar: string): Bi => ({ en, ar });
 
 export const strings = {
-  siteTitle: t("Wejdan Almalki — HCI & UI/UX", "وجدان المالكي — خريجة HCI ومصممة UI/UX"),
+  siteTitle: t("Wejdan — HCI & UI/UX", "وجدان — خريجة HCI ومصممة UI/UX"),
   siteDescription: t(
-    "Wejdan Almalki holds a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University. Her professional areas include UI/UX design, UX research, product design, human–AI interaction, and customer experience (CX).",
-    "وجدان المالكي حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. تشمل مجالاتها المهنية تصميم UI/UX، وأبحاث تجربة المستخدم، وتصميم المنتجات، والتفاعل بين الإنسان والذكاء الاصطناعي، وتجربة العميل (CX).",
+    "Wejdan holds a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University. Her professional areas include UI/UX design, UX research, product design, human–AI interaction, and customer experience (CX).",
+    "وجدان حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. تشمل مجالاتها المهنية تصميم UI/UX، وأبحاث تجربة المستخدم، وتصميم المنتجات، والتفاعل بين الإنسان والذكاء الاصطناعي، وتجربة العميل (CX).",
   ),
   nav: {
     work: t("Work", "الأعمال"),
@@ -20,7 +21,7 @@ export const strings = {
     viewCV: t("View CV", "السيرة الذاتية"),
     viewWork: t("See the work", "استعرض مشاريعي"),
     emailMe: t("Email me", "راسلني بالإيميل"),
-    openCase: t("Open case study", "اقرأ دراسة الحالة"),
+    openCase: t("Open case study", "دراسة الحالة"),
     switchLang: t("العربية", "English"),
     switchTheme: t("Theme", "السمة"),
     themeLight: t("Light", "فاتح"),
@@ -83,10 +84,10 @@ export const strings = {
     capabilitiesEyebrow: t("Capabilities", "القدرات"),
     capabilitiesHeading: t("What I bring to a product team.", "كيف أضيف لفريق المنتج."),
     contactEyebrow: t("Say hello", "تواصل"),
-    contactHeading: t("Have a product to build or research?", "عندك منتج تبي تصممه أو تبحث فيه؟"),
+    contactHeading: t("Have a product to build or research?", "منتج يحتاج تصميمًا أو بحثًا؟"),
     contactBody: t(
       "The fastest way to reach me is email. Tell me about the product, the user, and the question you're trying to answer.",
-      "أسهل طريقة للتواصل معي هي البريد. اكتب لي عن المنتج والمستخدم والسؤال اللي تحاول تجاوب عنه.",
+      "أسهل طريقة للتواصل معي هي البريد. تكفي رسالة قصيرة عن المنتج والمستخدم والسؤال المطلوب جوابه.",
     ),
   },
   about: {
@@ -142,12 +143,12 @@ export const strings = {
       "النسخة الجديدة جاية. لحد ما تطلع، كلّمني بسطر قصير وأرسل لك نسخة مناسبة.",
     ),
     contactLine: t(
-      "Email wejdan4458@gmail.com for a copy.",
-      "راسلني على wejdan4458@gmail.com وأرسل لك نسخة.",
+      `Email ${SITE_CONTACT.email} for a copy.`,
+      `تصل نسخة عند المراسلة على ${SITE_CONTACT.email}.`,
     ),
   },
   footer: {
-    rights: t("Wejdan Almalki’s portfolio — HCI graduate.", "موقع وجدان المالكي — خريجة تفاعل الإنسان مع الحاسب."),
+    rights: t("Wejdan’s portfolio — HCI graduate.", "موقع وجدان — خريجة تفاعل الإنسان مع الحاسب."),
     sourceNote: t("UI/UX · Research · Product Design", "تصميم UI/UX · أبحاث المستخدمين · تصميم المنتجات"),
   },
   work: {
@@ -156,7 +157,7 @@ export const strings = {
       "Academic and applied projects, each with a clear idea, focus, methods, and evidence where available.",
       "مشاريع أكاديمية وتطبيقية، كل واحد منها يوضح الفكرة والتركيز والأساليب والأدلة المتوفرة.",
     ),
-    openCase: t("Read the case", "اقرأ الدراسة"),
+    openCase: t("Read the case", "الدراسة كاملة"),
     allCases: t("All case studies", "جميع دراسات الحالة"),
     noScreens: t("No live screens exist for this project — nothing is fabricated here.", "ما تتوفر شاشات فعلية لهذا المشروع حاليًا."),
   },

@@ -1,0 +1,15 @@
+---
+import Base from "../../../layouts/Base.astro";
+import CaseLayout from "../../../components/case/CaseLayout.astro";
+import StudioEditor from "../../../components/case/StudioEditor.astro";
+import { CASES } from "../../../data/cases";
+import { type Locale } from "../../../lib/i18n";
+export function getStaticPaths() { return [{ params: { locale: "ar" } }, { params: { locale: "en" } }]; }
+const locale = Astro.params.locale as Locale;
+const data = CASES["wejdan-studio"];
+---
+<Base locale={locale} title={data.title[locale]} description={data.lede[locale].replace(/<[^>]+>/g, "")} path="/work/wejdan-studio">
+  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: النص يتغيّر، التنسيق ثابت", en: "Try it: the words change, the layout doesn’t" }}>
+    <StudioEditor locale={locale} />
+  </CaseLayout>
+</Base>

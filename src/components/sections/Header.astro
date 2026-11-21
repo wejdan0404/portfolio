@@ -8,25 +8,22 @@ import { strings, pick } from "../../lib/strings";
 export interface Props { locale: Locale; path: string; }
 const { locale, path } = Astro.props;
 
+const here = path.replace(/^\/+|\/+$/g, "");
 const nav = [
-  { href: localePath(locale, "work"), label: pick(strings.nav.work, locale) },
-  { href: localePath(locale, "about"), label: pick(strings.nav.about, locale) },
-  { href: localePath(locale, "services"), label: pick(strings.nav.services, locale) },
-  { href: localePath(locale, "contact"), label: pick(strings.nav.contact, locale) },
+  { key: "work", href: localePath(locale, "work"), label: pick(strings.nav.work, locale) },
+  { key: "about", href: localePath(locale, "about"), label: pick(strings.nav.about, locale) },
+  { key: "services", href: localePath(locale, "services"), label: pick(strings.nav.services, locale) },
+  { key: "contact", href: localePath(locale, "contact"), label: pick(strings.nav.contact, locale) },
 ];
 ---
 
 <header class="site-header">
   <div class="container-wide header-inner">
-    <Logo locale={locale} size={28} />
+    <Logo locale={locale} size={40} />
     <nav aria-label={locale === "ar" ? "القائمة الرئيسية" : "Primary"} class="primary-nav">
       {nav.map((n) => (
-        <a href={n.href} class="nav-link">{n.label}</a>
+        <a href={n.href} class="nav-link" aria-current={n.key && here.startsWith(n.key) ? "page" : undefined}>{n.label}</a>
       ))}
-      <a href={localePath(locale, "cv")} class="nav-link cv-link">
-        <span class="star" aria-hidden="true"></span>
-        {pick(strings.actions.viewCV, locale)}
-      </a>
     </nav>
     <div class="header-actions">
       <LangToggle locale={locale} path={path} />
@@ -40,7 +37,7 @@ const nav = [
     <div class="container-page">
       <nav aria-label={locale === "ar" ? "القائمة المتنقّلة" : "Mobile"} class="mobile-nav">
         {nav.map((n) => (
-          <a href={n.href} class="mobile-link">{n.label}</a>
+          <a href={n.href} class="mobile-link" aria-current={here.startsWith(n.key) ? "page" : undefined}>{n.label}</a>
         ))}
         <a href={localePath(locale, "cv")} class="mobile-link mobile-link-cv">
           {pick(strings.actions.viewCV, locale)}
@@ -55,115 +52,53 @@ const nav = [
 </header>
 
 <style>
+  /* DSN-02: transparent over the aurora; surface + hairline only after scroll. */
   .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in oklab, var(--surface-default) 92%, transparent);
+    position: sticky; top: 0; z-index: 50;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out);
+  }
+  .site-header.is-scrolled, .site-header:has(.mobile-menu:not([hidden])) {
+    background: color-mix(in oklab, var(--surface-default) 88%, transparent);
     backdrop-filter: saturate(1.4) blur(14px);
     -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom-color: var(--hairline);
   }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 68px;
-    padding-block: 0.75rem;
-  }
-  .primary-nav {
-    display: none;
-    gap: 0.25rem;
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .primary-nav { display: flex; }
-  }
+  /* viewport-fit=cover: keep the bar clear of the notch / Dynamic Island */
+  .site-header { padding-top: env(safe-area-inset-top, 0px); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--header-h); }
+  .primary-nav { display: none; gap: var(--space-6); align-items: center; }
+  @media (min-width: 900px) { .primary-nav { display: flex; } }
   .nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition: background 160ms ease, color 160ms ease;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.9375rem; font-weight: 500; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease;
   }
   html[lang="ar"] .nav-link { font-size: 1rem; }
-  .nav-link:hover { background: var(--surface-subtle); color: var(--text-primary); }
-  .nav-link[aria-current="page"] { background: var(--surface-subtle); color: var(--text-primary); }
-  .cv-link {
-    border: 1px solid var(--border-strong);
-    color: var(--text-primary);
-    margin-inline-start: 0.5rem;
-  }
-  .cv-link .star { color: var(--brand-primary); }
-  .header-actions {
-    display: none;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  @media (min-width: 900px) {
-    .header-actions { display: inline-flex; }
-  }
+  .nav-link:hover { color: var(--text-primary); }
+  .nav-link[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--star-b); }
+  .header-actions { display: none; align-items: center; gap: var(--space-2); }
+  @media (min-width: 900px) { .header-actions { display: inline-flex; } }
   .menu-btn {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 42px;
-    height: 42px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border-subtle);
-    background: transparent;
-    border-radius: 999px;
-    cursor: pointer;
+    display: inline-flex; flex-direction: column; gap: 5px; width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--hairline); background: color-mix(in oklab, var(--surface-default) 30%, transparent);
+    border-radius: var(--radius-pill); cursor: pointer;
   }
-  @media (min-width: 900px) {
-    .menu-btn { display: none; }
-  }
-  .menu-btn span {
-    display: block;
-    width: 16px;
-    height: 1.5px;
-    background: var(--text-primary);
-  }
-  .mobile-menu {
-    display: block;
-    border-top: 1px solid var(--border-subtle);
-    background: var(--surface-default);
-    padding-block: 1.25rem;
-  }
+  @media (min-width: 900px) { .menu-btn { display: none; } }
+  .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text-primary); }
+  .mobile-menu { display: block; padding-block: var(--space-4) var(--space-5); }
   .mobile-menu[hidden] { display: none; }
-  .mobile-nav {
-    display: grid;
-    gap: 0.25rem;
-    margin-bottom: 1rem;
-  }
+  .mobile-nav { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
   .mobile-link {
-    display: block;
-    padding: 0.75rem 0.5rem;
-    border-radius: 10px;
-    color: var(--text-primary);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1.0625rem;
+    display: flex; align-items: center; min-height: 48px; padding-inline: var(--space-3);
+    border-radius: var(--radius-m); color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 1.125rem;
   }
-  .mobile-link:hover { background: var(--surface-subtle); }
-  .mobile-link-cv {
-    border: 1px solid var(--border-strong);
-    margin-top: 0.5rem;
-  }
-  .mobile-actions {
-    display: flex;
-    gap: 0.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
-  }
+  .mobile-link:hover, .mobile-link[aria-current="page"] { background: color-mix(in oklab, var(--star-b) 8%, transparent); }
+  .mobile-actions { display: flex; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
 </style>
 
 <script is:inline>
@@ -180,5 +115,18 @@ const nav = [
       if (opened) { menu.setAttribute("hidden", ""); btn.setAttribute("aria-expanded", "false"); }
       else { menu.removeAttribute("hidden"); btn.setAttribute("aria-expanded", "true"); }
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var menu = document.querySelector("[data-mobile-menu]");
+      var btn = document.querySelector("[data-menu-btn]");
+      if (menu && !menu.hasAttribute("hidden")) { menu.setAttribute("hidden", ""); if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); } }
+    });
+    function onScroll() {
+      var h = document.querySelector(".site-header");
+      if (h) h.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("astro:page-load", onScroll);
+    onScroll();
   })();
 </script>

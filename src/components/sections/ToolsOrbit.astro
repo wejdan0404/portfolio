@@ -1,0 +1,128 @@
+---
+// DSN-02 tools orbit (Magic UI OrbitingCircles / Marquee ideas, rebuilt in CSS — MIT, no runtime JS).
+// Filtering is pure CSS: radio inputs + :has(). Small screens get a chip grid instead of the orbit.
+import { FEATURED, TOOLS } from "../../data/featured";
+import { type Locale } from "../../lib/i18n";
+import Star from "../brand/Star.astro";
+import Grain from "../brand/Grain.astro";
+
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = {
+  title: locale === "ar" ? "الأدوات في الأعمال الأربعة" : "Tools across the four projects",
+  lede: locale === "ar"
+    ? "كل أداة هنا مستخدمة فعلًا في واحد من المشاريع على الأقل. وعند اختيار مشروع تظهر أدواته."
+    : "Every tool here is used in at least one of the projects. Pick a project to light up its tools.",
+  all: locale === "ar" ? "الكل" : "All",
+  legend: locale === "ar" ? "تصفية حسب المشروع" : "Filter by project",
+};
+const usedBy = (id: string) => FEATURED.filter((f) => f.tools.includes(id)).map((f) => f.slug);
+// Two rings, six chips each, evenly phased.
+const ring = (i: number) => (i % 2 === 0 ? "inner" : "outer");
+const phase = (i: number) => Math.floor(i / 2) / 6;
+const filterCss = FEATURED.map((f) =>
+  `.tools:has(#tf-${f.slug}:checked) .tool:not([data-used~="${f.slug}"]){opacity:.18}` +
+  `.tools:has(#tf-${f.slug}:checked) .tool[data-used~="${f.slug}"]{background:var(--star-b);color:#0e121c;border-color:var(--star-b)}`
+).join("");
+---
+
+<section class="tools" aria-labelledby="tools-title">
+  <Grain />
+  <div class="container-wide tools-grid">
+    <div class="tools-copy">
+      <h2 id="tools-title" class="tools-title">{t.title}</h2>
+      <p class="tools-lede">{t.lede}</p>
+      <fieldset class="tools-filter">
+        <legend class="sr-only">{t.legend}</legend>
+        <label><input type="radio" name="tools-filter" id="tf-all" checked /><span>{t.all}</span></label>
+        {FEATURED.map((f) => (
+          <label><input type="radio" name="tools-filter" id={`tf-${f.slug}`} /><span>{f.title[locale]}</span></label>
+        ))}
+      </fieldset>
+    </div>
+
+    <div class="orbit" aria-hidden="false">
+      <span class="ring ring-outer" aria-hidden="true"></span>
+      <span class="ring ring-inner" aria-hidden="true"></span>
+      <span class="core" aria-hidden="true"><Star size={64} /></span>
+      <ul class="orbit-list" role="list">
+        {TOOLS.map((tool, i) => (
+          <li class={`orb orb-${ring(i)}`} style={`--phase:${phase(i)}`}>
+            <span class="tool" data-used={usedBy(tool.id).join(" ")}>{tool.label[locale]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="marquee" dir="ltr" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => TOOLS.map((tool) => (
+        <span class="marquee-item"><Star size={10} variant="solid" color="var(--brand-primary)" />{tool.label.en}</span>
+      )))}
+    </div>
+  </div>
+  <style set:html={filterCss}></style>
+</section>
+
+<style>
+  .tools { position: relative; overflow: hidden; padding-block: var(--space-section) 0;
+    background: radial-gradient(ellipse at 50% 45%, #1e243f 0%, var(--surface-default) 62%); }
+  :global(:root[data-theme="light"]) .tools { background: radial-gradient(ellipse at 50% 45%, #e9f2fc 0%, var(--surface-default) 62%); }
+  .tools-grid { position: relative; display: grid; gap: var(--space-7); grid-template-columns: 1fr; align-items: center; padding-block-end: var(--space-section); }
+  @media (min-width: 960px) { .tools-grid { grid-template-columns: 5fr 7fr; } }
+  .tools-copy > * + * { margin-block-start: var(--space-5); }
+  .tools-title { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
+  .tools-lede { margin: 0; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); max-width: 36em; }
+
+  .tools-filter { border: 0; padding: 0; margin-inline: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tools-filter label { position: relative; }
+  .tools-filter input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .tools-filter span {
+    display: inline-flex; align-items: center; min-height: 44px; padding-inline: 18px; border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline); color: var(--text-primary); font-size: var(--fs-small);
+    transition: background var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+  }
+  .tools-filter input:checked + span { background: var(--star-b); border-color: var(--star-b); color: #0e121c; }
+  .tools-filter input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+  .orbit { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1; margin-inline: auto; }
+  .ring { position: absolute; border-radius: var(--radius-pill); border: 1px solid var(--hairline); }
+  .ring-outer { inset: 8%; }
+  .ring-inner { inset: 26%; }
+  .core { position: absolute; inset: 38%; border-radius: var(--radius-pill); background: var(--halo); display: grid; place-items: center; }
+  .core :global(.wj-star) { width: 48%; height: 48%; }
+  .orbit-list { list-style: none; margin: 0; padding: 0; }
+  /* Each chip rides an invisible box the size of its ring; the box rotates, the chip counter-rotates
+     so its label stays upright. Pure percentages, so the chips sit exactly on the drawn rings. */
+  .orb { position: absolute; border-radius: var(--radius-pill); pointer-events: none;
+    animation: orbit var(--t) linear infinite; animation-delay: calc(var(--phase) * var(--t) * -1); }
+  .orb-inner { inset: 26%; --t: 50s; }
+  .orb-outer { inset: 8%; --t: 70s; }
+  @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes counter { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+  .tool {
+    position: absolute; top: 50%; left: 100%; transform: translate(-50%, -50%); pointer-events: auto; /* rtl-check: ignore — orbit geometry (rotating box), not layout */
+    animation: counter var(--t) linear infinite; animation-delay: inherit;
+    white-space: nowrap; padding: 8px 14px; border-radius: var(--radius-pill);
+    font-size: var(--fs-label); font-weight: 500; background: color-mix(in oklab, var(--sheet) 90%, transparent); color: var(--text-primary);
+    border: 1px solid var(--hairline); transition: opacity var(--motion-base) var(--ease-out), background var(--motion-base) var(--ease-out);
+  }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .orbit:hover .orb, .orbit:hover .tool { animation-play-state: paused; } }
+
+  /* Small screens and reduced motion: a static chip cloud, no orbit. */
+  @media (max-width: 599px), (prefers-reduced-motion: reduce) {
+    .orbit { aspect-ratio: auto; max-width: none; }
+    .ring, .core { display: none; }
+    .orbit-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .orb { position: static; inset: auto; animation: none; }
+    .tool { position: static; transform: none; animation: none; display: inline-flex; }
+  }
+
+  .marquee { position: relative; overflow: hidden; border-block: 1px solid var(--hairline); padding-block: 20px; }
+  .marquee-track { display: flex; gap: 48px; width: max-content; animation: marquee 40s linear infinite; }
+  .marquee-item { display: inline-flex; gap: 12px; align-items: center; white-space: nowrap; color: var(--text-muted); font-family: var(--font-latin); font-size: var(--fs-small); }
+  @keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+</style>

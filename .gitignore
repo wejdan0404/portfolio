@@ -27,3 +27,7 @@ public/case-studies/
 
 # One-off brand deliverable; source lives in _qa/bb/
 brand-identity.pdf
+
+# Licensed fonts — never commit (Thmanyah is local-use only)
+*thmanyah*
+*Thmanyah*

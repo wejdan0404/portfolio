@@ -1,0 +1,170 @@
+---
+// DSN-02 project explorer (#work). No-JS: four full sheets stacked, each row a link to its sheet.
+// With JS (src/scripts/explorer.ts): one sheet at a time, rows select on hover/click, pointer spotlight.
+import { FEATURED } from "../../data/featured";
+import { type Locale, localePath, withBase } from "../../lib/i18n";
+import Star from "../brand/Star.astro";
+import Grain from "../brand/Grain.astro";
+
+export interface Props { locale: Locale; level?: "h1" | "h2"; }
+const { locale, level = "h2" } = Astro.props;
+const H = level;
+const H2 = level === "h1" ? "h2" : "h3";
+const t = {
+  title: locale === "ar" ? "أعمال مختارة" : "Selected work",
+  count: locale === "ar" ? "4 مشاريع · كل مشروع موسوم: منفّذ أو دراسة تصميم" : "4 projects · each labelled built or design study",
+  inside: locale === "ar" ? "التجربة داخل الدراسة: " : "Inside the case study: ",
+  open: locale === "ar" ? "دراسة الحالة" : "Read the case study",
+  soon: locale === "ar" ? "دراسة الحالة قيد الإعداد" : "Case study in progress",
+  noLive: locale === "ar" ? "لا توجد نسخة حيّة حاليًا؛ العرض التفاعلي داخل دراسة الحالة." : "No live build right now; the interactive demo lives in the case study.",
+};
+---
+
+<section id="work" class="explorer" aria-labelledby="work-title" data-explorer>
+  <Grain />
+  <div class="container-wide explorer-inner">
+    <header class="explorer-head">
+      <H id="work-title" class="explorer-title">{t.title}</H>
+      <p class="explorer-count">{t.count}</p>
+    </header>
+
+    <div class="explorer-grid">
+      <ol class="explorer-rows" role="list">
+        {FEATURED.map((f, i) => (
+          <li>
+            <a href={`#sheet-${f.slug}`} class="explorer-row" data-row={f.slug} aria-controls={`sheet-${f.slug}`} aria-current={i === 0 ? "true" : undefined}>
+              <span class="row-i" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
+              <span class="row-text">
+                <span class="row-title">{f.title[locale]}</span>
+                <span class="row-status">{f.status[locale]}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <div class="explorer-stage">
+        {FEATURED.map((f, i) => (
+          <article id={`sheet-${f.slug}`} class="sheet" data-sheet={f.slug} aria-labelledby={`sheet-${f.slug}-h`} data-active={i === 0 ? "true" : "false"}>
+            <span class="sheet-light" aria-hidden="true"></span>
+            <Star size={40} class="sheet-star" />
+            <div class="sheet-chips">
+              <span class="chip">{f.type[locale]}</span>
+              <span class="chip chip-status">{f.status[locale]}</span>
+            </div>
+            <H2 id={`sheet-${f.slug}-h`} class="sheet-title">{f.title[locale]}</H2>
+            <p class="sheet-sub" set:html={f.sub[locale]} />
+            <div class={`sheet-shots ${f.shots[0]?.kind === "browser" ? "is-browser" : ""}`}>
+              {f.shots.length === 0 && <p class="sheet-empty">{t.noLive}</p>}
+              {f.shots.map((s, k) => (
+                s.kind === "browser" ? (
+                  <figure class="shot-browser">
+                    <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <img src={withBase(s.src)} width={s.w} height={s.h} alt={s.alt[locale]} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                  </figure>
+                ) : (
+                  <img class={`shot-${s.kind}`} src={withBase(s.src)} width={s.w} height={s.h} alt={s.alt[locale]} loading="lazy" decoding="async" />
+                )
+              ))}
+            </div>
+            <p class="sheet-sig"><strong>{t.inside}</strong>{f.signature[locale]}</p>
+            {f.hasPage
+              ? <a class="sheet-open" href={localePath(locale, `work/${f.slug}`)}>{t.open}</a>
+              : <span class="sheet-open is-soon" aria-disabled="true">{t.soon}</span>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .explorer { position: relative; overflow: hidden; padding-block: var(--space-section); scroll-margin-top: var(--header-h); }
+  .explorer-inner { position: relative; }
+  .explorer-head { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: baseline; margin-block-end: var(--space-7); }
+  .explorer-title { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
+  .explorer-count { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+
+  .explorer-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 960px) { .explorer-grid { grid-template-columns: 4fr 8fr; } }
+
+  .explorer-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  @media (min-width: 960px) { .explorer-rows { position: sticky; top: calc(var(--header-h) + var(--space-5)); } }
+  .explorer-row {
+    display: flex; gap: var(--space-4); align-items: center; min-height: 76px; padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-20); border: 1px solid color-mix(in oklab, var(--hairline) 50%, transparent);
+    color: var(--text-primary); text-decoration: none;
+    transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+  }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .explorer-row:hover { background: color-mix(in oklab, var(--star-b) 6%, transparent); } }
+  .explorer-row[aria-current="true"] { background: color-mix(in oklab, var(--star-b) 9%, transparent); border-color: color-mix(in oklab, var(--star-b) 32%, transparent); }
+  /* Light theme: #BEDAF7 tints are ~1.1:1 on white, so the current row gets a 3:1 outline (matches the light Main board's #6172B5 mark). Dark is unchanged. */
+  :global(:root[data-theme="light"]) .explorer-row[aria-current="true"] { background: color-mix(in oklab, var(--accent-graphic) 8%, transparent); border-color: var(--accent-graphic); }
+  @media (hover: hover) and (pointer: fine) { :global(:root[data-theme="light"]) .explorer-row:not([aria-current="true"]):hover { border-color: color-mix(in oklab, var(--accent-graphic) 45%, transparent); } }
+  .row-i { min-width: 24px; font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-muted); }
+  .explorer-row[aria-current="true"] .row-i { color: var(--text-accent); }
+  .row-text { display: flex; flex-direction: column; gap: 4px; }
+  .row-title { font-size: 1.3125rem; font-weight: 600; }
+  .row-status { font-size: var(--fs-small); color: var(--text-muted); }
+
+  .explorer-stage { display: grid; gap: var(--space-5); }
+  .sheet {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; gap: var(--space-5);
+    padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-l);
+    background: linear-gradient(180deg, var(--sheet) 0%, var(--sheet-deep) 100%);
+    border: 1px solid var(--hairline);
+    box-shadow: 0 0 0 16px color-mix(in oklab, var(--star-b) 3%, transparent), 0 40px 80px -40px rgb(97 114 181 / .5);
+    scroll-margin-top: calc(var(--header-h) + var(--space-5));
+  }
+  /* Enhanced mode: one sheet at a time. */
+  :global(.explorer.is-enhanced) .explorer-stage { display: block; }
+  :global(.explorer.is-enhanced) .sheet[data-active="false"] { display: none; }
+
+  .sheet-light {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 20%), rgb(97 114 181 / .35), transparent 60%);
+    transition: opacity var(--motion-base) var(--ease-out);
+  }
+  .sheet:hover .sheet-light { opacity: 1; }
+  @media (hover: none), (prefers-reduced-motion: reduce) { .sheet-light { display: none; } }
+
+  .sheet :global(.sheet-star) { position: absolute; top: 32px; inset-inline-end: 40px; }
+  .sheet-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-inline-end: 56px; }
+  .chip { padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: 500;
+    background: color-mix(in oklab, var(--star-b) 10%, transparent); color: var(--text-secondary); }
+  .chip-status { background: transparent; border: 1px solid var(--star-b); color: var(--text-accent); }
+  .sheet-title { margin: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--tr-h2); font-weight: 600; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
+  .sheet-sub { margin: 0; max-width: 40em; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+
+  .sheet-shots {
+    display: flex; gap: var(--space-5); align-items: flex-end; justify-content: center; min-height: 280px;
+    padding-block-start: var(--space-5); border-radius: var(--radius-20);
+    background: radial-gradient(ellipse at 50% 100%, rgb(97 114 181 / .45), transparent 65%);
+  }
+  .sheet-shots img { height: auto; }
+  .shot-phone { width: clamp(110px, 14vw, 172px); border-radius: var(--radius-20); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
+  .shot-watch { width: clamp(96px, 12vw, 150px); border-radius: var(--radius-32); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
+  .sheet-shots.is-browser { align-items: center; padding: var(--space-5); }
+  .shot-browser { margin: 0; width: 100%; max-width: 640px; border-radius: 14px; overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); background: var(--sheet-deep); }
+  .browser-bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--sheet); border-block-end: 1px solid var(--hairline); }
+  .browser-bar i { width: 9px; height: 9px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--text-muted) 50%, transparent); }
+  .shot-browser img { display: block; width: 100%; }
+  .sheet-empty { margin: auto; padding: var(--space-4) var(--space-5); border: 1px dashed color-mix(in oklab, var(--star-b) 40%, transparent); border-radius: var(--radius-m); color: var(--text-accent); font-size: var(--fs-small); text-align: center; max-width: 28em; }
+
+  .sheet-sig { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+  .sheet-sig strong { color: var(--text-primary); font-weight: 600; }
+  .sheet-open {
+    align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding-inline: 24px;
+    border-radius: var(--radius-pill); background: linear-gradient(180deg, #ffffff, #bedaf7); color: #0e121c; font-weight: 600; text-decoration: none;
+  }
+  :global(:root[data-theme="light"]) .sheet-open { background: #0e121c; color: #fff; }
+  .sheet-open:active, .explorer-row:active { transform: scale(.98); }
+  .sheet-open.is-soon { background: transparent; color: var(--text-muted); border: 1px dashed var(--hairline); }
+</style>
+
+<script>
+  import { initExplorer } from "../../scripts/explorer";
+  document.addEventListener("astro:page-load", initExplorer);
+</script>

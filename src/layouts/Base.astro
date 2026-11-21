@@ -1,12 +1,16 @@
 ---
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/700.css";
-import "@fontsource/ibm-plex-sans-arabic/400.css";
-import "@fontsource/ibm-plex-sans-arabic/500.css";
-import "@fontsource/ibm-plex-sans-arabic/600.css";
-import "@fontsource/ibm-plex-sans-arabic/700.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-700.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+// Preload the two faces that render first-viewport text, so a late swap doesn't shift the layout (CLS).
+import plexLatin400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexArabic400 from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import plexArabic600 from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
 import "../styles/globals.css";
 
 import Header from "../components/sections/Header.astro";
@@ -20,9 +24,20 @@ export interface Props {
   title?: string;
   description?: string;
   path?: string;
+  noindex?: boolean;
 }
 
-const { locale, title, description, path = "" } = Astro.props;
+const { locale, title, description, path = "", noindex = false } = Astro.props;
+// Structured data: Person on the home page, CreativeWork on the 4 featured case studies (facts only, no claims).
+const SITE = Astro.site ?? new URL("https://wejdan.info");
+const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejdan", url: new URL(`/${locale}/`, SITE).toString(),
+  jobTitle: locale === "ar" ? "مصممة تجربة مستخدم وواجهات" : "UI & UX designer",
+  alumniOf: { "@type": "CollegeOrUniversity", name: locale === "ar" ? "جامعة أم القرى" : "Umm Al-Qura University" } };
+const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|ittisaq|masar)$/);
+const jsonLd = noindex ? null
+  : path === "" ? { "@context": "https://schema.org", ...person }
+  : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(`/${locale}${path}/`, SITE).toString() }
+  : null;
 const dir = dirOf(locale);
 const pageTitle = title
   ? `${title} · ${pick(strings.siteTitle, locale)}`
@@ -34,12 +49,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
 <!doctype html>
 <html lang={locale} dir={dir}>
   <head>
+    {locale !== "ar" && <link rel="preload" as="font" type="font/woff2" href={plexLatin400} crossorigin />}
+    {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic400} crossorigin />}
+    {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic600} crossorigin />}
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!-- Browser chrome matches the page surface in each theme -->
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e121c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0e121c" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <!-- SVG first for browsers that take it; .ico is the fallback for the ones
@@ -49,15 +66,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={withBase("/favicon.ico")} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
     <link rel="manifest" href={withBase("/site.webmanifest")} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ar" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
-    <link rel="alternate" hreflang="en" href={new URL(`/en${path}`, Astro.site ?? "https://wejdan.info").toString()} />
-    <link rel="alternate" hreflang="x-default" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="ar" href={new URL(`/ar${path}`.replace(/\/?$/, "/"), Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="en" href={new URL(`/en${path}`.replace(/\/?$/, "/"), Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL(`/ar${path}`.replace(/\/?$/, "/"), Astro.site ?? "https://wejdan.info").toString()} />
+      </>
+    )}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(withBase("/og.png"), Astro.site ?? "https://wejdan.info").toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={locale === "ar" ? "علامة وجدان W على خلفية متدرجة داكنة" : "Wejdan’s W mark on a dark gradient"} />
+    <meta property="og:locale" content={locale === "ar" ? "ar_SA" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <!-- Pre-paint theme application. Runs on initial load AND before every
          view-transition page swap so the theme never flashes during navigation. -->
     <script is:inline>

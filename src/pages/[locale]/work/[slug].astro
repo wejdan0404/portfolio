@@ -8,7 +8,8 @@ import { pick } from "../../../lib/strings";
 const DEFAULT_ORDER = ["mishkat", "arcadea", "rafiq", "wraf", "vui", "petcare"];
 
 export async function getStaticPaths() {
-  const all = await getCollection("case-studies");
+  // Featured case studies have their own static routes (DSN-02); keep them out of the legacy template.
+  const all = (await getCollection("case-studies")).filter((e) => !["rafiq", "masar", "wejdan-studio", "ittisaq"].includes(e.data.slug));
   all.sort((a, b) => {
     const oa = typeof (a.data as any).order === "number"
       ? (a.data as any).order

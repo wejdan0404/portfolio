@@ -1,0 +1,103 @@
+---
+// Rafiq role switcher: one moment ("location unavailable") from the pilgrim, the leader and the watch.
+// No-JS: the three roles are stacked with their own headings. With JS: an ARIA tablist shows one at a time.
+import { type Locale, withBase } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const R = "/img/projects/rafiq/v6/";
+const roles = [
+  { id: "pilgrim", label: { ar: "الحاج", en: "Pilgrim" },
+    title: { ar: "«اطمئني على رحلتك» — الموقع غير متاح الآن", en: "“Reassure your journey” — location unavailable now" },
+    body: { ar: "الرئيسية لا تخفي المشكلة: تقول إن الموقع غير متاح، وتضع «أحتاج مساعدة» و«أنا بخير» في متناول الإبهام. وإذا طلبت المساعدة تختار نوعها أولًا.", en: "Home doesn’t hide the problem: it says the location is unavailable and keeps “I need help” and “I’m fine” within thumb reach. Asking for help starts with choosing its type." },
+    note: { ar: "نموذج المساعدة يذكر صراحة أنه محاكاة ولا يُرسل بلاغًا حقيقيًا.", en: "The help form states it is a simulation and sends no real report." },
+    shots: [{ f: "home-light", w: 402, h: 874, alt: { ar: "رفيق — الرئيسية للحاج", en: "Rafiq — pilgrim home" } }, { f: "sos-light", w: 402, h: 874, alt: { ar: "رفيق — أحتاج مساعدة", en: "Rafiq — I need help" } }] },
+  { id: "leader", label: { ar: "قائد المجموعة", en: "Group leader" },
+    title: { ar: "«1 حالة تحتاج مراجعة»", en: "“1 case needs review”" },
+    body: { ar: "القائد يرى الحالة العامة (7 مطمئنون • 1 غير مؤكد)، والصندوق يفصل الحالات الجديدة عن المحسومة، فلا تضيع الحالة غير المؤكدة وسط الباقي.", en: "The leader sees the overall status (7 reassured • 1 unconfirmed), and the inbox separates new from resolved cases so the unconfirmed one isn’t lost." },
+    note: { ar: "لا يمكن إغلاق حالة غير مؤكدة دون اختيار نتيجة واضحة.", en: "An unconfirmed case can’t be closed without choosing a clear outcome." },
+    shots: [{ f: "leader-home-light", w: 402, h: 874, alt: { ar: "رفيق — لوحة القائد", en: "Rafiq — leader dashboard" } }, { f: "leader-inbox-light", w: 402, h: 874, alt: { ar: "رفيق — صندوق البلاغات", en: "Rafiq — case inbox" } }] },
+  { id: "watch", label: { ar: "الساعة", en: "Watch" },
+    title: { ar: "«أنت بخير» — بلمحة واحدة", en: "“You’re safe” — at a glance" },
+    body: { ar: "على المعصم تكفي حالة واحدة كبيرة وزر واحد لفتح المساعدة، بدون قوائم.", en: "On the wrist, one large status and one button to open help are enough, with no menus." },
+    note: { ar: "الإطار الموجود هو حالة الاطمئنان فقط؛ حالة «الموقع غير متاح» على الساعة لم تُصمَّم بعد.", en: "The existing frame is the safe state only; the watch “location unavailable” state isn’t designed yet." },
+    shots: [{ f: "watch-safe-light", w: 310, h: 390, alt: { ar: "رفيق — الساعة: أنت بخير", en: "Rafiq — watch: you’re safe" } }] },
+];
+const lbl = locale === "ar" ? "الأدوار" : "Choose a role";
+const demo = locale === "ar" ? "الشاشات من ملف Figma وفيها بيانات تجريبية." : "Screens from the Figma file; they contain demo data.";
+---
+<div class="rr" data-rafiq-roles>
+  <div class="rr-tabs" role="tablist" aria-label={lbl} hidden>
+    {roles.map((r, i) => (
+      <button type="button" role="tab" id={`rr-tab-${r.id}`} aria-controls={`rr-${r.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-role={r.id}>{r.label[locale]}</button>
+    ))}
+  </div>
+  {roles.map((r) => (
+    <section class="rr-panel" id={`rr-${r.id}`} role="tabpanel" aria-labelledby={`rr-tab-${r.id}`} data-panel={r.id}>
+      <div class="rr-copy">
+        <p class="rr-who">{r.label[locale]}</p>
+        <h3 class="rr-title">{r.title[locale]}</h3>
+        <p class="rr-body">{r.body[locale]}</p>
+        <p class="rr-note">{r.note[locale]}</p>
+      </div>
+      <div class="rr-shots">
+        {r.shots.map((s) => (
+          <img src={withBase(R + s.f + ".webp")} width={s.w} height={s.h} alt={s.alt[locale]} loading="lazy" decoding="async" class={s.f.startsWith("watch") ? "is-watch" : ""} />
+        ))}
+      </div>
+    </section>
+  ))}
+  <p class="rr-demo">{demo}</p>
+</div>
+<style>
+  .rr { display: flex; flex-direction: column; gap: var(--space-6); }
+  .rr-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .rr-tabs[hidden] { display: none; }
+  .rr-tabs button { min-height: 44px; padding-inline: 20px; border-radius: var(--radius-pill); font: inherit; font-size: var(--fs-small); cursor: pointer;
+    border: 1px solid var(--hairline); background: transparent; color: var(--text-primary); }
+  .rr-tabs button[aria-selected="true"] { background: var(--star-b); border-color: var(--star-b); color: #0e121c; }
+  .rr-tabs button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .rr-panel { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); min-width: 0; align-items: center;
+    padding: clamp(20px, 3vw, 40px); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); }
+  @media (min-width: 900px) { .rr-panel { grid-template-columns: 5fr 7fr; } }
+  .rr-panel[hidden] { display: none; }
+  .rr-copy { display: flex; flex-direction: column; gap: var(--space-3); }
+  .rr-who { margin: 0; color: var(--text-accent); font-size: var(--fs-small); font-weight: 500; }
+  .rr-title { margin: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; }
+  .rr-body { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+  .rr-note { margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--brand-primary); color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+  .rr-shots { display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: center; align-items: flex-end; padding-block-start: var(--space-4);
+    background: radial-gradient(ellipse at 50% 100%, rgb(97 114 181 / .45), transparent 65%); border-radius: var(--radius-20); }
+  .rr-shots img { width: clamp(130px, 18vw, 220px); height: auto; border-radius: var(--radius-20); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
+  .rr-shots img.is-watch { width: clamp(120px, 16vw, 200px); border-radius: 36px; }
+  .rr-demo { margin: 0; font-size: var(--fs-small); color: var(--text-muted); }
+</style>
+<script>
+  function initRoles() {
+    document.querySelectorAll<HTMLElement>("[data-rafiq-roles]").forEach((root) => {
+      if (root.dataset.ready === "1") return;
+      root.dataset.ready = "1";
+      const list = root.querySelector<HTMLElement>("[role=tablist]")!;
+      const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>("[role=tab]"));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel]"));
+      list.hidden = false;
+      const select = (i: number, focus = false) => {
+        tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+        panels.forEach((p, k) => (p.hidden = k !== i));
+        if (focus) tabs[i].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener("click", () => select(i));
+        t.addEventListener("keydown", (e) => {
+          const rtl = getComputedStyle(root).direction === "rtl";
+          const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
+          if (e.key === fwd) { e.preventDefault(); select((i + 1) % tabs.length, true); }
+          if (e.key === back) { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+          if (e.key === "Home") { e.preventDefault(); select(0, true); }
+          if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
+        });
+      });
+      select(0);
+    });
+  }
+  document.addEventListener("astro:page-load", initRoles);
+</script>

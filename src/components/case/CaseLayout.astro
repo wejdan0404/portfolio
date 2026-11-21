@@ -1,0 +1,145 @@
+---
+// Shared DSN-02 case-study shell: aurora hero sheet, facts row, demo slot, decisions, checks, status grid, contribution, next.
+import { CASES, CONTRIBUTION_SLOT, type CaseData } from "../../data/cases";
+import { FEATURED } from "../../data/featured";
+import { type Locale, localePath } from "../../lib/i18n";
+import Grain from "../brand/Grain.astro";
+import Star from "../brand/Star.astro";
+
+export interface Props { locale: Locale; data: CaseData; demoTitle: { ar: string; en: string }; }
+const { locale, data, demoTitle } = Astro.props;
+const L = (x: { ar: string; en: string }) => x[locale];
+const t = {
+  all: locale === "ar" ? "كل الأعمال" : "All work",
+  decisions: locale === "ar" ? "القرارات" : "Decisions",
+  checked: locale === "ar" ? "ما فُحص فعلًا" : "What was checked",
+  status: locale === "ar" ? "ما المنفّذ وما المخطط" : "Built, draft, planned",
+  built: locale === "ar" ? "منفّذ" : "Built",
+  planned: locale === "ar" ? "مخطط" : "Planned",
+  mine: locale === "ar" ? "مساهمتي" : "My contribution",
+  next: locale === "ar" ? "المشروع التالي" : "Next project",
+};
+const next = FEATURED.find((f) => f.slug === data.next);
+const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${data.next}`) : localePath(locale, "work");
+---
+<article class="case">
+  <section class="container-wide case-top">
+    <a class="case-back" href={localePath(locale, "") + "#work"}>{t.all}</a>
+    <div class="case-tab" aria-hidden="true"><span dir="ltr">{data.index}</span> · {L(data.title)}</div>
+    <div class="case-hero">
+      <Grain />
+      <Star size={56} class="case-star" />
+      <h1 class="case-title">{L(data.title)}</h1>
+      <p class="case-lede" set:html={L(data.lede)} />
+      <div class="case-chips">
+        {data.chips.map((c) => <span class="chip">{L(c)}</span>)}
+        <span class="chip chip-status">{L(data.status)}</span>
+      </div>
+    </div>
+    <dl class="case-facts">
+      {data.facts.map((f) => (<div><dt>{L(f.k)}</dt><dd>{L(f.v)}</dd></div>))}
+    </dl>
+  </section>
+
+  <section class="case-band" aria-labelledby="demo-h">
+    <div class="container-wide case-band-inner">
+      <h2 id="demo-h" class="case-h2">{L(demoTitle)}</h2>
+      <slot />
+    </div>
+  </section>
+
+  <section class="case-band case-band-alt" aria-labelledby="dec-h">
+    <div class="container-wide case-band-inner">
+      <h2 id="dec-h" class="case-h2">{t.decisions}</h2>
+      <ol class="case-decisions" role="list">
+        {data.decisions.map((d, i) => (
+          <li><span class="num" dir="ltr">{String(i + 1).padStart(2, "0")}</span><p><strong>{L(d.t)}:</strong> {L(d.d)}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {data.checked && (
+    <section class="case-band" aria-labelledby="chk-h">
+      <div class="container-wide case-band-inner">
+        <h2 id="chk-h" class="case-h2">{t.checked}</h2>
+        <ul class="case-checked" role="list">
+          {data.checked.map((c) => (<li><span class="chk-v">{L(c.d)}</span><span class="chk-k">{L(c.t)}</span></li>))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="case-band case-band-alt" aria-labelledby="st-h">
+    <div class="container-wide case-band-inner">
+      <h2 id="st-h" class="case-h2">{t.status}</h2>
+      <div class="case-grid">
+        <div class="cell"><h3 class="ok">{data.grid.builtLabel ? L(data.grid.builtLabel) : t.built}</h3><ul>{data.grid.built.map((x) => <li>{L(x)}</li>)}</ul></div>
+        <div class="cell"><h3 class="warn">{L(data.grid.draftLabel)}</h3><ul>{data.grid.draft.map((x) => <li>{L(x)}</li>)}</ul></div>
+        <div class="cell"><h3 class="plan">{t.planned}</h3><ul>{data.grid.planned.map((x) => <li>{L(x)}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-band" aria-labelledby="mine-h">
+    <div class="container-wide case-band-inner">
+      <h2 id="mine-h" class="case-h2">{t.mine}</h2>
+      <p class="case-owner">{L(CONTRIBUTION_SLOT)}</p>
+    </div>
+  </section>
+
+  {next && (
+    <a class="case-next" href={nextHref}>
+      <Grain />
+      <span class="container-wide case-next-inner"><span>{t.next}</span><strong>{next.title[locale]}</strong></span>
+    </a>
+  )}
+</article>
+
+<style>
+  .case-top { padding-block: var(--space-6) var(--space-7); }
+  .case-back { display: inline-flex; min-height: 44px; align-items: center; color: var(--text-accent); text-decoration: none; margin-block-end: var(--space-4); }
+  .case-tab { display: inline-block; padding: 10px 18px; border-radius: var(--radius-m) 16px 0 0; background: var(--sheet); border: 1px solid var(--hairline); border-block-end: 0; font-size: var(--fs-label); color: var(--text-accent); }
+  .case-hero { position: relative; overflow: hidden; isolation: isolate; border-radius: 0 var(--radius-l) var(--radius-l) var(--radius-l);
+    background: var(--aurora); border: 1px solid var(--hairline); padding: clamp(28px, 4.5vw, 56px); display: flex; flex-direction: column; gap: var(--space-5); }
+  html[dir="rtl"] .case-hero { border-radius: var(--radius-l) 0 var(--radius-l) var(--radius-l); }
+  :global(:root[data-theme="light"]) .case-hero { background: linear-gradient(160deg, #f2f7fe, #dfeaf9); }
+  .case-hero :global(.case-star) { position: absolute; top: clamp(24px, 4vw, 48px); inset-inline-end: clamp(24px, 4vw, 56px); }
+  .case-title { margin: 0; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 600; padding-inline-end: 72px; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
+  .case-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
+  .case-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chip { padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: 500; background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-secondary); }
+  .chip-status { background: transparent; border: 1px solid var(--star-b); color: var(--text-accent); }
+  .case-facts { display: grid; gap: var(--space-4) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; padding-block: var(--space-5); border-block-end: 1px solid var(--hairline); }
+  .case-facts dt { font-weight: 600; font-size: var(--fs-small); color: var(--text-primary); }
+  .case-facts dd { margin: 4px 0 0; font-size: var(--fs-small); color: var(--text-muted); }
+
+  .case-band { padding-block: var(--space-9); }
+  .case-band-alt { background: var(--sheet-deep); }
+  .case-band-inner { display: flex; flex-direction: column; gap: var(--space-6); }
+  .case-h2 { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
+  .case-decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 52em; }
+  .case-decisions li { display: flex; gap: var(--space-4); }
+  .case-decisions li > :last-child { min-width: 0; }
+  .case-decisions .num { font-family: var(--font-latin); font-weight: 600; color: var(--text-accent); }
+  .case-decisions p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-secondary); }
+  .case-decisions strong { color: var(--text-primary); }
+  .case-checked { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .case-checked li { padding: var(--space-5); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: var(--space-2); }
+  .chk-v { font-size: var(--fs-h3); font-weight: 600; color: var(--text-primary); }
+  .chk-k { font-size: var(--fs-small); color: var(--text-muted); }
+  .case-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .case-grid { grid-template-columns: repeat(3, 1fr); } }
+  .cell { padding: var(--space-5); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); }
+  .cell h3 { margin: 0 0 var(--space-3); font-size: var(--fs-small); font-weight: 600; }
+  .cell .ok { color: var(--status-success); }
+  :global(:root[data-theme="light"]) .cell .ok { color: #1b6c42; } /* #207f4d is 4.41:1 on the sheet tint */ .cell .warn { color: var(--status-warning); } .cell .plan { color: var(--text-accent); }
+  .cell ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: var(--space-2); color: var(--text-secondary); font-size: var(--fs-small); line-height: var(--lh-small); }
+  .case-owner { margin: 0; max-width: 52em; padding: var(--space-5); border-radius: var(--radius-m); border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-body); line-height: var(--lh-body); }
+  .case-next { position: relative; display: block; overflow: hidden; background: var(--aurora); color: var(--text-primary); text-decoration: none; }
+  :global(:root[data-theme="light"]) .case-next { background: linear-gradient(160deg, #f2f7fe, #dfeaf9); }
+  .case-next-inner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
+  .case-next-inner strong { font-size: var(--fs-h1); color: var(--text-primary); }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }
+</style>

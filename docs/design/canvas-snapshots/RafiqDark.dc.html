@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>(داكن) رفيق — دراسة حالة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{background:#0E121C;margin:0}
+a{color:#BEDAF7}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif; color: #FFFFFF; background: #0E121C; width: 100%">
+
+<header style="height: 72px; display: flex; align-items: center; justify-content: space-between; padding-inline: clamp(24px, 5vw, 80px); border-bottom: 1px solid #BEDAF7; max-width: 1360px; margin-inline: auto; box-sizing: border-box">
+<a href="Main.dc.html" aria-label="العودة للرئيسية"><img src="/_blob/5af6e0aa9177d2ce4f67dcc556862082" alt="" style="width: 40px; height: 40px"></a>
+<a href="Main.dc.html" style="font-size: 16px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">→ كل الأعمال</a>
+</header>
+
+<section style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 64px 0">
+<div aria-hidden="true" style="display: inline-block; padding: 10px 18px; border-radius: 16px 16px 0 0; background: #181C26; border: 1px solid rgba(190,218,247,.18); border-bottom: 0; font-size: 14px; font-weight: 500; color: #D1D2D5">02 · رفيق</div>
+<div style="border-radius: 0 28px 28px 28px; background: linear-gradient(160deg, #0F1220 0%, #1E243F 50%, rgba(97,114,181,.85) 100%); border: 1px solid rgba(190,218,247,.18); padding: 48px; position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div style="grid-column: span 6; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 56px; line-height: 1.32; font-weight: 600">رفيق</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.85; color: #D1D2D5">رفيق رقمي للحج والعمرة: يطمئن الحاج، ويطلب المساعدة بوضوح، ويرى القائد من يحتاجه قبل أن يضيع.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500">
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(190,218,247,.1); color: #D1D2D5">تطبيق جوال وساعة · iOS</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(190,218,247,.1); color: #D1D2D5">[السنة]</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(190,218,247,.1); color: #D1D2D5">[دوري · فردي أو فريق من N]</span>
+<span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #6172B5; color: #D1D2D5">دراسة تصميم · بيانات تجريبية · لم يُختبر مع مستخدمين</span>
+</div>
+</div>
+<div style="grid-column: span 6; display: flex; gap: 16px; justify-content: center; align-items: flex-end">
+<img src="/_blob/e16cb0949e38f9b99725fe1870174bc2" alt="رفيق — الرئيسية للحاج" style="width: 200px; height: auto; border-radius: 20px; box-shadow: 0 12px 32px -20px rgba(14,18,28,.45)">
+<img src="/_blob/6ad8e371ec638a94b2e13ee8aabba73f" alt="رفيق — الساعة: أنت بخير" style="width: 160px; height: auto; border-radius: 32px; box-shadow: 0 12px 32px -20px rgba(14,18,28,.45)">
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; padding-block: 24px; border-bottom: 1px solid #BEDAF7; font-size: 15px; color: #A2A4A9">
+<span><span style="font-weight: 600; color: #FFFFFF">السياق: </span>الحج والعمرة، مجموعات بقائد</span>
+<span><span style="font-weight: 600; color: #FFFFFF">النطاق: </span>جوال (فاتح وداكن) + ساعة</span>
+<span><span style="font-weight: 600; color: #FFFFFF">المصدر: </span>ملف Figma — الإصدار V6</span>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 64px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<nav aria-label="في هذا الملف" style="grid-column: span 3; display: flex; gap: 16px; align-self: start">
+<svg aria-hidden="true" width="12" height="260" viewBox="0 0 12 260"><path d="M6 2 C 12 90, 0 170, 6 258" fill="none" stroke="#BEDAF7" stroke-width="2"/><path d="M6 2 C 12 60, 4 90, 7 110" fill="none" stroke="#6172B5" stroke-width="2"/></svg>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 16px">
+<li><a href="#problem" aria-current="true" style="color: #FFFFFF; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">المشكلة</a></li>
+<li><a href="#moment" style="color: #D1D2D5; text-decoration: none; min-height: 44px; display: flex; align-items: center">لحظة واحدة، ثلاث شاشات</a></li>
+<li><a href="#decisions" style="color: #D1D2D5; text-decoration: none; min-height: 44px; display: flex; align-items: center">القرارات</a></li>
+<li><a href="#contrib" style="color: #D1D2D5; text-decoration: none; min-height: 44px; display: flex; align-items: center">مساهمتي</a></li>
+<li><a href="#open" style="color: #D1D2D5; text-decoration: none; min-height: 44px; display: flex; align-items: center">ما بقي مفتوحًا</a></li>
+</ol>
+</nav>
+<div style="grid-column: span 7; display: flex; flex-direction: column; gap: 64px">
+<article id="problem" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.45; font-weight: 600">المشكلة</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #D1D2D5">في الزحام يضيع الاتصال وتضعف إشارة الموقع. الحاج يحتاج أن يقول «أنا بخير» أو «أحتاج مساعدة» بلمسة، والقائد يحتاج أن يعرف من لم يُطمئن بعد، دون أن يُخدع بحالة «آمن» غير مؤكدة.</p>
+</article>
+</div>
+</section>
+
+<section id="moment" aria-labelledby="moment-h" style="background: #12161F">
+<div style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 96px; display: flex; flex-direction: column; gap: 32px">
+<h2 id="moment-h" style="margin: 0; font-size: 32px; line-height: 1.45; font-weight: 600">لحظة واحدة، ثلاث شاشات</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #D1D2D5; max-width: 40em">الموقف: موقع الحاج غير متاح الآن. بدّل الدور وشاهد كيف يراه كل طرف.</p>
+<div role="group" aria-label="اختر الدور" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center">
+<div style="grid-column: span 7; display: flex; gap: 24px; justify-content: center; align-items: flex-end; min-height: 560px">
+<sc-for list="{{shots}}" as="s" hint-placeholder-count="2">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<img src="{{s.src}}" alt="{{s.alt}}" style="{{s.style}}">
+<figcaption style="font-size: 14px; color: #A2A4A9">{{s.cap}}</figcaption>
+</figure>
+</sc-for>
+</div>
+<div style="grid-column: span 5; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: #BEDAF7">{{view.who}}</p>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.5; font-weight: 600">{{view.title}}</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.85; color: #D1D2D5">{{view.body}}</p>
+<p style="margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid #6172B5; font-size: 15px; line-height: 1.75; color: #A2A4A9">{{view.note}}</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #A2A4A9">كل الشاشات من ملف التصميم وتحمل «بيانات تجريبية • لا يوجد اتصال تشغيلي فعلي». الأسماء الظاهرة شخصيات تجريبية.</p>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 96px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px">
+<div style="grid-column: 4 / span 7; display: flex; flex-direction: column; gap: 64px">
+<article id="decisions" style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.45; font-weight: 600">القرارات</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 20px">
+<li style="display: flex; gap: 16px"><span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: #BEDAF7; font-variant-numeric: tabular-nums">01</span><span style="font-size: 18px; line-height: 1.85; color: #D1D2D5"><span style="color: #FFFFFF; font-weight: 600">الأمان أولاً في الرئيسية: </span>«أحتاج مساعدة» و«أنا بخير» هما الإجراءان الأساسيان في الشاشة الأولى.</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: #BEDAF7">02</span><span style="font-size: 18px; line-height: 1.85; color: #D1D2D5"><span style="color: #FFFFFF; font-weight: 600">صدق في عدم اليقين: </span>الموقع «غير متاح الآن» عند الحاج، و«غير مؤكد» عند القائد، بدل حالة «آمن» كاذبة.</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: #BEDAF7">03</span><span style="font-size: 18px; line-height: 1.85; color: #D1D2D5"><span style="color: #FFFFFF; font-weight: 600">لا إغلاق صامت: </span>شاشة المراجعة تفرض على القائد نتيجة واضحة قبل إغلاق حالة غير مؤكدة.</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: #BEDAF7">04</span><span style="font-size: 18px; line-height: 1.85; color: #D1D2D5"><span style="color: #FFFFFF; font-weight: 600">صندوق مرتّب بالأولوية: </span>الحالات الجديدة منفصلة عن المحسومة «حتى لا تضيع».</span></li>
+<li style="display: flex; gap: 16px"><span style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; color: #BEDAF7">05</span><span style="font-size: 18px; line-height: 1.85; color: #D1D2D5"><span style="color: #FFFFFF; font-weight: 600">اتجاه مختار بمقارنة: </span>«<bdi>Contextual Journey</bdi>» اختير من مصفوفة مقارنة بين اتجاهات <bdi>V6</bdi>.</span></li>
+</ol>
+</article>
+<article id="contrib" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.45; font-weight: 600">مساهمتي</h2>
+<p style="margin: 0; padding: 24px; border-radius: 16px; border: 1px dashed #6172B5; font-size: 18px; line-height: 1.85; color: #BEDAF7">[بكلمات وجدان: ماذا صمّمت بنفسها، فردي أو فريق من N، والقرار الأصعب في المشروع]</p>
+</article>
+<article id="open" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.45; font-weight: 600">ما بقي مفتوحًا</h2>
+<ul style="margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.85; color: #D1D2D5">
+<li>لم يُختبر مع حجاج أو قادة بعد.</li>
+<li>إطار «الموقع غير متاح» على الساعة لم يُصمَّم بعد.</li>
+<li>روابط النموذج التفاعلي تحتاج إعادة ربط داخل V6.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin-inline: auto; padding-inline: clamp(24px, 5vw, 80px); box-sizing: border-box; padding-block: 0 128px">
+<svg aria-hidden="true" viewBox="0 0 600 60" style="width: 360px; height: 36px; display: block; margin-bottom: 8px"><path d="M590 10 C 420 70, 200 -10, 10 40" fill="none" stroke="#6172B5" stroke-width="2"/></svg>
+<a href="Main.dc.html" style="display: inline-flex; flex-direction: column; text-decoration: none; color: inherit">
+<span style="align-self: flex-start; padding: 8px 16px; border-radius: 16px 16px 0 0; background: #181C26; border: 1px solid rgba(190,218,247,.18); border-bottom: 0; font-size: 13px; font-weight: 500; color: #D1D2D5">المشروع التالي · 03</span>
+<span style="border-radius: 0 28px 28px 28px; background: #181C26; border: 1px solid rgba(190,218,247,.18); padding: 24px 32px; font-size: 26px; font-weight: 600">اتّساق ←</span>
+</a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { role: 'pilgrim' }; }
+  renderVals() {
+    const phone = 'width: 230px; height: auto; border-radius: 20px; box-shadow: 0 12px 32px -20px rgba(14,18,28,.45)';
+    const V = {
+      pilgrim: {
+        label: 'الحاج',
+        who: 'شاشة الحاج',
+        title: '«اطمئني على رحلتك» — الموقع غير متاح الآن',
+        body: 'الرئيسية لا تخفي المشكلة: تقول إن الموقع غير متاح، وتضع «أحتاج مساعدة» و«أنا بخير» في متناول الإبهام. وإذا طلبت المساعدة تختار نوعها أولاً.',
+        note: 'نموذج المساعدة يذكر صراحة أنه محاكاة ولا يُرسل بلاغًا حقيقيًا.',
+        shots: [
+          { src: '/_blob/e16cb0949e38f9b99725fe1870174bc2', alt: 'رفيق — الرئيسية للحاج', cap: 'الرئيسية', style: phone },
+          { src: '/_blob/a5296d4774de7114f553b4136e310eeb', alt: 'رفيق — طلب المساعدة', cap: 'أحتاج مساعدة', style: phone }
+        ]
+      },
+      leader: {
+        label: 'قائد المجموعة',
+        who: 'شاشة القائد',
+        title: '«1 حالة تحتاج مراجعة»',
+        body: 'القائد يرى الحالة العامة (7 مطمئنون • 1 غير مؤكد)، والصندوق يفصل الحالات الجديدة عن المحسومة، فلا تضيع الحالة غير المؤكدة وسط الباقي.',
+        note: 'لا يمكن إغلاق حالة غير مؤكدة دون اختيار نتيجة واضحة.',
+        shots: [
+          { src: '/_blob/4ce500dde90392d134ff909fa88bcc4b', alt: 'رفيق — لوحة القائد', cap: 'لوحة القائد', style: phone },
+          { src: '/_blob/0cad68205c5f6d808ff66d958cbd80db', alt: 'رفيق — صندوق البلاغات', cap: 'صندوق البلاغات', style: phone }
+        ]
+      },
+      watch: {
+        label: 'الساعة',
+        who: 'شاشة الساعة',
+        title: '«أنت بخير» — بلمحة واحدة',
+        body: 'على المعصم تكفي حالة واحدة كبيرة وزر واحد لفتح المساعدة، بدون قوائم.',
+        note: 'الإطار الموجود هو حالة الاطمئنان فقط؛ حالة «الموقع غير متاح» على الساعة لم تُصمَّم بعد.',
+        shots: [
+          { src: '/_blob/6ad8e371ec638a94b2e13ee8aabba73f', alt: 'رفيق — الساعة: أنت بخير', cap: 'الساعة · أنت بخير', style: 'width: 220px; height: auto; border-radius: 36px; box-shadow: 0 12px 32px -20px rgba(14,18,28,.45)' }
+        ]
+      }
+    };
+    const order = ['pilgrim', 'leader', 'watch'];
+    const cur = this.state.role;
+    const roles = order.map((k) => ({
+      label: V[k].label,
+      pressed: k === cur ? 'true' : 'false',
+      style: 'min-height: 44px; padding-inline: 20px; border-radius: 999px; font-family: inherit; font-size: 16px; font-weight: 500; cursor: pointer; border: 1px solid ' + (k === cur ? '#BEDAF7' : 'rgba(190,218,247,.3)') + '; background: ' + (k === cur ? '#BEDAF7' : 'transparent') + '; color: ' + (k === cur ? '#0E121C' : '#FFFFFF'),
+      pick: () => this.setState({ role: k })
+    }));
+    return { roles, shots: V[cur].shots, view: V[cur] };
+  }
+}
+</script>
+</body>
+</html>

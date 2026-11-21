@@ -1,0 +1,14 @@
+---
+// Four-point star from Wejdan Studio's template engine (STAR_D, IDENTITY_EXTRACT §stars).
+// Decorative only. Identity rules: 1–2 per composition (covers: 1 hero + up to 6),
+// never behind text, never as filler.
+export interface Props { size?: number; variant?: "gradient" | "solid"; color?: string; class?: string; style?: string; }
+const { size = 24, variant = "gradient", color = "var(--star-b)", class: cls = "", style = "" } = Astro.props;
+const id = `wjs-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={`wj-star ${cls}`} style={style} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">
+  {variant === "gradient" && (
+    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--star-a)" /><stop offset="1" stop-color="var(--star-b)" /></linearGradient></defs>
+  )}
+  <path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" fill={variant === "gradient" ? `url(#${id})` : color} />
+</svg>

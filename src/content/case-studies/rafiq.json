@@ -167,7 +167,6 @@
   "flags": {
     "contentRequired": [
       "reflection",
-      "supervisor_or_instructor_name",
       "term_semester_and_duration",
       "informal_scenario_review_who_how_many_method"
     ],

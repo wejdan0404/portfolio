@@ -27,7 +27,7 @@ const label = locale === "ar" ? "تبديل السمة" : "Toggle theme";
     justify-content: center;
     width: 42px;
     height: 42px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     border: 1px solid var(--border-subtle);
     background: transparent;
     color: var(--text-primary);
@@ -39,12 +39,9 @@ const label = locale === "ar" ? "تبديل السمة" : "Toggle theme";
     border-color: var(--border-default);
   }
   .theme-toggle .moon { display: none; }
-  :root[data-theme="dark"] .theme-toggle .sun { display: none; }
-  :root[data-theme="dark"] .theme-toggle .moon { display: block; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
-    :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
-  }
+  /* D013: dark is the default; only an explicit light choice shows the sun. */
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
 </style>
 
 <script is:inline>
@@ -60,9 +57,7 @@ const label = locale === "ar" ? "تبديل السمة" : "Toggle theme";
       var btn = e.target.closest("[data-theme-toggle]");
       if (!btn) return;
       var current = document.documentElement.dataset.theme;
-      if (!current) {
-        current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
+      if (!current) current = "dark";
       var next = current === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem("wj-theme", next); } catch (err) {}

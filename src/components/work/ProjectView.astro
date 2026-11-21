@@ -596,7 +596,7 @@ const flaggedForReflection =
     font-size: 0.9375rem;
     font-weight: 500;
     padding: 0.5rem 0.6rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     min-height: 44px;
   }
   .pv-back:hover { background: var(--surface-subtle); color: var(--text-primary); }
@@ -638,7 +638,7 @@ const flaggedForReflection =
     align-items: center;
     gap: 0.35rem;
     padding: 0.5rem 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     text-decoration: none;
     color: var(--text-primary);
     font-size: 0.875rem;
@@ -711,7 +711,7 @@ const flaggedForReflection =
     padding: 0;
     background: var(--surface-subtle);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radius-24);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -721,7 +721,7 @@ const flaggedForReflection =
   .pv-hero-media > img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: var(--radius-12);
     display: block;
     background: var(--surface-elevated);
     margin: 1rem;
@@ -1026,7 +1026,7 @@ const flaggedForReflection =
     display: inline-block;
     padding: 1rem 1.25rem;
     border: 1px dashed var(--border-default);
-    border-radius: 12px;
+    border-radius: var(--radius-12);
     color: var(--text-muted);
     font-size: 1rem;
     line-height: 1.6;
@@ -1046,7 +1046,7 @@ const flaggedForReflection =
   .pv-fig img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: var(--radius-12);
     border: 1px solid var(--border-subtle);
     background: var(--surface-elevated);
     display: block;
@@ -1067,7 +1067,7 @@ const flaggedForReflection =
     margin-block-start: 1.75rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: var(--radius-12);
     background: var(--surface-default);
   }
   .pv-open-h {
@@ -1140,7 +1140,7 @@ const flaggedForReflection =
     gap: 0.4rem;
     padding: 1.25rem 1.5rem;
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    border-radius: var(--radius-m);
     text-decoration: none;
     color: var(--text-primary);
     background: var(--surface-default);
@@ -1197,7 +1197,7 @@ const flaggedForReflection =
     place-items: center;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     background: color-mix(in oklab, var(--pt-light, var(--brand-secondary)) 32%, var(--surface-subtle));
-    border-radius: 24px;
+    border-radius: var(--radius-24);
     border: 1px solid var(--border-subtle);
     min-height: clamp(360px, 50vw, 560px);
     overflow: hidden;
@@ -1225,7 +1225,7 @@ const flaggedForReflection =
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 12px;
+    border-radius: var(--radius-12);
     background: var(--surface-elevated);
   }
   .pv-walk-copy {

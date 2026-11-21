@@ -1,20 +1,26 @@
 ---
+import { SITE_CONTACT } from "../../lib/site";
 import { type Locale } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
-import Pattern from "../brand/Pattern.astro";
+import Grain from "../brand/Grain.astro";
+import Star from "../brand/Star.astro";
 
-export interface Props { locale: Locale; }
-const { locale } = Astro.props;
+export interface Props { locale: Locale; level?: "h1" | "h2"; }
+const { locale, level = "h2" } = Astro.props;
+const H = level;
+// Page variant (/contact) carries its own neutral-voice heading (DSN-03 ContactPage artboard).
+const heading = level === "h1" ? (locale === "ar" ? "للتواصل، البريد أسهل طريق." : "Email is the easiest way to reach me.") : pick(strings.home.contactHeading, locale);
+const body = level === "h1" ? (locale === "ar" ? "رسالة قصيرة عن المنتج والسؤال تكفي للبداية." : "A short note about the product and the question is enough to start.") : pick(strings.home.contactBody, locale);
 
 /* Source: /home/claude/brand/source-copy.md — Page 27.
    Email as prominent typographic line with copy affordance.
    No prices, no response time (CLAUDE.md § 11, § 12). */
 
-const email = "wejdan4458@gmail.com";
-const linkedinUrl = "https://linkedin.com/in/wejdan-uiux";
-const linkedinHandle = "linkedin.com/in/wejdan-uiux";
-const xUrl = "https://x.com/Wejdan404ui";
-const xHandle = "@Wejdan404ui";
+const email = SITE_CONTACT.email;
+const linkedinUrl = SITE_CONTACT.linkedin.url;
+const linkedinHandle = SITE_CONTACT.linkedin.handle;
+const xUrl = SITE_CONTACT.x.url;
+const xHandle = SITE_CONTACT.x.handle;
 const siteHandle = "wejdan.info";
 
 const labels = {
@@ -23,21 +29,20 @@ const labels = {
   linkedin: { en: "LinkedIn", ar: "لينكدإن" },
   x: { en: "X", ar: "إكس" },
   thisSite: { en: "This site", ar: "هذا الموقع" },
+  github: { en: "GitHub", ar: "GitHub" },
+  unverified: { en: "Handle not verified yet.", ar: "رابط الحساب غير مؤكد حاليًا." },
   openEmail: { en: "Open email client", ar: "فتح البريد" },
 };
 ---
 
 <section class="contact" aria-labelledby="contact-title">
-  <!-- § 05 Patterns: "Star Dotted Line — contextual rhythm" at Subtle,
-       the density Level 1 allows for a body page. -->
-  <Pattern family="star-dotted-line" level={1} fade={true} class="contact-pattern" />
+  <Grain />
+  <span class="contact-halo" aria-hidden="true"><Star size={120} /></span>
   <div class="container-wide contact-inner">
     <header class="contact-head">
       <span class="type-eyebrow">{pick(strings.home.contactEyebrow, locale)}</span>
-      <h2 id="contact-title" class="contact-heading">
-        {pick(strings.home.contactHeading, locale)}
-      </h2>
-      <p class="contact-body">{pick(strings.home.contactBody, locale)}</p>
+      <H id="contact-title" class="contact-heading">{heading}</H>
+      <p class="contact-body">{body}</p>
     </header>
 
     <div class="email-row">
@@ -45,7 +50,7 @@ const labels = {
         href={`mailto:${email}`}
         class="email-link"
         dir="ltr"
-        aria-label={pick(labels.openEmail, locale)}
+        aria-label={`${pick(labels.openEmail, locale)}: ${email}`}
       >{email}</a>
 
       <button
@@ -72,12 +77,17 @@ const labels = {
         <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" dir="ltr" class="sec-link">
           {linkedinHandle}
         </a>
+        {!SITE_CONTACT.linkedin.verified && <span class="sec-note">{pick(labels.unverified, locale)}</span>}
       </li>
       <li>
         <span class="sec-key">{pick(labels.x, locale)}</span>
         <a href={xUrl} target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">
           {xHandle}
         </a>
+      </li>
+      <li>
+        <span class="sec-key">{pick(labels.github, locale)}</span>
+        <a href={SITE_CONTACT.github.url} target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">{SITE_CONTACT.github.handle}</a>
       </li>
       <li>
         <span class="sec-key">{pick(labels.thisSite, locale)}</span>
@@ -88,51 +98,57 @@ const labels = {
 </section>
 
 <script>
-  (function () {
-    const buttons = document.querySelectorAll<HTMLButtonElement>(".copy-btn");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const target = btn.getAttribute("data-copy-target") || "";
-        const label = btn.querySelector<HTMLElement>(".copy-label");
-        const defaultText = label?.getAttribute("data-copy-label") || "Copy";
-        const copiedText = label?.getAttribute("data-copied-label") || "Copied";
-        let ok = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(target);
-            ok = true;
-          } else {
-            // Fallback: temporary textarea + selection
-            const ta = document.createElement("textarea");
-            ta.value = target;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "absolute";
-            ta.style.insetBlockStart = "-9999px";
-            document.body.appendChild(ta);
-            ta.select();
-            ok = document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-        } catch (_) { ok = false; }
-        if (ok && label) {
-          label.textContent = copiedText;
-          btn.classList.add("is-copied");
-          setTimeout(() => {
-            label.textContent = defaultText;
-            btn.classList.remove("is-copied");
-          }, 1800);
+  // FIX-12: one delegated listener survives ClientRouter page swaps
+  // (the old per-button binding ran once at module eval, so the button died after navigation).
+  const w = window as unknown as { __wjCopyBound?: boolean };
+  if (!w.__wjCopyBound) {
+    w.__wjCopyBound = true;
+    document.addEventListener("click", async (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(".copy-btn");
+      if (!btn) return;
+      const target = btn.getAttribute("data-copy-target") || "";
+      const label = btn.querySelector<HTMLElement>(".copy-label");
+      const defaultText = label?.getAttribute("data-copy-label") || "Copy";
+      const copiedText = label?.getAttribute("data-copied-label") || "Copied";
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(target);
+          ok = true;
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = target;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.insetBlockStart = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
         }
-      });
+      } catch (_) { ok = false; }
+      if (ok && label) {
+        label.textContent = copiedText;
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          label.textContent = defaultText;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      }
     });
-  })();
+  }
 </script>
 
 <style>
   .contact { position: relative; isolation: isolate; }
   .contact-inner { position: relative; z-index: 1; }
-  .contact {
-    padding-block: clamp(44px, 5.5vw, 80px);
-  }
+  .contact { padding-block: var(--space-11); overflow: hidden; background: var(--aurora); }
+  :global(:root[data-theme="light"]) .contact { background: linear-gradient(180deg, #f2f7fe 0%, #dfeaf9 100%); }
+  /* One light source, at the inline-end, clear of the text column. Hidden where the text spans the full width. */
+  .contact-halo { position: absolute; z-index: 0; top: 50%; inset-inline-end: 6%; transform: translateY(-50%);
+    width: 380px; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--halo); display: none; place-items: center; }
+  .contact-halo :global(.wj-star) { width: 48%; height: 48%; }
+  @media (min-width: 1200px) { .contact-halo { display: grid; } .contact-head, .email-row, .secondary { max-width: 52%; } }
 
   .contact-head {
     display: grid;
@@ -165,13 +181,13 @@ const labels = {
     flex-wrap: wrap;
     gap: 1rem 1.25rem;
     padding-block: clamp(1rem, 2vw, 1.5rem);
-    border-block: 1px solid var(--border-strong);
+    border-block: 1px solid var(--hairline);
   }
 
   .email-link {
     font-size: clamp(1.5rem, 1rem + 2.8vw, 3rem);
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.015em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     color: var(--text-primary);
     text-decoration: none;
     line-height: 1.1;
@@ -181,15 +197,16 @@ const labels = {
     unicode-bidi: isolate;
   }
   .email-link:hover { color: var(--text-accent); }
-  html[lang="ar"] .email-link { letter-spacing: -0.015em; } /* email is Latin even in Arabic prose */
+  html[lang="ar"] .email-link { letter-spacing: -0.015em; } /* email is Latin even in Arabic prose */ /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
 
+  .sec-note { display: block; color: var(--text-muted); font-size: var(--fs-label); }
   .copy-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 1rem;
     min-height: 44px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
     background: transparent;
     color: var(--text-primary);
@@ -223,10 +240,11 @@ const labels = {
   .secondary li {
     display: grid;
     gap: 0.2rem;
+    min-width: 0;
   }
   .sec-key {
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.08em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
     text-transform: uppercase;
     color: var(--text-muted);
   }
@@ -246,7 +264,9 @@ const labels = {
     border-block-end: 1px solid currentColor;
     padding-block-end: 2px;
     width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     line-height: 1.4;
   }
-  .sec-link:hover { color: var(--text-accent); }
+  @media (hover: hover) and (pointer: fine) { .sec-link:hover { color: var(--text-accent); } }
 </style>

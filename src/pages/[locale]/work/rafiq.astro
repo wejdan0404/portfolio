@@ -1,0 +1,15 @@
+---
+import Base from "../../../layouts/Base.astro";
+import CaseLayout from "../../../components/case/CaseLayout.astro";
+import RafiqRoles from "../../../components/case/RafiqRoles.astro";
+import { CASES } from "../../../data/cases";
+import { type Locale } from "../../../lib/i18n";
+export function getStaticPaths() { return [{ params: { locale: "ar" } }, { params: { locale: "en" } }]; }
+const locale = Astro.params.locale as Locale;
+const data = CASES.rafiq;
+---
+<Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/rafiq">
+  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "لحظة واحدة، ثلاث شاشات", en: "One moment, three screens" }}>
+    <RafiqRoles locale={locale} />
+  </CaseLayout>
+</Base>

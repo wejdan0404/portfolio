@@ -1,0 +1,158 @@
+---
+// Masar mini-loop: three questions copied verbatim from masar-bmw data/course.json (QUIZ-002, 004, 005).
+// No-JS: each question is a <details> that reveals the answer and the project's own rationale.
+// With JS: one question at a time, instant feedback, an SVG progress ring.
+import { type Locale } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const Q = [
+  { id: "QUIZ-002", q: "متى نضبط المرايا الأساسية؟", o: ["أثناء الالتفاف", "والسيارة متوقفة قبل بدء السير", "فقط عند الوقوف في إشارة"], c: 1, w: "الضبط قبل التحرك يقلل التشتت." },
+  { id: "QUIZ-004", q: "أي جزء ليس مسارًا عاديًا للقيادة؟", o: ["المسار المرسوم", "كتف الطريق", "الطريق الرئيسي"], c: 1, w: "الكتف لا يُستخدم للاختصار العادي." },
+  { id: "QUIZ-005", q: "هل ثلاثة مسارات تعني ثلاثة اتجاهات؟", o: ["نعم دائمًا", "لا، قد تكون جميعها في اتجاه واحد", "تعني ثلاث تقاطعات"], c: 1, w: "المسارات والاتجاهات مفهومان مستقلان." },
+];
+const t = {
+  note: locale === "ar"
+    ? "الأسئلة منقولة كما هي من المشروع (بالعربية). المشروع نفسه يصفها: «تقييم تعليمي من إعداد جديد — ليس سؤال اختبار رسمي»."
+    : "The questions are copied verbatim from the project (in Arabic). The project itself labels them “a new educational assessment — not an official exam question”.",
+  of: locale === "ar" ? "السؤال {n} من 3" : "Question {n} of 3",
+  answer: locale === "ar" ? "الإجابة" : "Answer",
+  next: locale === "ar" ? "التالي" : "Next",
+  result: locale === "ar" ? "النتيجة" : "Result",
+  done: locale === "ar" ? "انتهى الاختبار القصير" : "Quiz complete",
+  doneBody: locale === "ar" ? "في مِسار يُحفظ التقدّم على الجهاز، وتعود الأسئلة التي أخطأت فيها في المراجعة." : "In Masar, progress is saved on the device and missed questions come back in review.",
+  again: locale === "ar" ? "محاولة جديدة" : "Try again",
+  saidRight: locale === "ar" ? "إجابة صحيحة." : "Correct.",
+  saidWrong: locale === "ar" ? "إجابة غير صحيحة. الصحيحة: " : "Not quite. The right answer: ",
+  right: locale === "ar" ? "صحيح" : "correct",
+};
+---
+<div class="mq" data-masar-quiz data-of={t.of}>
+  <div class="mq-ring-wrap" aria-hidden="true">
+    <svg class="mq-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" data-bar/></svg>
+    <div class="mq-ring-label"><span data-count dir="ltr">0/3</span><small>{t.right}: <span data-right>0</span></small></div>
+  </div>
+  <div class="mq-card">
+    <ol class="mq-list" lang="ar" dir="rtl">
+      {Q.map((x, i) => (
+        <li class="mq-q" data-q={i} data-correct={x.c}>
+          <p class="mq-of" data-of-label>{t.of.replace("{n}", String(i + 1))}</p>
+          <p class="mq-prompt">{x.q}</p>
+          <div class="mq-opts" role="group" aria-label={x.q}>
+            {x.o.map((o, k) => <button type="button" class="mq-opt" data-k={k} disabled>{o}</button>)}
+          </div>
+          <details class="mq-why" data-why>
+            <summary>{t.answer}</summary>
+            <p><strong>{x.o[x.c]}</strong> — {x.w}</p>
+          </details>
+          <button type="button" class="mq-next" data-next hidden>{i === 2 ? t.result : t.next}</button>
+        </li>
+      ))}
+    </ol>
+    <div class="mq-done" data-done hidden>
+      <p class="mq-done-h">{t.done}</p>
+      <p>{t.doneBody}</p>
+      <button type="button" class="mq-again" data-again>{t.again}</button>
+    </div>
+    <p class="mq-note">{t.note}</p>
+    <p class="sr-only" aria-live="polite" data-live data-right-label={t.saidRight} data-wrong-label={t.saidWrong}></p>
+  </div>
+</div>
+
+<style>
+  .mq { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 900px) { .mq { grid-template-columns: 4fr 8fr; } }
+  .mq-ring-wrap { position: relative; width: 220px; aspect-ratio: 1; margin-inline: auto; }
+  .mq-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .mq-ring circle { fill: none; stroke-width: 8; }
+  .track { stroke: color-mix(in oklab, var(--star-b) 14%, transparent); }
+  .bar { stroke: var(--accent-graphic); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; transition: stroke-dashoffset var(--motion-slow) var(--ease-out); }
+  .mq-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .mq-ring-label span[data-count] { font-family: var(--font-latin); font-size: 2.75rem; font-weight: 600; }
+  .mq-ring-label small { color: var(--text-muted); font-size: var(--fs-small); }
+  .mq-card { padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: var(--space-5);
+    box-shadow: 0 40px 80px -40px rgb(97 114 181 / .5); }
+  .mq-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-6); font-family: var(--font-arabic); }
+  .mq-q { display: flex; flex-direction: column; gap: var(--space-4); }
+  .mq-of { margin: 0; font-size: var(--fs-label); color: var(--text-accent); }
+  .mq-prompt { margin: 0; font-size: 1.5rem; line-height: 1.6; font-weight: 600; }
+  .mq-opts { display: flex; flex-direction: column; gap: var(--space-2); }
+  .mq-opt { min-height: 52px; padding: 12px 18px; border-radius: var(--radius-m); text-align: start; font: inherit; font-size: 1.0625rem; color: var(--text-primary);
+    background: var(--sheet-deep); border: 1px solid var(--hairline); cursor: pointer; }
+  .mq-opt:disabled { cursor: default; }
+  .mq-opt:not(:disabled):active, .mq-next:active, .mq-again:active { transform: scale(.98); }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .mq-opt:not(:disabled):hover { border-color: var(--star-b); } }
+  .mq-opt[data-state="right"] { border-color: var(--status-success); background: color-mix(in oklab, var(--status-success) 12%, transparent); }
+  .mq-opt[data-state="right"]::after { content: "  ✓"; }
+  .mq-opt[data-state="wrong"] { border-color: var(--status-error); background: color-mix(in oklab, var(--status-error) 12%, transparent); }
+  .mq-why summary { cursor: pointer; color: var(--text-accent); min-height: 44px; display: flex; align-items: center; }
+  .mq-why p { margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--star-b); color: var(--text-secondary); line-height: 1.75; }
+  .mq-next, .mq-again { align-self: flex-start; min-height: 44px; padding-inline: 22px; border-radius: var(--radius-pill); font: inherit; font-weight: 600; cursor: pointer; }
+  .mq-next { border: 0; background: linear-gradient(180deg, #fff, #bedaf7); color: #0e121c; }
+  .mq-again { border: 1px solid var(--star-b); background: transparent; color: var(--text-primary); }
+  .mq-done { display: flex; flex-direction: column; gap: var(--space-3); }
+  .mq-done[hidden] { display: none; }
+  .mq-done-h { margin: 0; font-size: 1.75rem; font-weight: 600; }
+  .mq-done p { margin: 0; color: var(--text-secondary); }
+  .mq-note { margin: 0; font-size: var(--fs-small); color: var(--text-muted); }
+  /* Enhanced: one question at a time; the answer is revealed by choosing, not by <details>. */
+  :global([data-masar-quiz].is-on) .mq-q:not(.is-current) { display: none; }
+  :global([data-masar-quiz].is-on) .mq-why summary { display: none; }
+  :global([data-masar-quiz].is-on) .mq-why:not([open]) { display: none; }
+  :global([data-masar-quiz]:not(.is-on)) .mq-ring-wrap { display: none; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+  @media (forced-colors: active) { .mq-next { border: 1px solid ButtonText; } }
+</style>
+
+<script>
+  function initQuiz() {
+    document.querySelectorAll<HTMLElement>("[data-masar-quiz]").forEach((root) => {
+      if (root.dataset.ready === "1") return;
+      root.dataset.ready = "1";
+      root.classList.add("is-on");
+      const qs = Array.from(root.querySelectorAll<HTMLElement>(".mq-q"));
+      const bar = root.querySelector<SVGCircleElement>("[data-bar]")!;
+      const count = root.querySelector<HTMLElement>("[data-count]")!;
+      const rightEl = root.querySelector<HTMLElement>("[data-right]")!;
+      const done = root.querySelector<HTMLElement>("[data-done]")!;
+      let answered = 0, right = 0;
+      const paint = () => { bar.style.strokeDashoffset = String(326.7 * (1 - answered / 3)); count.textContent = `${answered}/3`; rightEl.textContent = String(right); };
+      const show = (i: number, focus = true) => {
+        qs.forEach((q, k) => q.classList.toggle("is-current", k === i));
+        done.hidden = i < qs.length;
+        if (!focus) return;
+        if (i < qs.length) qs[i].querySelector<HTMLButtonElement>(".mq-opt")?.focus({ preventScroll: true });
+        else done.querySelector<HTMLButtonElement>("[data-again]")?.focus({ preventScroll: true });
+      };
+      const reset = (focus = true) => {
+        answered = 0; right = 0; paint();
+        qs.forEach((q) => {
+          q.querySelectorAll<HTMLButtonElement>(".mq-opt").forEach((b) => { b.disabled = false; delete b.dataset.state; });
+          (q.querySelector("[data-why]") as HTMLDetailsElement).open = false;
+          q.querySelector<HTMLElement>("[data-next]")!.hidden = true;
+        });
+        qs[0].classList.add("is-current"); show(0, focus);
+      };
+      qs.forEach((q, i) => {
+        const c = Number(q.dataset.correct);
+        const opts = Array.from(q.querySelectorAll<HTMLButtonElement>(".mq-opt"));
+        opts.forEach((b) => b.addEventListener("click", () => {
+          const k = Number(b.dataset.k);
+          opts.forEach((o) => { o.disabled = true; if (Number(o.dataset.k) === c) o.dataset.state = "right"; });
+          if (k !== c) b.dataset.state = "wrong"; else right++;
+          const live = root.querySelector<HTMLElement>("[data-live]")!;
+          const rightText = opts.find((o) => Number(o.dataset.k) === c)?.textContent?.trim() ?? "";
+          if (k === c) live.textContent = live.dataset.rightLabel!;
+          else { const ans = document.createElement("span"); ans.lang = "ar"; ans.dir = "rtl"; ans.textContent = rightText; live.replaceChildren(live.dataset.wrongLabel!, ans); }
+          answered++; paint();
+          (q.querySelector("[data-why]") as HTMLDetailsElement).open = true;
+          const nx = q.querySelector<HTMLButtonElement>("[data-next]")!; nx.hidden = false; nx.focus({ preventScroll: true });
+        }));
+        q.querySelector<HTMLButtonElement>("[data-next]")!.addEventListener("click", () => show(i + 1));
+      });
+      root.querySelector<HTMLButtonElement>("[data-again]")!.addEventListener("click", () => reset(true));
+      reset(false); // never move focus on page load
+    });
+  }
+  document.addEventListener("astro:page-load", initQuiz);
+</script>
