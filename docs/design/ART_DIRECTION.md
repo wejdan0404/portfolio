@@ -255,7 +255,7 @@ Order and purpose. One rich object (the drawer) on the page; everything else is 
   4. The four sheet tabs at the fold edge rise 16px with 80ms stagger.
 - Mobile: W panel hidden (existing decision), statement + link, tabs visible at the bottom.
 
-**2. The drawer — featured work** (`#work`). Mishkat, Arcadea, Rafiq, WRAF in that order (order fix per CONTENT_AUDIT X9: filter by `tier === "flagship"` and an explicit `featured` list rather than `order` collisions). Full spec in §7.5. Section heading: "أعمال مختارة / Selected work" plus a one-line count "٤ من ١١ ملفًا" is not used (Western digits): "4 of 11 projects · see all".
+**2. The drawer — featured work** (`#work`). Mishkat, Arcadea, Rafiq, WRAF in that order (order fix per CONTENT_AUDIT X9: filter by `tier === "flagship"` and an explicit `featured` list rather than `order` collisions). Full spec in §7.5. Section heading: "أعمال مختارة / Selected work" plus a one-line count with Western digits: "4 من 11 مشروعًا · عرض الكل / 4 of 11 projects · see all".
 - WRAF condition from CONTENT_AUDIT §4: if the screens contradiction is not resolved, WRAF's sheet uses the brand cover (W centred) and VUI is the fallback fourth. The layout must work with a brand cover in any slot.
 
 **3. How I work** (`Chain` reworked). Three steps (Research → Decision → Interface) set along one open arc stroke that runs across the section and stays open at the inline-end. Each step: label, H3, one sentence. On entering the viewport the arc draws (stroke-dashoffset) over 800ms once; steps fade in at 1/3, 2/3, end of the draw. Reduced motion: arc and steps static. No cards.
@@ -312,7 +312,7 @@ Never hover-only: everything revealed on hover (top sheet position) is already i
 - Middle-click / Cmd-click / Ctrl-click: not intercepted; the browser opens a tab normally.
 - Back button: returns to the explorer with the same sheet on top (state in `history.state`; on /work filters live in the URL, `?status=tested&type=app`, and `switchLocaleFromPath` must preserve `location.search`).
 
-**Filters (/work only).** A row of toggle buttons (`aria-pressed`): Evidence — All · Tested with users · Expert review · Planned; Type — App · Web · Voice · System. A polite live region announces "4 projects shown / ٤ مشاريع" (Western digits: "4 مشاريع"). Filters are buttons, not a listbox; Tab reaches them before the list.
+**Filters (/work only).** A row of toggle buttons (`aria-pressed`): Evidence — All · Tested with users · Expert review · Planned; Type — App · Web · Voice · System. A polite live region announces "4 projects shown / 4 مشاريع معروضة" (Western digits). Filters are buttons, not a listbox; Tab reaches them before the list.
 
 **Reduced motion (`prefers-reduced-motion: reduce`, via `gsap.matchMedia()`).**
 - No Flip travel, no lift, no stagger. Hover/focus changes the top sheet with a 120ms opacity crossfade.
