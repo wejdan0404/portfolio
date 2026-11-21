@@ -603,3 +603,6 @@ Design board WorkMore in Claude Design; MoreProjects.astro on /work (AR+EN); PR 
 
 ## Cycle 0124 — 2026-11-21 — nusuk-accessibility rebuilt (6 of 10 on shared shell)
 Board LegacyNusuk in Claude Design; CASES entry from existing JSON only (counts attributed to tools, "source report not attached"); axe 0 (4 runs); qa-guards clean. Remaining: flynas, mental-health, fairmont, smart-farm. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master.
+
+## Cycle 0125 — 2026-11-21 — flynas-redesign rebuilt (7 of 10 on shared shell)
+Board LegacyFlynas-redesign published; CASES entry from existing JSON only (42 responses attributed, no post-redesign claims); axe 0 (4 runs); qa-guards clean. Fixed mk.py to quote hyphenated slugs. Remaining: mental-health, fairmont, smart-farm. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master.

@@ -251,6 +251,44 @@ export const CASES: Record<string, CaseData> = {
       planned: [],
     },
   },
+  "flynas-redesign": {
+    slug: "flynas-redesign", index: "11", next: "",
+    title: { ar: "إعادة تصميم حجز تذاكر Flynas", en: "Flynas ticket reservation redesign" },
+    lede: {
+      ar: "إعادة تصميم مركّزة لمسار حجز التذاكر في موقع حجز رحلات. الهدف تبسيط مسار الحجز لا توسيع المنتج: تنقل أوضح، ونقرات أقل، وتسلسل بصري أفضل.",
+      en: "A focused redesign of the ticket reservation path on a flight booking website. The aim is to simplify the booking path, not to expand the product: clearer navigation, fewer clicks and a better visual hierarchy.",
+    },
+    chips: [{ ar: "إعادة تصميم UX", en: "UX redesign" }, { ar: "موقع ويب", en: "Website" }, { ar: "2024", en: "2024" }],
+    status: { ar: "إعادة تصميم · استبانة 42 استجابة · وثيقة المصدر غير مرفقة هنا", en: "Redesign · 42 survey responses · source report not attached here" },
+    facts: [
+      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "مسار حجز التذاكر", en: "The ticket booking path" } },
+      { k: { ar: "المدخلات", en: "Inputs" }, v: { ar: "استبانة، واختبار مستخدمين، وشخصيات", en: "A survey, user testing and personas" } },
+      { k: { ar: "المخرجات", en: "Outputs" }, v: { ar: "IA وWireframes وPrototype وتكرارات", en: "Information architecture, wireframes, a prototype and iterations" } },
+    ],
+    artifactsTitle: { ar: "مسار العمل", en: "How the work ran" },
+    artifacts: [
+      { t: { ar: "مشكلة المسار", en: "The problem" }, d: { ar: "يتعب حجز الرحلات حين تتزاحم التسميات والترتيب والقرارات المطلوبة على الانتباه.", en: "Flight booking gets slow when labels, layout and required decisions compete for attention." } },
+      { t: { ar: "الاستبانة والاختبار والشخصيات", en: "Survey, testing and personas" }, d: { ar: "اعتمدت إعادة التصميم على استبانة واختبار مستخدمين وشخصيات قبل بناء الهيكل.", en: "The redesign drew on a survey, user testing and personas before the structure was built." } },
+      { t: { ar: "الهيكل والنماذج", en: "Structure and prototypes" }, d: { ar: "بنية معلومات وWireframes وPrototype وتكرار، بهدف توضيح التنقل وتقليل النقرات الزائدة وتحسين التسلسل البصري.", en: "Information architecture, wireframes, a prototype and iteration, to clarify navigation, cut extra clicks and improve visual hierarchy." } },
+    ],
+    artifactsNote: { ar: "لا توجد لقطات شاشة مرفقة بهذه الدراسة.", en: "No screenshots are attached to this case study." },
+    checkedTitle: { ar: "ما سُجّل", en: "What was recorded" },
+    checked: [
+      { t: { ar: "استجابة استبانة دعمت إعادة التصميم", en: "Survey responses informing the redesign" }, d: { ar: "42", en: "42" } },
+    ],
+    decisionsTitle: { ar: "ما تُظهره الدراسة", en: "What this case shows" },
+    decisions: [
+      { t: { ar: "مهارة إعادة التصميم", en: "Redesign skill" }, d: { ar: "تُظهر الدراسة إعادة ترتيب مسار مألوف ليتحرك فيه المستخدم بوضوح واحتكاك أقل.", en: "The case shows reorganising a familiar flow so the user moves through it with less friction." } },
+      { t: { ar: "ما لا تدّعيه", en: "What it does not claim" }, d: { ar: "لا تتضمن الدراسة نتائج قياس بعد إعادة التصميم، ولا ادعاء بتحسّن محدد في زمن الحجز.", en: "The case includes no post-redesign measurements and no claim of a specific improvement in booking time." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
+      built: [{ ar: "مسار الحجز", en: "The booking path" }, { ar: "الهيكل والنماذج", en: "Structure and prototypes" }],
+      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
+      draft: [{ ar: "وثيقة المشروع الأصلية", en: "The original project report" }, { ar: "دور وجدان بكلماتها", en: "Wejdan’s own role, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
+      planned: [],
+    },
+  },
   petcare: {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },
