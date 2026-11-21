@@ -9,9 +9,9 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
 ## Current cycle
-- Cycle: 0002
-- Phase: 2 — Define (design direction, IA, motion)
-- Next task: DSN-01 — mock Open Archive (home + Explorer + one case study) in Claude Design; in parallel A08 FIX-15 + F001 (install GSAP, motion utilities)
+- Cycle: 0003
+- Phase: 2/3 — Define + four-project source audits
+- Next task: collect S-03 Ittisaq + A08 motion utilities (running) → review/commit A08 diff → S-06 four distinct project presentations (A04) → DSN-01 Claude Design mock
 - Loop: send_later every 5 min (first scheduled 02:33 UTC)
 
 ## Completed
