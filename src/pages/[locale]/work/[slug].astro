@@ -2,6 +2,9 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
+import CaseLayout from "../../../components/case/CaseLayout.astro";
+import LegacyArtifacts from "../../../components/case/LegacyArtifacts.astro";
+import { CASES } from "../../../data/cases";
 import { type Locale, LOCALES } from "../../../lib/i18n";
 import { pick } from "../../../lib/strings";
 
@@ -55,7 +58,8 @@ const d = entry.data as any;
 const title = pick(d.title, locale);
 const sub = pick(d.sub, locale);
 const pageTitle = title; // Base appends site title
-const pageDescription = sub;
+const caseData = CASES[entry.data.slug];
+const pageDescription = caseData ? caseData.lede[locale] : sub;
 ---
 
 <Base
@@ -64,5 +68,11 @@ const pageDescription = sub;
   title={pageTitle}
   description={pageDescription}
 >
-  <ProjectView entry={entry} prev={prev} next={next} locale={locale} />
+  {caseData ? (
+    <CaseLayout locale={locale} data={caseData} demoTitle={caseData.artifactsTitle ?? { ar: "ما تحويه الوثيقة", en: "What the document holds" }}>
+      <LegacyArtifacts locale={locale} data={caseData} />
+    </CaseLayout>
+  ) : (
+    <ProjectView entry={entry} prev={prev} next={next} locale={locale} />
+  )}
 </Base>

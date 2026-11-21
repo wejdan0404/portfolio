@@ -50,7 +50,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
 
   <section class="case-band case-band-alt" aria-labelledby="dec-h">
     <div class="container-wide case-band-inner">
-      <h2 id="dec-h" class="case-h2">{t.decisions}</h2>
+      <h2 id="dec-h" class="case-h2">{data.decisionsTitle ? L(data.decisionsTitle) : t.decisions}</h2>
       <ol class="case-decisions" role="list">
         {data.decisions.map((d, i) => (
           <li><span class="num" dir="ltr">{String(i + 1).padStart(2, "0")}</span><p><strong>{L(d.t)}:</strong> {L(d.d)}</p></li>
