@@ -251,3 +251,9 @@ Skills used: verification-before-completion, rtl-ui, break-ui, design-critique.
 - Not fixed, logged as LIGHT-1: Studio textarea border (1.3:1 light / 1.5:1 dark) and border-default 1.8:1 on chips. Visible token change → needs Claude Design first; no light-theme home board exists. The score-ring track is also faint but the score is stated as text.
 - Design-first note: the change only restores legibility using an existing brand colour; the board gap is recorded rather than hidden.
 - Verified: build 42 · astro check 0 · guards 0 · dark pixel diff 0/22 vs rebuilt HEAD baseline · axe 0 on 24 runs (dark+light).
+
+## Cycle 0042 — 2026-11-21 — Studio input border (LIGHT-1)
+Skills used: verification-before-completion, no-redesign-strict-mode, rtl-ui.
+- Design-first check: DS tokens.json already defines `border-strong` as "Input borders" (light #0E121C, dark #86898F) and `border-default` as decorative only. The Studio textarea used `--hairline` (≈1.3:1 light, 1.5:1 dark), so the code deviated from the design, not the other way round. No board edit needed.
+- Fix: `.se-input` border → `var(--border-strong)` (one line). Light 4.3:1, dark ≈5:1.
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 2/22 changed, both only the textarea box on the Studio page · axe 0 on 24 runs · light render checked by eye.
