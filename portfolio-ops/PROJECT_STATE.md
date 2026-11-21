@@ -45,3 +45,7 @@ Done: S-05 (IDENTITY_EXTRACT.md), component licence map (COMPONENT_LIBRARY_MAP.m
 Decisions taken by ORCH (reversible, owner may override): Aceternity dropped (licence forbids redistributing source in a public repo); 21st.dev only when the original repo has an open licence; gradient-text ban kept.
 Next (design only, no code until owner approves DSN-02): QA HomeDark at 100% zoom (orbit chips, fold tabs, contrast), then dark versions of the mobile home and the Rafiq case, then the three other case-study presentations (Studio editor, Ittisaq assembler, Masar quiz).
 Waiting on owner: approve DSN-02 direction; pick the headline font from the switcher.
+
+## Update 2026-11-21 03:22 — cycle 0007
+QA of HomeDark at 100% in play mode: fixed orbit (chips were stacked: % radius on a 0-size box → px radius), marquee drift direction, contact star sat behind the headline (identity rule: stars never behind text) → moved to the inline-end. Canvas notes moved off the board titles. Published 1795231261-2220. Local: outer orbit radius 262→236 (JavaScript chip clipped at the edge) — unpublished, ships with the next publish.
+Next: MobileDark.dc.html (390 wide), RafiqCase dark pass, then StudioCase / IttisaqCase / MasarCase artboards.
