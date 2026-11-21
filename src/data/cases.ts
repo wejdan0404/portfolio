@@ -13,6 +13,51 @@ const OWNER: L = { ar: "[بكلمات وجدان: ماذا صمّمت وبنت �
 export const CONTRIBUTION_SLOT = OWNER;
 
 export const CASES: Record<string, CaseData> = {
+  ittisaq: {
+    slug: "ittisaq", index: "03", next: "masar",
+    title: { ar: "اتّساق", en: "Ittisaq" },
+    lede: {
+      ar: "تطبيق ويب شخصي يرتّب اليوم والعادات والمشاريع بلا ضغط ولا لوم: الخطة تقترح وصاحبته تقرّر، والبيانات تبقى على الجهاز.",
+      en: "A personal web app that arranges the day, habits and projects without pressure or blame: the plan suggests, its owner decides, and the data stays on the device.",
+    },
+    chips: [{ ar: "تطبيق ويب PWA", en: "PWA web app" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
+    status: { ar: "منفّذ · استخدام شخصي · لا عرض حي حاليًا", en: "Built · personal use · no live demo right now" },
+    facts: [
+      { k: { ar: "التقنية", en: "Stack" }, v: { ar: "React 18 · TypeScript · Vite · PWA", en: "React 18 · TypeScript · Vite · PWA" } },
+      { k: { ar: "البيانات", en: "Data" }, v: { ar: "على الجهاز فقط (IndexedDB)، بلا خادم ولا حسابات", en: "On the device only (IndexedDB); no server, no accounts" } },
+      { k: { ar: "المحرك", en: "Engine" }, v: { ar: "قواعد منفصلة عن الواجهة، والمدخل نفسه يعطي الخطة نفسها", en: "Rules separate from the UI; the same input gives the same plan" } },
+      { k: { ar: "الاسم", en: "Name" }, v: { ar: "«اتّساق» اسم المستودع؛ التطبيق ما زال باسم «وجدان»", en: "“Ittisaq” is the repo name; the app is still called “Wejdan”" } },
+    ],
+    decisions: [
+      { t: { ar: "اقتراح لا فرض", en: "Suggest, don’t impose" }, d: { ar: "لا يدخل شيء يومك إلا إذا اخترته؛ كل بند يُقبل أو يذهب إلى «بعدين».", en: "Nothing enters the day unless chosen; every item is accepted or moved to “later”." } },
+      { t: { ar: "لكل اقتراح سبب", en: "Every suggestion has a reason" }, d: { ar: "«ليش اليوم؟» تشرح القاعدة التي أظهرت البند.", en: "“Why today?” explains the rule that surfaced the item." } },
+      { t: { ar: "الطاقة تحدد الحجم", en: "Energy sets the size" }, d: { ar: "ثلاث حالات طاقة تغيّر عدد البنود وحجمها، و«النسخة الصغيرة تكفي» هي حدّ الإنجاز.", en: "Three energy states change how many items appear and how big they are; “the small version is enough” is the done bar." } },
+      { t: { ar: "لا فشل أحمر", en: "No red failure" }, d: { ar: "العادة «ترتاح» بدل أن تفشل، والسلسلة مرنة واختيارية.", en: "A habit “rests” instead of failing; the streak is flexible and optional." } },
+      { t: { ar: "الخصوصية ميزة", en: "Privacy as a feature" }, d: { ar: "لا شبكة ولا تتبع؛ قفل اختياري بملفات شخصية ورمز استرداد ونسخة احتياطية مشفّرة.", en: "No network, no tracking; an optional lock with profiles, a recovery code and encrypted backup." } },
+    ],
+    checked: [
+      { t: { ar: "اختبارات آلية", en: "Automated tests" }, d: { ar: "849 ناجحًا في 77 ملفًا", en: "849 passing in 77 files" } },
+      { t: { ar: "فحص الأنواع", en: "Type check" }, d: { ar: "بلا أخطاء", en: "No errors" } },
+      { t: { ar: "محرك اليوم", en: "Day engine" }, d: { ar: "36 اختبارًا تثبّت القواعد", en: "36 tests pin the rules" } },
+    ],
+    grid: {
+      built: [
+        { ar: "اليوم: فحص الطاقة، الاقتراحات، «ليش اليوم؟»، «بعدين»", en: "Today: energy check, suggestions, “why today?”, “later”" },
+        { ar: "العادات وحديقة الزهور، المسار، المتعة، المال", en: "Habits and the flower garden, path, joy, money" },
+        { ar: "قفل اختياري ونسخ احتياطي مشفّر", en: "Optional lock and encrypted backup" },
+        { ar: "الوضعان الفاتح والداكن وتقليل الحركة", en: "Light and dark modes, reduced motion" },
+      ],
+      draftLabel: { ar: "يحتاج إصلاحًا", en: "Needs a fix" },
+      draft: [
+        { ar: "النسخة المنشورة صفحة فارغة بسبب مسار البناء", en: "The published build is a blank page because of its base path" },
+        { ar: "منطق موجود بلا واجهة (قوة العادة، العودة، التجارب)", en: "Logic with no UI yet (habit strength, recovery, experiments)" },
+      ],
+      planned: [
+        { ar: "اسم «اتّساق» داخل التطبيق ونسخة للجميع", en: "The “Ittisaq” name in the app, and a version for everyone" },
+        { ar: "أربعة تبويبات بتصميم جديد، وواجهة إنجليزية", en: "Four tabs in a new design, and an English UI" },
+      ],
+    },
+  },
   "wejdan-studio": {
     slug: "wejdan-studio", index: "01", next: "rafiq",
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },

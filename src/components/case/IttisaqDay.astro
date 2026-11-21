@@ -1,0 +1,135 @@
+---
+// "Watch the day get built": a simplified, generic re-telling of Ittisaq's rules (energy caps, small version on low energy,
+// every item with a reason, accept or later). NOT the app's engine and NOT its owner's data.
+// Energy labels and two reason lines are quoted from the code (whyToday.ts).
+import { type Locale } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const t = {
+  intro: ar ? "اتّساق لا يفرض اليوم. القواعد تقترح، ومع كل اقتراح سببه «ليش اليوم؟»، وأنت تقرّر. اختر طاقتك ووقتك:" : "Ittisaq doesn’t impose the day. The rules suggest, each suggestion comes with “why today?”, and you decide. Pick your energy and time:",
+  energy: ar ? "كيف طاقتك اليوم؟" : "How is your energy today?",
+  time: ar ? "كم وقتك؟" : "How much time do you have?",
+  e: ar ? ["قليلة", "متوسطة", "زينة"] : ["Low", "Medium", "Good"],
+  tm: ar ? ["قليل", "متوسط"] : ["Little", "Some"],
+  today: ar ? "اليوم" : "Today",
+  count: ar ? "اقتراحات · تقرّر أنت" : "suggestions · you decide",
+  why: ar ? "ليش اليوم؟ " : "Why today? ",
+  accept: ar ? "أقبل" : "Accept", done: ar ? "تمّ ✓" : "Added ✓", later: ar ? "بعدين" : "Later",
+  note: ar ? "عرض توضيحي بقواعد مبسّطة وبنود عامة، وليس محرك التطبيق ولا بيانات صاحبته. صيغتا «يوم رايق — نسخة صغيرة تكفي اليوم» و«رجعتي — وهذا أهم جزء» مقتبستان من الكود." : "A demo with simplified rules and generic items — not the app’s engine and not its owner’s data. Two reason lines are quoted from the code (in Arabic).",
+  empty: ar ? "كل البنود صارت في «بعدين». يومك فاضي، وهذا مقبول." : "Everything moved to “later”. An empty day is fine.",
+};
+const items = [
+  { id: "walk", t: ar ? "مشي قصير" : "Short walk", big: ar ? "20 دقيقة" : "20 min", small: ar ? "5 دقائق" : "5 min",
+    why: ar ? ["يوم رايق — نسخة صغيرة تكفي اليوم", "عادة صيانة، تحافظ على الإيقاع", "طاقتك زينة — نسخة كاملة"] : ["A calm day — a small version is enough today", "A maintenance habit that keeps the rhythm", "Your energy is good — the full version"] },
+  { id: "read", t: ar ? "قراءة" : "Reading", big: ar ? "10 صفحات" : "10 pages", small: ar ? "صفحتان" : "2 pages",
+    why: ar ? ["يوم رايق — نسخة صغيرة تكفي اليوم", "رجعتي — وهذا أهم جزء", "وقت أطول — نكمل الفصل"] : ["A calm day — a small version is enough today", "You came back — that’s the most important part", "More time — finish the chapter"] },
+  { id: "desk", t: ar ? "ترتيب المكتب" : "Tidy the desk", big: ar ? "15 دقيقة" : "15 min", small: ar ? "سطح واحد" : "One surface",
+    why: ar ? ["خطوة صغيرة تكفي", "صيانة أسبوعية مستحقة", "صيانة أسبوعية مستحقة"] : ["One small step is enough", "Weekly maintenance is due", "Weekly maintenance is due"] },
+  { id: "learn", t: ar ? "درس تعلّم" : "A learning lesson", big: ar ? "30 دقيقة" : "30 min", small: ar ? "10 دقائق" : "10 min",
+    why: ar ? ["", "هدف نمو هذا الشهر", "هدف نمو هذا الشهر"] : ["", "This month’s growth goal", "This month’s growth goal"] },
+];
+---
+<div class="id" data-ittisaq-day data-t={JSON.stringify(t)} data-items={JSON.stringify(items)}>
+  <div class="id-controls">
+    <p class="id-intro">{t.intro}</p>
+    <fieldset class="id-q"><legend>{t.energy}</legend>
+      {t.e.map((l, i) => <label><input type="radio" name="id-energy" value={i} checked={i === 0} /><span>{l}</span></label>)}
+    </fieldset>
+    <fieldset class="id-q"><legend>{t.time}</legend>
+      {t.tm.map((l, i) => <label><input type="radio" name="id-time" value={i} checked={i === 0} /><span>{l}</span></label>)}
+    </fieldset>
+    <p class="id-note">{t.note}</p>
+  </div>
+  <div class="id-day">
+    <div class="id-day-head"><strong>{t.today}</strong><span><span data-count dir="ltr">2</span> {t.count}</span></div>
+    <ul class="id-list" role="list" data-list>
+      {items.slice(0, 2).map((x) => (
+        <li class="id-item"><div class="id-row"><span class="id-t">{x.t}</span><span class="id-size">{x.small}</span></div>
+          <p class="id-why"><b>{t.why}</b>{x.why[0]}</p></li>
+      ))}
+    </ul>
+    <p class="id-empty" data-empty hidden>{t.empty}</p>
+  </div>
+</div>
+<style is:global>
+  .id { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 960px) { .id { grid-template-columns: 5fr 7fr; } }
+  .id-controls { display: flex; flex-direction: column; gap: var(--space-5); }
+  .id-intro { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+  .id-q { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .id-q legend { width: 100%; margin-block-end: var(--space-2); color: var(--text-accent); font-size: var(--fs-small); }
+  .id-q label { position: relative; }
+  .id-q input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .id-q span { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 18px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); color: var(--text-primary); font-size: var(--fs-small); }
+  .id-q input:checked + span { background: var(--star-b); border-color: var(--star-b); color: #0e121c; }
+  .id-q input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .id-note { margin: 0; color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+  .id-day { padding: clamp(20px, 3vw, 28px); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: var(--space-3); min-height: 420px; box-shadow: 0 40px 80px -40px rgb(97 114 181 / .5); }
+  .id-day-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .id-day-head strong { font-size: var(--fs-h3); }
+  .id-day-head > span { color: var(--text-muted); font-size: var(--fs-small); }
+  .id-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+  .id-item { padding: 16px 18px; border-radius: 20px; background: var(--sheet-deep); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 10px; }
+  .id-item.is-done { border-color: var(--status-success); background: color-mix(in oklab, var(--status-success) 8%, transparent); }
+  .id-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .id-t { font-size: 1.125rem; font-weight: 600; }
+  .id-size { font-size: var(--fs-label); padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-accent); }
+  .id-why { margin: 0; font-size: var(--fs-small); color: var(--text-secondary); }
+  .id-why b { color: var(--text-accent); }
+  .id-acts { display: flex; gap: 8px; }
+  .id-acts button { min-height: 40px; padding-inline: 16px; border-radius: 999px; font: inherit; font-size: var(--fs-small); cursor: pointer; }
+  .id-ok { border: 0; background: var(--star-b); color: #0e121c; }
+  .id-item.is-done .id-ok { background: var(--status-success); }
+  .id-later { border: 1px solid var(--hairline); background: transparent; color: var(--text-secondary); }
+  .id-empty { margin: auto 0; color: var(--text-muted); text-align: center; }
+  .id-empty[hidden] { display: none; }
+  @keyframes id-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .id-item.is-new { animation: id-in var(--motion-slow) var(--ease-out) both; }
+  @media (prefers-reduced-motion: reduce) { .id-item.is-new { animation: none; } }
+</style>
+<script>
+  type Item = { id: string; t: string; big: string; small: string; why: string[] };
+  function initDay() {
+    document.querySelectorAll<HTMLElement>("[data-ittisaq-day]").forEach((root) => {
+      if (root.dataset.ready === "1") return;
+      root.dataset.ready = "1";
+      const t = JSON.parse(root.dataset.t!);
+      const all: Item[] = JSON.parse(root.dataset.items!);
+      const list = root.querySelector<HTMLElement>("[data-list]")!;
+      const count = root.querySelector<HTMLElement>("[data-count]")!;
+      const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+      const done = new Set<string>(), later = new Set<string>();
+      const val = (n: string) => Number(root.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)?.value ?? 0);
+      const render = (fresh = false) => {
+        const e = val("id-energy"), tm = val("id-time");
+        // Simplified caps in the spirit of the engine: low energy → fewer, smaller items; never the growth goal on low energy.
+        const cap = e === 0 ? 2 : e === 1 ? (tm ? 3 : 2) : (tm ? 4 : 3);
+        const pool = all.filter((x) => !later.has(x.id) && x.why[e]);
+        const shown = pool.slice(0, cap);
+        list.replaceChildren(...shown.map((x, i) => {
+          const li = document.createElement("li");
+          li.className = "id-item" + (done.has(x.id) ? " is-done" : "") + (fresh ? " is-new" : "");
+          li.style.animationDelay = fresh ? `${i * 60}ms` : "";
+          const size = e === 2 && tm === 1 ? x.big : x.small;
+          li.innerHTML = `<div class="id-row"><span class="id-t"></span><span class="id-size"></span></div><p class="id-why"><b></b></p><div class="id-acts"><button type="button" class="id-ok"></button><button type="button" class="id-later"></button></div>`;
+          li.querySelector(".id-t")!.textContent = x.t;
+          li.querySelector(".id-size")!.textContent = size;
+          li.querySelector(".id-why b")!.textContent = t.why;
+          li.querySelector(".id-why")!.append(x.why[e]);
+          const ok = li.querySelector<HTMLButtonElement>(".id-ok")!; ok.textContent = done.has(x.id) ? t.done : t.accept;
+          ok.setAttribute("aria-pressed", String(done.has(x.id)));
+          ok.addEventListener("click", () => { done.has(x.id) ? done.delete(x.id) : done.add(x.id); render(); });
+          const lt = li.querySelector<HTMLButtonElement>(".id-later")!; lt.textContent = t.later;
+          lt.addEventListener("click", () => { later.add(x.id); done.delete(x.id); render(); });
+          return li;
+        }));
+        count.textContent = String(shown.length);
+        empty.hidden = shown.length > 0;
+      };
+      root.querySelectorAll<HTMLInputElement>("input[type=radio]").forEach((r) => r.addEventListener("change", () => { later.clear(); render(true); }));
+      render();
+    });
+  }
+  document.addEventListener("astro:page-load", initDay);
+</script>

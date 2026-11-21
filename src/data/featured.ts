@@ -39,7 +39,7 @@ export const FEATURED: Featured[] = [
     ],
   },
   {
-    slug: "ittisaq", hasPage: false, tools: ["React", "TypeScript", "PWA", "IndexedDB"],
+    slug: "ittisaq", hasPage: true, tools: ["React", "TypeScript", "PWA", "IndexedDB"],
     title: { ar: "اتّساق", en: "Ittisaq" },
     status: { ar: "منفّذ · استخدام شخصي", en: "Built · personal use" },
     type: { ar: "تطبيق ويب PWA", en: "PWA web app" },
