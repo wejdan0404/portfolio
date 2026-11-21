@@ -51,16 +51,16 @@
     "ar": "وراف"
   },
   "sub": {
-    "en": "A bilingual tea community product explored through three design lenses.",
-    "ar": "تطبيق مجتمع لمحبي الشاي مر بثلاث زوايا تصميمية."
+    "en": "A tea-community app concept from a team of four, tested with 7 participants.",
+    "ar": "تصوّر لتطبيق مجتمع لمحبي الشاي من فريق من أربعة، اختُبر مع 7 مشاركين."
   },
   "problem": {
-    "en": "Tea lovers need more than a store: they want recipes, learning, sharing, and a community around tea culture.",
-    "ar": "محبو الشاي ما يحتاجون متجر فقط؛ يحتاجون وصفات، معرفة، مشاركة، ومجتمع حول ثقافة الشاي."
+    "en": "A cited study found tea information scattered; the team proposed a community where enthusiasts share posts and comments.",
+    "ar": "دراسة مرجعية وجدت معلومات الشاي مبعثرة، فاقترح الفريق مجتمعًا يشارك فيه المحبون منشورات وتعليقات."
   },
   "approach": {
-    "en": "Wraf was explored through persuasive UX, prototyping methods, and a bilingual design system for mobile and web contexts.",
-    "ar": "ورف انبنى من ثلاث زوايا: تقنيات الإقناع، النماذج الأولية، ونظام تصميم ثنائي اللغة للموبايل والويب."
+    "en": "Four courses: a brief, a persuasive specification for 12 screens, flows and a visual kit, three prototype fidelity levels, and a moderated usability test.",
+    "ar": "أربعة مقررات: ملخص، ومواصفات إقناعية لـ12 شاشة، ومسارات وأسس بصرية، وثلاث درجات من الدقة، واختبار قابلية استخدام مُدار."
   },
   "evidence": [
     {
@@ -125,8 +125,8 @@
     }
   ],
   "closing": {
-    "en": "The case is useful because it shows how one product idea can mature across persuasion, prototyping, and system thinking.",
-    "ar": "قوة الحالة أنها تبين كيف فكرة منتج واحدة تنضج عبر الإقناع، النمذجة، والتفكير كنظام."
+    "en": "The documents record no redesign after the test, so no post-test results are claimed.",
+    "ar": "لا تسجّل الوثائق إعادة تصميم بعد الاختبار، لذا لا تُدَّعى نتائج بعده."
   },
   "images": [],
   "flags": {

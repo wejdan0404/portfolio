@@ -62,7 +62,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   {data.checked && (
     <section class="case-band" aria-labelledby="chk-h">
       <div class="container-wide case-band-inner">
-        <h2 id="chk-h" class="case-h2">{t.checked}</h2>
+        <h2 id="chk-h" class="case-h2">{data.checkedTitle ? L(data.checkedTitle) : t.checked}</h2>
         <ul class="case-checked" role="list">
           {data.checked.map((c) => (<li><span class="chk-v">{L(c.d)}</span><span class="chk-k">{L(c.t)}</span></li>))}
         </ul>

@@ -9,12 +9,72 @@ export interface CaseData {
   grid: { built: L[]; draft: L[]; planned: L[]; draftLabel: L; builtLabel?: L };
   next: string;
   // Legacy (early-work) case studies: what the source document holds, shown in the demo slot.
-  artifactsTitle?: L; artifacts?: { t: L; d: L }[]; artifactsNote?: L; decisionsTitle?: L;
+  artifactsTitle?: L; artifacts?: { t: L; d: L }[]; artifactsNote?: L; decisionsTitle?: L; checkedTitle?: L;
 }
 const OWNER: L = { ar: "[بكلمات وجدان: ماذا صمّمت وبنت بنفسها، ومتى، وكم استغرق]", en: "[In Wejdan’s words: what she designed and built herself, when, and how long it took]" };
 export const CONTRIBUTION_SLOT = OWNER;
 
 export const CASES: Record<string, CaseData> = {
+  wraf: {
+    slug: "wraf", index: "05", next: "",
+    title: { ar: "وراف", en: "WRAF" },
+    lede: {
+      ar: "تصوّر لتطبيق يجمع محبي الشاي في مجتمع واحد، طوّره فريق من أربعة عبر أربعة مقررات عام 2024، من الفكرة حتى اختبار قابلية الاستخدام مع 7 مشاركين.",
+      en: "A tea-community app concept that a team of four took through four courses in 2024, from the brief to a usability test with 7 participants.",
+    },
+    chips: [{ ar: "تطبيق وموقع", en: "App and website" }, { ar: "2024", en: "2024" }, { ar: "فريق من 4", en: "Team of 4" }],
+    status: { ar: "تصوّر أكاديمي · اختبار مكتمل مع 7 مشاركين · لا إعادة تصميم موثّقة", en: "Academic concept · test completed with 7 participants · no redesign documented" },
+    facts: [
+      { k: { ar: "السياق", en: "Context" }, v: { ar: "قسم التفاعل بين الإنسان والحاسب، جامعة أم القرى · مشروع دراسي", en: "Department of Human-Computer Interaction, Umm Al-Qura University · coursework" } },
+      { k: { ar: "المقررات", en: "Courses" }, v: { ar: "إدارة المشاريع · تقنيات الإقناع · أنظمة التصميم · أساليب النمذجة الأولية", en: "Project Management · Persuasive Techniques · Design Systems · Prototyping Methods" } },
+      { k: { ar: "حصة وجدان المسجّلة", en: "Wejdan’s recorded share" }, v: { ar: "25% من كل مستوى نماذج، و50% من عرض نتائج الاختبار وتحليلها، ومقدمة تقرير الاختبار كاملة", en: "25% of each prototype level, 50% of presenting and analysing the test results, and the whole introduction of the test report" } },
+    ],
+    artifactsTitle: { ar: "ما أنتجه الفريق", en: "What the team produced" },
+    artifacts: [
+      { t: { ar: "ملخص يبدأ ببحث مكتبي", en: "A brief that starts from desk research" }, d: { ar: "دراسة مرجعية عن الشاي الكيني وجدت المعلومات مبعثرة، فاقترح الفريق مجتمعًا يشارك فيه المحبون منشورات وتعليقات. لا مقابلات ولا استبانات قبل التصميم.", en: "A cited study of Kenyan tea found the information scattered, so the team proposed a community where enthusiasts share posts and comments. There were no interviews or surveys before design." } },
+      { t: { ar: "مواصفات إقناعية لـ12 شاشة", en: "A persuasive specification for 12 screens" }, d: { ar: "خمسة أهداف، وأساليب مسمّاة: دليل اجتماعي، وندرة («وصفة اليوم»)، وتخصيص، وحافز (رمز ترويجي)، وتحكم (حساب خاص أو عام).", en: "Five objectives and named techniques: social proof, scarcity (a “recipe of the day”), personalisation, incentive (a promo code) and control (a private or public account)." } },
+      { t: { ar: "مسارات: أربع وجهات وثلاثة مداخل", en: "Flows: four destinations, three entries" }, d: { ar: "صفحة رئيسية تتفرع إلى الوصفات والمجتمع والمتجر والحساب. الترحيب يتيح إنشاء حساب أو الدخول أو الدخول كضيف.", en: "A home hub branching to Recipes, Community, Store and Personal account. The welcome screen offers creating an account, logging in or joining as a guest." } },
+      { t: { ar: "أسس بصرية", en: "A visual kit" }, d: { ar: "تسعة ألوان بين الأخضر والمحايد، ومجموعة أيقونات، وورقة خطوط تربط كل مقاس برمز CSS عبر أربع عائلات.", en: "Nine colours between green and neutral, an icon set, and a type sheet that maps each size to a CSS token across four typefaces." } },
+      { t: { ar: "ثلاث درجات من الدقة", en: "Three fidelity levels" }, d: { ar: "منخفضة للفكرة والوظائف، ومتوسطة للتخطيط والبنية، وعالية بعناصر بصرية وتفاعل. بحصص متساوية بين الأعضاء الأربعة.", en: "Low for the concept and functions, mid for layout and structure, high with visuals and interaction. Shared equally among the four members." } },
+      { t: { ar: "اختبار حضوري مُدار", en: "An in-person moderated test" }, d: { ar: "7 مشاركين في بيئاتهم وباحث يلاحظ؛ زمن كل مهمة مسجّل، وعدد النقرات في المهمتين الأوليين.", en: "Seven participants in their own environments with a researcher observing; time was logged for every task and clicks for the first two." } },
+    ],
+    artifactsNote: { ar: "لقطات الوثيقة (المسارات واللوحة اللونية) غير معروضة هنا.", en: "Screenshots from the documents (flows, palette) are not shown here." },
+    checkedTitle: { ar: "ما سجّله الاختبار", en: "What the test recorded" },
+    checked: [
+      { t: { ar: "مشاركون في جلسات مُدارة", en: "Participants in moderated sessions" }, d: { ar: "7", en: "7" } },
+      { t: { ar: "سجلات تذكر مشكلة تنقل", en: "Records noting a navigation problem" }, d: { ar: "4 من 7", en: "4 of 7" } },
+      { t: { ar: "سجلات البحث بلا مشكلة", en: "Search records with no issue" }, d: { ar: "5 من 7", en: "5 of 7" } },
+      { t: { ar: "رأوا أيقونة «+» غير واضحة", en: "Found the “+” icon unclear" }, d: { ar: "2 من 7", en: "2 of 7" } },
+    ],
+    decisionsTitle: { ar: "ما كشفه الاختبار", en: "What the test showed" },
+    decisions: [
+      { t: { ar: "التنقل نقطة الضعف", en: "Navigation was the weak spot" }, d: { ar: "شريط التنقل السفلي غير مثبّت عند اثنين، و14 نقرة عند مشارك، و3:23 عند آخر لم يفهم معنى «Community».", en: "The bottom navigation bar was not fixed for two participants, one needed 14 clicks, and another took 3:23 without understanding what “Community” meant." } },
+      { t: { ar: "البحث أيسر", en: "Search went better" }, d: { ar: "خمسة من سبعة سجلات لا تذكر مشكلة في البحث عن منتج.", en: "Five of seven records note no problem searching for a product." } },
+      { t: { ar: "أيقونة الإضافة غير واضحة", en: "The add-post icon was unclear" }, d: { ar: "«+» لإضافة منشور في المجتمع، عند اثنين من سبعة.", en: "The community “+” icon for adding a post, for two of seven." } },
+      { t: { ar: "ملاحظات القراءة والتخطيط", en: "Reading and layout comments" }, d: { ar: "توحيد الخطوط وتقليل الخط العريض، ونص المتجر صغير، والسعر بجانب الكمية في السلة.", en: "Standardise fonts and use less bold text, the store text is small, and the cart price should sit beside the quantity." } },
+      { t: { ar: "ملاحظة إيجابية", en: "A positive remark" }, d: { ar: "«الألوان جذابة والخطوط سهلة القراءة» في سجل مشارك.", en: "One record says the colours are attractive and the fonts easy to read." } },
+      { t: { ar: "رقم النجاح لا يُعتمد", en: "The success figure is not used" }, d: { ar: "التقرير يذكر 83.3%، وهو لا يمكن أن يكون نسبة من 7 أشخاص، لذا تُعرض الأزمنة والنقرات والتعليقات.", en: "The report gives 83.3%, which cannot be a share of 7 people, so times, clicks and comments are shown instead." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما أنتجه الفريق", en: "What the team produced" },
+      built: [
+        { ar: "ملخص ومواصفات إقناعية لـ12 شاشة", en: "A brief and a persuasive specification for 12 screens" },
+        { ar: "مسارات مستخدم وأسس بصرية", en: "User flows and a visual kit" },
+        { ar: "نماذج أولية بثلاث درجات من الدقة", en: "Prototypes at three fidelity levels" },
+        { ar: "اختبار قابلية استخدام مُدار مع 7 مشاركين", en: "A moderated usability test with 7 participants" },
+      ],
+      draftLabel: { ar: "الفجوات في الوثيقة", en: "Gaps in the documents" },
+      draft: [
+        { ar: "لا مقابلات أو استبانات قبل التصميم", en: "No interviews or surveys before design" },
+        { ar: "لا لقطات للشاشات المواصفة ولا للنماذج الثلاثة", en: "No screenshots of the specified screens or of the three prototypes" },
+        { ar: "لا نتائج للاستبانات والمقابلات بعد الجلسات، ولا ترميز لنجاح المهام والأخطاء", en: "No survey or interview results after the sessions, and no coding of task success and errors" },
+        { ar: "لا توثيق لإعادة تصميم بعد الاختبار", en: "No documented redesign after the test" },
+      ],
+      planned: [
+        { ar: "[تُؤكّد من وجدان: المدة، وهل نُفّذت إصلاحات بعد الاختبار؟]", en: "[To confirm with Wejdan: the duration, and whether fixes were made after the test]" },
+      ],
+    },
+  },
   petcare: {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },
