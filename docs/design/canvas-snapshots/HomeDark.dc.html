@@ -204,17 +204,17 @@ class Component extends DCLogic {
     const R = { home: '/_blob/e16cb0949e38f9b99725fe1870174bc2', leader: '/_blob/4ce500dde90392d134ff909fa88bcc4b', watch: '/_blob/6ad8e371ec638a94b2e13ee8aabba73f' };
     const phone = 'width: 172px; height: auto; border-radius: 20px; box-shadow: 0 0 0 1px rgba(190,218,247,.2), 0 24px 48px -16px rgba(0,0,0,.6)';
     const P = [
-      { title: 'Wejdan Studio', type: 'أداة ويب', year: '[السنة]', status: 'منفّذ · موقع منشور', tools: ['HTML','CSS','JavaScript','GitHub Pages','نظام الهوية'],
+      { title: 'Wejdan Studio', type: 'أداة ويب', year: '[السنة]', status: 'منفّذ · موقع منشور', tools: ['HTML','CSS','JavaScript','نظام التصميم'],
         sub: 'استوديو محتوى: 220 تصميمًا (11 فئة × 20) لـ LinkedIn وX بالعربي والإنجليزي، تعدّل النص على التصميم نفسه وتصدّره PNG.',
         signature: 'قالب صغير تعدّل نصّه وتشاهده يتكيّف مع المساحة.', frame: 'لقطة حقيقية من الاستوديو داخل إطار متصفح (Magic UI · Safari)', screens: [] },
-      { title: 'رفيق', type: 'تطبيق جوال وساعة', year: '[السنة]', status: 'دراسة تصميم · بيانات تجريبية', tools: ['Figma','بحث المستخدم','تصميم الساعة','نظام التصميم'],
+      { title: 'رفيق', type: 'تطبيق جوال وساعة', year: '[السنة]', status: 'دراسة تصميم · بيانات تجريبية', tools: ['Figma','بحث الميزات','تصميم الساعة','نظام التصميم'],
         sub: 'رفيق للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة.',
         signature: 'لحظة واحدة — «الموقع غير متاح» — من شاشة الحاج والقائد والساعة.', frame: '',
         screens: [ { src: R.home, alt: 'رفيق — الرئيسية للحاج', style: phone }, { src: R.leader, alt: 'رفيق — لوحة القائد', style: phone }, { src: R.watch, alt: 'رفيق — الساعة', style: 'width: 150px; height: auto; border-radius: 32px; box-shadow: 0 0 0 1px rgba(190,218,247,.2), 0 24px 48px -16px rgba(0,0,0,.6)' } ] },
-      { title: 'اتّساق', type: 'تطبيق ويب PWA', year: '[السنة]', status: 'منفّذ · استخدام شخصي', tools: ['React','JavaScript','PWA','تخزين محلي'],
+      { title: 'اتّساق', type: 'تطبيق ويب PWA', year: '[السنة]', status: 'منفّذ · استخدام شخصي', tools: ['React','TypeScript','PWA','IndexedDB'],
         sub: 'يوم يُرتَّب بقواعد واضحة، ومع كل اقتراح سببه «ليش اليوم؟». البيانات تبقى على الجهاز.',
         signature: 'تجاوب على سؤالين وتشوف القواعد ترتّب يومًا مع سبب لكل بند (عرض توضيحي).', frame: 'قائمة يوم تتركّب أمامك بندًا بندًا (Magic UI · AnimatedList)', screens: [] },
-      { title: 'مِسار', type: 'موقع تعليمي', year: '[السنة]', status: 'منفّذ · الدروس قيد المراجعة', tools: ['HTML','CSS','JavaScript','تصميم تعليمي'],
+      { title: 'مِسار', type: 'موقع تعليمي', year: '[السنة]', status: 'منفّذ · الدروس قيد المراجعة', tools: ['HTML','CSS','JavaScript','PWA','IndexedDB','Python'],
         sub: 'دراسة نظرية القيادة السعودية في 16 أسبوعًا: 48 درسًا و84 سؤالًا مع تتبّع التقدّم.',
         signature: 'اختبار قصير من ثلاثة أسئلة بشريط تقدّم دائري.', frame: 'اختبار من 3 أسئلة مع حلقة تقدّم (Magic UI · Circular Progress)', screens: [] }
     ];
@@ -226,11 +226,11 @@ class Component extends DCLogic {
     const p = P[a];
     const field = [[6,12,10],[14,30,6],[22,8,8],[30,52,5],[44,18,7],[52,70,6],[60,10,9],[70,40,5],[78,22,7],[88,60,6],[94,14,8],[38,82,5]].map((s, i) => ({
       style: 'position: absolute; top: ' + s[1] + '%; left: ' + s[0] + '%; width: ' + s[2] + 'px; height: ' + s[2] + 'px; animation-delay: ' + (i * 0.5) + 's' }));
-    const allTools = ['Figma','HTML','CSS','JavaScript','React','PWA','GitHub Pages','بحث المستخدم','نظام التصميم','تصميم الساعة'];
+    const allTools = ['Figma','HTML','CSS','JavaScript','React','TypeScript','PWA','IndexedDB','Python','نظام التصميم','تصميم الساعة','بحث الميزات'];
     const sel = this.state.sk >= 0 ? P[this.state.sk].tools : null;
     const orbit = allTools.map((t, i) => { const ring = i % 2 ? 236 : 150; const on = !sel || sel.indexOf(t) >= 0; return {
       label: t,
-      wrap: '--r: ' + ring + 'px; --t: ' + (ring === 236 ? 70 : 50) + 's; animation-delay: -' + (ring === 236 ? (i * 7) : (i * 5)) + 's',
+      wrap: '--r: ' + ring + 'px; --t: ' + (ring === 236 ? 70 : 50) + 's; animation-delay: -' + (ring === 236 ? (Math.floor(i / 2) * 70 / 6) : (Math.floor(i / 2) * 50 / 6)).toFixed(2) + 's',
       chip: 'position: absolute; transform: translate(-50%, -50%); white-space: nowrap; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; transition: opacity .28s; opacity: ' + (on ? 1 : .2) + '; background: ' + (on && sel ? '#BEDAF7' : 'rgba(24,28,38,.9)') + '; color: ' + (on && sel ? '#0E121C' : '#FFFFFF') + '; border: 1px solid rgba(190,218,247,.25)' }; });
     const chipS = on => 'min-height: 40px; padding-inline: 16px; border-radius: 999px; font-family: inherit; font-size: 15px; cursor: pointer; border: 1px solid ' + (on ? '#BEDAF7' : 'rgba(190,218,247,.25)') + '; background: ' + (on ? '#BEDAF7' : 'transparent') + '; color: ' + (on ? '#0E121C' : '#FFFFFF');
     const skillFilters = [{ label: 'الكل', i: -1 }].concat(P.map((q, i) => ({ label: q.title, i }))).map(f => ({ label: f.label, style: chipS(this.state.sk === f.i), pick: () => this.setState({ sk: f.i }) }));

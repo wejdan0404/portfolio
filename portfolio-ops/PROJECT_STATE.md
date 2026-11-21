@@ -58,3 +58,7 @@ Next: StudioCase.dc.html (live template editor demo inside a browser frame), Itt
 Done: StudioCase (live template editor in a browser frame: type/presets, dark/light, auto-fit with shrink warning), IttisaqCase (2 questions → rule-based day with «ليش اليوم؟», accept/later), MasarCase (3 real questions copied verbatim from data/course.json with circular progress). Each has honest status grid (implemented / draft or needs-fix / planned) and [ ] owner slots. All checked in play mode. Published 1795231850-a34c. Canvas sources snapshotted to docs/design/canvas-snapshots/.
 DSN-02 now covers: home desktop, home mobile, and all 4 case studies.
 Next (design only while waiting for owner approval): English/LTR version of the home hero + explorer (check mirroring), then S-08 skills map content check against the 4 SOURCE files.
+
+## Update 2026-11-21 03:36 — cycle 0010
+Done: HomeDarkEN.dc.html (English LTR; Plex Sans / Source Serif 4 switcher; EN tracking/leading per ART_DIRECTION §7.3) — checked in play mode, layout mirrors correctly (explorer list left, sheet right; orbit and marquee fine). Orbit tool list now matches the SOURCE files only: Figma, HTML, CSS, JavaScript, React, TypeScript, PWA, IndexedDB, Python, Design system, Watch UI, Feature research ("user research" removed — Rafiq has a feature-research page but no study with users). Published 1795232087-8e03.
+Next: IMPLEMENTATION_PLAN_DSN02.md — file-by-file build plan for when the owner approves (no code before approval).
