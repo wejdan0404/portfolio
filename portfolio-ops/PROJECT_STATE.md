@@ -143,3 +143,12 @@ UX heuristics: "Open the file" → "Read the case study" (H2); Ittisaq demo gets
 Skills used: anthropic-skills:ux-heuristics-review, design:design-critique, engineering:code-review, anthropic-skills:diff-reporting (+ verification practice).
 STEPS 1–10 OF IMPLEMENTATION_PLAN_DSN02 DONE.
 Next (design-first rule): DSN-03 — design About, Services, Contact, CV in the Claude Design canvas in the DSN-02 identity, then build them. Skills for that cycle: wejdan-brand-system, design:design-system, design:design-critique, arabic-uiux-master, design:ux-copy.
+
+## Update 2026-11-21 14:10 — cycle 0027 — DSN-03 designed (owner said "كمل")
+Claude Design canvas (published 1795270124-7b65): AboutPage, ServicesPage, ContactPage, CVPage artboards in the DSN-02 identity, owner copy from the live pages.
+Findings that changed content:
+- wejdan-brand-system rule "Neutral voice — no gendered imperatives": Contact «تواصلي معي» → «للتواصل، البريد أسهل طريق.»; CV «كلّمني… وأرسل لك» → «تكفي رسالة قصيرة بالبريد وتصلك نسخة مناسبة»; my own imperatives in the build (اختر/اكتب/جرّب/اختصر) must become neutral too — do it in the build cycle.
+- Services listed legacy projects (Mishkat, Nusuk, mental-health, WRAF) as proof — contradicts D009. Design now links only Rafiq (UI/UX) and Wejdan Studio (design systems); research service says honestly that none of the 4 has a published test with users. No prices (a line says cost is agreed by email per scope).
+Checked by rendering the artboard files locally with Playwright (Chrome extension not reachable from the owner's phone session).
+Skills used: anthropic-skills:wejdan-brand-system, anthropic-skills:arabic-uiux-master (loaded earlier this session, applied to the copy), design:design-critique principles. Skipped: design:design-system (the tokens already exist from step 1; nothing new to define).
+Next: build DSN-03 pages (about, services, contact, cv) on the existing tokens + the neutral-voice pass across new components.
