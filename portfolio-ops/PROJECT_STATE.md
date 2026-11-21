@@ -75,3 +75,8 @@ Next: step 2 shell (Header/Footer per HomeDark, mobile menu, FIX-12 copy delegat
 ## Update 2026-11-21 13:08 — cycle 0013
 Step 2 done (shell): header transparent over content, surface + hairline after scroll (and while the mobile menu is open); W 40 px; nav Work·About·Services·Contact with aria-current underline (CV removed from the desktop nav per design; still in the mobile menu, footer and hero); 44/48 px targets; Escape closes the menu and returns focus. Footer transparent with hairline. FIX-12 done: copy button uses one delegated listener — verified with Playwright after a client-side navigation ("Copied"). Also fixed the skip-link peeking at the top edge (pre-existing; visible now on dark).
 Next: step 3 hero (aurora, CSS star field, W + halo, fold tabs for the 4 projects).
+
+## Update 2026-11-21 13:11 — cycle 0014
+Step 3 done (hero): aurora field + grain + 12-star CSS sky (kept out of the text column; small screens limit the sky to the W band); W free on the halo (no box); owner copy kept verbatim (source-copy.md); CTA gradient pill → #work, CV link; 4 project tabs at the fold from src/data/featured.ts (new single source for the 4 projects). Light theme variant checked. Hero pulls under the transparent header.
+Correction: serif display NOT applied — source-copy.md has an owner spec "IBM Plex Sans SemiBold (not Serif)" for the hero; plan A2 updated; serif tokens stay available for the owner's pick.
+Next: step 4 explorer (server markup for 4 sheets, #work, then TS + GSAP enhancement).

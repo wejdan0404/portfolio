@@ -14,7 +14,7 @@ Each step below ends with the same gate: `npm run build` passes (page count unch
 | # | Assumption | If the owner says otherwise |
 |---|---|---|
 | A1 | Dark is the default theme; the light theme stays and is toggled | Swap the `:root` default only (§1.1) |
-| A2 | Headline font = the one Hamdan/Wejdan pick in the canvas switcher; until then **Noto Naskh Arabic 700** (AR) and **Source Serif 4 700** (EN). Thmanyah stays `local()` only | One token change: `--font-display-ar` / `--font-display-en` |
+| A2 | Headline font: the hero keeps the standing owner spec (IBM Plex Sans SemiBold, "not Serif", from source-copy.md) until Hamdan/Wejdan pick in the canvas switcher. Noto Naskh Arabic / Source Serif 4 are loaded as tokens (`--font-display-ar/en`) but not applied. Thmanyah stays `local()` only | One token change |
 | A3 | Aceternity is not used; 21st.dev only if the original repo has an open licence | — |
 | A4 | Hero sky = React Bits **Galaxy** as one `client:only` island, idle-loaded after LCP; fall back to the zero-React port if Lighthouse mobile < 90 | Step 9 decides |
 | A5 | ~~Replace the W~~ — checked 2026-11-21: portfolio `lib/logo.ts` path and the studio file render the same mark (only framing differs). Keep the existing path. | — |
