@@ -51,7 +51,7 @@ export const FEATURED: Featured[] = [
     shots: [],
   },
   {
-    slug: "masar", hasPage: false, tools: ["HTML", "CSS", "JavaScript", "PWA", "IndexedDB", "Python"],
+    slug: "masar", hasPage: true, tools: ["HTML", "CSS", "JavaScript", "PWA", "IndexedDB", "Python"],
     title: { ar: "مِسار", en: "Masar" },
     status: { ar: "منفّذ · الدروس قيد المراجعة", en: "Built · lessons in review" },
     type: { ar: "موقع تعليمي", en: "Learning site" },
