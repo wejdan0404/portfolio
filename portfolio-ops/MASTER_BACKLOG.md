@@ -26,9 +26,9 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | B008 | Art direction decision (3 directions → 1) | A04 | DONE — Direction 3 'Open Archive' (31/35) | docs/design/ART_DIRECTION.md |
 | B009 | IA + recruiter/client journeys | A03 | DONE | docs/strategy/INFORMATION_ARCHITECTURE.md |
 | B009b | Motion language spec (GSAP only, reduced-motion) | A07 | DONE | docs/design/MOTION_GUIDELINES.md |
-| FIX-15 | `[data-reveal]` hides content before JS + permanent will-change; reveal.ts double-init on first load — fix per MOTION_GUIDELINES | A08 | TODO | content visible with JS off |
+| FIX-15 DONE | `[data-reveal]` hides content before JS + permanent will-change; reveal.ts double-init on first load — fix per MOTION_GUIDELINES | A08 | TODO | content visible with JS off |
 | DSN-01 | Owner design-first rule: mock Open Archive homepage + Explorer + case study in Claude Design before code (P0/P1/P2 build follows the approved design) | A04/ORCH | TODO | Design artifact exists |
-| F001 | Add GSAP dependency + motion utilities with matchMedia reduced-motion | A17/A08 | TODO | build passes |
+| F001 | Add GSAP dependency + motion utilities with matchMedia reduced-motion | A17/A08 | DONE | build + headless checks (JS on/off/reduced) |
 | P0-1 | Interactive Project Explorer (filter + Flip, keyboard, touch, deep links) | A12 | TODO | build + browser check |
 | P0-2 | Explorer ↔ case-study transition | A12/A08 | TODO | browser check |
 | P1 | Hero redesign (W mark preserved, word-level Arabic reveal) | A10 | TODO | build + screenshot |
@@ -49,7 +49,7 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 |----|------|-------|--------|------|
 | S-01 | Source audit: Wejdan Studio (repo + live site + guide) | A14 | DONE | docs/projects/wejdan-studio-SOURCE.md |
 | S-02 | Source audit: Masar BMW (repo + live) | A14 | DONE — repo checks pass; 48 lessons flagged 'not ready to publish' | docs/projects/masar-bmw-SOURCE.md |
-| S-03 | Source audit: Ittisaq (repo + live) | A14 | DOING | docs/projects/ittisaq-SOURCE.md |
+| S-03 | Source audit: Ittisaq (repo + live) | A14 | DONE — 849/849 tests pass; code is personal Life OS (5 tabs), Ittisaq plans not yet in code | docs/projects/ittisaq-SOURCE.md |
 | S-04 | Source audit: Rafiq (Figma eBB57KVtfUSkxgEYv56Idc + existing repo content/images) | ORCH (Figma MCP) | DONE — 7 V6 screens exported | docs/projects/rafiq-SOURCE.md |
 | S-05 | Brand source: Figma pei6kBFtNKDcYAwPBG1gTN node 733-174 (Portfolio Content) + wejdan-studio guide → tokens check | A05 | TODO | docs/design/BRAND_SOURCES.md |
 | S-06 | Per-project presentation concept (4 distinct experiences inside Open Archive) | A04 | TODO | docs/design/PROJECT_PRESENTATIONS.md |
@@ -58,4 +58,8 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | S-10 | Wejdan Studio meta description says 200 designs; actual 220 (11×20) — tell owner (her repo) | ORCH | TODO | note to owner |
 | S-11 | Masar: home shows a BMW photo with BMW logo, no source/licence → do NOT use it in the portfolio; use own UI screenshots only | A04/A14 | TODO | no BMW marks on site |
 | S-12 | Masar QA issues (dark-mode heading contrast, white step cards in dark panel, stale README) — tell owner, it's her repo | ORCH | TODO | note to owner |
+| S-13 | Ittisaq: do NOT link the repo from the portfolio until owner rotates the two tokens the repo's own handoff says were committed to old `main` (LOS-030) and decides on history cleanup (LOS-031). Current main tree: 0 hits for common token patterns; git history not checked | ORCH → owner | BLOCKED | owner confirms |
+| S-14 | Ittisaq live build is blank (base path still /wejdan-os/) — tell owner | ORCH | TODO | note |
+| S-15 | Motion: GSAP chunk 49.1 KB gz > 45 KB target (CustomEase kept) — accept or drop CustomEase | A07/A18 | TODO | decision |
+| S-16 | Check "Transition was aborted… Snapshot capture failed" on soft nav — baseline vs new | A20 | TODO | browser |
 | S-08 | Skills ↔ project map for the 4 projects | A15 | TODO | — |

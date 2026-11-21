@@ -365,39 +365,12 @@ html[lang="ar"] .numeric {
 .skip-link:focus { top: 0; }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   Reveal on scroll
-   An element with [data-reveal] starts translated down + faded, then eases
-   into place when it enters the viewport. Driven by a small IntersectionObserver
-   client script (reveal.ts) that toggles .is-revealed. Reduced-motion falls
-   through to the "revealed" state immediately — no animation.
+   Reveal on scroll ([data-reveal])
+   No default hiding and no static will-change: content is fully visible
+   without JS (MOTION_GUIDELINES §6.4). src/scripts/motion/effects/reveal.ts
+   sets a from-state only on elements still below the fold at init, then
+   reveals them with GSAP; reduced motion leaves them untouched.
    ───────────────────────────────────────────────────────────────────────── */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 700ms cubic-bezier(.2, .7, .2, 1),
-    transform 700ms cubic-bezier(.2, .7, .2, 1);
-  will-change: opacity, transform;
-}
-[data-reveal].is-revealed,
-[data-reveal][data-reveal-ready="false"] {
-  opacity: 1;
-  transform: none;
-}
-[data-reveal-delay="1"].is-revealed { transition-delay: 60ms; }
-[data-reveal-delay="2"].is-revealed { transition-delay: 120ms; }
-[data-reveal-delay="3"].is-revealed { transition-delay: 180ms; }
-[data-reveal-delay="4"].is-revealed { transition-delay: 240ms; }
-[data-reveal-delay="5"].is-revealed { transition-delay: 300ms; }
-[data-reveal-delay="6"].is-revealed { transition-delay: 360ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Subtle 3D tilt (data-tilt)

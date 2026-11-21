@@ -1,0 +1,32 @@
+/* Motion tokens (MOTION_GUIDELINES §2.1). Mirror of tokens.ts: keep the numbers identical.
+   Theme-independent. Owned by src/scripts/motion; move into src/styles/tokens.css when that file is in scope. */
+:root {
+  --motion-instant: 80ms;
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-medium: 400ms;
+  --motion-slow: 700ms;
+  --motion-slower: 900ms;
+  --motion-route: 220ms;
+  --motion-ambient: 1500ms;
+
+  --ease-out:    cubic-bezier(.2, .7, .2, 1);
+  --ease-flow:   cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-in:     cubic-bezier(.4, 0, .9, .4);
+  --ease-soft:   cubic-bezier(.25, .1, .25, 1);
+
+  --motion-stagger: 60ms;
+  --motion-stagger-tight: 40ms;
+  --motion-stagger-max: 360ms;
+
+  --motion-shift-sm: 8px;
+  --motion-shift-md: 14px;
+  --motion-shift-lg: 24px;
+  --motion-lift: -2px;
+  --motion-nudge: 3px;
+  --motion-press-scale: .98;
+  --motion-tilt: 2.5deg;
+}
+:root, [dir="ltr"] { --dir-sign: 1; --origin-start: left; --origin-end: right; }
+[dir="rtl"] { --dir-sign: -1; --origin-start: right; --origin-end: left; }
