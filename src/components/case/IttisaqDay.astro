@@ -17,6 +17,7 @@ const t = {
   why: ar ? "ليش اليوم؟ " : "Why today? ",
   accept: ar ? "أقبل" : "Accept", done: ar ? "تمّ ✓" : "Added ✓", later: ar ? "بعدين" : "Later",
   note: ar ? "عرض توضيحي بقواعد مبسّطة وبنود عامة، وليس محرك التطبيق ولا بيانات صاحبته. صيغتا «يوم رايق — نسخة صغيرة تكفي اليوم» و«رجعتي — وهذا أهم جزء» مقتبستان من الكود." : "A demo with simplified rules and generic items — not the app’s engine and not its owner’s data. Two reason lines are quoted from the code (in Arabic).",
+  restore: ar ? "أرجِع المؤجَّل" : "Bring back later items",
   empty: ar ? "كل البنود صارت في «بعدين». يومك فاضي، وهذا مقبول." : "Everything moved to “later”. An empty day is fine.",
 };
 const items = [
@@ -50,6 +51,7 @@ const items = [
       ))}
     </ul>
     <p class="id-empty" data-empty hidden>{t.empty}</p>
+    <button type="button" class="id-restore" data-restore hidden></button>
   </div>
 </div>
 <style is:global>
@@ -84,6 +86,8 @@ const items = [
   .id-later { border: 1px solid var(--hairline); background: transparent; color: var(--text-secondary); }
   .id-empty { margin: auto 0; color: var(--text-muted); text-align: center; }
   .id-empty[hidden] { display: none; }
+  .id-restore { align-self: flex-start; min-height: 40px; padding-inline: 16px; border-radius: 999px; border: 1px dashed var(--hairline); background: transparent; color: var(--text-accent); font: inherit; font-size: var(--fs-small); cursor: pointer; }
+  .id-restore[hidden] { display: none; }
   @keyframes id-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .id-item.is-new { animation: id-in var(--motion-slow) var(--ease-out) both; }
   @media (prefers-reduced-motion: reduce) { .id-item.is-new { animation: none; } }
@@ -99,6 +103,8 @@ const items = [
       const list = root.querySelector<HTMLElement>("[data-list]")!;
       const count = root.querySelector<HTMLElement>("[data-count]")!;
       const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+      const restore = root.querySelector<HTMLButtonElement>("[data-restore]")!;
+      restore.addEventListener("click", () => { later.clear(); render(true); });
       const done = new Set<string>(), later = new Set<string>();
       const val = (n: string) => Number(root.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)?.value ?? 0);
       const render = (fresh = false) => {
@@ -126,6 +132,8 @@ const items = [
         }));
         count.textContent = String(shown.length);
         empty.hidden = shown.length > 0;
+        restore.hidden = later.size === 0;
+        restore.textContent = `${t.restore} (${later.size})`;
       };
       root.querySelectorAll<HTMLInputElement>("input[type=radio]").forEach((r) => r.addEventListener("change", () => { later.clear(); render(true); }));
       render();

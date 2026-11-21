@@ -137,3 +137,9 @@ Skills used: design:accessibility-review (+ verification-before-completion pract
 - Re-verified: build 42 pages, axe 0 violations on 24 runs.
 Skills used: anthropic-skills:rtl-ui, anthropic-skills:arabic-uiux-master, anthropic-skills:break-ui, anthropic-skills:mobile-native, searchfit-seo:seo-check (+ verification practice). Skipped: none from the plan.
 Next: step 10 part 3 — ux-heuristics-review + design:design-critique on the 4 case pages vs the canvas, engineering:code-review on the new components, then the hand-back package (diff report, owner checklist).
+
+## Update 2026-11-21 14:05 — cycle 0026 — step 10 QA (part 3) + hand-back
+UX heuristics: "Open the file" → "Read the case study" (H2); Ittisaq demo gets «أرجِع المؤجَّل (n)» (H3); feminine visitor address on Contact flagged for owner (H4). Design critique vs canvas: home + 4 cases match; biggest gap = About/Services/Contact/CV not designed in the canvas. Code review: Masar quiz stole focus on page load — fixed and verified; set:html only on our own static strings; astro check 26 errors all in untouched legacy files. axe re-run 0. Reports: docs/audit/UX_DESIGN_CODE_REVIEW_2026-11-21.md, docs/HANDBACK_DSN02_2026-11-21.md.
+Skills used: anthropic-skills:ux-heuristics-review, design:design-critique, engineering:code-review, anthropic-skills:diff-reporting (+ verification practice).
+STEPS 1–10 OF IMPLEMENTATION_PLAN_DSN02 DONE.
+Next (design-first rule): DSN-03 — design About, Services, Contact, CV in the Claude Design canvas in the DSN-02 identity, then build them. Skills for that cycle: wejdan-brand-system, design:design-system, design:design-critique, arabic-uiux-master, design:ux-copy.

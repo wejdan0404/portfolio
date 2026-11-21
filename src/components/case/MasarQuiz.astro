@@ -113,20 +113,21 @@ const t = {
       const done = root.querySelector<HTMLElement>("[data-done]")!;
       let answered = 0, right = 0;
       const paint = () => { bar.style.strokeDashoffset = String(326.7 * (1 - answered / 3)); count.textContent = `${answered}/3`; rightEl.textContent = String(right); };
-      const show = (i: number) => {
+      const show = (i: number, focus = true) => {
         qs.forEach((q, k) => q.classList.toggle("is-current", k === i));
         done.hidden = i < qs.length;
+        if (!focus) return;
         if (i < qs.length) qs[i].querySelector<HTMLButtonElement>(".mq-opt")?.focus({ preventScroll: true });
         else done.querySelector<HTMLButtonElement>("[data-again]")?.focus({ preventScroll: true });
       };
-      const reset = () => {
+      const reset = (focus = true) => {
         answered = 0; right = 0; paint();
         qs.forEach((q) => {
           q.querySelectorAll<HTMLButtonElement>(".mq-opt").forEach((b) => { b.disabled = false; delete b.dataset.state; });
           (q.querySelector("[data-why]") as HTMLDetailsElement).open = false;
           q.querySelector<HTMLElement>("[data-next]")!.hidden = true;
         });
-        qs[0].classList.add("is-current"); show(0);
+        qs[0].classList.add("is-current"); show(0, focus);
       };
       qs.forEach((q, i) => {
         const c = Number(q.dataset.correct);
@@ -141,8 +142,8 @@ const t = {
         }));
         q.querySelector<HTMLButtonElement>("[data-next]")!.addEventListener("click", () => show(i + 1));
       });
-      root.querySelector<HTMLButtonElement>("[data-again]")!.addEventListener("click", reset);
-      reset();
+      root.querySelector<HTMLButtonElement>("[data-again]")!.addEventListener("click", () => reset(true));
+      reset(false); // never move focus on page load
     });
   }
   document.addEventListener("astro:page-load", initQuiz);
