@@ -263,3 +263,10 @@ Skills used: verification-before-completion, rtl-ui, accessibility-review.
 - Light 390px home reviewed by eye: hierarchy, chips, cards fine. Light focus ring on nav: 2px #6172B5, clearly visible.
 - Forced-colors (Windows high contrast, emulated): filled buttons with `border: 0` (hero CTA, Ittisaq accept, Masar next, Studio segmented buttons) lost their outline and read as bare text. Added `@media (forced-colors: active)` 1px ButtonText borders in each component; Studio pressed state uses Highlight. Normal rendering untouched.
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · computed hero-cta border in forced-colors 0→1px. Not a real Windows HC test (QA-RS covers real devices).
+
+## Cycle 0044 — 2026-11-21 — SEO / meta audit
+Skills used: verification-before-completion, seo-check, no-redesign-strict-mode.
+- Scripted audit of all 42 built pages: title, description, canonical, og:image, one h1, hreflang pairs, lang. No duplicate titles or descriptions. Root index is a redirect (fine); 404 is noindex by design.
+- Fixed: home meta descriptions were 184 (AR) / 223 (EN) chars, so search results would cut them mid-sentence. Shortened to ~150 with the same facts (degree, university, areas). Meta only, no visible change.
+- Left: EN Studio description is 181 chars because it reuses the visible lede (shortening would change page copy); very short descriptions exist on the 9 legacy pages, which wait on Hamdan's keep/delete decision.
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · axe 0.
