@@ -1,14 +1,16 @@
 ---
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/700.css";
-import "@fontsource/ibm-plex-sans-arabic/400.css";
-import "@fontsource/ibm-plex-sans-arabic/500.css";
-import "@fontsource/ibm-plex-sans-arabic/600.css";
-import "@fontsource/ibm-plex-sans-arabic/700.css";
-import "@fontsource/noto-naskh-arabic/arabic-700.css";
-import "@fontsource/source-serif-4/latin-700.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-700.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+// Preload the two faces that render first-viewport text, so a late swap doesn't shift the layout (CLS).
+import plexLatin400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexArabic400 from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import plexArabic600 from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
 import "../styles/globals.css";
 
 import Header from "../components/sections/Header.astro";
@@ -37,6 +39,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
 <!doctype html>
 <html lang={locale} dir={dir}>
   <head>
+    <link rel="preload" as="font" type="font/woff2" href={plexLatin400} crossorigin />
+    {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic400} crossorigin />}
+    {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic600} crossorigin />}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />

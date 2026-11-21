@@ -6,8 +6,10 @@ import { type Locale, localePath, withBase } from "../../lib/i18n";
 import Star from "../brand/Star.astro";
 import Grain from "../brand/Grain.astro";
 
-export interface Props { locale: Locale; }
-const { locale } = Astro.props;
+export interface Props { locale: Locale; level?: "h1" | "h2"; }
+const { locale, level = "h2" } = Astro.props;
+const H = level;
+const H2 = level === "h1" ? "h2" : "h3";
 const t = {
   title: locale === "ar" ? "أعمال مختارة" : "Selected work",
   count: locale === "ar" ? "4 مشاريع · كل مشروع موسوم: منفّذ أو دراسة تصميم" : "4 projects · each labelled built or design study",
@@ -22,7 +24,7 @@ const t = {
   <Grain />
   <div class="container-wide explorer-inner">
     <header class="explorer-head">
-      <h2 id="work-title" class="explorer-title">{t.title}</h2>
+      <H id="work-title" class="explorer-title">{t.title}</H>
       <p class="explorer-count">{t.count}</p>
     </header>
 
@@ -50,7 +52,7 @@ const t = {
               <span class="chip">{f.type[locale]}</span>
               <span class="chip chip-status">{f.status[locale]}</span>
             </div>
-            <h3 id={`sheet-${f.slug}-h`} class="sheet-title">{f.title[locale]}</h3>
+            <H2 id={`sheet-${f.slug}-h`} class="sheet-title">{f.title[locale]}</H2>
             <p class="sheet-sub" set:html={f.sub[locale]} />
             <div class={`sheet-shots ${f.shots[0]?.kind === "browser" ? "is-browser" : ""}`}>
               {f.shots.length === 0 && <p class="sheet-empty">{t.noLive}</p>}

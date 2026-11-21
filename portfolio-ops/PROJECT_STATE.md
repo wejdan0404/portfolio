@@ -112,3 +112,8 @@ Next: step 7d Ittisaq (two questions → rule-based day with «ليش اليوم
 Step 7d done (Ittisaq): /[locale]/work/ittisaq (42 pages). CASES.ittisaq from ittisaq-SOURCE.md: status "built · personal use · no live demo right now"; "What was checked" = 849 tests passing in 77 files, type check clean, 36 day-engine tests (all RAN by A14); needs-fix: blank published build, logic without UI; planned: Ittisaq name in app, version for everyone, 4 tabs, English UI. No live-demo link and no repo link (S-13/S-14). IttisaqDay.astro: energy (قليلة/متوسطة/زينة, the app's own labels) × time → capped generic items with «ليش اليوم؟», accept/later; labelled as a simplified demo, not the engine or owner data. Bug found and fixed: JS-created items missed Astro-scoped styles → component style made global (unique id- prefix). AR/EN desktop + AR mobile checked; no-JS shows 2 static items.
 All 4 featured case pages exist; explorer links all 4.
 Next: /work index (header "Work" still lists the 11 legacy projects — should show the 4 featured, FIX-07; legacy pages stay reachable by URL per D011), then step 9 performance gate.
+
+## Update 2026-11-21 13:47 — cycle 0022
+/work now shows only the 4 featured projects (Explorer, h1 page heading); the 9 legacy pages stay by URL only (D011); old listing kept in docs/design/canvas-snapshots/legacy-work-index.astro.txt.
+Step 9 (performance gate) PASSED — see docs/audit/LIGHTHOUSE_2026-11-21.md: every measured page perf 92–100, a11y 100, best practices 100, SEO 100; CLS ≤ 0.016. Galaxy WebGL island NOT added: the CSS star sky meets the design and keeps home at 92 (adding ~50 KB React would risk the ≥90 gate) — plan A4 resolved as "zero-React".
+FIX-10 done (font subsets).

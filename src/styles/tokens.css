@@ -107,7 +107,7 @@
   /* Thmanyah first for anyone who has it installed (local-only, see above);
      IBM Plex Sans Arabic is what the site actually ships and what the
      metric overrides are matched to. */
-  --font-arabic: "Thmanyah Local", "IBM Plex Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+  --font-arabic: "Thmanyah Local", "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", system-ui, sans-serif;
   --font-body: var(--font-latin);
   --font-display: var(--font-latin);
 }
