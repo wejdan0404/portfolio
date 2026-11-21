@@ -59,7 +59,7 @@ const t = {
 </div>
 
 <style>
-  .mq { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: center; }
+  .mq { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); align-items: center; }
   @media (min-width: 900px) { .mq { grid-template-columns: 4fr 8fr; } }
   .mq-ring-wrap { position: relative; width: 220px; aspect-ratio: 1; margin-inline: auto; }
   .mq-ring { width: 100%; height: 100%; transform: rotate(-90deg); }

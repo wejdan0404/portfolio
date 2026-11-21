@@ -66,7 +66,7 @@ const t = {
 </div>
 
 <style>
-  .se { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: start; }
+  .se { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 960px) { .se { grid-template-columns: 5fr 7fr; } .se-real { grid-column: 1 / -1; } }
   .se-controls { display: flex; flex-direction: column; gap: var(--space-4); }
   .se-intro { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
@@ -75,7 +75,7 @@ const t = {
   .se-input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .se-input[hidden], .se-row[hidden] { display: none; }
   .se-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .se-seg { display: inline-flex; gap: var(--space-1); padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); }
+  .se-seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); }
   .se-seg button { min-height: 40px; padding-inline: 16px; border-radius: var(--radius-pill); border: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--fs-small); cursor: pointer; }
   .se-seg button[aria-pressed="true"] { background: var(--star-b); color: #0e121c; }
   .se-warn { margin: 0; padding: 12px 16px; border-radius: var(--radius-12); border: 1px solid color-mix(in oklab, var(--status-warning) 50%, transparent);

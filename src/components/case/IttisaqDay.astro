@@ -57,7 +57,7 @@ const items = [
   </div>
 </div>
 <style is:global>
-  .id { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: start; }
+  .id { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 960px) { .id { grid-template-columns: 5fr 7fr; } }
   .id-controls { display: flex; flex-direction: column; gap: var(--space-5); }
   .id-intro { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
@@ -70,18 +70,18 @@ const items = [
   .id-q input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .id-note { margin: 0; color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
   .id-day { padding: clamp(20px, 3vw, 28px); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: var(--space-3); min-height: 420px; box-shadow: 0 40px 80px -40px rgb(97 114 181 / .5); }
-  .id-day-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .id-day-head { display: flex; flex-wrap: wrap; row-gap: 4px; justify-content: space-between; align-items: baseline; }
   .id-day-head strong { font-size: var(--fs-h3); }
   .id-day-head > span { color: var(--text-muted); font-size: var(--fs-small); }
   .id-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
   .id-item { padding: 16px 18px; border-radius: var(--radius-20); background: var(--sheet-deep); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 10px; }
   .id-item.is-done { border-color: var(--status-success); background: color-mix(in oklab, var(--status-success) 8%, transparent); }
-  .id-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .id-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
   .id-t { font-size: 1.125rem; font-weight: 600; }
   .id-size { font-size: var(--fs-label); padding: 4px 10px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-accent); }
   .id-why { margin: 0; font-size: var(--fs-small); color: var(--text-secondary); }
   .id-why b { color: var(--text-accent); }
-  .id-acts { display: flex; gap: 8px; }
+  .id-acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .id-acts button { min-height: 40px; padding-inline: 16px; border-radius: var(--radius-pill); font: inherit; font-size: var(--fs-small); cursor: pointer; }
   .id-ok { border: 0; background: var(--star-b); color: #0e121c; }
   .id-item.is-done .id-ok { background: var(--status-success); }

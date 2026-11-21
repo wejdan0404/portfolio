@@ -10,7 +10,7 @@ const { locale, level = "h2" } = Astro.props;
 const H = level;
 // Page variant (/contact) carries its own neutral-voice heading (DSN-03 ContactPage artboard).
 const heading = level === "h1" ? (locale === "ar" ? "للتواصل، البريد أسهل طريق." : "Email is the easiest way to reach me.") : pick(strings.home.contactHeading, locale);
-const body = level === "h1" ? (locale === "ar" ? "أقرا كل رسالة بنفسي. الرسائل القصيرة ترد عليها قصيرة، والمشاريع المفصّلة ترد عليها مفصّلة." : "I read every email myself. Short notes get short replies; longer briefs get longer ones.") : pick(strings.home.contactBody, locale);
+const body = level === "h1" ? (locale === "ar" ? "رسالة قصيرة عن المنتج والسؤال تكفي للبداية." : "A short note about the product and the question is enough to start.") : pick(strings.home.contactBody, locale);
 
 /* Source: /home/claude/brand/source-copy.md — Page 27.
    Email as prominent typographic line with copy affordance.

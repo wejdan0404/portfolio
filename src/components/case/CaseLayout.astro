@@ -120,6 +120,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-h2 { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
   .case-decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 52em; }
   .case-decisions li { display: flex; gap: var(--space-4); }
+  .case-decisions li > :last-child { min-width: 0; }
   .case-decisions .num { font-family: var(--font-latin); font-weight: 600; color: var(--text-accent); }
   .case-decisions p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-secondary); }
   .case-decisions strong { color: var(--text-primary); }
@@ -127,7 +128,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-checked li { padding: var(--space-5); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: var(--space-2); }
   .chk-v { font-size: var(--fs-h3); font-weight: 600; color: var(--text-primary); }
   .chk-k { font-size: var(--fs-small); color: var(--text-muted); }
-  .case-grid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  .case-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) { .case-grid { grid-template-columns: repeat(3, 1fr); } }
   .cell { padding: var(--space-5); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); }
   .cell h3 { margin: 0 0 var(--space-3); font-size: var(--fs-small); font-weight: 600; }
@@ -137,7 +138,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-owner { margin: 0; max-width: 52em; padding: var(--space-5); border-radius: var(--radius-m); border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-body); line-height: var(--lh-body); }
   .case-next { position: relative; display: block; overflow: hidden; background: var(--aurora); color: var(--text-primary); text-decoration: none; }
   :global(:root[data-theme="light"]) .case-next { background: linear-gradient(160deg, #f2f7fe, #dfeaf9); }
-  .case-next-inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
+  .case-next-inner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
   .case-next-inner strong { font-size: var(--fs-h1); color: var(--text-primary); }
   /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
   @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }

@@ -212,3 +212,11 @@ Skills used: verification-before-completion, accessibility-review, arabic-uiux-m
 - Fixed (no visual change): Masar result now announced (live region, Arabic answer marked lang=ar on EN page); Ittisaq buttons named per item, new count announced.
 - Guard gap: 3 gendered imperatives slipped past (data-* text not scanned, words missing). Guard widened; fixed in Claude Design (v1795283953-3c75) then code: «طلب نسخة بالبريد», «محاولة جديدة», «إرجاع المؤجَّل», «القرار لك».
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 4/22 = exactly the CV button + Ittisaq count line (intended) · axe 0/24.
+
+## Cycle 0037 — 2026-11-21 — reflow at 200%, RTL, 404, EN/AR copy
+Skills used: verification-before-completion, break-ui, rtl-ui, arabic-uiux-master, wejdan-brand-system, no-redesign-strict-mode, accessibility-review.
+- Reflow 320px + text 200% on home, work, 4 case pages (AR/EN): Studio, Ittisaq, Rafiq EN, Masar overflowed (grid `1fr` / nowrap flex rows). Fixed with minmax(0,1fr), min-width:0 and flex-wrap — first attempt shifted text at normal size (min-width on the decision number, extra gap); narrowed until pixel diff = 0/22. Home hero tab strip scrolls sideways by design (overflow-x:auto).
+- rtl_check src: 0 errors, 28 letter-spacing warnings — runtime check shows 0 Arabic text nodes with letter-spacing on 12 pages → false positives (Arabic overrides).
+- 404: bilingual, noindex, links ok; English heading/link marked lang="en" (pixel-identical).
+- EN/AR review Contact + CV: Contact body I wrote had a spelling error («أقرا») and an unverifiable promise ("I read every email myself") → replaced in Claude Design (v1795284699-634a) then code with «رسالة قصيرة عن المنتج والسؤال تكفي للبداية.» / "A short note about the product and the question is enough to start."
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 2/22 (Contact only, intended) · axe 0/24.
