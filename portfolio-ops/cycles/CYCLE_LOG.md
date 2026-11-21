@@ -320,3 +320,12 @@ Skills used: verification-before-completion, rtl-ui, design-critique.
 - Honesty calls: not tested, research deliverables 0/10 stated; B2B2C shown only as a candidate; removed the old "watch location-unavailable not designed" claim (could not be verified against V8). NOT published on the page (owner decision needed): "paid client deliverable", client name, Nusuk benchmark, research citations from the plan, roles/year/team (OWN-07 still open). Frame counts differ across docs (249 vs 259 vs 63 phone screens); page says "about 250".
 - Checks: build 42, astro check 0, qa-guards 0/0/0/0, axe 0 (12 pages x 2 themes), pixel diff only rafiq pages + the home/contact height change from cycle 0050 LinkedIn edit.
 - Skills used: wejdan-brand-system, verified-content-post, rtl-ui, arabic-uiux-master, verification-before-completion, diff-reporting.
+
+## Cycle 0052 — 2026-11-21 — LEG-1 page 1 of 9: Pet Care
+- Found: the old Pet Care page claimed "inclusive design decisions, semantic structure, ARIA labelling" and used internal-review wording ("Scope mismatch to flag"); the source case study (Projects: portfolio/case-studies/petcare.md, F37-F40) says the document has none of those. Rewritten from the source only.
+- Designed first: new LegacyCase board in Claude Design (artifact ce9ee866, version 1795289926-bf98), same shell as the Rafiq/Masar boards.
+- Code: Pet Care now renders through CaseLayout (new `LegacyArtifacts` slot, `artifacts*`/`decisionsTitle` optional fields in cases.ts); other legacy slugs still use ProjectView until their turn. `petcare.json` card text corrected. Text only, no images (manifest has none).
+- Public copy: team of 4, no names; year 2024 and course sourced (F02, F06). Individual contribution, tools, duration, later phases stay owner slots.
+- Checks: build 42, astro check 0, guards 0, axe 0 (14 pages x 2 themes, Pet Care added to the script), pixel diff 0 of 22 on baseline pages, no horizontal overflow at 390 and 1440.
+- Next: LEG-1 page 2 (wraf, then vui, mishkat, arcadea, nusuk-accessibility, flynas-redesign, mental-health-platforms, fairmont-training, smart-farm-srs). Owner input still pending: D014 fonts, FIX-13b, OWN-07.
+- Skills used: wejdan-brand-system, verified-content-post, rtl-ui, arabic-uiux-master, verification-before-completion, design-critique.

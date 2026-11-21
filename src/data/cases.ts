@@ -8,11 +8,62 @@ export interface CaseData {
   checked?: { t: L; d: L }[];
   grid: { built: L[]; draft: L[]; planned: L[]; draftLabel: L; builtLabel?: L };
   next: string;
+  // Legacy (early-work) case studies: what the source document holds, shown in the demo slot.
+  artifactsTitle?: L; artifacts?: { t: L; d: L }[]; artifactsNote?: L; decisionsTitle?: L;
 }
 const OWNER: L = { ar: "[بكلمات وجدان: ماذا صمّمت وبنت بنفسها، ومتى، وكم استغرق]", en: "[In Wejdan’s words: what she designed and built herself, when, and how long it took]" };
 export const CONTRIBUTION_SLOT = OWNER;
 
 export const CASES: Record<string, CaseData> = {
+  petcare: {
+    slug: "petcare", index: "06", next: "",
+    title: { ar: "Pet Care", en: "Pet Care" },
+    lede: {
+      ar: "مفهوم تطبيق لأصحاب الحيوانات الأليفة: حجز موعد عند الطبيب البيطري وشراء المستلزمات. المرحلة الأولى من مشروع فريق من أربعة في مقرر التصميم الشامل 2024.",
+      en: "An app concept for pet owners: booking a vet appointment and buying supplies. Phase 1 of a team-of-four project in the 2024 Inclusive Design course.",
+    },
+    chips: [{ ar: "مفهوم تطبيق", en: "App concept" }, { ar: "2024", en: "2024" }, { ar: "فريق من 4", en: "Team of 4" }],
+    status: { ar: "استكشاف مبكر · المرحلة الأولى فقط · لا اختبار مسجّل", en: "Early exploration · Phase 1 only · no testing recorded" },
+    facts: [
+      { k: { ar: "المقرر", en: "Course" }, v: { ar: "التصميم الشامل 2024 · قسم التفاعل بين الإنسان والحاسب", en: "Inclusive Design 2024 · Department of Human-Computer Interaction" } },
+      { k: { ar: "المحتوى", en: "Content" }, v: { ar: "W5H واحد، خريطة تعاطف، 4 رسومات يدوية، 4 شاشات", en: "One W5H, one empathy map, 4 hand-drawn sketches, 4 screens" } },
+      { k: { ar: "الحالة", en: "Status" }, v: { ar: "وثيقة من 5 صفحات، بلا مرحلة لاحقة", en: "A 5-page document, with no later phase" } },
+    ],
+    artifactsTitle: { ar: "ما تحويه الوثيقة", en: "What the document holds" },
+    artifacts: [
+      { t: { ar: "W5H: احتياجات لا مشكلة", en: "W5H: needs, not a problem" }, d: { ar: "المستخدمون أصحاب كلاب وقطط، يحجزون الطبيب ويشترون المستلزمات على الهاتف أو الجهاز اللوحي، في البيت أو خارجه. الوثيقة تصف احتياجات ولا تذكر صعوبة قائمة.", en: "The users are dog and cat owners who book the vet and buy supplies on a phone or tablet, at home or away. The document describes needs and names no existing difficulty." } },
+      { t: { ar: "خريطة التعاطف: التسوق فقط", en: "Empathy map: shopping only" }, d: { ar: "تتمحور حول «سارة» صاحبة قطة: طعام صحي ومتوازن، مقارنة بالمكونات والتقييمات والأسعار، وتوصيل سريع في الوقت. حجز الطبيب لا يظهر فيها.", en: "It centres on “Sara”, a cat owner: healthy, balanced food, comparing ingredients, ratings and prices, and fast on-time delivery. Vet booking does not appear on it." } },
+      { t: { ar: "أربعة رسومات: العروض والمتجر والحجز والسلة", en: "Four sketches: offers, store, booking, cart" }, d: { ar: "إطار مشترك: ترويسة بجرس وشريط سفلي بثلاث أيقونات. الحجز بأربع قوائم: اسم الدكتور والوقت واليوم والخدمة، والسلة تنتهي بنموذج بيانات الدفع.", en: "A shared frame: a header with a bell and a bottom bar with three icons. Booking has four dropdowns: doctor, time, day and service, and the cart ends with a payment-details form." } },
+      { t: { ar: "أربع شاشات تحتفظ بالأقسام", en: "Four screens keep the areas" }, d: { ar: "انتقل التنقل من الشريط السفلي إلى أعلى الشاشة. السلة تنتهي عند «Checkout» بلا نموذج الدفع المرسوم، والمتجر يشطب المنتجات المنتهية.", en: "Navigation moved from the bottom bar to the top of the screen. The cart ends at “Checkout” without the sketched payment form, and the store strikes through sold-out products." } },
+    ],
+    artifactsNote: { ar: "الصور الأصلية للرسومات والشاشات غير معروضة هنا.", en: "The original images of the sketches and screens are not shown here." },
+    decisionsTitle: { ar: "ما تُظهره الشاشات", en: "What the screens show" },
+    decisions: [
+      { t: { ar: "تطبيق واحد لمهمتين", en: "One app, two jobs" }, d: { ar: "الطبيب البيطري والمستلزمات في تطبيق واحد، بتبويبَي «Store» و«Medical care».", en: "The vet and the supplies in one app, with “Store” and “Medical care” tabs." } },
+      { t: { ar: "هيكل مشترك من الرسم إلى الشاشة", en: "A shared structure from sketch to screen" }, d: { ar: "الأقسام الأربعة نفسها في الرسومات والشاشات.", en: "The same four areas in the sketches and the screens." } },
+      { t: { ar: "حجز بأربع قوائم", en: "Booking with four dropdowns" }, d: { ar: "اسم الدكتور والوقت واليوم والخدمة، ثم زر «Book Appointment».", en: "Doctor, time, day and service, then a “Book Appointment” button." } },
+      { t: { ar: "المنتج المنتهي مشطوب", en: "Sold-out products are struck through" }, d: { ar: "المتجر يشطب المنتجات المنتهية ويكتب أنها نفدت.", en: "The store strikes through sold-out products and labels them as sold out." } },
+      { t: { ar: "التنقل إلى الأعلى", en: "Navigation moves to the top" }, d: { ar: "في الشاشات انتقل التنقل من الشريط السفلي المرسوم إلى أعلى كل شاشة.", en: "In the screens, navigation moved from the sketched bottom bar to the top of each screen." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما أنتجه الفريق", en: "What the team produced" },
+      built: [
+        { ar: "W5H وخريطة تعاطف", en: "A W5H and an empathy map" },
+        { ar: "4 رسومات يدوية", en: "4 hand-drawn sketches" },
+        { ar: "4 شاشات أولى", en: "4 first screens" },
+      ],
+      draftLabel: { ar: "الفجوات في الوثيقة", en: "Gaps in the document" },
+      draft: [
+        { ar: "لا بيان للمشكلة ولا دليل عليها", en: "No problem statement and no evidence for one" },
+        { ar: "لا طريقة بحث ولا مشاركين خلف W5H وخريطة التعاطف", en: "No research method or participants behind the W5H and the empathy map" },
+        { ar: "لا هدف للتصميم الشامل ولا فئة مستخدمين غير أصحاب الحيوانات الأليفة", en: "No inclusive-design goal and no user group beyond pet owners" },
+        { ar: "لا أداة مذكورة للرسومات والشاشات، ولا اختبار استخدام", en: "No tool named for the sketches and screens, and no usability test" },
+      ],
+      planned: [
+        { ar: "[تُؤكّد من وجدان: هل استمر المشروع بعد المرحلة الأولى؟]", en: "[To confirm with Wejdan: did the project continue after Phase 1?]" },
+      ],
+    },
+  },
   ittisaq: {
     slug: "ittisaq", index: "03", next: "masar",
     title: { ar: "اتّساق", en: "Ittisaq" },

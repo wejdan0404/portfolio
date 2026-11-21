@@ -13,16 +13,16 @@
     "ar": "Pet Care"
   },
   "sub": {
-    "en": "Inclusive web design for pet care services.",
-    "ar": "تصميم ويب شامل لخدمات رعاية الحيوانات الأليفة."
+    "en": "App concept for pet owners: vet booking and supplies. Phase 1 only, from a team of four.",
+    "ar": "مفهوم تطبيق لأصحاب الحيوانات الأليفة: حجز الطبيب البيطري والمستلزمات. المرحلة الأولى فقط، ضمن فريق من أربعة."
   },
   "problem": {
-    "en": "Pet owners need a clear path to appointments, medical care, products, and cart actions without losing orientation.",
-    "ar": "أصحاب الحيوانات الأليفة يحتاجون طريق واضح للمواعيد، الرعاية الطبية، المنتجات، وسلة الشراء بدون تشتت."
+    "en": "The document states needs, not a problem: pet owners want to book a vet and buy supplies from a phone or tablet.",
+    "ar": "الوثيقة تصف احتياجات لا مشكلة: أصحاب الحيوانات الأليفة يريدون حجز الطبيب البيطري وشراء المستلزمات من هاتف أو جهاز لوحي."
   },
   "approach": {
-    "en": "The project documents inclusive design decisions, semantic structure, navigation landmarks, and ARIA labeling for key sections.",
-    "ar": "المشروع يوثق قرارات Inclusive Design، البنية الدلالية، مناطق التنقل، وتسميات ARIA للأقسام المهمة."
+    "en": "The team produced a W5H, an empathy map, four hand-drawn sketches and four first screens.",
+    "ar": "أنتج الفريق إجابات W5H وخريطة تعاطف و4 رسومات يدوية و4 شاشات أولى."
   },
   "evidence": [
     {
@@ -72,8 +72,8 @@
     }
   ],
   "closing": {
-    "en": "The case works as an early accessibility-minded web project, especially through structure and ARIA documentation.",
-    "ar": "المشروع مناسب كحالة ويب مبكرة تهتم بإمكانية الوصول، خصوصًا من ناحية البنية وتوثيق ARIA."
+    "en": "An early exploration. The document records no testing or later phase, so no results are claimed.",
+    "ar": "استكشاف مبكر. لا تسجّل الوثيقة اختبارًا ولا مرحلة لاحقة، لذا لا تُدَّعى نتائج."
   },
   "images": [],
   "flags": {
