@@ -12,7 +12,8 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 - Cycle: 0005
 - Phase: 2/3 — Define + four-project source audits
 - Next task: FIX-13 tokens (spacing/radii/motion/--header-h, Arabic type scale) per ART_DIRECTION §7.2–7.3 → explorer server markup (no-JS) for the 4 projects → explorer enhancement. Build follows the Claude Design canvas.
-- Loop rule (owner, 2026-11-21): **no fixed 5-minute timer.** The next cycle starts only after the current reply has fully finished:
+- Skills rule (owner, 2026-11-21): every cycle loads the applicable installed skills from portfolio-ops/SKILLS_REGISTER.md BEFORE working, follows them, and logs "Skills used: …" in its update. Always: verification-before-completion, wejdan-brand-system, systematic-debugging (when something breaks).
+Loop rule (owner, 2026-11-21): **no fixed 5-minute timer.** The next cycle starts only after the current reply has fully finished:
   1. While background agents are running, schedule nothing — each agent's completion notification is what resumes work.
   2. When a cycle ends with no agents running, schedule ONE follow-up with send_later delay 1 minute; it is delivered only after the reply ends and never interrupts a running reply.
   3. If a leftover timed trigger fires while agents are still running, just collect results and do not schedule another.
@@ -117,3 +118,8 @@ Next: /work index (header "Work" still lists the 11 legacy projects — should s
 /work now shows only the 4 featured projects (Explorer, h1 page heading); the 9 legacy pages stay by URL only (D011); old listing kept in docs/design/canvas-snapshots/legacy-work-index.astro.txt.
 Step 9 (performance gate) PASSED — see docs/audit/LIGHTHOUSE_2026-11-21.md: every measured page perf 92–100, a11y 100, best practices 100, SEO 100; CLS ≤ 0.016. Galaxy WebGL island NOT added: the CSS star sky meets the design and keeps home at 92 (adding ~50 KB React would risk the ≥90 gate) — plan A4 resolved as "zero-React".
 FIX-10 done (font subsets).
+
+## Update 2026-11-21 13:49 — cycle 0023 — skills rule adopted
+Owner asked: inventory every installed skill, use the relevant ones on every cycle of this project, and write that into the cycle. Done: portfolio-ops/SKILLS_REGISTER.md (always / by task type / log format); rule added at the top of this file and into the loop prompt.
+Retro note (honest): cycles 0012–0022 built steps 1–9 WITHOUT loading skills; step 10 QA re-checks that work with the QA skills (accessibility-review, web-design-guidelines, rtl-ui, arabic-uiux-master, break-ui, mobile-native, ux-heuristics-review, seo-check, code-review).
+Next: step 10 QA with those skills.
