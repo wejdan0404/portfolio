@@ -365,3 +365,235 @@ Skills used: verification-before-completion, rtl-ui, design-critique.
 - Checks: build 42, astro check 0, guards 0, axe 0, pixel diff 0 of 22.
 - Next: LEG-1 page 6 (nusuk-accessibility, then flynas-redesign, mental-health-platforms, fairmont-training, smart-farm-srs).
 - Skills used: wejdan-brand-system, verified-content-post, rtl-ui, arabic-uiux-master, verification-before-completion, design-critique.
+
+## Cycle 0057 — 2026-11-21 — LEG-1 6/9: BLOCKED (no sources)
+- Checked the Projects docs: sourced case studies exist only for petcare, vui, wraf, rafiq, arcadea, mishkat. None for nusuk-accessibility, flynas-redesign, mental-health-platforms, fairmont-training, smart-farm-srs.
+- Audit of the old JSON for those five: numbers with no source recorded (Nusuk 85 / 30 / 32; Flynas 42 survey responses; mental-health platforms severity 3-4 and platform names; Fairmont 5 page groups). Status labels "tested" on four of them are unverified. Nothing was changed on the live site; rebuilding without a source would mean inventing.
+- Backlog: LEG-1 marked blocked for the five (OWN-08: original files needed from Wejdan).
+- No site change this cycle; no PR.
+- Skills used: verification-before-completion, wejdan-brand-system.
+
+## Cycle 0058 — 2026-11-21 — no change
+- No STOP file, no duplicate. Projects search for nusuk / flynas / fairmont / smart farm / mental-health platforms again returned no source doc (only mishkat and generic project docs). Owner has not supplied files (OWN-08). Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0059 — 2026-11-21 — no change
+- No STOP file, no duplicate. Projects search for Nusuk accessibility sources: none. Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0060 — 2026-11-21 — no change
+- No STOP file, no duplicate. Projects search for Flynas / Fairmont sources: none. Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0061 — 2026-11-21 — no change
+- No STOP file, no duplicate. Projects search for Smart Farm SRS: only unrelated Masari docs. Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0062 — 2026-11-21 — no change
+- No STOP file, no duplicate. Projects search for mental-health platform evaluation (Labayh / Tetamman / Estenarh): no source doc. Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0063 — 2026-11-21 — no change
+- No STOP file, no duplicate. Arabic search for Nusuk accessibility sources: none (only Rafiq and Arcadea docs). Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0064 — 2026-11-21 — no change
+- No STOP file, no duplicate. Arabic search for Fairmont sources: none (only the plan and WRAF docs). Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0065 — 2026-11-21 — no change
+- No STOP file, no duplicate. Projects search for Flynas sources: none. Nothing invented, no site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0066 — 2026-11-21 — no change
+- No STOP file. Owner asked «وش المشكلة»; answered: five legacy pages lack source files (OWN-08). No new sources arrived. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0067 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages or sources. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0068 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages or sources. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0069 — 2026-11-21 — no change
+- No STOP file, no duplicate. Project doc list grew to 113 but the two new docs are WOVEN ARCHIVE (salla critique, product catalog), not portfolio sources. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0070 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages; no new portfolio source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0071 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages; no new portfolio source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0072 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages; no new portfolio source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0073 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages; no new portfolio source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0074 — 2026-11-21 — no change
+- No STOP file, no duplicate. No new owner messages; no new portfolio source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Owner audit — 2026-11-21 (requested: «راجع كل شي وحدق»)
+- Live: 42 pages build clean (astro check 0 errors; 2 hints), last deploy success, main == deployed, branch is 18 log-only commits ahead. All 14 work pages x ar/en return 200. qa-guards 0/0/0/0. axe: no violations on the audited pages.
+- RISK (public, unverified): nusuk-accessibility, flynas-redesign, mental-health-platforms, fairmont-training are labelled "tested" and show numbers (Nusuk 85/30/32, Flynas 42 responses, mental-health platform names and severity) with no source in the project. Owner must confirm with Wejdan or downgrade the labels.
+- Minor: wejdan-studio page shows an open-items list that mentions [CONTENT REQUIRED] and 200 vs 220 designs. Draft PR #2 (Codex, Nov 12, company-os) is stale. portfolio-ops (6 files) is tracked in the public repo.
+- Skills used: verification-before-completion, accessibility-review.
+
+## Cycle 0075 — 2026-11-21 — no change
+- No STOP file, no duplicate. No reply yet to the audit question (confirm / downgrade / drop the four unsourced pages). No new source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0076 — 2026-11-21 — no change
+- No STOP file, no duplicate. No owner answer to the audit question; no new source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0077 — 2026-11-21 — no change
+- No STOP file, no duplicate. No owner answer to the audit question; no new source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0078 — 2026-11-21 — no change
+- No STOP file, no duplicate. No owner answer to the audit question; no new source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0079 — 2026-11-21 — no change
+- No STOP file, no duplicate. Doc list is 114 (new doc is WOVEN ARCHIVE store categories, not a portfolio source). No owner answer to the audit question. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0080 — 2026-11-21 — no change
+- No STOP file, no duplicate. No owner answer to the audit question; no new source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0081 — 2026-11-21 — no change
+- No STOP file, no duplicate. No owner answer to the audit question; no new source docs. No site change.
+- Skills used: verification-before-completion.
+
+## Cycle 0082 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply, no new case-study sources. Four unsourced pages still await owner decision. Skills used: verification-before-completion.
+
+## Cycle 0083 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0084 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0085 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Project doc list unchanged in portfolio/case-studies. Skills used: verification-before-completion.
+
+## Cycle 0086 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0087 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0088 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0089 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0090 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0091 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0092 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0093 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0094 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0095 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0096 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0097 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0098 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0099 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0100 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0101 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0102 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0103 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0104 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0105 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0106 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0107 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0108 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0109 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0110 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0111 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0112 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0113 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0114 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0115 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0116 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0117 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0118 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0119 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0120 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0121 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
+
+## Cycle 0122 — 2026-11-21 — no change
+No STOP file, no duplicate, no owner reply. Skills used: verification-before-completion.
