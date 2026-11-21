@@ -12,7 +12,10 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 - Cycle: 0003
 - Phase: 2/3 — Define + four-project source audits
 - Next task: collect S-03 Ittisaq + A08 motion utilities (running) → review/commit A08 diff → S-06 four distinct project presentations (A04) → DSN-01 Claude Design mock
-- Loop: send_later every 5 min (first scheduled 02:33 UTC)
+- Loop rule (owner, 2026-11-21): **no fixed 5-minute timer.** The next cycle starts only after the current reply has fully finished:
+  1. While background agents are running, schedule nothing — each agent's completion notification is what resumes work.
+  2. When a cycle ends with no agents running, schedule ONE follow-up with send_later delay 1 minute; it is delivered only after the reply ends and never interrupts a running reply.
+  3. If a leftover timed trigger fires while agents are still running, just collect results and do not schedule another.
 
 ## Completed
 - B001 Environment inspection — repo cloned, Node 22, npm 10, Astro ^5.14, Tailwind 3, React 18, 11 case-study JSON files, GitHub Pages deploy workflow
