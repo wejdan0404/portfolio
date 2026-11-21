@@ -88,43 +88,45 @@ const labels = {
 </section>
 
 <script>
-  (function () {
-    const buttons = document.querySelectorAll<HTMLButtonElement>(".copy-btn");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const target = btn.getAttribute("data-copy-target") || "";
-        const label = btn.querySelector<HTMLElement>(".copy-label");
-        const defaultText = label?.getAttribute("data-copy-label") || "Copy";
-        const copiedText = label?.getAttribute("data-copied-label") || "Copied";
-        let ok = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(target);
-            ok = true;
-          } else {
-            // Fallback: temporary textarea + selection
-            const ta = document.createElement("textarea");
-            ta.value = target;
-            ta.setAttribute("readonly", "");
-            ta.style.position = "absolute";
-            ta.style.insetBlockStart = "-9999px";
-            document.body.appendChild(ta);
-            ta.select();
-            ok = document.execCommand("copy");
-            document.body.removeChild(ta);
-          }
-        } catch (_) { ok = false; }
-        if (ok && label) {
-          label.textContent = copiedText;
-          btn.classList.add("is-copied");
-          setTimeout(() => {
-            label.textContent = defaultText;
-            btn.classList.remove("is-copied");
-          }, 1800);
+  // FIX-12: one delegated listener survives ClientRouter page swaps
+  // (the old per-button binding ran once at module eval, so the button died after navigation).
+  const w = window as unknown as { __wjCopyBound?: boolean };
+  if (!w.__wjCopyBound) {
+    w.__wjCopyBound = true;
+    document.addEventListener("click", async (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(".copy-btn");
+      if (!btn) return;
+      const target = btn.getAttribute("data-copy-target") || "";
+      const label = btn.querySelector<HTMLElement>(".copy-label");
+      const defaultText = label?.getAttribute("data-copy-label") || "Copy";
+      const copiedText = label?.getAttribute("data-copied-label") || "Copied";
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(target);
+          ok = true;
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = target;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.insetBlockStart = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
         }
-      });
+      } catch (_) { ok = false; }
+      if (ok && label) {
+        label.textContent = copiedText;
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          label.textContent = defaultText;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      }
     });
-  })();
+  }
 </script>
 
 <style>

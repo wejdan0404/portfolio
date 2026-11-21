@@ -354,7 +354,8 @@ html[lang="ar"] .numeric {
 .skip-link {
   position: absolute;
   inset-inline-start: 0;
-  top: -40px;
+  top: 0;
+  transform: translateY(-120%); /* -40px left the bottom of a taller Arabic line visible */
   background: var(--text-primary);
   color: var(--text-inverse);
   padding: 10px 16px;
@@ -362,7 +363,7 @@ html[lang="ar"] .numeric {
   text-decoration: none;
   border-radius: 0 0 8px 0;
 }
-.skip-link:focus { top: 0; }
+.skip-link:focus { transform: none; }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Reveal on scroll ([data-reveal])
