@@ -11,7 +11,8 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 ## Current cycle
 - Cycle: 0001
 - Phase: 1 — Discover + Baseline
-- Next task: B006 baseline build (`npm ci && npm run build`), then BASELINE.md
+- Next task: collect A14/A14b/A17 audit reports (running in background), then B008 art direction (A04) + B009 IA (A03) + B009b motion spec (A07)
+- Loop: send_later every 5 min (first scheduled 02:33 UTC)
 
 ## Completed
 - B001 Environment inspection — repo cloned, Node 22, npm 10, Astro ^5.14, Tailwind 3, React 18, 11 case-study JSON files, GitHub Pages deploy workflow
