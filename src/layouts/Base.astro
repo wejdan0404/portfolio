@@ -71,9 +71,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
     ) : (
       <>
         <link rel="canonical" href={canonical} />
-        <link rel="alternate" hreflang="ar" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
-        <link rel="alternate" hreflang="en" href={new URL(`/en${path}`, Astro.site ?? "https://wejdan.info").toString()} />
-        <link rel="alternate" hreflang="x-default" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="ar" href={new URL(`/ar${path}`.replace(/\/?$/, "/"), Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="en" href={new URL(`/en${path}`.replace(/\/?$/, "/"), Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL(`/ar${path}`.replace(/\/?$/, "/"), Astro.site ?? "https://wejdan.info").toString()} />
       </>
     )}
     <meta property="og:title" content={pageTitle} />

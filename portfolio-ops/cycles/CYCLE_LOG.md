@@ -270,3 +270,10 @@ Skills used: verification-before-completion, seo-check, no-redesign-strict-mode.
 - Fixed: home meta descriptions were 184 (AR) / 223 (EN) chars, so search results would cut them mid-sentence. Shortened to ~150 with the same facts (degree, university, areas). Meta only, no visible change.
 - Left: EN Studio description is 181 chars because it reuses the visible lede (shortening would change page copy); very short descriptions exist on the 9 legacy pages, which wait on Hamdan's keep/delete decision.
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · axe 0.
+
+## Cycle 0045 — 2026-11-21 — link check + hreflang/canonical
+Skills used: verification-before-completion, seo-check, systematic-debugging.
+- Link checker over all 42 built pages (href/src, files and #anchors): 0 broken internal links.
+- Found: canonical, og:url and sitemap use a trailing slash, but hreflang alternates did not (…/about vs …/about/). Google pairs hreflang by URL match with the canonical, so the pairs could be ignored. Fixed in Base.astro (one regex); all 41 pages now have canonical ∈ hreflang set, all with trailing slash.
+- External links on pages: github.com/wejdan0404 and linkedin.com/in/wejdan-uiux (LinkedIn still unverified, tracked).
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 (head-only change; axe not re-run).
