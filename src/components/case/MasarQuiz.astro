@@ -101,6 +101,7 @@ const t = {
   :global([data-masar-quiz].is-on) .mq-why:not([open]) { display: none; }
   :global([data-masar-quiz]:not(.is-on)) .mq-ring-wrap { display: none; }
   @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+  @media (forced-colors: active) { .mq-next { border: 1px solid ButtonText; } }
 </style>
 
 <script>

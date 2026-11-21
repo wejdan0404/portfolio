@@ -93,6 +93,7 @@ const items = [
   @keyframes id-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   .id-item.is-new { animation: id-in var(--motion-slow) var(--ease-out) both; }
   @media (prefers-reduced-motion: reduce) { .id-item.is-new { animation: none; } }
+  @media (forced-colors: active) { .id-ok { border: 1px solid ButtonText; } }
 </style>
 <script>
   type Item = { id: string; t: string; big: string; small: string; why: string[] };

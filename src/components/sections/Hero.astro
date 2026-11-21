@@ -161,4 +161,5 @@ const workHref = localePath(locale, "") + "#work";
   @media (hover: hover) and (pointer: fine) { .hero-tab:hover { transform: translateY(-4px); background: color-mix(in oklab, var(--surface-default) 90%, transparent); } }
   .hero-tab-i { font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-accent); }
   @media (prefers-reduced-motion: reduce) { .hero-tab:hover { transform: none; } }
+  @media (forced-colors: active) { .hero-cta { border: 1px solid ButtonText; } }
 </style>

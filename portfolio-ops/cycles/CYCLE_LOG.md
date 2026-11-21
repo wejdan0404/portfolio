@@ -257,3 +257,9 @@ Skills used: verification-before-completion, no-redesign-strict-mode, rtl-ui.
 - Design-first check: DS tokens.json already defines `border-strong` as "Input borders" (light #0E121C, dark #86898F) and `border-default` as decorative only. The Studio textarea used `--hairline` (≈1.3:1 light, 1.5:1 dark), so the code deviated from the design, not the other way round. No board edit needed.
 - Fix: `.se-input` border → `var(--border-strong)` (one line). Light 4.3:1, dark ≈5:1.
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 2/22 changed, both only the textarea box on the Studio page · axe 0 on 24 runs · light render checked by eye.
+
+## Cycle 0043 — 2026-11-21 — light mobile, focus ring, forced-colors
+Skills used: verification-before-completion, rtl-ui, accessibility-review.
+- Light 390px home reviewed by eye: hierarchy, chips, cards fine. Light focus ring on nav: 2px #6172B5, clearly visible.
+- Forced-colors (Windows high contrast, emulated): filled buttons with `border: 0` (hero CTA, Ittisaq accept, Masar next, Studio segmented buttons) lost their outline and read as bare text. Added `@media (forced-colors: active)` 1px ButtonText borders in each component; Studio pressed state uses Highlight. Normal rendering untouched.
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · computed hero-cta border in forced-colors 0→1px. Not a real Windows HC test (QA-RS covers real devices).
