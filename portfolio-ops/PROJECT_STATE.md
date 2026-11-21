@@ -99,3 +99,7 @@ Next: step 7 case studies — content JSON for wejdan-studio / ittisaq / masar (
 ## Update 2026-11-21 13:26 — cycle 0018
 Step 7a done (Masar): src/data/cases.ts (case content, facts traced to masar-bmw-SOURCE.md; owner slots in [ ]), shared CaseLayout.astro (aurora hero sheet, facts row, demo slot, decisions, "What was checked" from the repo's own passing tests, built/draft/planned grid, contribution slot, next project), MasarQuiz.astro (3 questions verbatim from course.json, progress ring, instant rationale; no-JS fallback = 3 <details> — verified). New static route /[locale]/work/masar (38 pages). Explorer now links Masar. Playwright: AR/EN desktop, AR mobile, full quiz run (3/3 answered, 2 right, done panel).
 Next: step 7b Rafiq — dark case page with the pilgrim/leader/watch role switcher (RafiqDark artboard), replacing the old ProjectView route for rafiq.
+
+## Update 2026-11-21 13:30 — cycle 0019
+Step 7b done (Rafiq): new static route /[locale]/work/rafiq on CaseLayout (legacy [slug] now excludes the 4 featured slugs). CASES.rafiq from rafiq-SOURCE.md (status "design study · demo data · not tested with users"; grid label "Designed in Figma" instead of "Built"; missing: watch "location unavailable" state, prototype re-linking; planned: cinematic video, user testing not done). RafiqRoles.astro: ARIA tablist (arrow keys follow writing direction, Home/End), V6 screens; no-JS shows all 3 role panels and hides the tabs (verified). AR/EN desktop + AR mobile checked. 38 pages.
+Next: step 7c Wejdan Studio (template editor demo in a browser frame).

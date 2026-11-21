@@ -6,13 +6,54 @@ export interface CaseData {
   facts: { k: L; v: L }[];
   decisions: { t: L; d: L }[];
   checked?: { t: L; d: L }[];
-  grid: { built: L[]; draft: L[]; planned: L[]; draftLabel: L };
+  grid: { built: L[]; draft: L[]; planned: L[]; draftLabel: L; builtLabel?: L };
   next: string;
 }
 const OWNER: L = { ar: "[بكلمات وجدان: ماذا صمّمت وبنت بنفسها، ومتى، وكم استغرق]", en: "[In Wejdan’s words: what she designed and built herself, when, and how long it took]" };
 export const CONTRIBUTION_SLOT = OWNER;
 
 export const CASES: Record<string, CaseData> = {
+  rafiq: {
+    slug: "rafiq", index: "02", next: "ittisaq",
+    title: { ar: "رفيق", en: "Rafiq" },
+    lede: {
+      ar: "رفيق للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة. دراسة تصميم في Figma ببيانات تجريبية.",
+      en: "Rafiq for Hajj and Umrah: reassurance and asking for help between pilgrim and group leader, on phone and watch. A Figma design study with demo data.",
+    },
+    chips: [{ ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
+    status: { ar: "دراسة تصميم · بيانات تجريبية · لم يُختبر مع مستخدمين", en: "Design study · demo data · not tested with users" },
+    facts: [
+      { k: { ar: "السياق", en: "Context" }, v: { ar: "الحج والعمرة، مجموعات بقائد", en: "Hajj and Umrah, groups with a leader" } },
+      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "جوال (فاتح وداكن) + ساعة · 11 إطارًا في V6", en: "Phone (light and dark) + watch · 11 frames in V6" } },
+      { k: { ar: "المصدر", en: "Source" }, v: { ar: "ملف Figma لوجدان — الإصدار V6", en: "Wejdan’s Figma file — version V6" } },
+      { k: { ar: "الاتجاه", en: "Direction" }, v: { ar: "«Contextual Journey» اختير من مصفوفة مقارنة", en: "“Contextual Journey”, chosen from a comparison matrix" } },
+    ],
+    decisions: [
+      { t: { ar: "الأمان أولًا في الرئيسية", en: "Safety first on home" }, d: { ar: "«أحتاج مساعدة» و«أنا بخير» هما الإجراءان الأساسيان في الشاشة الأولى.", en: "“I need help” and “I’m fine” are the two primary actions on the first screen." } },
+      { t: { ar: "صدق في عدم اليقين", en: "Honest uncertainty" }, d: { ar: "الموقع «غير متاح الآن» عند الحاج، و«غير مؤكد» عند القائد، بدل «آمن» كاذبة.", en: "Location shows “unavailable now” to the pilgrim and “unconfirmed” to the leader, instead of a false “safe”." } },
+      { t: { ar: "المحاكاة معلنة", en: "Simulation stated" }, d: { ar: "نموذج المساعدة يقول إنه محاكاة قبل الإرسال.", en: "The help form says it is a simulation before sending." } },
+      { t: { ar: "لا إغلاق صامت", en: "No silent close" }, d: { ar: "صندوق القائد يفصل الجديد عن المحسوم، وشاشة المراجعة تفرض نتيجة واضحة قبل إغلاق حالة غير مؤكدة.", en: "The leader inbox separates new from resolved, and the review screen forces a clear outcome before closing an unconfirmed case." } },
+      { t: { ar: "رحلة واحدة على كل الأجهزة", en: "One journey on every device" }, d: { ar: "نفس الرحلة على الجوال (فاتح وداكن) والساعة.", en: "The same journey on phone (light and dark) and watch." } },
+    ],
+    grid: {
+      builtLabel: { ar: "مصمّم في Figma", en: "Designed in Figma" },
+      built: [
+        { ar: "11 إطارًا للحاج والقائد والساعة (V6)", en: "11 frames for pilgrim, leader and watch (V6)" },
+        { ar: "الوضعان الفاتح والداكن", en: "Light and dark modes" },
+        { ar: "مقارنة الاتجاهات، قبل وبعد، ومواصفات الميزات", en: "Direction comparison, before/after, feature specs" },
+        { ar: "نظام تصميم وصفحة تسليم", en: "Design system and a handoff page" },
+      ],
+      draftLabel: { ar: "ناقص", en: "Missing" },
+      draft: [
+        { ar: "حالة «الموقع غير متاح» على الساعة لم تُصمَّم بعد", en: "The watch “location unavailable” state is not designed yet" },
+        { ar: "روابط النموذج الأولي تحتاج إعادة ربط داخل V6", en: "Prototype links need re-linking inside V6" },
+      ],
+      planned: [
+        { ar: "فيديو سينمائي للتجربة", en: "A cinematic walkthrough video" },
+        { ar: "[اختبار مع مستخدمين — لم يُجرَ]", en: "[Testing with users — not done]" },
+      ],
+    },
+  },
   masar: {
     slug: "masar", index: "04", next: "wejdan-studio",
     title: { ar: "مِسار", en: "Masar" },
