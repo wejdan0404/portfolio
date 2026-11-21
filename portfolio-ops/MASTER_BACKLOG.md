@@ -7,12 +7,12 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | B006 | Baseline build + page inventory + BASELINE.md | A20 | DONE (887ecdd) | 36 pages build OK |
 | B006b | Architecture + docs-vs-code audit | A17 | DONE | docs/audit/ARCHITECTURE_BASELINE.md |
 | FIX-10 | Font subsets: ship only arabic + latin subsets actually used | A18 | TODO | CSS gz drops |
-| FIX-11 | .gitignore guard for Thmanyah font files | A17 | TODO | — |
+| FIX-11 | .gitignore guard for Thmanyah font files | A17 | DONE (3f4abad) | — |
 | FIX-12 | Verify Contact copy buttons after ClientRouter navigation | A19 | TODO | browser |
 | FIX-13 | Tokenise spacing, radii (10+ in use), motion | A05 | TODO | build |
 | FIX-14 | Update stale CLAUDE.md/README to match the code | A17 | TODO | — |
 | B006c | Content truth audit of 11 case studies (tested/planned/exploratory) | A14 | DONE | docs/audit/CONTENT_AUDIT.md |
-| FIX-04 | Remove surname "Almalki/المالكي" from Hero, Logo, [locale]/index, strings.ts, pages/index (owner rule 2026-10-03: public name is "Wejdan/وجدان" only) | A15 | TODO | grep dist = 0 hits |
+| FIX-04 | DONE (3f4abad) — Remove surname "Almalki/المالكي" from Hero, Logo, [locale]/index, strings.ts, pages/index (owner rule 2026-10-03: public name is "Wejdan/وجدان" only) | A15 | TODO | grep dist = 0 hits |
 | FIX-05 | Evidence labels: VUI "90%" is a target, Rafiq 4/6/11 are design counts — restyle as non-results; nusuk/mental-health/fairmont/flynas re-label from `tested` to audit/survey type | A14 | TODO | build + visual |
 | FIX-06 | Remove `supervisor_or_instructor_name` from rafiq/arcadea contentRequired | A14 | TODO | grep |
 | FIX-07 | Fix duplicate `order` values; Featured = Mishkat, Arcadea, Rafiq, WRAF (VUI fallback) | A14 | TODO | home shows set |
@@ -20,12 +20,12 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 | FIX-09 | manifest.json rafiq leader-dashboard size 503×956 → 402×874 | A20 | TODO | — |
 | OWN-01 | Role, year and team size per project (no file has them) | owner | BLOCKED | Wejdan supplies |
 | B006d | Link audit (LinkedIn variants, GitHub, X, email, CV) | A14b | DONE | docs/audit/LINK_AUDIT.md |
-| FIX-01 | 404 page links to non-existent /404/, /ar/404, /en/404 + lang toggle | A11 | TODO | build + grep dist |
+| FIX-01 | 404 page links to non-existent /404/, /ar/404, /en/404 + lang toggle | A11 | DONE | 0 dead 404 links, noindex |
 | FIX-02 | Centralise email/socials (hard-coded in 6+ files) into one config | A17 | TODO | build |
 | FIX-03 | LinkedIn `wejdan-uiux`: live link on home vs 'not verified' on /contact — make consistent | A14 | BLOCKED | owner confirms URL |
-| B008 | Art direction decision (3 directions → 1) | A04 | TODO | docs/design/ART_DIRECTION.md |
-| B009 | IA + recruiter/client journeys | A03 | TODO | docs/strategy/INFORMATION_ARCHITECTURE.md |
-| B009b | Motion language spec (GSAP only, reduced-motion) | A07 | TODO | docs/design/MOTION_GUIDELINES.md |
+| B008 | Art direction decision (3 directions → 1) | A04 | DOING | docs/design/ART_DIRECTION.md |
+| B009 | IA + recruiter/client journeys | A03 | DOING | docs/strategy/INFORMATION_ARCHITECTURE.md |
+| B009b | Motion language spec (GSAP only, reduced-motion) | A07 | DOING | docs/design/MOTION_GUIDELINES.md |
 | F001 | Add GSAP dependency + motion utilities with matchMedia reduced-motion | A17/A08 | TODO | build passes |
 | P0-1 | Interactive Project Explorer (filter + Flip, keyboard, touch, deep links) | A12 | TODO | build + browser check |
 | P0-2 | Explorer ↔ case-study transition | A12/A08 | TODO | browser check |

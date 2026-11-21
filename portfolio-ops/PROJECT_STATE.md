@@ -9,9 +9,9 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
 ## Current cycle
-- Cycle: 0001
-- Phase: 1 — Discover + Baseline
-- Next task: collect A14/A14b/A17 audit reports (running in background), then B008 art direction (A04) + B009 IA (A03) + B009b motion spec (A07)
+- Cycle: 0002
+- Phase: 2 — Define (design direction, IA, motion)
+- Next task: collect A04/A03/A07 reports → then F001 (GSAP + motion utilities) and P0-1 Project Explorer (A12)
 - Loop: send_later every 5 min (first scheduled 02:33 UTC)
 
 ## Completed

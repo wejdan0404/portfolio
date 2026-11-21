@@ -20,9 +20,10 @@ export interface Props {
   title?: string;
   description?: string;
   path?: string;
+  noindex?: boolean;
 }
 
-const { locale, title, description, path = "" } = Astro.props;
+const { locale, title, description, path = "", noindex = false } = Astro.props;
 const dir = dirOf(locale);
 const pageTitle = title
   ? `${title} · ${pick(strings.siteTitle, locale)}`
@@ -49,10 +50,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={withBase("/favicon.ico")} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
     <link rel="manifest" href={withBase("/site.webmanifest")} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ar" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
-    <link rel="alternate" hreflang="en" href={new URL(`/en${path}`, Astro.site ?? "https://wejdan.info").toString()} />
-    <link rel="alternate" hreflang="x-default" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="ar" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="en" href={new URL(`/en${path}`, Astro.site ?? "https://wejdan.info").toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL(`/ar${path}`, Astro.site ?? "https://wejdan.info").toString()} />
+      </>
+    )}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
