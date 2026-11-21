@@ -291,3 +291,8 @@ Skills used: verification-before-completion, motion-performance-and-accessibilit
 - Reduced-motion audit: counted running animations/transitions (document.getAnimations) on 7 pages. With prefers-reduced-motion: reduce → 0 everywhere. Without it, only the home page animates (counter, marquee, orbit, star twinkle); case pages have none at rest. Nothing to fix.
 - Manifest: had no start_url, lang, dir or scope, and a white splash background against a dark default theme. Added start_url /ar/, scope /, lang ar, dir rtl, background_color #0e121c. Manifest only; no page changes (pixel diff not re-run).
 - Verified: build 42 · astro check 0 · guards 0 · manifest served with new fields.
+
+## Cycle 0048 — 2026-11-21 — keyboard trap check
+Skills used: verification-before-completion, accessibility-review.
+- Tabbed up to 160 times through 10 pages + a 404 URL (home, work, 4 cases incl. Studio/Masar/Ittisaq demos, about, services, contact, cv): focus reached the footer on all, no stuck element, no invisible focus target. No code change.
+- Still open for a person with a device: QA-RS (real screen reader / phone).
