@@ -47,11 +47,13 @@ Status: TODO · DOING · DONE · BLOCKED. One owner per task. Gate = how it is v
 ## Scope D009 — four projects
 | ID | Task | Owner | Status | Gate |
 |----|------|-------|--------|------|
-| S-01 | Source audit: Wejdan Studio (repo + live site + guide) | A14 | DOING | docs/projects/wejdan-studio-SOURCE.md |
+| S-01 | Source audit: Wejdan Studio (repo + live site + guide) | A14 | DONE | docs/projects/wejdan-studio-SOURCE.md |
 | S-02 | Source audit: Masar BMW (repo + live) | A14 | DOING | docs/projects/masar-bmw-SOURCE.md |
 | S-03 | Source audit: Ittisaq (repo + live) | A14 | DOING | docs/projects/ittisaq-SOURCE.md |
-| S-04 | Source audit: Rafiq (Figma eBB57KVtfUSkxgEYv56Idc + existing repo content/images) | ORCH (Figma MCP) | TODO | docs/projects/rafiq-SOURCE.md |
+| S-04 | Source audit: Rafiq (Figma eBB57KVtfUSkxgEYv56Idc + existing repo content/images) | ORCH (Figma MCP) | DONE — 7 V6 screens exported | docs/projects/rafiq-SOURCE.md |
 | S-05 | Brand source: Figma pei6kBFtNKDcYAwPBG1gTN node 733-174 (Portfolio Content) + wejdan-studio guide → tokens check | A05 | TODO | docs/design/BRAND_SOURCES.md |
 | S-06 | Per-project presentation concept (4 distinct experiences inside Open Archive) | A04 | TODO | docs/design/PROJECT_PRESENTATIONS.md |
 | S-07 | Bilingual case studies ×4 (implemented vs experimental vs planned) | A13/A15 | TODO | content files |
+| S-09 | Capture Wejdan Studio screenshots from live site (repo has none) — needs browser | A20 | TODO | images in public/img/projects/wejdan-studio |
+| S-10 | Wejdan Studio meta description says 200 designs; actual 220 (11×20) — tell owner (her repo) | ORCH | TODO | note to owner |
 | S-08 | Skills ↔ project map for the 4 projects | A15 | TODO | — |
