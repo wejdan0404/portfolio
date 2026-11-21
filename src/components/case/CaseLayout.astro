@@ -131,7 +131,8 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   @media (min-width: 900px) { .case-grid { grid-template-columns: repeat(3, 1fr); } }
   .cell { padding: var(--space-5); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); }
   .cell h3 { margin: 0 0 var(--space-3); font-size: var(--fs-small); font-weight: 600; }
-  .cell .ok { color: var(--status-success); } .cell .warn { color: var(--status-warning); } .cell .plan { color: var(--text-accent); }
+  .cell .ok { color: var(--status-success); }
+  :global(:root[data-theme="light"]) .cell .ok { color: #1b6c42; } /* #207f4d is 4.41:1 on the sheet tint */ .cell .warn { color: var(--status-warning); } .cell .plan { color: var(--text-accent); }
   .cell ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: var(--space-2); color: var(--text-secondary); font-size: var(--fs-small); line-height: var(--lh-small); }
   .case-owner { margin: 0; max-width: 52em; padding: var(--space-5); border-radius: var(--radius-m); border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-body); line-height: var(--lh-body); }
   .case-next { position: relative; display: block; overflow: hidden; background: var(--aurora); color: var(--text-primary); text-decoration: none; }

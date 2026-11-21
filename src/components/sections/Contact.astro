@@ -45,7 +45,7 @@ const labels = {
         href={`mailto:${email}`}
         class="email-link"
         dir="ltr"
-        aria-label={pick(labels.openEmail, locale)}
+        aria-label={`${pick(labels.openEmail, locale)}: ${email}`}
       >{email}</a>
 
       <button

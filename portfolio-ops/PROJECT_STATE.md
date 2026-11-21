@@ -123,3 +123,7 @@ FIX-10 done (font subsets).
 Owner asked: inventory every installed skill, use the relevant ones on every cycle of this project, and write that into the cycle. Done: portfolio-ops/SKILLS_REGISTER.md (always / by task type / log format); rule added at the top of this file and into the loop prompt.
 Retro note (honest): cycles 0012–0022 built steps 1–9 WITHOUT loading skills; step 10 QA re-checks that work with the QA skills (accessibility-review, web-design-guidelines, rtl-ui, arabic-uiux-master, break-ui, mobile-native, ux-heuristics-review, seo-check, code-review).
 Next: step 10 QA with those skills.
+
+## Update 2026-11-21 13:51 — cycle 0024 — step 10 QA (part 1: accessibility)
+docs/audit/ACCESSIBILITY_2026-11-21.md: axe on 12 pages × dark/light → 4 serious issues (label-in-name on the email link; 3 contrast cases with brand violet / success green on light surfaces), all fixed, re-scan 0. Keyboard walk logical with visible focus everywhere; no horizontal scroll at 320 px on any page; reduced motion verified.
+Skills used: design:accessibility-review (+ verification-before-completion practice: every fix re-scanned). Skipped this cycle: rtl-ui, arabic-uiux-master, break-ui, mobile-native, seo-check → next cycle.
