@@ -4,12 +4,13 @@
 type L = { ar: string; en: string };
 export interface Shot { src: string; w: number; h: number; alt: L; kind: "phone" | "watch" | "browser"; }
 export interface Featured {
+  tools: string[];
   slug: string; title: L; status: L; type: L; sub: L; signature: L; shots: Shot[]; hasPage: boolean;
 }
 const R = "/img/projects/rafiq/v6/";
 export const FEATURED: Featured[] = [
   {
-    slug: "wejdan-studio", hasPage: false,
+    slug: "wejdan-studio", hasPage: false, tools: ["HTML", "CSS", "JavaScript", "design-system"],
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
     status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },
     type: { ar: "أداة ويب", en: "Web tool" },
@@ -22,7 +23,7 @@ export const FEATURED: Featured[] = [
       alt: { ar: "الصفحة الرئيسية لاستوديو وجدان: فلاتر المنصة والفئة وبطاقات التصاميم", en: "Wejdan Studio home: platform and category filters with design cards" } }],
   },
   {
-    slug: "rafiq", hasPage: true,
+    slug: "rafiq", hasPage: true, tools: ["Figma", "feature-research", "watch-ui", "design-system"],
     title: { ar: "رفيق", en: "Rafiq" },
     status: { ar: "دراسة تصميم · بيانات تجريبية", en: "Design study · demo data" },
     type: { ar: "تطبيق جوال وساعة", en: "Phone + watch app" },
@@ -38,7 +39,7 @@ export const FEATURED: Featured[] = [
     ],
   },
   {
-    slug: "ittisaq", hasPage: false,
+    slug: "ittisaq", hasPage: false, tools: ["React", "TypeScript", "PWA", "IndexedDB"],
     title: { ar: "اتّساق", en: "Ittisaq" },
     status: { ar: "منفّذ · استخدام شخصي", en: "Built · personal use" },
     type: { ar: "تطبيق ويب PWA", en: "PWA web app" },
@@ -50,7 +51,7 @@ export const FEATURED: Featured[] = [
     shots: [],
   },
   {
-    slug: "masar", hasPage: false,
+    slug: "masar", hasPage: false, tools: ["HTML", "CSS", "JavaScript", "PWA", "IndexedDB", "Python"],
     title: { ar: "مِسار", en: "Masar" },
     status: { ar: "منفّذ · الدروس قيد المراجعة", en: "Built · lessons in review" },
     type: { ar: "موقع تعليمي", en: "Learning site" },
@@ -62,4 +63,21 @@ export const FEATURED: Featured[] = [
     shots: [{ src: "/img/projects/masar/weeks.webp", w: 1440, h: 900, kind: "browser",
       alt: { ar: "مِسار — خريطة 16 أسبوعًا", en: "Masar — the 16-week roadmap" } }],
   },
+];
+
+// Every tool here is evidenced in at least one SOURCE file (cycle 0010 check). No "user research":
+// Rafiq has a feature-research page but no study with users.
+export const TOOLS: { id: string; label: { ar: string; en: string } }[] = [
+  { id: "Figma", label: { ar: "Figma", en: "Figma" } },
+  { id: "HTML", label: { ar: "HTML", en: "HTML" } },
+  { id: "CSS", label: { ar: "CSS", en: "CSS" } },
+  { id: "JavaScript", label: { ar: "JavaScript", en: "JavaScript" } },
+  { id: "React", label: { ar: "React", en: "React" } },
+  { id: "TypeScript", label: { ar: "TypeScript", en: "TypeScript" } },
+  { id: "PWA", label: { ar: "PWA", en: "PWA" } },
+  { id: "IndexedDB", label: { ar: "IndexedDB", en: "IndexedDB" } },
+  { id: "Python", label: { ar: "Python", en: "Python" } },
+  { id: "design-system", label: { ar: "نظام التصميم", en: "Design system" } },
+  { id: "watch-ui", label: { ar: "تصميم الساعة", en: "Watch UI" } },
+  { id: "feature-research", label: { ar: "بحث الميزات", en: "Feature research" } },
 ];

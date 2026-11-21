@@ -86,3 +86,7 @@ Step 4 done (explorer): new Explorer.astro (#work) replaces SelectedWork on home
 S-09 partly done: real screenshots captured with Playwright from the live sites — Wejdan Studio home, Masar weeks + quiz (no BMW marks in frame) → public/img/projects/{wejdan-studio,masar}/. Ittisaq has no live build, so its sheet says so.
 "Open the file" shows only for Rafiq (the only existing case page); others show "File in progress" until step 7.
 Next: step 5 tools orbit + marquee.
+
+## Update 2026-11-21 13:18 — cycle 0016
+Step 5 done (tools orbit): ToolsOrbit.astro replaces Capabilities on home (Capabilities stays on /services). 12 verified tools from src/data/featured.ts (TOOLS + per-project `tools`). Orbit is CSS only: ring-sized boxes rotate, chips counter-rotate (first attempt with cqw radius put chips off the rings — fixed). Project filter is pure CSS (radio + :has), verified in AR/EN. Small screens and reduced motion: static chip cloud, marquee stops. Zero JS added.
+Next: step 6 (How I work cards + arc, About strip, Contact on aurora with halo star at inline-end).

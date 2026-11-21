@@ -4,7 +4,7 @@ import Hero from "../../components/sections/Hero.astro";
 import Chain from "../../components/sections/Chain.astro";
 import Explorer from "../../components/work/Explorer.astro";
 import About from "../../components/sections/About.astro";
-import Capabilities from "../../components/sections/Capabilities.astro";
+import ToolsOrbit from "../../components/sections/ToolsOrbit.astro";
 import Contact from "../../components/sections/Contact.astro";
 import { type Locale } from "../../lib/i18n";
 
@@ -29,8 +29,8 @@ const description = locale === "ar"
 <Base locale={locale} title={title} description={description} path="">
   <Hero locale={locale} />
   <Explorer locale={locale} />
+  <ToolsOrbit locale={locale} />
   <Chain locale={locale} />
   <About locale={locale} />
-  <Capabilities locale={locale} />
   <Contact locale={locale} />
 </Base>
