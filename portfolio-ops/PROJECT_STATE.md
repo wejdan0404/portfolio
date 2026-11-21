@@ -39,3 +39,9 @@ Single source of truth for the continuous loop. Every cycle reads this first and
 
 ## Update 2026-11-21 03:10 — D013
 Next task: S-05 deep study of the identity (studio guide sections 01–16, studio editor designs, Figma 733-174) → licence check of React Bits / Magic UI / Aceternity / 21st.dev / Motion / R3F → DSN-02 rich canvas (dark-first, stars, glow, grain, library components mapped per section) → owner review → code. FIX-13 paused until DSN-02 is approved.
+
+## Update 2026-11-21 03:17 — cycle 0006
+Done: S-05 (IDENTITY_EXTRACT.md), component licence map (COMPONENT_LIBRARY_MAP.md), DSN-02 artboard HomeDark.dc.html published (artifact version 1795231014-2e2d).
+Decisions taken by ORCH (reversible, owner may override): Aceternity dropped (licence forbids redistributing source in a public repo); 21st.dev only when the original repo has an open licence; gradient-text ban kept.
+Next (design only, no code until owner approves DSN-02): QA HomeDark at 100% zoom (orbit chips, fold tabs, contrast), then dark versions of the mobile home and the Rafiq case, then the three other case-study presentations (Studio editor, Ittisaq assembler, Masar quiz).
+Waiting on owner: approve DSN-02 direction; pick the headline font from the switcher.
