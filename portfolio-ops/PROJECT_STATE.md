@@ -103,3 +103,7 @@ Next: step 7b Rafiq — dark case page with the pilgrim/leader/watch role switch
 ## Update 2026-11-21 13:30 — cycle 0019
 Step 7b done (Rafiq): new static route /[locale]/work/rafiq on CaseLayout (legacy [slug] now excludes the 4 featured slugs). CASES.rafiq from rafiq-SOURCE.md (status "design study · demo data · not tested with users"; grid label "Designed in Figma" instead of "Built"; missing: watch "location unavailable" state, prototype re-linking; planned: cinematic video, user testing not done). RafiqRoles.astro: ARIA tablist (arrow keys follow writing direction, Home/End), V6 screens; no-JS shows all 3 role panels and hides the tabs (verified). AR/EN desktop + AR mobile checked. 38 pages.
 Next: step 7c Wejdan Studio (template editor demo in a browser frame).
+
+## Update 2026-11-21 13:34 — cycle 0020
+Step 7c done (Wejdan Studio): /[locale]/work/wejdan-studio (40 pages). CASES["wejdan-studio"] from wejdan-studio-SOURCE.md (220 designs, 11×20, 40 archetypes, PNG/PDF export, static, no server; needs-fix: meta says 200, guide [CONTENT REQUIRED] items; no tests exist, so no "What was checked" block). StudioEditor.astro: textarea + short/medium/long presets + dark/light; fit steps the type down a ladder by measuring overflow, warns when shrunk a lot / still too long (aria-live). No-JS: the sample template + the real studio screenshot, controls hidden (verified). Typed test data = "test". AR/EN desktop + AR mobile checked.
+Next: step 7d Ittisaq (two questions → rule-based day with «ليش اليوم؟»), then step 8.

@@ -13,6 +13,45 @@ const OWNER: L = { ar: "[بكلمات وجدان: ماذا صمّمت وبنت �
 export const CONTRIBUTION_SLOT = OWNER;
 
 export const CASES: Record<string, CaseData> = {
+  "wejdan-studio": {
+    slug: "wejdan-studio", index: "01", next: "rafiq",
+    title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
+    lede: {
+      ar: "استوديو محتوى لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بهوية وجدان: 220 تصميمًا بالعربي والإنجليزي، فاتح وداكن. تفتح التصميم، تضغط على النص نفسه وتعدّله، ثم تحمّله.",
+      en: "A content studio for LinkedIn and X posts in Wejdan’s identity: 220 designs in Arabic and English, light and dark. Open a design, click the text itself to edit it, then download it.",
+    },
+    chips: [{ ar: "أداة ويب", en: "Web tool" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
+    status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },
+    facts: [
+      { k: { ar: "المحتوى", en: "Content" }, v: { ar: "220 تصميمًا · 11 فئة × 20 · 40 نمط تكوين", en: "220 designs · 11 categories × 20 · 40 layout archetypes" } },
+      { k: { ar: "التصدير", en: "Export" }, v: { ar: "PNG بالحجم الكامل، وPDF للكاروسيل", en: "Full-size PNG; PDF for carousels" } },
+      { k: { ar: "التقنية", en: "Stack" }, v: { ar: "HTML · CSS · JavaScript بلا إطار ولا خادم", en: "HTML · CSS · JavaScript, no framework, no server" } },
+      { k: { ar: "الاستضافة", en: "Hosting" }, v: { ar: "GitHub Pages، بلا تسجيل، والتعديلات تبقى في المتصفح", en: "GitHub Pages, no sign-in; edits stay in the browser" } },
+    ],
+    decisions: [
+      { t: { ar: "التنسيق ثابت، الكلام فقط يتغيّر", en: "Fixed layout, only the words change" }, d: { ar: "التحرير نص خام فقط: لا تنسيق ولا لصق منسّق، فلا يخرج منشور عن الهوية.", en: "Editing is plain text only — no formatting, no rich paste — so no post leaves the identity." } },
+      { t: { ar: "النص يلائم مساحته تلقائيًا", en: "Text fits its space automatically" }, d: { ar: "يصغّر الخط درجة درجة، ثم يضيّق المسافات، ثم يخفي السطر الثانوي، وينبّه بلطف في كل حالة.", en: "It steps the type down, then tightens spacing, then hides a secondary line, with a polite warning each time." } },
+      { t: { ar: "مستويان للتحرير", en: "Two levels of editing" }, d: { ar: "محتوى الفئة يُطبَّق على تصاميمها العشرين، والتعديل على التصميم نفسه يخصّه وحده.", en: "Category content applies to its 20 designs; an edit on the design itself applies to that design only." } },
+      { t: { ar: "عربي أولًا", en: "Arabic first" }, d: { ar: "سلّم خطوط منفصل للعربي بارتفاعات أسطر أعلى، وخصائص CSS منطقية في كل مكان.", en: "A separate Arabic type ladder with taller line heights, and logical CSS properties throughout." } },
+      { t: { ar: "خط ثمانية لا يُضمَّن", en: "Thmanyah is never shipped" }, d: { ar: "يُستخدم فقط إن كان مثبّتًا على الجهاز، احترامًا لرخصته.", en: "Used only if installed on the device, respecting its licence." } },
+    ],
+    grid: {
+      built: [
+        { ar: "معرض 220 تصميمًا مع فلاتر المنصة والفئة واللغة والوضع", en: "Gallery of 220 designs with platform, category, language and mode filters" },
+        { ar: "التحرير على التصميم نفسه مع تنبيهات الملاءمة", en: "On-design editing with fit warnings" },
+        { ar: "تصدير PNG وPDF، وQR وإطارات جوال ومتصفح في السلاسل", en: "PNG and PDF export; QR and phone/browser frames in threads" },
+        { ar: "دليل الهوية في /guide", en: "The identity guide at /guide" },
+      ],
+      draftLabel: { ar: "يحتاج إصلاحًا", en: "Needs a fix" },
+      draft: [
+        { ar: "وصف الموقع يقول 200 تصميم والفعلي 220", en: "The site description says 200 designs; there are 220" },
+        { ar: "بنود في الدليل ما زالت [CONTENT REQUIRED]", en: "Guide items still marked [CONTENT REQUIRED]" },
+      ],
+      planned: [
+        { ar: "[تُؤكّد من وجدان]", en: "[To confirm with Wejdan]" },
+      ],
+    },
+  },
   rafiq: {
     slug: "rafiq", index: "02", next: "ittisaq",
     title: { ar: "رفيق", en: "Rafiq" },

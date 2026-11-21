@@ -1,0 +1,141 @@
+---
+// Wejdan Studio mini editor: one dark/light "centre star" template; type and watch it fit.
+// Mirrors the studio's E.fit idea (step the type down its ladder, then warn) — a simplified demo, not the studio's code.
+// No-JS: the template renders with the sample text, plus the real screenshot of the live studio.
+import { type Locale, withBase } from "../../lib/i18n";
+import { W_MONOGRAM_PATH } from "../../lib/logo";
+import Star from "../brand/Star.astro";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const presets = ar
+  ? ["البحث يجد الإنسان، والقرار يتبع الدليل.", "خمسة مستخدمين يكشفون أغلب مشاكل الواجهة؟ ليس دائمًا.", "عندما يكون النص أطول بكثير مما صُمّم له القالب، يصغر الخط حتى يبقى داخل المساحة، ثم ينبّهك القالب لأن القراءة صارت أصعب على الجوال."]
+  : ["Research finds the person; the decision follows the evidence.", "Five users find most interface problems? Not always.", "When the text is much longer than the template was designed for, the type shrinks until it stays inside the space, and then the template warns you because reading got harder on a phone."];
+const t = {
+  intro: ar ? "في الاستوديو التنسيق ثابت ولا يتغيّر إلا الكلام. اكتب عنوانًا وشاهد القالب يصغّر الخط ليبقى النص في مساحته، وينبّهك إذا صغر كثيرًا." : "In the studio the layout is fixed and only the words change. Type a headline and watch the template shrink the type to keep it in its space, and warn you when it shrinks a lot.",
+  label: ar ? "عنوان المنشور" : "Post headline",
+  dark: ar ? "داكن" : "Dark", light: ar ? "فاتح" : "Light",
+  sizes: ar ? ["قصير", "متوسط", "طويل"] : ["Short", "Medium", "Long"],
+  shrank: ar ? "صغّر القالب الخط كثيرًا — جرّب جملة أقصر." : "The template shrank the type a lot — try a shorter line.",
+  tooLong: ar ? "النص أطول من المساحة المتاحة في هذا التصميم — اختصر النص قليلًا." : "The text is longer than the space in this design — shorten it a little.",
+  note: ar ? "عرض توضيحي مبسّط يحاكي سلوك القالب. الأداة الحقيقية منشورة على GitHub Pages." : "A simplified demo of the template’s behaviour. The real tool is live on GitHub Pages.",
+  tag: ar ? "بحث تجربة المستخدم" : "UX research",
+  shot: ar ? "الأداة الحقيقية: المعرض والفلاتر" : "The real tool: gallery and filters",
+};
+---
+<div class="se" data-studio-editor data-shrank={t.shrank} data-toolong={t.tooLong}>
+  <div class="se-controls">
+    <p class="se-intro">{t.intro}</p>
+    <label class="se-label">{t.label}
+      <textarea class="se-input" rows="3" maxlength="200" data-input dir="auto" hidden>{presets[0]}</textarea>
+    </label>
+    <div class="se-row" data-controls hidden>
+      <div class="se-seg" role="group" aria-label={ar ? "وضع القالب" : "Template mode"}>
+        <button type="button" data-mode="dark" aria-pressed="true">{t.dark}</button>
+        <button type="button" data-mode="light" aria-pressed="false">{t.light}</button>
+      </div>
+      <div class="se-seg" role="group" aria-label={ar ? "أمثلة" : "Examples"}>
+        {presets.map((p, i) => <button type="button" data-preset={p} aria-pressed={i === 0 ? "true" : "false"}>{t.sizes[i]}</button>)}
+      </div>
+    </div>
+    <p class="se-warn" role="status" aria-live="polite" data-warn hidden></p>
+    <p class="se-note">{t.note}</p>
+  </div>
+
+  <figure class="se-frame">
+    <span class="se-bar" aria-hidden="true"><i></i><i></i><i></i><span dir="ltr">wejdan0404.github.io/wejdan-studio</span></span>
+    <div class="se-stage">
+      <div class="se-card" data-card data-mode="dark" lang={locale}>
+        <div class="se-head"><span>{t.tag}</span>
+          <svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path fill-rule="evenodd" d={W_MONOGRAM_PATH} fill="currentColor"/></svg>
+        </div>
+        <div class="se-body">
+          <span class="se-halo" aria-hidden="true"><Star size={56} /></span>
+          <p class="se-text" data-text>{presets[0]}</p>
+        </div>
+        <div class="se-sig"><span>Wejdan Almalki</span><span dir="ltr">@wejdan404ui</span></div>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="se-real">
+    <img src={withBase("/img/projects/wejdan-studio/home.webp")} width="1440" height="900" loading="lazy" decoding="async"
+      alt={ar ? "الصفحة الرئيسية لاستوديو وجدان: فلاتر المنصة والفئة وبطاقات التصاميم" : "Wejdan Studio home: platform and category filters with design cards"} />
+    <figcaption>{t.shot}</figcaption>
+  </figure>
+</div>
+
+<style>
+  .se { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 960px) { .se { grid-template-columns: 5fr 7fr; } .se-real { grid-column: 1 / -1; } }
+  .se-controls { display: flex; flex-direction: column; gap: var(--space-4); }
+  .se-intro { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
+  .se-label { display: flex; flex-direction: column; gap: var(--space-2); color: var(--text-accent); font-size: var(--fs-small); }
+  .se-input { min-height: 96px; padding: 14px 16px; border-radius: var(--radius-m); border: 1px solid var(--hairline); background: var(--sheet-deep); color: var(--text-primary); font: inherit; font-size: 1.0625rem; line-height: 1.6; resize: vertical; }
+  .se-input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .se-input[hidden], .se-row[hidden] { display: none; }
+  .se-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .se-seg { display: inline-flex; gap: var(--space-1); padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); }
+  .se-seg button { min-height: 40px; padding-inline: 16px; border-radius: var(--radius-pill); border: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--fs-small); cursor: pointer; }
+  .se-seg button[aria-pressed="true"] { background: var(--star-b); color: #0e121c; }
+  .se-warn { margin: 0; padding: 12px 16px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--status-warning) 50%, transparent);
+    background: color-mix(in oklab, var(--status-warning) 10%, transparent); color: var(--status-warning); font-size: var(--fs-small); }
+  .se-warn[hidden] { display: none; }
+  .se-note { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+
+  .se-frame, .se-real { margin: 0; border-radius: 20px; overflow: hidden; border: 1px solid var(--hairline); background: var(--sheet-deep); box-shadow: 0 40px 80px -40px rgb(97 114 181 / .6); }
+  .se-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 14px; background: var(--sheet); border-block-end: 1px solid var(--hairline); }
+  .se-bar i { width: 10px; height: 10px; border-radius: 999px; background: color-mix(in oklab, var(--text-muted) 50%, transparent); }
+  .se-bar span { flex: 1; margin-inline: 12px; padding-inline: 10px; height: 24px; display: flex; align-items: center; border-radius: 8px; background: var(--surface-default); font-family: var(--font-latin); font-size: 12px; color: var(--text-muted); }
+  .se-stage { padding: clamp(16px, 3vw, 32px); display: flex; justify-content: center; }
+  .se-card { width: min(360px, 100%); aspect-ratio: 4 / 5; box-sizing: border-box; padding: 28px; border-radius: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .se-card[data-mode="dark"] { background: var(--aurora); color: #fff; --se-sub: #d1d2d5; --halo-c: var(--halo-dark); --star-a: #fff; }
+  .se-card[data-mode="light"] { background: #fff; color: #0e121c; outline: 16px solid rgb(190 218 247 / .15); --se-sub: #50545c; --halo-c: var(--halo-light); --star-a: #6172b5; }
+  .se-head, .se-sig { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--se-sub); }
+  .se-sig { font-size: 11px; font-family: var(--font-latin); }
+  .se-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+  .se-halo { width: 112px; aspect-ratio: 1; flex: 0 0 auto; border-radius: 999px; background: var(--halo-c); display: grid; place-items: center; }
+  .se-halo :global(.wj-star) { width: 48%; height: 48%; }
+  .se-text { margin: 0; max-height: 190px; overflow: hidden; font-weight: 700; line-height: 1.5; font-size: 30px; overflow-wrap: anywhere; }
+  .se-card[lang="ar"] .se-text { font-family: var(--font-arabic); line-height: 1.6; }
+  .se-real img { display: block; width: 100%; height: auto; }
+  .se-real figcaption { padding: 12px 16px; color: var(--text-muted); font-size: var(--fs-small); border-block-start: 1px solid var(--hairline); }
+</style>
+
+<script>
+  const LADDER = [30, 27, 24, 21, 19, 17];
+  function initEditor() {
+    document.querySelectorAll<HTMLElement>("[data-studio-editor]").forEach((root) => {
+      if (root.dataset.ready === "1") return;
+      root.dataset.ready = "1";
+      const input = root.querySelector<HTMLTextAreaElement>("[data-input]")!;
+      const controls = root.querySelector<HTMLElement>("[data-controls]")!;
+      const card = root.querySelector<HTMLElement>("[data-card]")!;
+      const text = root.querySelector<HTMLElement>("[data-text]")!;
+      const warn = root.querySelector<HTMLElement>("[data-warn]")!;
+      input.hidden = false; controls.hidden = false;
+      const fit = () => {
+        text.textContent = input.value;
+        let i = 0;
+        text.style.fontSize = LADDER[0] + "px";
+        while (i < LADDER.length - 1 && text.scrollHeight > text.clientHeight + 1) { i++; text.style.fontSize = LADDER[i] + "px"; }
+        const overflow = text.scrollHeight > text.clientHeight + 1;
+        const msg = overflow ? root.dataset.toolong! : i >= 3 ? root.dataset.shrank! : "";
+        warn.textContent = msg; warn.hidden = !msg;
+      };
+      input.addEventListener("input", () => {
+        root.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === input.value)));
+        fit();
+      });
+      root.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+        input.value = b.dataset.preset!; input.dispatchEvent(new Event("input"));
+      }));
+      root.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+        card.dataset.mode = b.dataset.mode!;
+        root.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      }));
+      fit();
+    });
+  }
+  document.addEventListener("astro:page-load", initEditor);
+</script>

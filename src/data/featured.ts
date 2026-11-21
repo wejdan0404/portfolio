@@ -10,7 +10,7 @@ export interface Featured {
 const R = "/img/projects/rafiq/v6/";
 export const FEATURED: Featured[] = [
   {
-    slug: "wejdan-studio", hasPage: false, tools: ["HTML", "CSS", "JavaScript", "design-system"],
+    slug: "wejdan-studio", hasPage: true, tools: ["HTML", "CSS", "JavaScript", "design-system"],
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
     status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },
     type: { ar: "أداة ويب", en: "Web tool" },
