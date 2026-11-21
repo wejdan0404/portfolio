@@ -195,3 +195,11 @@ Skills used: verification-before-completion, systematic-debugging, no-redesign-s
 - FIX-06 done; FIX-15 verified (content visible with JS off).
 - Records: one cycle log (history moved here), PROJECT_STATE is a snapshot with loop rules + checklist, MASTER_BACKLOG reconciled with evidence.
 - Verified: build 42 · astro check 0 · axe 0/24 · guards 0 · pixel diff 0/22.
+
+## Cycle 0035 — 2026-11-21 — brand radius scale + proposal board
+Skills used: verification-before-completion, no-redesign-strict-mode, wejdan-brand-system, rtl-ui.
+- Finding: the Wejdan design system (canvas ds/wejdan/tokens.json) defines radii 4/8/12/16/20/24/32/999; the site's tokens.css only had 8/16/28/999, and 28 is not on the brand scale. So most "off-scale" code values were brand values missing from tokens.
+- Part A (no visual change): brand scale + semantic names (xs/sm/md/lg) added to tokens.css; 21 identical values now use them. 0 of 22 screenshots changed.
+- Part B (design-first, not applied): Claude Design board "RadiusProposal" — 28→32 on 12 large surfaces, 14→12 on 3 notes/frames, watch image 36px kept as device shape. Canvas v1795283534-d583. Board's own text checked: Western digits, no internal IDs. Canvas note about Thmanyah updated to D014.
+- 4 unused components removed. Fonts: no Thmanyah files received yet → D014 untouched.
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · axe 0/24.

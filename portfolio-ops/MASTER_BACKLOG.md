@@ -7,7 +7,7 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | ID | Task | Status | Gate |
 |----|------|--------|------|
 | D014 | Typography: Thmanyah for headings only, IBM Plex for the rest, fewer weights. Claude Design first, then code | BLOCKED — waiting for the Thmanyah font files + heading family from Hamdan | pixel diff reviewed, axe, Lighthouse |
-| FIX-13b | Off-scale radii (20/14/12/24/32/36/22/18/10/4px, 33 uses) and ~60 raw spacing values: snapping to the token scale is a visual change → propose it in Claude Design, then apply | TODO | design approved, pixel diff |
+| FIX-13b | Two off-brand radii on live pages: 28→32 (12 large surfaces) and 14→12 (3 notes/frames). Watch image 36px kept (device shape). Legacy-only values (10/18/22/14) wait on OWN-05 | BLOCKED — proposal board in Claude Design (RadiusProposal), waiting for Hamdan's approval | approval, then pixel diff of the intended change only |
 | P7 | Delivery summary (docs/DELIVERY_SUMMARY.md) once D014 lands | TODO | doc |
 | QA-RS | Real screen-reader + real-phone pass (VoiceOver / TalkBack) | TODO — needs a person on a device | notes in docs/audit |
 
@@ -46,7 +46,8 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | FIX-09 / FIX-11 | Manifest size; Thmanyah .gitignore guard | earlier commits |
 | FIX-10 | Font subsets audited: only arabic+latin ship; all 4 weights rendered (will change with D014) | cycle 0033 |
 | FIX-12 | Copy button after soft/back navigation | cycle 0031 |
-| FIX-13a | Radii tokenised where value-identical (999/9999→pill, 8→s, 16→m) | 22 screenshots, 0 changed |
+| FIX-13a | Radii tokenised where value-identical: brand scale 4/8/12/16/20/24/32 + pill added to tokens.css from the Wejdan design system | 22 screenshots, 0 changed (cycles 0034–0035) |
+| CLEAN-2 | 4 unused section components removed (ContactStrip, SelectedWork, AboutStrip, Chain) | cycle 0035, 0 visual change |
 | FIX-14 | README matches the code | 92dfc11 |
 | FIX-15 | Content visible with JS off | cycle 0034: main text present on 4 pages with JS disabled |
 | P0-1 | Project explorer (plain TS; click/focus/hover; no-JS stacked) | src/components/work/Explorer.astro |

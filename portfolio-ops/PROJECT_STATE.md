@@ -4,7 +4,7 @@ Current snapshot only (overwritten each cycle). History lives in `portfolio-ops/
 
 ## Run status
 - Status: RUNNING — project manager: Claude (owner: Hamdan, 2026-11-21)
-- Last cycle: 0034 · last commit: see `git log -1`
+- Last cycle: 0035 · last commit: see `git log -1`
 - Branch: `feature/redesign-v2` (local only; no push access). Backup: full git bundle sent to the owner each time a cycle ends with new commits worth keeping.
 - Production (`main`, wejdan.info): untouched. Never merged or deployed by the loop.
 
@@ -24,7 +24,7 @@ Current snapshot only (overwritten each cycle). History lives in `portfolio-ops/
 6. Design-first: anything visible that is new or changed exists in Claude Design before code
 
 ## Now
-- Next owner-free work: FIX-13b proposal in Claude Design (off-scale radii/spacing), then whatever D014 needs once the font files arrive.
+- Next owner-free work: none blocking-free left in the backlog besides QA-RS (needs a person on a device); the loop proposes the next improvement each cycle (see CYCLE_LOG). FIX-13b waits for approval of the RadiusProposal board.
 - Waiting on Hamdan: Thmanyah font files + heading family (D014), push access, DSN-02/03 approval, LinkedIn URL, legacy pages, BMW in Masar name.
 - Waiting on Wejdan: per-project role/contribution, CV PDF, Arabic review, fixes in her repos.
 

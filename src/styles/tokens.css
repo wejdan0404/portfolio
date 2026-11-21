@@ -215,6 +215,14 @@
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
   --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px; --space-11: 160px;
   --space-section: clamp(96px, 10vw, 128px);
+  /* Radius — brand scale from the Wejdan design system (ds/wejdan/tokens.json): 4/8/12/16/20/24/32/999.
+     --radius-l (28px) is NOT on the brand scale; kept until FIX-13b is approved (proposal: 28 → 32). */
+  --radius-4: 4px; --radius-8: 8px; --radius-12: 12px; --radius-16: 16px;
+  --radius-20: 20px; --radius-24: 24px; --radius-32: 32px;
+  --radius-xs: var(--radius-4);   /* tags, chips */
+  --radius-sm: var(--radius-12);  /* buttons, inputs */
+  --radius-md: var(--radius-20);  /* cards */
+  --radius-lg: var(--radius-32);  /* large panels, hero cards */
   --radius-s: 8px; --radius-m: 16px; --radius-l: 28px; --radius-pill: 999px;
   --header-h: 64px;
 

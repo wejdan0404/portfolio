@@ -66,8 +66,8 @@ const demo = locale === "ar" ? "الشاشات من ملف Figma وفيها بي
   .rr-body { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
   .rr-note { margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--brand-primary); color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
   .rr-shots { display: flex; gap: var(--space-5); justify-content: center; align-items: flex-end; padding-block-start: var(--space-4);
-    background: radial-gradient(ellipse at 50% 100%, rgb(97 114 181 / .45), transparent 65%); border-radius: 20px; }
-  .rr-shots img { width: clamp(130px, 18vw, 220px); height: auto; border-radius: 20px; box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
+    background: radial-gradient(ellipse at 50% 100%, rgb(97 114 181 / .45), transparent 65%); border-radius: var(--radius-20); }
+  .rr-shots img { width: clamp(130px, 18vw, 220px); height: auto; border-radius: var(--radius-20); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
   .rr-shots img.is-watch { width: clamp(120px, 16vw, 200px); border-radius: 36px; }
   .rr-demo { margin: 0; font-size: var(--fs-small); color: var(--text-muted); }
 </style>

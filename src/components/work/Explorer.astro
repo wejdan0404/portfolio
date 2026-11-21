@@ -92,7 +92,7 @@ const t = {
   @media (min-width: 960px) { .explorer-rows { position: sticky; top: calc(var(--header-h) + var(--space-5)); } }
   .explorer-row {
     display: flex; gap: var(--space-4); align-items: center; min-height: 76px; padding: var(--space-4) var(--space-5);
-    border-radius: 20px; border: 1px solid color-mix(in oklab, var(--hairline) 50%, transparent);
+    border-radius: var(--radius-20); border: 1px solid color-mix(in oklab, var(--hairline) 50%, transparent);
     color: var(--text-primary); text-decoration: none;
     transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
   }
@@ -137,12 +137,12 @@ const t = {
 
   .sheet-shots {
     display: flex; gap: var(--space-5); align-items: flex-end; justify-content: center; min-height: 280px;
-    padding-block-start: var(--space-5); border-radius: 20px;
+    padding-block-start: var(--space-5); border-radius: var(--radius-20);
     background: radial-gradient(ellipse at 50% 100%, rgb(97 114 181 / .45), transparent 65%);
   }
   .sheet-shots img { height: auto; }
-  .shot-phone { width: clamp(110px, 14vw, 172px); border-radius: 20px; box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
-  .shot-watch { width: clamp(96px, 12vw, 150px); border-radius: 32px; box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
+  .shot-phone { width: clamp(110px, 14vw, 172px); border-radius: var(--radius-20); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
+  .shot-watch { width: clamp(96px, 12vw, 150px); border-radius: var(--radius-32); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
   .sheet-shots.is-browser { align-items: center; padding: var(--space-5); }
   .shot-browser { margin: 0; width: 100%; max-width: 640px; border-radius: 14px; overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); background: var(--sheet-deep); }
   .browser-bar { display: flex; gap: 6px; padding: 10px 12px; background: var(--sheet); border-block-end: 1px solid var(--hairline); }
