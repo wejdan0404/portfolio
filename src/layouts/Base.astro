@@ -30,13 +30,13 @@ export interface Props {
 const { locale, title, description, path = "", noindex = false } = Astro.props;
 // Structured data: Person on the home page, CreativeWork on the 4 featured case studies (facts only, no claims).
 const SITE = Astro.site ?? new URL("https://wejdan.info");
-const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejdan", url: new URL(`/${locale}`, SITE).toString(),
+const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejdan", url: new URL(`/${locale}/`, SITE).toString(),
   jobTitle: locale === "ar" ? "مصممة تجربة مستخدم وواجهات" : "UI & UX designer",
   alumniOf: { "@type": "CollegeOrUniversity", name: locale === "ar" ? "جامعة أم القرى" : "Umm Al-Qura University" } };
 const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|ittisaq|masar)$/);
 const jsonLd = noindex ? null
   : path === "" ? { "@context": "https://schema.org", ...person }
-  : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(`/${locale}${path}`, SITE).toString() }
+  : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(`/${locale}${path}/`, SITE).toString() }
   : null;
 const dir = dirOf(locale);
 const pageTitle = title

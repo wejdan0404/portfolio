@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wejdan.info/sitemap-index.xml

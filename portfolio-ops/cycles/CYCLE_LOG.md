@@ -277,3 +277,11 @@ Skills used: verification-before-completion, seo-check, systematic-debugging.
 - Found: canonical, og:url and sitemap use a trailing slash, but hreflang alternates did not (…/about vs …/about/). Google pairs hreflang by URL match with the canonical, so the pairs could be ignored. Fixed in Base.astro (one regex); all 41 pages now have canonical ∈ hreflang set, all with trailing slash.
 - External links on pages: github.com/wejdan0404 and linkedin.com/in/wejdan-uiux (LinkedIn still unverified, tracked).
 - Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 (head-only change; axe not re-run).
+
+## Cycle 0046 — 2026-11-21 — robots, JSON-LD, sitemap, og image
+Skills used: verification-before-completion, seo-check, schema-markup.
+- Found no robots.txt: added public/robots.txt (allow all + sitemap-index pointer). It only takes effect if the site is ever deployed; nothing deployed.
+- JSON-LD urls lacked the trailing slash used by canonical/sitemap: normalised (Person + CreativeWork).
+- Reviewed og.png: 1200×630, W monogram only on the brand gradient, on-brand. Sitemap lists 41 URLs (incl. the 9 legacy pages, pending Hamdan's keep/delete).
+- Flag, not changed: CreativeWork `author` = Wejdan on the 4 case pages. True for Studio/Masar/Ittisaq per sources; for Rafiq it depends on OWN-07 (solo or team) — revisit when answered.
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · robots.txt served 200.
