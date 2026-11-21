@@ -329,6 +329,44 @@ export const CASES: Record<string, CaseData> = {
       planned: [],
     },
   },
+  "fairmont-training": {
+    slug: "fairmont-training", index: "13", next: "",
+    title: { ar: "التدريب التعاوني في Fairmont", en: "Fairmont cooperative training" },
+    lede: {
+      ar: "عمل تطبيقي في تجربة العميل داخل سياق ضيافة. تتشكل تجربة الضيافة من نقاط كثيرة، وربط العمل بينها في خريطة رحلة واحدة وتقييم لموقع الفندق.",
+      en: "Applied customer-experience work in a hospitality setting. Hospitality experience is shaped by many touchpoints, and this work joins them in one journey map and an evaluation of the hotel website.",
+    },
+    chips: [{ ar: "تجربة العميل", en: "Customer experience" }, { ar: "ضيافة", en: "Hospitality" }, { ar: "2025", en: "2025" }],
+    status: { ar: "تقييم موقع وخريطة رحلة · لا اختبار مع مستخدمين · وثيقة المصدر غير مرفقة هنا", en: "Website evaluation and journey map · no user testing · source report not attached here" },
+    facts: [
+      { k: { ar: "السياق", en: "Context" }, v: { ar: "تدريب تعاوني في بيئة ضيافة", en: "Cooperative training in a hospitality setting" } },
+      { k: { ar: "نطاق الموقع", en: "Website scope" }, v: { ar: "Home وRooms وOffers وDine وLocation & Contact", en: "Home, Rooms, Offers, Dine and Location & Contact" } },
+      { k: { ar: "الطرق", en: "Methods" }, v: { ar: "خريطة رحلة، وتحليل مراجعات TrustYou، وLQA، وتقييم Nielsen، ومراجعة WCAG", en: "Journey mapping, TrustYou review analysis, LQA, Nielsen evaluation and a WCAG review" } },
+    ],
+    artifactsTitle: { ar: "ما جمعه العمل", en: "What the work combined" },
+    artifacts: [
+      { t: { ar: "خريطة رحلة الضيف", en: "Guest journey map" }, d: { ar: "ربطت الخريطة نقاط التماس: وضوح الحجز، ومعلومات الغرف، والعروض، والمطاعم، والتواصل، ومعايير جودة الخدمة.", en: "The map linked the touchpoints: booking clarity, room information, offers, dining, contact and service-quality standards." } },
+      { t: { ar: "تحليل المراجعات والمعايير", en: "Review analysis and standards" }, d: { ar: "جمع العمل تحليل مراجعات TrustYou ومقارنة بمعايير LQA.", en: "The work combined an analysis of TrustYou reviews with a comparison against LQA standards." } },
+      { t: { ar: "تقييم الموقع", en: "Website evaluation" }, d: { ar: "تقييم بالاستدلالات (Nielsen) ومراجعة WCAG، مع توصيات للموقع مرتبة حسب الأولوية.", en: "A Nielsen heuristic evaluation and a WCAG review, with website recommendations ranked by priority." } },
+    ],
+    artifactsNote: { ar: "لا توجد لقطات شاشة مرفقة بهذه الدراسة.", en: "No screenshots are attached to this case study." },
+    checkedTitle: { ar: "نطاق التقييم", en: "Evaluation scope" },
+    checked: [
+      { t: { ar: "مجموعات صفحات في نطاق التقييم (كما في التقرير)", en: "Page groups in the evaluation scope (as reported)" }, d: { ar: "5", en: "5" } },
+    ],
+    decisionsTitle: { ar: "ما تُظهره الدراسة", en: "What this case shows" },
+    decisions: [
+      { t: { ar: "الربط بين الخدمة والموقع", en: "Linking service and website" }, d: { ar: "يربط العمل جودة الخدمة وخريطة رحلة الضيف وتقييمًا عمليًا للموقع.", en: "The work connects service quality, the guest journey map and a practical website evaluation." } },
+      { t: { ar: "حدود الدراسة", en: "Limits of the case" }, d: { ar: "هذه دراسة تقييم وتحليل لا اختبار مع مستخدمين، ولا تعرض نتائج قياس بعد تطبيق التوصيات.", en: "This is an evaluation and analysis case, not user testing, and it shows no measurements after the recommendations." } },
+    ],
+    grid: {
+      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
+      built: [{ ar: "خريطة رحلة الضيف", en: "Guest journey map" }, { ar: "تقييم موقع من خمس مجموعات صفحات", en: "A website evaluation across five page groups" }],
+      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
+      draft: [{ ar: "وثيقة التقرير الأصلية والتوصيات التفصيلية", en: "The original report and detailed recommendations" }, { ar: "دور وجدان ومدة التدريب بكلماتها", en: "Wejdan’s role and the training period, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
+      planned: [],
+    },
+  },
   petcare: {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },

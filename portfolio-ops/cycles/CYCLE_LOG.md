@@ -609,3 +609,6 @@ Board LegacyFlynas-redesign published; CASES entry from existing JSON only (42 r
 
 ## Cycle 0126 — 2026-11-21 — mental-health-platforms rebuilt (8 of 10 on shared shell)
 Board published; existing JSON only; status line says expert heuristic evaluation, no user testing, source report not attached; axe 0 (4 runs); qa-guards clean. Remaining: fairmont-training, smart-farm-srs. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master, ux-heuristics-review.
+
+## Cycle 0127 — 2026-11-21 — fairmont-training rebuilt (9 of 10 on shared shell)
+Board published; existing JSON only; "5 page groups" attributed to the report; labelled evaluation/analysis, no user testing, source not attached; axe 0 (4 runs); qa-guards clean. Remaining: smart-farm-srs. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master.
