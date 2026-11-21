@@ -365,3 +365,10 @@ Skills used: verification-before-completion, rtl-ui, design-critique.
 - Checks: build 42, astro check 0, guards 0, axe 0, pixel diff 0 of 22.
 - Next: LEG-1 page 6 (nusuk-accessibility, then flynas-redesign, mental-health-platforms, fairmont-training, smart-farm-srs).
 - Skills used: wejdan-brand-system, verified-content-post, rtl-ui, arabic-uiux-master, verification-before-completion, design-critique.
+
+## Cycle 0057 — 2026-11-21 — LEG-1 6/9: BLOCKED (no sources)
+- Checked the Projects docs: sourced case studies exist only for petcare, vui, wraf, rafiq, arcadea, mishkat. None for nusuk-accessibility, flynas-redesign, mental-health-platforms, fairmont-training, smart-farm-srs.
+- Audit of the old JSON for those five: numbers with no source recorded (Nusuk 85 / 30 / 32; Flynas 42 survey responses; mental-health platforms severity 3-4 and platform names; Fairmont 5 page groups). Status labels "tested" on four of them are unverified. Nothing was changed on the live site; rebuilding without a source would mean inventing.
+- Backlog: LEG-1 marked blocked for the five (OWN-08: original files needed from Wejdan).
+- No site change this cycle; no PR.
+- Skills used: verification-before-completion, wejdan-brand-system.
