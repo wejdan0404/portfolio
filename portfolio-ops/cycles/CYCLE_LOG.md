@@ -302,3 +302,9 @@ Skills used: verification-before-completion, design-critique.
 - Hamdan asked to give full GitHub control. add_repo (push) on wejdan0404/portfolio succeeded; pushed branch feature/redesign-v2 (114+ commits) to origin. main NOT touched: deploy.yml publishes on push to main, so merge/deploy stays Hamdan's explicit call («ادمج وانشر»).
 - Light hover check on the work explorer: hover and selected row differ from the rest only by a very faint tint → logged LIGHT-2 with a proposal (design first).
 - No code change. Verified: preview up; branch visible on origin.
+
+## Cycle 0050 — 2026-11-21 — owner decisions + LIGHT-2
+Skills used: verification-before-completion, rtl-ui, design-critique.
+- Hamdan's real message: (1) LinkedIn link confirmed → `verified: true`, the "unconfirmed" note disappears. (2) The 9 legacy pages: rebuild completely (new backlog LEG-1). (3) Rafiq: put in everything except images, she is still developing it (new backlog RAF-1). (4) GitHub: «من الآن وقدام ادمج وانشر» for everything → standing authorisation to merge to main and deploy. Recorded in DECISION_REGISTER D015.
+- LIGHT-2 done: Explorer current row outline #6172B5, hover softer, light only (design already in the light Main board). OWN-06 closed as above.
+- Verified: build 42 · astro check 0 · guards 0 · axe 0 · pixel diff dark 0/22 before the copy edits.

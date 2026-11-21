@@ -99,6 +99,9 @@ const t = {
   /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
   @media (hover: hover) and (pointer: fine) { .explorer-row:hover { background: color-mix(in oklab, var(--star-b) 6%, transparent); } }
   .explorer-row[aria-current="true"] { background: color-mix(in oklab, var(--star-b) 9%, transparent); border-color: color-mix(in oklab, var(--star-b) 32%, transparent); }
+  /* Light theme: #BEDAF7 tints are ~1.1:1 on white, so the current row gets a 3:1 outline (matches the light Main board's #6172B5 mark). Dark is unchanged. */
+  :global(:root[data-theme="light"]) .explorer-row[aria-current="true"] { background: color-mix(in oklab, var(--accent-graphic) 8%, transparent); border-color: var(--accent-graphic); }
+  @media (hover: hover) and (pointer: fine) { :global(:root[data-theme="light"]) .explorer-row:not([aria-current="true"]):hover { border-color: color-mix(in oklab, var(--accent-graphic) 45%, transparent); } }
   .row-i { min-width: 24px; font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-muted); }
   .explorer-row[aria-current="true"] .row-i { color: var(--text-accent); }
   .row-text { display: flex; flex-direction: column; gap: 4px; }
