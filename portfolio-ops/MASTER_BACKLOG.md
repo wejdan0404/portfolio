@@ -9,7 +9,7 @@ Reconciled against the code on 2026-11-21 (cycle 0034). Earlier rows had drifted
 | D014 | Typography: Thmanyah for headings only, IBM Plex for the rest, fewer weights. Claude Design first, then code | BLOCKED — waiting for the Thmanyah font files + heading family from Hamdan | pixel diff reviewed, axe, Lighthouse |
 | FIX-13b | Two off-brand radii on live pages: 28→32 (12 large surfaces) and 14→12 (3 notes/frames). Watch image 36px kept (device shape). Legacy-only values (10/18/22/14) wait on OWN-05 | BLOCKED — proposal board in Claude Design (RadiusProposal), waiting for Hamdan's approval | approval, then pixel diff of the intended change only |
 | P7 | Delivery summary | DONE (cycle 0039) — docs/DELIVERY_SUMMARY.md; update again after D014 | doc |
-| PERF-AR | Arabic home LCP ≈3.1 s vs English 2.3 s (perf 92–93 vs 98) — find the cause (Arabic font weight/subset or hero text) | TODO | Lighthouse 3 runs |
+| PERF-AR | Arabic home LCP: cause = font swap of the hero paragraph (render delay), AR preloaded 3 fonts vs EN 1. Latin-400 preload dropped on AR pages → LCP ≈3.2→3.0 s, perf 93→94 (3 runs each), 0 visual change. Dropping the 600 preload too gave ~80 ms more but CLS 0.001→0.003 and a headline font flash → rejected. Further cut would need glyph subsetting, unsafe because the Studio demo accepts any typed text | DONE (cycle 0040) | Lighthouse 3 runs before/after |
 | IMG-1 | Optional: 720w srcset for wejdan-studio/home.webp (≈35 KB saved on mobile) | TODO — low value, perf already 92–100 | pixel diff + Lighthouse |
 | QA-RS | Real screen-reader + real-phone pass (VoiceOver / TalkBack) | TODO — needs a person on a device | notes in docs/audit |
 

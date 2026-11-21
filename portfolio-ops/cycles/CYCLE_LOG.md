@@ -236,3 +236,10 @@ Skills used: verification-before-completion, diff-reporting, wejdan-brand-system
 - Lighthouse mobile on home + 4 cases, AR/EN: a11y/BP/SEO 100 everywhere; perf 97–100 on cases and EN home. AR home first run 81 was a cold server start; 3 reruns 92–93, LCP ≈3.1 s (EN 2.3 s) → new item PERF-AR.
 - docs/DELIVERY_SUMMARY.md written for Hamdan: built / verified (with commands) / waiting on whom / restore + preview / why production stays untouched. Each claim checked against the repo (deploy on push to main, 8 pages with visible placeholders, 52 commits over main).
 - Verified: build 42 · astro check 0 · guards 0. No visible change this cycle (docs only).
+
+## Cycle 0040 — 2026-11-21 — Arabic home LCP
+Skills used: verification-before-completion, systematic-debugging, no-redesign-strict-mode.
+- Lighthouse trace: LCP element = hero paragraph on both locales; TTFB same, load delay 0, render delay 2.7 s (AR) vs 2.0 s (EN) → font swap, not an animation. AR preloaded latin-400 + arabic-400 + arabic-600 (≈108 KB) vs EN latin-400 (22 KB).
+- Variant A (kept): no latin-400 preload on AR pages → LCP 3.21→2.96 s avg, perf 93→94 (3 runs each).
+- Variant B (rejected): also no arabic-600 preload → only ~80 ms more, CLS 0.001→0.003, headline font flash.
+- Verified: build 42 · astro check 0 · guards 0 · pixel diff 0/22 · axe 0/24 · EN home perf unchanged (96).

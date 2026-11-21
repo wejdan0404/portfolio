@@ -30,14 +30,14 @@ Lighthouse mobile, cycle 0039 (local preview, Chromium headless):
 
 | Page | Perf | A11y | BP | SEO | LCP |
 |---|---|---|---|---|---|
-| /ar/ | 92–93 (3 runs) | 100 | 100 | 100 | ≈3.1 s |
+| /ar/ | 94 (3 runs, after cycle 0040 fix; was 92–93) | 100 | 100 | 100 | ≈3.0 s (was 3.1–3.3) |
 | /en/ | 98 | 100 | 100 | 100 | 2.3 s |
 | /ar/work/rafiq · /en | 97 · 99 | 100 | 100 | 100 | 2.3 · 1.9 s |
 | /ar/work/masar · /en | 98 · 98 | 100 | 100 | 100 | 2.3 · 2.2 s |
 | /ar/work/ittisaq · /en | 97 · 99 | 100 | 100 | 100 | 2.4 · 1.7 s |
 | /ar/work/wejdan-studio · /en | 98 · 100 | 100 | 100 | 100 | 2.5 · 1.8 s |
 
-Note: Arabic home LCP (≈3.1 s) is slower than English (2.3 s). Not investigated yet; recorded as an open item.
+Note: Arabic home LCP was slower than English because of font swap (3 Arabic font preloads); cycle 0040 trimmed it to ≈3.0 s with no visual change. The rest is the weight of the Arabic font itself.
 
 Not verified by automation (needs a person): real VoiceOver/TalkBack pass, real phones, native review of Arabic copy Claude wrote.
 
