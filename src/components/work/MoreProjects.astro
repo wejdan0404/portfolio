@@ -1,0 +1,74 @@
+---
+// "More projects" under the 4 featured ones on /work (D016: the older case studies are listed again).
+// Design: WorkMore board in the Claude Design artifact. Data: the case-studies collection; status is each page's own.
+import { getCollection } from "astro:content";
+import { type Locale, localePath } from "../../lib/i18n";
+import { strings, pick } from "../../lib/strings";
+import { FEATURED } from "../../data/featured";
+import EvidenceDot from "./EvidenceDot.astro";
+
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const ORDER = [
+  "mishkat", "wraf", "arcadea", "vui", "petcare",
+  "nusuk-accessibility", "mental-health-platforms", "flynas-redesign", "fairmont-training", "smart-farm-srs",
+];
+const featured = new Set(FEATURED.map((f) => f.slug));
+const all = await getCollection("case-studies");
+const items = all
+  .filter((e) => !featured.has(e.data.slug))
+  .sort((a, b) => ORDER.indexOf(a.data.slug) - ORDER.indexOf(b.data.slug));
+const first = FEATURED.length + 1;
+const t = {
+  title: locale === "ar" ? "مشاريع أخرى" : "More projects",
+  count: locale === "ar" ? `${items.length} مشاريع · كل مشروع موسوم بحالته` : `${items.length} projects · each labelled with its status`,
+  open: locale === "ar" ? "دراسة الحالة" : "Read the case study",
+};
+---
+
+<section id="more-work" class="more" aria-labelledby="more-work-title">
+  <div class="container-wide">
+    <header class="more-head">
+      <h2 id="more-work-title" class="more-title">{t.title}</h2>
+      <p class="more-count">{t.count}</p>
+    </header>
+    <ul class="more-grid" role="list">
+      {items.map((e, i) => (
+        <li>
+          <a class="more-card" href={localePath(locale, `work/${e.data.slug}`)}>
+            <span class="more-top">
+              <span class="more-i" dir="ltr">{String(first + i).padStart(2, "0")}</span>
+              <EvidenceDot status={e.data.status} locale={locale} small />
+            </span>
+            <h3 class="more-name">{pick(e.data.title, locale)}</h3>
+            <p class="more-sub">{pick(e.data.sub, locale)}</p>
+            <span class="more-open">{t.open}<span aria-hidden="true" class="more-arrow">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .more { padding-block: var(--space-7) var(--space-section); }
+  .more-head { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: baseline; margin-block-end: var(--space-6); }
+  .more-title { margin: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; letter-spacing: 0; }
+  .more-count { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+  .more-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .more-card {
+    display: flex; flex-direction: column; gap: var(--space-3); min-height: 168px; height: 100%; box-sizing: border-box;
+    padding: var(--space-5); border-radius: var(--radius-20); border: 1px solid var(--hairline);
+    color: var(--text-primary); text-decoration: none;
+    transition: background var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) { .more-card:hover { background: color-mix(in oklab, var(--star-b) 7%, transparent); } }
+  .more-card:focus-visible { outline: 2px solid var(--accent-graphic); outline-offset: 3px; }
+  .more-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .more-i { font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-muted); }
+  .more-name { margin: 0; font-size: 1.3125rem; line-height: 1.5; font-weight: 600; }
+  .more-sub { margin: 0; color: var(--text-muted); font-size: var(--fs-body-sm, 1rem); line-height: 1.8; }
+  .more-open { margin-block-start: auto; font-size: var(--fs-small); font-weight: 500; color: var(--text-accent); display: inline-flex; gap: 0.4em; align-items: center; }
+  :global(html[dir="rtl"]) .more-arrow { display: inline-block; transform: scaleX(-1); }
+</style>
