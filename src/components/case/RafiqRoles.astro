@@ -1,10 +1,9 @@
 ---
 // Rafiq role switcher: one moment ("location unavailable") from the pilgrim, the leader and the watch.
 // No-JS: the three roles are stacked with their own headings. With JS: an ARIA tablist shows one at a time.
-import { type Locale, withBase } from "../../lib/i18n";
+import { type Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
-const R = "/img/projects/rafiq/v6/";
 const roles = [
   { id: "pilgrim", label: { ar: "الحاج", en: "Pilgrim" },
     title: { ar: "«اطمئني على رحلتك» — الموقع غير متاح الآن", en: "“Reassure your journey” — location unavailable now" },
@@ -19,11 +18,12 @@ const roles = [
   { id: "watch", label: { ar: "الساعة", en: "Watch" },
     title: { ar: "«أنت بخير» — بلمحة واحدة", en: "“You’re safe” — at a glance" },
     body: { ar: "على المعصم تكفي حالة واحدة كبيرة وزر واحد لفتح المساعدة، بدون قوائم.", en: "On the wrist, one large status and one button to open help are enough, with no menus." },
-    note: { ar: "الإطار الموجود هو حالة الاطمئنان فقط؛ حالة «الموقع غير متاح» على الساعة لم تُصمَّم بعد.", en: "The existing frame is the safe state only; the watch “location unavailable” state isn’t designed yet." },
+    note: { ar: "هذه حالة الاطمئنان على الساعة كما صُمّمت في V6.", en: "This is the watch safe state as designed in V6." },
     shots: [{ f: "watch-safe-light", w: 310, h: 390, alt: { ar: "رفيق — الساعة: أنت بخير", en: "Rafiq — watch: you’re safe" } }] },
 ];
 const lbl = locale === "ar" ? "الأدوار" : "Choose a role";
-const demo = locale === "ar" ? "الشاشات من ملف Figma وفيها بيانات تجريبية." : "Screens from the Figma file; they contain demo data.";
+const demo = locale === "ar" ? "النصوص هنا من إصدار V6. الشاشات الأصلية في ملف Figma تحمل «بيانات تجريبية»، ولقطات النسخة الحالية تُضاف بعد اكتمال التطوير." : "The text here is from version V6. The original screens in the Figma file carry demo data, and screenshots of the current version are added once development is complete.";
+const phText = locale === "ar" ? "صورة تُضاف بعد اكتمال التطوير" : "Image added once development is complete";
 ---
 <div class="rr" data-rafiq-roles>
   <div class="rr-tabs" role="tablist" aria-label={lbl} hidden>
@@ -41,7 +41,9 @@ const demo = locale === "ar" ? "الشاشات من ملف Figma وفيها بي
       </div>
       <div class="rr-shots">
         {r.shots.map((s) => (
-          <img src={withBase(R + s.f + ".webp")} width={s.w} height={s.h} alt={s.alt[locale]} loading="lazy" decoding="async" class={s.f.startsWith("watch") ? "is-watch" : ""} />
+          <div role="img" aria-label={s.alt[locale] + " — " + phText} class={"rr-ph" + (s.f.startsWith("watch") ? " is-watch" : "")} style={`aspect-ratio: ${s.w} / ${s.h};`}>
+            <span>{phText}</span>
+          </div>
         ))}
       </div>
     </section>
@@ -67,8 +69,9 @@ const demo = locale === "ar" ? "الشاشات من ملف Figma وفيها بي
   .rr-note { margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--brand-primary); color: var(--text-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
   .rr-shots { display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: center; align-items: flex-end; padding-block-start: var(--space-4);
     background: radial-gradient(ellipse at 50% 100%, rgb(97 114 181 / .45), transparent 65%); border-radius: var(--radius-20); }
-  .rr-shots img { width: clamp(130px, 18vw, 220px); height: auto; border-radius: var(--radius-20); box-shadow: 0 0 0 1px var(--hairline), 0 24px 48px -16px rgb(0 0 0 / .6); }
-  .rr-shots img.is-watch { width: clamp(120px, 16vw, 200px); border-radius: 36px; }
+  .rr-ph { display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; padding: var(--space-4);
+    width: clamp(130px, 18vw, 220px); border-radius: var(--radius-20); border: 1px dashed var(--border-strong); color: var(--text-secondary); font-size: var(--fs-small); line-height: var(--lh-small); }
+  .rr-ph.is-watch { width: clamp(120px, 16vw, 200px); border-radius: 36px; }
   .rr-demo { margin: 0; font-size: var(--fs-small); color: var(--text-muted); }
 </style>
 <script>

@@ -308,3 +308,15 @@ Skills used: verification-before-completion, rtl-ui, design-critique.
 - Hamdan's real message: (1) LinkedIn link confirmed → `verified: true`, the "unconfirmed" note disappears. (2) The 9 legacy pages: rebuild completely (new backlog LEG-1). (3) Rafiq: put in everything except images, she is still developing it (new backlog RAF-1). (4) GitHub: «من الآن وقدام ادمج وانشر» for everything → standing authorisation to merge to main and deploy. Recorded in DECISION_REGISTER D015.
 - LIGHT-2 done: Explorer current row outline #6172B5, hover softer, light only (design already in the light Main board). OWN-06 closed as above.
 - Verified: build 42 · astro check 0 · guards 0 · axe 0 · pixel diff dark 0/22 before the copy edits.
+
+## Cycle 0050 (publish) — 2026-11-21
+- PR #3 feature/redesign-v2 → main opened and merged (64 commits, 151 files, merge commit 4428b7e). Pages deploy run 44940755838 succeeded.
+- Live checks: wejdan.info/, /ar/, /en/work/masar/, /ar/work/rafiq/, robots.txt, sitemap-index.xml → 200; new title served; surname/price/BMW grep on 8 live pages → 0 real hits (one false positive: the word "Masar" matched "SAR "); Ittisaq page has no external links.
+
+## Cycle 0051 — 2026-11-21 — RAF-1 (Rafiq: all text, no images)
+- Designed first: RafiqCase + RafiqDark boards in Claude Design updated (V8 scope, 5 new decisions, open items, labelled image placeholders). Published to artifact ce9ee866 (version 1795289446-f891).
+- Code: `src/data/cases.ts` rafiq block rewritten from docs/projects/rafiq-SOURCE.md + project docs (build progress, client delivery plan) + memory area rafiq. Facts: ~250 frames, 58 features in plan, "Noor Al-Haram" 5 colours, IBM Plex Sans Arabic, Dual-Primary, one app two roles. 10 decisions, built / in-polish / planned grid.
+- `RafiqRoles.astro`: screenshots replaced by labelled placeholders (V6 shots show the superseded palette); V6 text kept and labelled as V6.
+- Honesty calls: not tested, research deliverables 0/10 stated; B2B2C shown only as a candidate; removed the old "watch location-unavailable not designed" claim (could not be verified against V8). NOT published on the page (owner decision needed): "paid client deliverable", client name, Nusuk benchmark, research citations from the plan, roles/year/team (OWN-07 still open). Frame counts differ across docs (249 vs 259 vs 63 phone screens); page says "about 250".
+- Checks: build 42, astro check 0, qa-guards 0/0/0/0, axe 0 (12 pages x 2 themes), pixel diff only rafiq pages + the home/contact height change from cycle 0050 LinkedIn edit.
+- Skills used: wejdan-brand-system, verified-content-post, rtl-ui, arabic-uiux-master, verification-before-completion, diff-reporting.
