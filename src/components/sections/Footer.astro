@@ -3,6 +3,7 @@ import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, localePath } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
 import Logo from "../brand/Logo.astro";
+import { CREDENTIAL } from "../../data/academic";
 
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -29,6 +30,14 @@ const year = new Date().getFullYear();
     <div class="contact">
       <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr" class="type-small">{SITE_CONTACT.email}</a>
     </div>
+  </div>
+  <div class="container-wide cred-wrap">
+    <aside class="cred" aria-label={CREDENTIAL.kicker[locale]}>
+      <span class="cred-k">{CREDENTIAL.kicker[locale]}</span>
+      <p class="cred-t">{CREDENTIAL.title[locale]}</p>
+      <p class="cred-d">{CREDENTIAL.date[locale]}</p>
+      <p class="cred-n">{CREDENTIAL.note[locale]}</p>
+    </aside>
   </div>
   <div class="container-wide meta">
     <span class="type-caption">© {year} {pick(strings.footer.rights, locale)}</span>
@@ -84,6 +93,12 @@ const year = new Date().getFullYear();
     color: var(--text-secondary);
   }
   .contact a:hover { color: var(--text-primary); text-decoration: underline; }
+  .cred-wrap { margin-top: 2.5rem; }
+  .cred { display: grid; gap: 4px; padding: 1.25rem 1.5rem; border: 1px solid var(--border-subtle); border-radius: 16px; max-width: 40rem; }
+  .cred-k { font-size: 0.8125rem; font-weight: 600; color: var(--text-accent); }
+  .cred-t { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.6; }
+  .cred-d { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; }
+  .cred-n { margin: 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
   .meta {
     display: flex;
     justify-content: space-between;

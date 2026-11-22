@@ -17,13 +17,13 @@ const copy = {
     ? "وجدان · HCI & UI/UX"
     : "Wejdan · HCI & UI/UX",
   lineA: locale === "ar" ? "مصممة تجربة مستخدم وواجهات." : "UI & UX designer.",
-  lineB: locale === "ar" ? "أفهم احتياج المستخدم قبل ما أصمم له." : "I study the user before I design for them.",
+  lineB: locale === "ar" ? "أحوّل احتياج المستخدم إلى تجربة رقمية واضحة." : "I turn what users need into a clear digital experience.",
   lede: locale === "ar"
-    ? "حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. أصمم التطبيقات والمواقع، وأختبرها مع المستخدمين قبل إطلاقها."
-    : "I hold a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University. I design apps and websites and test them with users before launch.",
+    ? "خريجة تفاعل الإنسان مع الحاسب من جامعة أم القرى. أجمع بين فهم المستخدم وتقييم التجربة وتصميم المنتجات الرقمية، من أول سؤال إلى نموذج قابل للتجربة. وفي تدريبي في Fairmont عملتُ على ملاحظات الضيوف ورحلاتهم وتقييم موقع الفندق."
+    : "HCI graduate from Umm Al-Qura University. I combine understanding users, evaluating experience and designing digital products, from the first question to a prototype you can try. In my Fairmont training I worked on guest feedback, guest journeys and the hotel website evaluation.",
   ctaPrimary: locale === "ar" ? "عرض المشاريع" : "View case studies",
   ctaSecondary: locale === "ar" ? "السيرة الذاتية" : "View CV",
-  ctaTertiary: locale === "ar" ? "الخدمات" : "Services",
+  ctaTertiary: locale === "ar" ? "عندك مشروع؟" : "Have a project?",
   visualLabel: locale === "ar" ? "علامة وجدان" : "Wejdan monogram",
 };
 // CSS star field (no-JS baseline; the Galaxy island may layer over it in step 9).
@@ -54,6 +54,7 @@ const workHref = localePath(locale, "") + "#work";
       <div class="hero-actions">
         <a href={workHref} class="hero-cta">{copy.ctaPrimary}</a>
         <a href={localePath(locale, "cv")} class="hero-link">{copy.ctaSecondary}</a>
+        <a href={localePath(locale, "services")} class="hero-link">{copy.ctaTertiary}</a>
       </div>
     </div>
 

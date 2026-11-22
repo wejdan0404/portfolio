@@ -7,8 +7,8 @@ export const ABOUT = [
    "Education"
   ],
   "s": [
-   "بكالوريوس تفاعل الإنسان مع الحاسب، جامعة أم القرى. التخرّج في 11 فبراير 2026.",
-   "B.Sc. in Human-Computer Interaction, Umm Al-Qura University. Graduated 11 February 2026."
+   "بكالوريوس تفاعل الإنسان مع الحاسب، جامعة أم القرى. التخرّج في 28 يونيو 2026.",
+   "B.Sc. in Human-Computer Interaction, Umm Al-Qura University. Graduated 28 June 2026."
   ],
   "m": [
    [
