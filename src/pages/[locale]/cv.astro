@@ -1,5 +1,5 @@
 ---
-// DSN-03 CV — neutral voice; PDF slot waits for Wejdan's file.
+// DSN-03 CV — summary page; PDF is sent by email on request (no public file yet).
 import { SITE_CONTACT } from "../../lib/site";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/page/PageHero.astro";
@@ -12,24 +12,23 @@ const ar = locale === "ar";
 const email = SITE_CONTACT.email;
 const subject = encodeURIComponent(ar ? "طلب نسخة من السيرة الذاتية" : "CV copy request");
 const items = ar
-  ? [{ k: "01", t: "التعليم", d: "بكالوريوس تفاعل الإنسان مع الحاسب، جامعة أم القرى، 2026." },
-     { k: "02", t: "الأعمال", d: "المشاريع الأربعة المعروضة بحالاتها.", href: localePath(locale, "work") },
-     { k: "03", t: "الخبرة والتدريب", d: "[بانتظار وجدان: كما تكتبها في ملفها]" }]
-  : [{ k: "01", t: "Education", d: "B.Sc. Human-Computer Interaction, Umm Al-Qura University, 2026." },
-     { k: "02", t: "Work", d: "The four projects shown, each with its status.", href: localePath(locale, "work") },
-     { k: "03", t: "Experience and training", d: "[Waiting for Wejdan: as she writes it in her file]" }];
+  ? [{ k: "01", t: "التعليم", d: "بكالوريوس تفاعل الإنسان مع الحاسب، جامعة أم القرى، 11 فبراير 2026.", href: localePath(locale, "about#education") },
+     { k: "02", t: "الأعمال", d: "المشاريع المعروضة، كل مشروع بحالته.", href: localePath(locale, "work") },
+     { k: "03", t: "الخبرة والتدريب", d: "تدريب تعاوني في Fairmont Makkah Clock Royal Tower، تجربة الضيف والجودة، مارس إلى أغسطس 2025.", href: localePath(locale, "about#experience") }]
+  : [{ k: "01", t: "Education", d: "B.Sc. Human-Computer Interaction, Umm Al-Qura University, 11 February 2026.", href: localePath(locale, "about#education") },
+     { k: "02", t: "Work", d: "The projects shown, each with its status.", href: localePath(locale, "work") },
+     { k: "03", t: "Experience and training", d: "Co-op training at Fairmont Makkah Clock Royal Tower, guest experience and quality, March to August 2025.", href: localePath(locale, "about#experience") }];
 ---
-<Base locale={locale} path="/cv" title={ar ? "السيرة الذاتية" : "CV"} description={ar ? "السيرة الذاتية لوجدان قيد التحديث؛ تصل نسخة بالبريد عند الطلب." : "Wejdan’s CV is being updated; a copy is available by email."}>
-  <PageHero kicker={ar ? "السيرة الذاتية" : "CV"} title={ar ? "السيرة الذاتية قيد التحديث." : "The CV is being updated."}
-    lede={ar ? "النسخة الجديدة قيد الإعداد. حتى تُنشر، تكفي رسالة قصيرة بالبريد وتصلك نسخة مناسبة." : "A fresh version is on the way. Meanwhile, a short email is enough to get a tailored copy."}>
+<Base locale={locale} path="/cv" title={ar ? "السيرة الذاتية" : "CV"} description={ar ? "السيرة الذاتية لوجدان: التعليم والتدريب والأعمال، ونسخة PDF بالبريد عند الطلب." : "Wejdan’s CV: education, training and work, with a PDF copy by email on request."}>
+  <PageHero kicker={ar ? "السيرة الذاتية" : "CV"} title={ar ? "السيرة الذاتية." : "The CV."}
+    lede={ar ? "ملخص التعليم والتدريب والأعمال أدناه، والتفاصيل الكاملة في صفحة «عني». نسخة PDF تصلك بالبريد عند الطلب." : "Education, training and work are summarised below, with the full detail on the About page. A PDF copy is sent by email on request."}>
     <div class="cv-cta">
       <a class="cv-btn" href={`mailto:${email}?subject=${subject}`}>{ar ? "طلب نسخة بالبريد" : "Request a copy by email"}</a>
       <span dir="ltr" class="cv-mail">{email}</span>
     </div>
   </PageHero>
-  <Section title={ar ? "ما سيكون في الملف" : "What the file will cover"} id="cv-content">
+  <Section title={ar ? "ما في السيرة" : "What the CV covers"} id="cv-content">
     <Cards items={items} cols={3} />
-    <p class="cv-slot">{ar ? "زر التحميل يظهر هنا عندما يصل ملف PDF من وجدان." : "The download button appears here once Wejdan’s PDF arrives."}</p>
   </Section>
 </Base>
 <style>

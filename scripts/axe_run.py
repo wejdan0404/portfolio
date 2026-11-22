@@ -1,6 +1,7 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 AXE=open('/tmp/axe/node_modules/axe-core/axe.min.js').read()
+PAGES=['ar/', 'en/', 'ar/work', 'en/work', 'ar/work/rafiq', 'ar/work/ittisaq', 'ar/work/wejdan-studio', 'ar/work/masar', 'ar/about', 'en/about', 'en/services', 'ar/contact', 'ar/cv', 'en/cv', 'ar/work/petcare', 'en/work/petcare', 'ar/work/wraf', 'en/work/wraf', 'ar/work/vui', 'en/work/vui', 'ar/work/mishkat', 'en/work/mishkat', 'ar/work/arcadea', 'en/work/arcadea', 'ar/work/nusuk-accessibility', 'en/work/nusuk-accessibility', 'ar/work/mental-health-platforms', 'en/work/mental-health-platforms', 'ar/work/fairmont-training', 'en/work/fairmont-training']
 async def main():
     out={}
     async with async_playwright() as p:
