@@ -1,5 +1,5 @@
 ---
-// "More projects" under the 4 featured ones on /work (D016: the older case studies are listed again).
+// "All work" list under the 4 featured ones on /work (D016: the older case studies are listed again).
 // Design: WorkMore board in the Claude Design artifact. Data: the case-studies collection; status is each page's own.
 import { getCollection } from "astro:content";
 import { type Locale, localePath } from "../../lib/i18n";
@@ -21,8 +21,8 @@ const items = all
   .sort((a, b) => ORDER.indexOf(a.data.slug) - ORDER.indexOf(b.data.slug));
 const first = FEATURED.length + 1;
 const t = {
-  title: locale === "ar" ? "مشاريع أخرى" : "More projects",
-  count: locale === "ar" ? `${items.length} مشاريع · كل مشروع موسوم بحالته` : `${items.length} projects · each labelled with its status`,
+  title: locale === "ar" ? "كل الأعمال" : "All work",
+  count: locale === "ar" ? `${items.length + FEATURED.length} مشروعاً · كل مشروع موسوم بحالته` : `${items.length + FEATURED.length} projects · each labelled with its status`,
   open: locale === "ar" ? "دراسة الحالة" : "Read the case study",
 };
 ---
