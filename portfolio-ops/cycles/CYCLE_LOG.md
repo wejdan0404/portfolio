@@ -651,3 +651,65 @@ No STOP file, no duplicate, no owner reply. Skills used: verification-before-com
 - OWNER (2026-11-22T00:20Z): removed flynas-redesign + smart-farm-srs (PR #16 merged, live 404 verified, sources in portfolio-ops/archive). NEW JOB WORK-UNIFY: owner wants the remaining 8 older projects shown together with the 4 current ones (Studio, Masar, Rafiq, Ittisaq) in one unified list, not a separate «مشاريع أخرى» section. Design board first (WorkMore in Claude Design), then MoreProjects/Explorer code, axe, PR, merge, live check. Do WORK-UNIFY before ABOUT-1 continues.
 - Cycle 0142 (2026-11-22T00:31Z): WORK-UNIFY done in code (heading «كل الأعمال», count 12, meta fixed); board WorkMore republished; deploying. ABOUT-1 next. Skills used: verification-before-completion.
 - Cycle 0143 (2026-11-22T00:40Z): ABOUT-1 built: /about now has expandable CV sections (education, Fairmont co-op, skills, tools, links) + 12-project note; /cv no longer says 'being updated' (PDF by email on request). Board AboutPage republished. axe clean ar/en about+cv+work; qa-guards 0. Deploying. Skills used: verification-before-completion, rtl-ui, arabic-uiux-master.
+- Cycle 0144 (2026-11-22T00:44Z): no change. No STOP, no new owner message, no new case-study sources. Skills used: verification-before-completion.
+- Cycle 0145 (2026-11-22T00:46Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0146 (2026-11-22T00:48Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0147 (2026-11-22T00:50Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0148 (2026-11-22T00:52Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0149 (2026-11-22T00:55Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0150 (2026-11-22T00:57Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0151 (2026-11-22T00:59Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0152 (2026-11-22T01:02Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0153 (2026-11-22T01:04Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+- Cycle 0154 (2026-11-22T01:07Z): no change. No STOP, no new owner message. Skills used: verification-before-completion.
+
+## Cycle 0155 — 2026-11-22T01:10Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0156 — 2026-11-22T01:13Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0157 — 2026-11-22T01:16Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0158 — 2026-11-22T01:19Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0159 — 2026-11-22T01:20Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0160 — 2026-11-22T01:23Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0161 — 2026-11-22T01:26Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0162 — 2026-11-22T01:27Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0163 — 2026-11-22T01:29Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0164 — 2026-11-22T01:32Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0165 — 2026-11-22T01:35Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0166 — 2026-11-22T01:36Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0167 — 2026-11-22T01:38Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0168 — 2026-11-22T01:41Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## Cycle 0169 — 2026-11-22T01:43Z
+No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## STOP — 2026-11-22
+Owner said «وقف لين اعطيك برومت جديد». Loop stopped; cycle 0170 trigger deleted. Awaiting new prompt.
+
+## SERVICES-7 / CAPS-7 / SIRAJ — 2026-11-22
+Owner pasted a services/capabilities prompt after «وقف». Loop stays stopped (STOP file removed; no new cycle scheduled). Done: 7 services (collapsed details) on services page; «قدراتي» (7) on About; Rafiq display name -> سِراج / Siraj (slug rafiq kept; note «كان اسمه رفيق»); design boards published first. Kept 12 projects (D016) and no prices (D003). Owner-paste claim "Wejdan Studio 220 designs", "Masar 16 weeks" untouched (already in site). Skills used: arabic-uiux-master, rtl-ui, verification-before-completion.

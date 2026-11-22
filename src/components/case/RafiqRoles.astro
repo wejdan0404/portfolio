@@ -1,5 +1,5 @@
 ---
-// Rafiq role switcher: one moment ("location unavailable") from the pilgrim, the leader and the watch.
+// Siraj role switcher: one moment ("location unavailable") from the pilgrim, the leader and the watch.
 // No-JS: the three roles are stacked with their own headings. With JS: an ARIA tablist shows one at a time.
 import { type Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; }
@@ -9,17 +9,17 @@ const roles = [
     title: { ar: "«اطمئني على رحلتك» — الموقع غير متاح الآن", en: "“Reassure your journey” — location unavailable now" },
     body: { ar: "الرئيسية لا تخفي المشكلة: تقول إن الموقع غير متاح، وتضع «أحتاج مساعدة» و«أنا بخير» في متناول الإبهام. وإذا طلبت المساعدة تختار نوعها أولًا.", en: "Home doesn’t hide the problem: it says the location is unavailable and keeps “I need help” and “I’m fine” within thumb reach. Asking for help starts with choosing its type." },
     note: { ar: "نموذج المساعدة يذكر صراحة أنه محاكاة ولا يُرسل بلاغًا حقيقيًا.", en: "The help form states it is a simulation and sends no real report." },
-    shots: [{ f: "home-light", w: 402, h: 874, alt: { ar: "رفيق — الرئيسية للحاج", en: "Rafiq — pilgrim home" } }, { f: "sos-light", w: 402, h: 874, alt: { ar: "رفيق — أحتاج مساعدة", en: "Rafiq — I need help" } }] },
+    shots: [{ f: "home-light", w: 402, h: 874, alt: { ar: "سِراج — الرئيسية للحاج", en: "Siraj — pilgrim home" } }, { f: "sos-light", w: 402, h: 874, alt: { ar: "سِراج — أحتاج مساعدة", en: "Siraj — I need help" } }] },
   { id: "leader", label: { ar: "قائد المجموعة", en: "Group leader" },
     title: { ar: "«1 حالة تحتاج مراجعة»", en: "“1 case needs review”" },
     body: { ar: "القائد يرى الحالة العامة (7 مطمئنون • 1 غير مؤكد)، والصندوق يفصل الحالات الجديدة عن المحسومة، فلا تضيع الحالة غير المؤكدة وسط الباقي.", en: "The leader sees the overall status (7 reassured • 1 unconfirmed), and the inbox separates new from resolved cases so the unconfirmed one isn’t lost." },
     note: { ar: "لا يمكن إغلاق حالة غير مؤكدة دون اختيار نتيجة واضحة.", en: "An unconfirmed case can’t be closed without choosing a clear outcome." },
-    shots: [{ f: "leader-home-light", w: 402, h: 874, alt: { ar: "رفيق — لوحة القائد", en: "Rafiq — leader dashboard" } }, { f: "leader-inbox-light", w: 402, h: 874, alt: { ar: "رفيق — صندوق البلاغات", en: "Rafiq — case inbox" } }] },
+    shots: [{ f: "leader-home-light", w: 402, h: 874, alt: { ar: "سِراج — لوحة القائد", en: "Siraj — leader dashboard" } }, { f: "leader-inbox-light", w: 402, h: 874, alt: { ar: "سِراج — صندوق البلاغات", en: "Siraj — case inbox" } }] },
   { id: "watch", label: { ar: "الساعة", en: "Watch" },
     title: { ar: "«أنت بخير» — بلمحة واحدة", en: "“You’re safe” — at a glance" },
     body: { ar: "على المعصم تكفي حالة واحدة كبيرة وزر واحد لفتح المساعدة، بدون قوائم.", en: "On the wrist, one large status and one button to open help are enough, with no menus." },
     note: { ar: "هذه حالة الاطمئنان على الساعة كما صُمّمت في V6.", en: "This is the watch safe state as designed in V6." },
-    shots: [{ f: "watch-safe-light", w: 310, h: 390, alt: { ar: "رفيق — الساعة: أنت بخير", en: "Rafiq — watch: you’re safe" } }] },
+    shots: [{ f: "watch-safe-light", w: 310, h: 390, alt: { ar: "سِراج — الساعة: أنت بخير", en: "Siraj — watch: you’re safe" } }] },
 ];
 const lbl = locale === "ar" ? "الأدوار" : "Choose a role";
 const demo = locale === "ar" ? "النصوص هنا من إصدار V6. الشاشات الأصلية في ملف Figma تحمل «بيانات تجريبية»، ولقطات النسخة الحالية تُضاف بعد اكتمال التطوير." : "The text here is from version V6. The original screens in the Figma file carry demo data, and screenshots of the current version are added once development is complete.";
