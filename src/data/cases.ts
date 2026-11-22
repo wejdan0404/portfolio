@@ -464,14 +464,15 @@ export const CASES: Record<string, CaseData> = {
   },
   rafiq: {
     slug: "rafiq", index: "02", next: "ittisaq",
-    title: { ar: "رفيق", en: "Rafiq" },
+    title: { ar: "سِراج", en: "Siraj" },
     lede: {
-      ar: "رفيق للحج والعمرة: نظام يربط الحاج بقائد المجموعة على الجوال والساعة، والجهازان أساسيان ومستقلان. دراسة تصميم في Figma ببيانات تجريبية، ما زالت قيد التطوير.",
-      en: "Rafiq for Hajj and Umrah: a system that connects the pilgrim and the group leader on phone and watch, both devices primary and independent. A Figma design study with demo data, still in development.",
+      ar: "سِراج للحج والعمرة: نظام يربط الحاج بقائد المجموعة على الجوال والساعة، والجهازان أساسيان ومستقلان. دراسة تصميم في Figma ببيانات تجريبية، ما زالت قيد التطوير.",
+      en: "Siraj for Hajj and Umrah: a system that connects the pilgrim and the group leader on phone and watch, both devices primary and independent. A Figma design study with demo data, still in development.",
     },
     chips: [{ ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
     status: { ar: "دراسة تصميم قيد التطوير · بيانات تجريبية · لم يُختبر مع مستخدمين", en: "Design study in development · demo data · not tested with users" },
     facts: [
+      { k: { ar: "الاسم", en: "Name" }, v: { ar: "كان اسمه «رفيق». اللقطات من نسخة التصميم السابقة قبل تغيير الاسم.", en: "Formerly “Rafiq”. The screenshots are from the earlier design, before the rename." } },
       { k: { ar: "السياق", en: "Context" }, v: { ar: "الحج والعمرة، مجموعات بقائد", en: "Hajj and Umrah, groups with a leader" } },
       { k: { ar: "النطاق", en: "Scope" }, v: { ar: "58 ميزة في الخطة، ونحو 250 إطارًا مصمَّمًا (حاج وقائد وساعة، فاتح وداكن)", en: "58 features in the plan, and about 250 designed frames (pilgrim, leader, watch; light and dark)" } },
       { k: { ar: "الهوية", en: "Identity" }, v: { ar: "«نور الحرم» — خمسة ألوان، والذهبي للتأكيد فقط", en: "“Noor Al-Haram” — five colours, gold for accent only" } },

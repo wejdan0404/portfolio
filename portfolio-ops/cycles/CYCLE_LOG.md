@@ -710,3 +710,6 @@ No change. No STOP file, no owner message, no new case-study sources. Skills use
 
 ## STOP — 2026-11-22
 Owner said «وقف لين اعطيك برومت جديد». Loop stopped; cycle 0170 trigger deleted. Awaiting new prompt.
+
+## SERVICES-7 / CAPS-7 / SIRAJ — 2026-11-22
+Owner pasted a services/capabilities prompt after «وقف». Loop stays stopped (STOP file removed; no new cycle scheduled). Done: 7 services (collapsed details) on services page; «قدراتي» (7) on About; Rafiq display name -> سِراج / Siraj (slug rafiq kept; note «كان اسمه رفيق»); design boards published first. Kept 12 projects (D016) and no prices (D003). Owner-paste claim "Wejdan Studio 220 designs", "Masar 16 weeks" untouched (already in site). Skills used: arabic-uiux-master, rtl-ui, verification-before-completion.

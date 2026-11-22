@@ -5,6 +5,7 @@ import PageHero from "../../components/page/PageHero.astro";
 import Section from "../../components/page/Section.astro";
 import Cards from "../../components/page/Cards.astro";
 import { ABOUT } from "../../data/about";
+import { CAPABILITIES } from "../../data/services";
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
@@ -25,7 +26,7 @@ const principles = ar
      { k: "03", t: "Systems before screens", d: "Tokens, components, and type scales come first. Screens come out of them." },
      { k: "04", t: "Decoration serves clarity", d: "When in doubt, cut the ornament before cutting the signal." }];
 const next = [
-  { k: "→", t: ar ? "وش أقدمه" : "What I offer", d: ar ? "ثلاث خدمات، ومعيار واحد: مخرجات واضحة وصادقة." : "Three lanes, one standard: honest output.", href: localePath(locale, "services") },
+  { k: "→", t: ar ? "وش أقدمه" : "What I offer", d: ar ? "سبع خدمات، ومعيار واحد: مخرجات واضحة وصادقة." : "Seven services, one standard: honest output.", href: localePath(locale, "services") },
   { k: "→", t: ar ? "الأعمال" : "Work", d: ar ? "اثنا عشر مشروعاً، كل مشروع موسوم بحالته." : "Twelve projects, each labelled with its status.", href: localePath(locale, "work") },
   { k: "→", t: ar ? "السيرة الذاتية" : "CV", d: ar ? "نسخة PDF تصلك بالبريد عند الطلب." : "A PDF copy is sent by email on request.", href: localePath(locale, "cv") },
 ];
@@ -66,6 +67,24 @@ const how = ar
       ))}
     </div>
     <a class="rlink" href={localePath(locale, "work")}>{ar ? "كل الأعمال (12)" : "All work (12)"}</a>
+  </Section>
+  <Section title={ar ? "قدراتي." : "What I can do."} id="capabilities" alt>
+    <div class="rows">
+      {CAPABILITIES.map((c) => (
+        <details class="row" id={`cap-${c.id}`}>
+          <summary class="row-sum">
+            <h3 class="row-t">{c.t[locale]}</h3>
+            <p class="row-s">{c.s[locale]}</p>
+            <span class="row-more" aria-hidden="true">{ar ? "المزيد" : "More"}</span>
+          </summary>
+          <div class="row-body">
+            {c.rows.map((r) => <div class="kv"><span class="k">{r.k[locale]}</span><span class="v" set:html={r.v[locale]} /></div>)}
+            {c.link && <a class="rlink" href={localePath(locale, `work/${c.link.slug}`)}>{c.link.t[locale]}</a>}
+          </div>
+        </details>
+      ))}
+    </div>
+    <a class="rlink" href={localePath(locale, "services")}>{ar ? "الخدمات السبع" : "The seven services"}</a>
   </Section>
   <Section title={ar ? "كيف أشتغل." : "How I work."} id="how">
     <div class="how">{how.map((p) => <p>{p}</p>)}</div>

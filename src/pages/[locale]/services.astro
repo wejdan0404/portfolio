@@ -1,63 +1,54 @@
 ---
-// DSN-03 Services — owner copy; proof links only to the 4 featured projects (D009); no prices (D003).
+// DSN-03 Services — seven services from the owner prompt (2026-11-22); content in src/data/services.ts; layout per the ServicesPage artboard. No prices (D003); examples only where a published project supports them.
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import Section from "../../components/page/Section.astro";
 import Cards from "../../components/page/Cards.astro";
+import { SERVICES, SERVICES_START } from "../../data/services";
+import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
-type Svc = { n: string; t: string; d: string; b: string[]; out: string; proof?: { t: string; href: string }; none?: string };
-const S: Svc[] = ar ? [
-  { n: "01", t: "تصميم تجربة وواجهة المستخدم", d: "أصمم واجهات وتفاعلات للتطبيقات والمواقع بالعربي والإنجليزي، من أول مخطط.",
-    b: ["تدفقات منتج متكاملة للويب والجوّال", "تصميم التفاعل والنماذج الأولية في <bdi>Figma</bdi>", "تصميم عربي وإنجليزي من أول نموذج", "مراجعة إمكانية الوصول وفق <bdi>WCAG 2.2 AA</bdi> ضمن نطاق العمل"],
-    out: "تصاميم مبنية على فهم المستخدم، مو على الشكل وحده.", proof: { t: "رفيق", href: localePath(locale, "work/rafiq") } },
-  { n: "02", t: "بحث تجربة المستخدم وتقييمها", d: "اختبار سهولة الاستخدام، وتقييم الواجهات، وتحليل النتائج. أوضح الطريقة وحجم العينة وحدود كل نتيجة.",
-    b: ["مقابلات شبه منظّمة", "اختبار موجّه مع مؤشرات المهام ومقياس <bdi>SUS</bdi>", "تقييم إرشادي (نيلسن) ومقارنة تنافسية", "تحليل موضوعي يفصل الدليل عن الرأي"],
-    out: "ملخص واضح للنتائج ومصادرها، يسهل الرجوع له والعمل عليه.", none: "لا يوجد بين المشاريع الأربعة المعروضة مشروع فيه اختبار منشور مع مستخدمين بعد، لذلك لا يوجد مثال هنا." },
-  { n: "03", t: "أنظمة التصميم وتجربة المنتج", d: "أنظمة ومكونات قابلة لإعادة الاستخدام، مع تدفقات وتوثيق يساعد الفريق يكمل بعد التسليم.",
-    b: ["متغيرات التصميم: اللون، الخط، المسافات، الحواف والظلال", "مكتبات مكونات بحالات موثّقة ومتغيّرات", "هندسة المعلومات وأنماط تدفقات قابلة للتكرار", "توثيق واضح للمصممين والمطورين"],
-    out: "نظام تصميم مرتب يقدر الفريق يوسعه ويكمل عليه.", proof: { t: "Wejdan Studio", href: localePath(locale, "work/wejdan-studio") } },
-] : [
-  { n: "01", t: "UX / UI design", d: "Interface and interaction design for apps, websites, and digital products — Arabic and English on the same level from the first wireframe.",
-    b: ["End-to-end product flows for web and mobile", "Interaction design and prototyping in Figma", "Arabic/RTL and English/LTR parity from the first mockup", "Accessibility pass to WCAG 2.2 AA on surfaces I own"],
-    out: "Designs built on understanding the user, not on looks alone.", proof: { t: "Rafiq", href: localePath(locale, "work/rafiq") } },
-  { n: "02", t: "UX research and evaluation", d: "Usability testing, heuristic evaluation, research synthesis, and findings you can act on — with the method, sample size, and limits said out loud.",
-    b: ["Semi-structured user interviews", "Moderated usability testing with task metrics and SUS", "Heuristic evaluation (Nielsen's 10) and competitive benchmark", "Thematic analysis that separates evidence from opinion"],
-    out: "A short, cited report — not a long document that gets ignored.", none: "None of the four projects shown here has a published test with users yet, so there is no example here." },
-  { n: "03", t: "Design systems and product UX", d: "Reusable systems, flows, docs, and the product structure that keeps them together — so decisions stay after handover.",
-    b: ["Token architecture: colour, type, spacing, radius, elevation", "Component libraries with variants and documented states", "Information architecture and reusable flow patterns", "Documentation that designers and engineers actually read"],
-    out: "A system that stays open — easy to extend, easy to inherit.", proof: { t: "Wejdan Studio", href: localePath(locale, "work/wejdan-studio") } },
-];
 const process = ar
   ? [{ k: "01", t: "ملاحظة", d: "جلسات موجَّهة، تحليل مهام، تقييم إرشادي." }, { k: "02", t: "تحليل", d: "ترميز موضوعي يفصل الدليل عن الرأي." }, { k: "03", t: "قرار", d: "نتائج موجزة قابلة للتنفيذ، لا تقرير طويل يُهمَل." }]
   : [{ k: "01", t: "Observe", d: "Moderated sessions, task analysis, heuristic review." }, { k: "02", t: "Synthesize", d: "Thematic coding that separates evidence from opinion." }, { k: "03", t: "Decide", d: "Short, actionable findings — not a long report that gets ignored." }];
 const L = {
-  out: ar ? "المخرج" : "Output", free: ar ? "متاحة للمشاريع الحرة" : "Available for freelance",
-  proof: ar ? "مثال من الأعمال:" : "Example from the work:",
+  more: ar ? "التفاصيل" : "Details", free: ar ? "متاحة للمشاريع الحرة" : "Available for freelance",
+  who: ar ? "لمن تناسب؟" : "Who it suits", problem: ar ? "ما المشكلة التي تحلها؟" : "The problem it solves", how: ar ? "كيف نمشي فيها؟" : "How we go about it",
+  deliver: ar ? "ما الذي يستلمه العميل؟" : "What you receive", no: ar ? "ما الذي لا يشمله النطاق؟" : "What is not included", start: ar ? "كيف يبدأ التواصل؟" : "How to start",
+  example: ar ? "مثال من الأعمال" : "Example from the work", mail: ar ? "راسلني بالبريد" : "Email me",
   noPrice: ar ? "لا أسعار في هذه الصفحة. التفاصيل والتكلفة تُتّفق عليها بالبريد حسب نطاق المشروع." : "No prices on this page. Details and cost are agreed by email according to the project’s scope.",
 };
 ---
-<Base locale={locale} path="/services" title={ar ? "الخدمات" : "Services"} description={ar ? "ثلاث خدمات: تصميم تجربة وواجهة المستخدم، بحث تجربة المستخدم وتقييمها، أنظمة التصميم." : "Three services: UX/UI design, UX research and evaluation, design systems and product UX."}>
-  <PageHero kicker={ar ? "الخدمات" : "Services"} title={ar ? "ثلاث خدمات أقدر أقدمها لمنتجك." : "Three ways I work on your product."}
-    lede={ar ? "حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. أصمم بالعربي والإنجليزي، وأختبر التجربة مع المستخدمين، وأوثّق قرارات التصميم عشان يكون واضح وش اللي انبنى عليه القرار." : "I hold a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University. I work in Arabic and English, test with users, and document decisions so teams can build on them."} />
+<Base locale={locale} path="/services" title={ar ? "الخدمات" : "Services"} description={ar ? "سبع خدمات: تصميم موقع أو تطبيق، تحسين تجربة قائمة، مراجعة UX، اختبار قابلية الاستخدام، نموذج تفاعلي، نظام تصميم، وموقع شخصي أو ملف أعمال." : "Seven services: website or app design, improving an existing experience, UX review, usability testing, interactive prototype, design system, and personal site or portfolio."}>
+  <PageHero kicker={ar ? "الخدمات" : "Services"} title={ar ? "سبع خدمات أقدر أقدمها لمنتجك." : "Seven ways I work on your product."}
+    lede={ar ? "حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. أصمم بالعربي والإنجليزي، وأوثّق قرارات التصميم عشان يكون واضح وش اللي انبنى عليه القرار." : "I hold a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University. I work in Arabic and English and document decisions so teams can build on them."} />
   <section class="container-wide svcs">
-    {S.map((s) => (
-      <article class="svc" aria-labelledby={`svc-${s.n}`}>
-        <div class="svc-main">
-          <span class="svc-n" dir="ltr">{s.n}</span>
-          <h2 id={`svc-${s.n}`} class="svc-t">{s.t}</h2>
-          <p class="svc-d">{s.d}</p>
-          <ul class="svc-b">{s.b.map((x) => <li set:html={x} />)}</ul>
+    <span class="svc-free">{L.free}</span>
+    {SERVICES.map((s, n) => (
+      <details class="svc" id={s.id}>
+        <summary class="svc-sum">
+          <span class="svc-n" dir="ltr">{String(n + 1).padStart(2, "0")}</span>
+          <span class="svc-head"><h2 class="svc-t">{s.t[locale]}</h2><p class="svc-d">{s.s[locale]}</p></span>
+          <span class="svc-more">{L.more}</span>
+        </summary>
+        <div class="svc-body">
+          <div class="kv"><span class="k">{L.who}</span><p class="v" set:html={s.who[locale]} /></div>
+          <div class="kv"><span class="k">{L.problem}</span><p class="v" set:html={s.problem[locale]} /></div>
+          <div class="kv"><span class="k">{L.how}</span><ol class="v">{s.how.map((x) => <li set:html={x[locale]} />)}</ol></div>
+          <div class="kv"><span class="k">{L.deliver}</span><ul class="v">{s.deliver.map((x) => <li set:html={x[locale]} />)}</ul></div>
+          <div class="kv"><span class="k">{L.no}</span><p class="v" set:html={s.no[locale]} /></div>
+          <div class="kv"><span class="k">{L.start}</span><p class="v">{SERVICES_START[locale]} <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr">{SITE_CONTACT.email}</a></p></div>
+          {s.ex && (
+            <div class="kv"><span class="k">{L.example}</span>
+              {s.ex.slug === "none"
+                ? <p class="svc-none" set:html={s.ex.t[locale]} />
+                : <a class="svc-proof" href={localePath(locale, `work/${s.ex.slug}`)}><span set:html={s.ex.t[locale]} /></a>}
+            </div>
+          )}
         </div>
-        <div class="svc-side">
-          <div class="svc-out"><span>{L.out}</span><p>{s.out}</p></div>
-          {s.proof && <a class="svc-proof" href={s.proof.href}>{L.proof}<bdi>{s.proof.t}</bdi></a>}
-          {s.none && <p class="svc-none">{s.none}</p>}
-          <span class="svc-free">{L.free}</span>
-        </div>
-      </article>
+      </details>
     ))}
   </section>
   <Section title={ar ? "طريقة العمل" : "How the work moves"} id="process" alt>
@@ -66,22 +57,27 @@ const L = {
   </Section>
 </Base>
 <style>
-  .svcs { display: flex; flex-direction: column; gap: var(--space-5); padding-block: var(--space-5) var(--space-9); }
-  .svc { display: grid; gap: var(--space-6); grid-template-columns: 1fr; padding: clamp(24px, 3vw, 40px); border-radius: var(--radius-l);
-    background: linear-gradient(180deg, var(--sheet), var(--sheet-deep)); border: 1px solid var(--hairline); }
-  @media (min-width: 960px) { .svc { grid-template-columns: 7fr 5fr; } }
-  .svc-main { display: flex; flex-direction: column; gap: var(--space-4); }
+  .svcs { display: flex; flex-direction: column; gap: var(--space-4); padding-block: var(--space-5) var(--space-9); }
+  .svc { border-radius: var(--radius-l); background: linear-gradient(180deg, var(--sheet), var(--sheet-deep)); border: 1px solid var(--hairline); }
+  .svc-sum { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--space-5); align-items: baseline; padding: clamp(20px, 3vw, 36px); cursor: pointer; list-style: none; min-height: 44px; }
+  .svc-sum::-webkit-details-marker { display: none; }
+  .svc-sum:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 4px; border-radius: var(--radius-l); }
   .svc-n { font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-accent); }
-  .svc-t { margin: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 600; }
+  .svc-head { display: flex; flex-direction: column; gap: var(--space-2); }
+  .svc-t { margin: 0; font-size: var(--fs-h3); line-height: 1.45; font-weight: 600; }
   .svc-d { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
-  .svc-b { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: var(--space-2); color: var(--text-secondary); font-size: var(--fs-small); line-height: var(--lh-small); }
-  .svc-side { display: flex; flex-direction: column; gap: var(--space-4); justify-content: space-between; align-items: flex-start; }
-  .svc-out { align-self: stretch; padding: var(--space-5); border-radius: var(--radius-20); background: color-mix(in oklab, var(--star-b) 6%, transparent); border: 1px solid var(--hairline); }
-  .svc-out span { font-size: var(--fs-small); color: var(--text-accent); }
-  .svc-out p { margin: 6px 0 0; font-size: var(--fs-body); line-height: var(--lh-body); }
+  .svc-more { color: var(--text-accent); font-weight: 600; font-size: var(--fs-small); white-space: nowrap; }
+  .svc[open] .svc-more { opacity: .6; }
+  .svc-body { display: grid; gap: var(--space-5) var(--space-7); grid-template-columns: 1fr; padding: 0 clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px); margin-inline-start: calc(56px + var(--space-5)); border-top: 1px solid var(--hairline); padding-top: var(--space-5); }
+  @media (min-width: 960px) { .svc-body { grid-template-columns: 1fr 1fr; } }
+  .kv { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .k { font-size: var(--fs-small); font-weight: 600; color: var(--text-accent); }
+  .v { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.8; }
+  ol.v, ul.v { padding-inline-start: 22px; display: flex; flex-direction: column; gap: 6px; }
+  .v a { color: var(--text-accent); overflow-wrap: anywhere; }
   .svc-proof { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--text-accent); text-decoration: underline; text-underline-offset: 5px; }
-  .svc-proof bdi { margin-inline-start: 0.3em; }
   .svc-none { margin: 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-small); line-height: var(--lh-small); }
-  .svc-free { padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--star-b); color: var(--text-accent); font-size: var(--fs-label); }
+  .svc-free { align-self: flex-start; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--star-b); color: var(--text-accent); font-size: var(--fs-label); }
   .no-price { margin: 0; max-width: 52em; color: var(--text-muted); font-size: var(--fs-small); }
+  @media (max-width: 760px) { .svc-sum { grid-template-columns: 1fr auto; } .svc-n { display: none; } .svc-body { margin-inline-start: 0; } }
 </style>

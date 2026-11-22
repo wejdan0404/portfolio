@@ -24,18 +24,18 @@ export const FEATURED: Featured[] = [
   },
   {
     slug: "rafiq", hasPage: true, tools: ["Figma", "feature-research", "watch-ui", "design-system"],
-    title: { ar: "رفيق", en: "Rafiq" },
+    title: { ar: "سِراج", en: "Siraj" },
     status: { ar: "دراسة تصميم · بيانات تجريبية", en: "Design study · demo data" },
     type: { ar: "تطبيق جوال وساعة", en: "Phone + watch app" },
     sub: {
-      ar: "رفيق للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة.",
-      en: "Rafiq for Hajj and Umrah: reassurance and asking for help between pilgrim and group leader, on phone and watch.",
+      ar: "سِراج للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة.",
+      en: "Siraj for Hajj and Umrah: reassurance and asking for help between pilgrim and group leader, on phone and watch.",
     },
     signature: { ar: "لحظة «الموقع غير متاح» من شاشة الحاج وشاشة القائد، مع حالة الساعة.", en: "The “location unavailable” moment from the pilgrim and the leader, with the watch’s state." },
     shots: [
-      { src: R + "home-light.webp", w: 402, h: 874, kind: "phone", alt: { ar: "رفيق — الرئيسية للحاج", en: "Rafiq — pilgrim home" } },
-      { src: R + "leader-home-light.webp", w: 402, h: 874, kind: "phone", alt: { ar: "رفيق — لوحة القائد", en: "Rafiq — leader dashboard" } },
-      { src: R + "watch-safe-light.webp", w: 310, h: 390, kind: "watch", alt: { ar: "رفيق — الساعة: أنت بخير", en: "Rafiq — watch: you’re okay" } },
+      { src: R + "home-light.webp", w: 402, h: 874, kind: "phone", alt: { ar: "سِراج — الرئيسية للحاج", en: "Siraj — pilgrim home" } },
+      { src: R + "leader-home-light.webp", w: 402, h: 874, kind: "phone", alt: { ar: "سِراج — لوحة القائد", en: "Siraj — leader dashboard" } },
+      { src: R + "watch-safe-light.webp", w: 310, h: 390, kind: "watch", alt: { ar: "سِراج — الساعة: أنت بخير", en: "Siraj — watch: you’re okay" } },
     ],
   },
   {
@@ -66,7 +66,7 @@ export const FEATURED: Featured[] = [
 ];
 
 // Every tool here is evidenced in at least one SOURCE file (cycle 0010 check). No "user research":
-// Rafiq has a feature-research page but no study with users.
+// Siraj (slug rafiq) has a feature-research page but no study with users.
 export const TOOLS: { id: string; label: { ar: string; en: string } }[] = [
   { id: "Figma", label: { ar: "Figma", en: "Figma" } },
   { id: "HTML", label: { ar: "HTML", en: "HTML" } },
