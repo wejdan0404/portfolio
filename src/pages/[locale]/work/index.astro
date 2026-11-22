@@ -1,5 +1,5 @@
 ---
-// DSN-02 /work: the 4 featured projects (D009), then the 10 older case studies listed under "More projects" (D016, owner request 2026-11-22; supersedes D011).
+// DSN-02 /work: the 4 featured projects (D009), then the 8 older case studies under "All work" (12 total) (D016, owner request 2026-11-22; supersedes D011).
 // The previous listing is kept for reference in docs/design/canvas-snapshots/legacy-work-index.astro.txt.
 import Base from "../../../layouts/Base.astro";
 import Explorer from "../../../components/work/Explorer.astro";
@@ -9,8 +9,8 @@ export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale
 const locale = Astro.params.locale as Locale;
 const title = locale === "ar" ? "الأعمال" : "Work";
 const description = locale === "ar"
-  ? "أعمال وجدان: أربعة مشاريع مميزة وعشر دراسات حالة أخرى، كل مشروع موسوم بحالته."
-  : "Wejdan's work: four featured projects and ten more case studies, each labelled with its status.";
+  ? "أعمال وجدان: اثنا عشر مشروعاً، أربعة مميزة وثمانية دراسات حالة أخرى، كل مشروع موسوم بحالته."
+  : "Wejdan's work: twelve projects: four featured and eight more case studies, each labelled with its status.";
 ---
 <Base locale={locale} title={title} description={description} path="/work">
   <Explorer locale={locale} level="h1" />
