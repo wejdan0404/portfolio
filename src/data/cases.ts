@@ -251,44 +251,6 @@ export const CASES: Record<string, CaseData> = {
       planned: [],
     },
   },
-  "flynas-redesign": {
-    slug: "flynas-redesign", index: "11", next: "",
-    title: { ar: "إعادة تصميم حجز تذاكر Flynas", en: "Flynas ticket reservation redesign" },
-    lede: {
-      ar: "إعادة تصميم مركّزة لمسار حجز التذاكر في موقع حجز رحلات. الهدف تبسيط مسار الحجز لا توسيع المنتج: تنقل أوضح، ونقرات أقل، وتسلسل بصري أفضل.",
-      en: "A focused redesign of the ticket reservation path on a flight booking website. The aim is to simplify the booking path, not to expand the product: clearer navigation, fewer clicks and a better visual hierarchy.",
-    },
-    chips: [{ ar: "إعادة تصميم UX", en: "UX redesign" }, { ar: "موقع ويب", en: "Website" }, { ar: "2024", en: "2024" }],
-    status: { ar: "إعادة تصميم · استبانة 42 استجابة · وثيقة المصدر غير مرفقة هنا", en: "Redesign · 42 survey responses · source report not attached here" },
-    facts: [
-      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "مسار حجز التذاكر", en: "The ticket booking path" } },
-      { k: { ar: "المدخلات", en: "Inputs" }, v: { ar: "استبانة، واختبار مستخدمين، وشخصيات", en: "A survey, user testing and personas" } },
-      { k: { ar: "المخرجات", en: "Outputs" }, v: { ar: "IA وWireframes وPrototype وتكرارات", en: "Information architecture, wireframes, a prototype and iterations" } },
-    ],
-    artifactsTitle: { ar: "مسار العمل", en: "How the work ran" },
-    artifacts: [
-      { t: { ar: "مشكلة المسار", en: "The problem" }, d: { ar: "يتعب حجز الرحلات حين تتزاحم التسميات والترتيب والقرارات المطلوبة على الانتباه.", en: "Flight booking gets slow when labels, layout and required decisions compete for attention." } },
-      { t: { ar: "الاستبانة والاختبار والشخصيات", en: "Survey, testing and personas" }, d: { ar: "اعتمدت إعادة التصميم على استبانة واختبار مستخدمين وشخصيات قبل بناء الهيكل.", en: "The redesign drew on a survey, user testing and personas before the structure was built." } },
-      { t: { ar: "الهيكل والنماذج", en: "Structure and prototypes" }, d: { ar: "بنية معلومات وWireframes وPrototype وتكرار، بهدف توضيح التنقل وتقليل النقرات الزائدة وتحسين التسلسل البصري.", en: "Information architecture, wireframes, a prototype and iteration, to clarify navigation, cut extra clicks and improve visual hierarchy." } },
-    ],
-    artifactsNote: { ar: "لا توجد لقطات شاشة مرفقة بهذه الدراسة.", en: "No screenshots are attached to this case study." },
-    checkedTitle: { ar: "ما سُجّل", en: "What was recorded" },
-    checked: [
-      { t: { ar: "استجابة استبانة دعمت إعادة التصميم", en: "Survey responses informing the redesign" }, d: { ar: "42", en: "42" } },
-    ],
-    decisionsTitle: { ar: "ما تُظهره الدراسة", en: "What this case shows" },
-    decisions: [
-      { t: { ar: "مهارة إعادة التصميم", en: "Redesign skill" }, d: { ar: "تُظهر الدراسة إعادة ترتيب مسار مألوف ليتحرك فيه المستخدم بوضوح واحتكاك أقل.", en: "The case shows reorganising a familiar flow so the user moves through it with less friction." } },
-      { t: { ar: "ما لا تدّعيه", en: "What it does not claim" }, d: { ar: "لا تتضمن الدراسة نتائج قياس بعد إعادة التصميم، ولا ادعاء بتحسّن محدد في زمن الحجز.", en: "The case includes no post-redesign measurements and no claim of a specific improvement in booking time." } },
-    ],
-    grid: {
-      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
-      built: [{ ar: "مسار الحجز", en: "The booking path" }, { ar: "الهيكل والنماذج", en: "Structure and prototypes" }],
-      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
-      draft: [{ ar: "وثيقة المشروع الأصلية", en: "The original project report" }, { ar: "دور وجدان بكلماتها", en: "Wejdan’s own role, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
-      planned: [],
-    },
-  },
   "mental-health-platforms": {
     slug: "mental-health-platforms", index: "12", next: "",
     title: { ar: "تقييم منصات الصحة النفسية", en: "Mental health platforms evaluation" },
@@ -365,40 +327,6 @@ export const CASES: Record<string, CaseData> = {
       draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
       draft: [{ ar: "وثيقة التقرير الأصلية والتوصيات التفصيلية", en: "The original report and detailed recommendations" }, { ar: "دور وجدان ومدة التدريب بكلماتها", en: "Wejdan’s role and the training period, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
       planned: [],
-    },
-  },
-  "smart-farm-srs": {
-    slug: "smart-farm-srs", index: "14", next: "",
-    title: { ar: "توثيق متطلبات Smart Farm", en: "Smart Farm SRS" },
-    lede: {
-      ar: "مواصفة متطلبات برمجية (SRS) لتطبيق جوال يساعد في إدارة المحاصيل والتنبيهات الزراعية. وثيقة متطلبات فقط: التفكير في المنتج قبل تصميم الواجهة.",
-      en: "A Software Requirements Specification (SRS) for a mobile app that supports crop management and agricultural alerts. A requirements document only: product thinking before interface design.",
-    },
-    chips: [{ ar: "هندسة المتطلبات", en: "Requirements engineering" }, { ar: "تطبيق جوال", en: "Mobile app" }, { ar: "2024", en: "2024" }],
-    status: { ar: "وثيقة متطلبات · لا تصميم ولا اختبار ولا نتائج · وثيقة المصدر غير مرفقة هنا", en: "Requirements document · no design, testing or results · source document not attached here" },
-    facts: [
-      { k: { ar: "النوع", en: "Type" }, v: { ar: "مواصفة متطلبات برمجية (SRS)", en: "Software Requirements Specification" } },
-      { k: { ar: "المجال", en: "Domain" }, v: { ar: "إدارة مزرعة والتنبيهات الزراعية", en: "Farm management and agricultural alerts" } },
-      { k: { ar: "الحالة", en: "Status" }, v: { ar: "مخطّط: لم يُنفَّذ ولم يُختبر", en: "Planned: not built and not tested" } },
-    ],
-    artifactsTitle: { ar: "ما تحدده الوثيقة", en: "What the document defines" },
-    artifacts: [
-      { t: { ar: "الحاجة", en: "The need" }, d: { ar: "تحتاج إدارة المزرعة تذكيرات واضحة ومعلومات للمحاصيل وسياق GPS وحالة الطقس، وإمكانية استخدام بدون اتصال لأن الإنترنت قد يكون محدودًا في المناطق الزراعية.", en: "Farm management needs clear reminders, crop information, GPS context, weather awareness and offline use, because connectivity can be limited in agricultural areas." } },
-      { t: { ar: "النطاق والوظائف", en: "Scope and functions" }, d: { ar: "تحدد الوثيقة النطاق ووظائف المنتج ومتطلبات الواجهات والقيود.", en: "The document defines scope, product functions, interface requirements and constraints." } },
-      { t: { ar: "التوطين والوصول والعمل دون اتصال", en: "Localization, accessibility and offline" }, d: { ar: "تغطي التوطين وإمكانية الوصول والعمل دون اتصال، واحتياج الاتصال بقاعدة البيانات وGPS، قبل البدء بالواجهة.", en: "It covers localization, accessibility, offline behaviour and database and GPS communication needs, before any interface work." } },
-    ],
-    artifactsNote: { ar: "لا توجد لقطات شاشة: لا يوجد تصميم واجهة لهذا المشروع.", en: "No screenshots: there is no interface design for this project." },
-    decisionsTitle: { ar: "ما تُظهره الدراسة", en: "What this case shows" },
-    decisions: [
-      { t: { ar: "التفكير قبل الواجهة", en: "Thinking before the interface" }, d: { ar: "تُظهر الدراسة التفكير في المنتج قبل تصميم الواجهة، خصوصًا القيود والحالات الطرفية.", en: "The case shows product thinking before interface work, especially around constraints and edge conditions." } },
-      { t: { ar: "حدود الدراسة", en: "Limits of the case" }, d: { ar: "هذه حالة متطلبات فقط: لا نموذج أولي ولا اختبار مستخدمين ولا نتائج.", en: "This is a requirements case only: no prototype, no user testing and no results." } },
-    ],
-    grid: {
-      builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
-      built: [{ ar: "متطلبات وظيفية", en: "Functional requirements" }, { ar: "قيود العمل دون اتصال", en: "Offline-first constraints" }],
-      draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
-      draft: [{ ar: "وثيقة SRS الأصلية", en: "The original SRS document" }, { ar: "دور وجدان ومدة العمل بكلماتها", en: "Wejdan’s role and the duration, in her words" }],
-      planned: [{ ar: "تصميم الواجهة والنموذج الأولي", en: "Interface design and a prototype" }],
     },
   },
   petcare: {
