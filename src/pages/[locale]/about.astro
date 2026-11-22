@@ -133,7 +133,8 @@ const how = ar
   .v { color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.8; }
   .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .tools li { padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--star-b) 35%, transparent); font-family: var(--font-latin); font-size: var(--fs-small); }
-  .tools a { color: inherit; overflow-wrap: anywhere; }
+  .tools a { color: inherit; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 32px; }
+  .links li { padding-block: 2px; }
   .rlink { color: var(--text-accent); font-weight: 500; }
   @media (max-width: 760px) { .row-sum { grid-template-columns: 1fr auto; } .row-s { grid-column: 1 / -1; grid-row: 2; } .row-body { margin-inline-start: 0; } }
   .acad-lede { margin: 0 0 var(--space-6); max-width: 52em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
