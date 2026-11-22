@@ -707,3 +707,6 @@ No change. No STOP file, no owner message, no new case-study sources. Skills use
 
 ## Cycle 0169 — 2026-11-22T01:43Z
 No change. No STOP file, no owner message, no new case-study sources. Skills used: verification-before-completion.
+
+## STOP — 2026-11-22
+Owner said «وقف لين اعطيك برومت جديد». Loop stopped; cycle 0170 trigger deleted. Awaiting new prompt.
