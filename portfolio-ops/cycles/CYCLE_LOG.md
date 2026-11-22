@@ -721,3 +721,4 @@ Owner pasted two prompts (academic record, freelance document, value-first copy)
 - 2026-11-22 STOP: owner stopped the cycle; scheduled cycle 0170 disabled. Resume = owner says «كمل»; one cycle per owner message, no timed chain.
 - 2026-11-22 cycle 0172: contact page in V2 language (hairline, serif heading, no aurora/halo); loop resumed by owner, one cycle per owner message. build ok, qa-guards 0, axe clean, no overflow.
 - 2026-11-22 cycle 0173: about + cv audited visually against V2 (serif headings, hairlines, stripe cards already applied via shared primitives); no change needed.
+- 2026-11-22 cycle 0174: 390px + light sweep of 10 pages x 2 langs x 2 themes: no overflow; contact-link targets on about were 19-20px high, now 32px. Inline email links inside services paragraphs left as is (inline text, exempt). qa-guards 0, axe clean.
