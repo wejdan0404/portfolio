@@ -12,5 +12,5 @@ const { title, alt = false, id } = Astro.props;
   .ps { padding-block: var(--space-9); }
   .ps-alt { background: var(--sheet-deep); }
   .ps-in { display: flex; flex-direction: column; gap: var(--space-6); }
-  .ps-h { margin: 0; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 600; } /* rtl-check: ignore — token is 0 in Arabic */
+  .ps-h { margin: 0; font-family: var(--font-serif); font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3rem); line-height: 1.25; font-weight: 700; } /* rtl-check: ignore — token is 0 in Arabic */
 </style>
