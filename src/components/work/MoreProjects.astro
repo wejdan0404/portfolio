@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 
 const ORDER = [
   "mishkat", "wraf", "arcadea", "vui", "petcare",
-  "nusuk-accessibility", "mental-health-platforms", "flynas-redesign", "fairmont-training", "smart-farm-srs",
+  "nusuk-accessibility", "mental-health-platforms", "fairmont-training",
 ];
 const featured = new Set(FEATURED.map((f) => f.slug));
 const all = await getCollection("case-studies");
