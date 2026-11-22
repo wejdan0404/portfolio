@@ -4,13 +4,17 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import Section from "../../components/page/Section.astro";
 import Cards from "../../components/page/Cards.astro";
+import { ABOUT } from "../../data/about";
+import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
 const facts = ar
-  ? [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]]
-  : [["University", "Umm Al-Qura University"], ["Degree", "Human-Computer Interaction (HCI)"], ["Graduated", "2026"], ["GPA", "3.59/4.00 · Excellent, Second Honors"]];
+  ? [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "11 فبراير 2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]]
+  : [["University", "Umm Al-Qura University"], ["Degree", "Human-Computer Interaction (HCI)"], ["Graduated", "11 February 2026"], ["GPA", "3.59/4.00 · Excellent, Second Honors"]];
+const i = ar ? 0 : 1;
+const contact = SITE_CONTACT;
 const principles = ar
   ? [{ k: "01", t: "البحث يوجّه التصميم", d: "أربط القرارات بنتائج البحث، وأوضح إذا ما توفر دليل." },
      { k: "02", t: "العربي بنفس الدقة", d: "أراعي اتجاه الكتابة من البداية، مو كخطوة أضيفها في النهاية." },
@@ -22,8 +26,8 @@ const principles = ar
      { k: "04", t: "Decoration serves clarity", d: "When in doubt, cut the ornament before cutting the signal." }];
 const next = [
   { k: "→", t: ar ? "وش أقدمه" : "What I offer", d: ar ? "ثلاث خدمات، ومعيار واحد: مخرجات واضحة وصادقة." : "Three lanes, one standard: honest output.", href: localePath(locale, "services") },
-  { k: "→", t: ar ? "الأعمال" : "Work", d: ar ? "أربعة مشاريع، كل مشروع موسوم بحالته." : "Four projects, each labelled with its status.", href: localePath(locale, "work") },
-  { k: "→", t: ar ? "السيرة الذاتية" : "CV", d: ar ? "النسخة الجديدة قيد التحديث." : "A fresh version is being prepared.", href: localePath(locale, "cv") },
+  { k: "→", t: ar ? "الأعمال" : "Work", d: ar ? "اثنا عشر مشروعاً، كل مشروع موسوم بحالته." : "Twelve projects, each labelled with its status.", href: localePath(locale, "work") },
+  { k: "→", t: ar ? "السيرة الذاتية" : "CV", d: ar ? "نسخة PDF تصلك بالبريد عند الطلب." : "A PDF copy is sent by email on request.", href: localePath(locale, "cv") },
 ];
 const lede = ar
   ? "أنا وجدان، حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب (<bdi>HCI</bdi>) من جامعة أم القرى، كلية الحاسبات، قسم هندسة البرمجيات. أهتم بتصميم واجهات وتجارب المستخدم، وأبحاث تجربة المستخدم، وتصميم المنتجات، والتفاعل بين الإنسان والذكاء الاصطناعي، وتجربة العميل (<bdi>CX</bdi>). وأحب أن تبدأ التجربة بفهم الإنسان قبل تصميم الواجهة."
@@ -36,6 +40,33 @@ const how = ar
   <PageHero kicker={ar ? "عنّي" : "About"} title={ar ? "عن وجدان." : "About Wejdan."} lede={lede}>
     <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </PageHero>
+  <Section title={ar ? "السيرة باختصار." : "The CV in brief."} id="cv-brief">
+    <div class="rows">
+      {ABOUT.map((sec) => (
+        <details class="row" id={sec.id}>
+          <summary class="row-sum">
+            <h3 class="row-t">{sec.t[i]}</h3>
+            <p class="row-s">{sec.s[i]}</p>
+            <span class="row-more" aria-hidden="true">{ar ? "المزيد" : "More"}</span>
+          </summary>
+          <div class="row-body">
+            {"m" in sec && (ar ? sec.m : sec.me).map(([k, v]) => <div class="kv"><span class="k">{k}</span><span class="v">{v}</span></div>)}
+            {"tools" in sec && <ul class="tools" dir="ltr">{sec.tools.map((x) => <li>{x}</li>)}</ul>}
+            {"link" in sec && sec.link && <a class="rlink" href={localePath(locale, `work/${sec.link[0]}`)}>{sec.link[1][i]}</a>}
+            {sec.id === "links" && (
+              <ul class="tools links" dir="ltr">
+                <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+                <li><a href={contact.linkedin.url} rel="noopener">{contact.linkedin.handle}</a></li>
+                <li><a href={contact.x.url} rel="noopener">{contact.x.handle}</a></li>
+                <li><a href={contact.github.url} rel="noopener">{contact.github.handle}</a></li>
+              </ul>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+    <a class="rlink" href={localePath(locale, "work")}>{ar ? "كل الأعمال (12)" : "All work (12)"}</a>
+  </Section>
   <Section title={ar ? "كيف أشتغل." : "How I work."} id="how">
     <div class="how">{how.map((p) => <p>{p}</p>)}</div>
     <svg class="arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ab-arc" x1="1" x2="0"><stop offset="0" stop-color="var(--star-b)"/><stop offset="1" stop-color="var(--brand-primary)" stop-opacity=".2"/></linearGradient></defs><path d="M1190 70 C 900 0, 300 0, 40 60" fill="none" stroke="url(#ab-arc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -52,6 +83,25 @@ const how = ar
   .how { display: grid; gap: var(--space-6); grid-template-columns: 1fr; max-width: 72em; }
   @media (min-width: 900px) { .how { grid-template-columns: 1fr 1fr; } }
   .how p { margin: 0; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
+  .rows { display: flex; flex-direction: column; }
+  .row { border-top: 1px solid var(--border-subtle, rgba(190,218,247,.18)); }
+  .row:last-of-type { border-bottom: 1px solid var(--border-subtle, rgba(190,218,247,.18)); }
+  .row-sum { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) auto; gap: var(--space-5); align-items: baseline; padding-block: var(--space-5); cursor: pointer; list-style: none; min-height: 44px; }
+  .row-sum::-webkit-details-marker { display: none; }
+  .row-sum:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 4px; border-radius: 8px; }
+  .row-t { margin: 0; font-size: var(--fs-h3); line-height: 1.5; font-weight: 600; }
+  .row-s { margin: 0; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
+  .row-more { color: var(--text-accent); font-weight: 600; font-size: var(--fs-small); white-space: nowrap; }
+  .row[open] .row-more { opacity: .6; }
+  .row-body { display: flex; flex-direction: column; gap: var(--space-4); padding: 0 0 var(--space-6); margin-inline-start: calc(200px + var(--space-5)); max-width: 52em; }
+  .kv { display: flex; flex-direction: column; gap: 4px; }
+  .k { font-size: var(--fs-small); font-weight: 600; color: var(--text-accent); }
+  .v { color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.8; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .tools li { padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--star-b) 35%, transparent); font-family: var(--font-latin); font-size: var(--fs-small); }
+  .tools a { color: inherit; overflow-wrap: anywhere; }
+  .rlink { color: var(--text-accent); font-weight: 500; }
+  @media (max-width: 760px) { .row-sum { grid-template-columns: 1fr auto; } .row-s { grid-column: 1 / -1; grid-row: 2; } .row-body { margin-inline-start: 0; } }
   .arc { width: 100%; height: 64px; display: block; }
   :global(html[dir="ltr"]) .arc { transform: scaleX(-1); }
 </style>
