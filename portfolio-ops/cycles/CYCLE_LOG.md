@@ -713,3 +713,6 @@ Owner said «وقف لين اعطيك برومت جديد». Loop stopped; cycle
 
 ## SERVICES-7 / CAPS-7 / SIRAJ — 2026-11-22
 Owner pasted a services/capabilities prompt after «وقف». Loop stays stopped (STOP file removed; no new cycle scheduled). Done: 7 services (collapsed details) on services page; «قدراتي» (7) on About; Rafiq display name -> سِراج / Siraj (slug rafiq kept; note «كان اسمه رفيق»); design boards published first. Kept 12 projects (D016) and no prices (D003). Owner-paste claim "Wejdan Studio 220 designs", "Masar 16 weeks" untouched (already in site). Skills used: arabic-uiux-master, rtl-ui, verification-before-completion.
+
+## ACADEMIC / CREDENTIAL / HERO — 2026-11-22
+Owner pasted two prompts (academic record, freelance document, value-first copy). Done: graduation date -> 28 June 2026 everywhere; About section «ما درستُه» (Fairmont practice + 13 coursework areas, labelled academic); footer card «توثيق مهني» (freelance document, validity only; no ID/number, no PDF, no verify link, not a UX/UI certification); hero rewritten value-first, removed "test with users" claim; third hero link to services. NOT published: language-level percentages. Unverified by me: PDFs not seen, only owner summaries. LinkedIn URL unchanged (owner-confirmed cycle 0050; CV reportedly differs) - needs owner check.

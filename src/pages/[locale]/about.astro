@@ -6,14 +6,15 @@ import Section from "../../components/page/Section.astro";
 import Cards from "../../components/page/Cards.astro";
 import { ABOUT } from "../../data/about";
 import { CAPABILITIES } from "../../data/services";
+import { ACADEMIC } from "../../data/academic";
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
 const facts = ar
-  ? [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "11 فبراير 2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]]
-  : [["University", "Umm Al-Qura University"], ["Degree", "Human-Computer Interaction (HCI)"], ["Graduated", "11 February 2026"], ["GPA", "3.59/4.00 · Excellent, Second Honors"]];
+  ? [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "28 يونيو 2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]]
+  : [["University", "Umm Al-Qura University"], ["Degree", "Human-Computer Interaction (HCI)"], ["Graduated", "28 June 2026"], ["GPA", "3.59/4.00 · Excellent, Second Honors"]];
 const i = ar ? 0 : 1;
 const contact = SITE_CONTACT;
 const principles = ar
@@ -86,6 +87,20 @@ const how = ar
     </div>
     <a class="rlink" href={localePath(locale, "services")}>{ar ? "الخدمات السبع" : "The seven services"}</a>
   </Section>
+  <Section title={ACADEMIC.title[locale]} id="academic">
+    <p class="acad-lede">{ACADEMIC.lede[locale]}</p>
+    <div class="acad">
+      <div class="acad-col">
+        <h3 class="acad-h">{ACADEMIC.practiceTitle[locale]}</h3>
+        {ACADEMIC.practice.map((p) => <p class="acad-p">{p[locale]}</p>)}
+        <a class="rlink" href="#experience">{ar ? "تفاصيل التدريب" : "Training details"}</a>
+      </div>
+      <div class="acad-col">
+        <h3 class="acad-h">{ACADEMIC.fieldsTitle[locale]}</h3>
+        <ul class="acad-list">{ACADEMIC.fields.map((f) => <li>{f[locale]}</li>)}</ul>
+      </div>
+    </div>
+  </Section>
   <Section title={ar ? "كيف أشتغل." : "How I work."} id="how">
     <div class="how">{how.map((p) => <p>{p}</p>)}</div>
     <svg class="arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ab-arc" x1="1" x2="0"><stop offset="0" stop-color="var(--star-b)"/><stop offset="1" stop-color="var(--brand-primary)" stop-opacity=".2"/></linearGradient></defs><path d="M1190 70 C 900 0, 300 0, 40 60" fill="none" stroke="url(#ab-arc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -121,6 +136,15 @@ const how = ar
   .tools a { color: inherit; overflow-wrap: anywhere; }
   .rlink { color: var(--text-accent); font-weight: 500; }
   @media (max-width: 760px) { .row-sum { grid-template-columns: 1fr auto; } .row-s { grid-column: 1 / -1; grid-row: 2; } .row-body { margin-inline-start: 0; } }
+  .acad-lede { margin: 0 0 var(--space-6); max-width: 52em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
+  .acad { display: grid; gap: var(--space-7); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .acad { grid-template-columns: 1fr 1fr; } }
+  .acad-col { min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+  .acad-h { margin: 0; font-size: var(--fs-h3); line-height: 1.5; font-weight: 600; }
+  .acad-p { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.8; }
+  .acad-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+  .acad-list li { padding-block: 10px; border-top: 1px solid var(--border-subtle, rgba(190,218,247,.18)); color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.7; }
+  .acad-list li:last-child { border-bottom: 1px solid var(--border-subtle, rgba(190,218,247,.18)); }
   .arc { width: 100%; height: 64px; display: block; }
   :global(html[dir="ltr"]) .arc { transform: scaleX(-1); }
 </style>

@@ -63,8 +63,8 @@ export const strings = {
     heroLineB: t("I study the user", "أفهم المستخدم"),
     heroLineC: t("before I design for them.", "قبل ما أصمم له."),
     heroLede: t(
-      "Bachelor’s degree in HCI from Umm Al-Qura University. I design apps and websites and test them with users before launch.",
-      "حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. أصمم التطبيقات والمواقع، وأختبرها مع المستخدمين قبل إطلاقها.",
+      "HCI graduate from Umm Al-Qura University. I combine understanding users, evaluating experience and designing digital products.",
+      "خريجة تفاعل الإنسان مع الحاسب من جامعة أم القرى. أجمع بين فهم المستخدم وتقييم التجربة وتصميم المنتجات الرقمية.",
     ),
     workEyebrow: t("Selected work", "أعمال مختارة"),
     workHeading: t("My work.", "مشاريعي."),
