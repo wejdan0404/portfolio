@@ -112,9 +112,15 @@
   --font-display: var(--font-latin);
 }
 
+:root {
+  /* Figma identity: display headings are serif, body is IBM Plex. Thmanyah Serif is the design font; until a
+     web-embedding licence and files exist (D014) the OFL stand-ins below carry the same editorial role. */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
 :root[lang="ar"] {
   --font-body: var(--font-arabic);
   --font-display: var(--font-arabic);
+  --font-serif: "Noto Naskh Arabic", "IBM Plex Sans Arabic", "Geeza Pro", serif;
 }
 
 :root[data-theme="light"] {

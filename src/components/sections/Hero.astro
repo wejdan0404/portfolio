@@ -1,166 +1,61 @@
 ---
+// Home hero, from Figma 00K PORTFOLIO V2: kicker, two-line serif headline, lede, actions, flow line, and the "how I work" rail.
 import { type Locale, localePath } from "../../lib/i18n";
-import { W_MONOGRAM_PATH } from "../../lib/logo";
-import Grain from "../brand/Grain.astro";
-import Star from "../brand/Star.astro";
-import { FEATURED } from "../../data/featured";
-
+import { HOME } from "../../data/home";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
-
-/* Source: /home/claude/brand/source-copy.md — Page 01, Page 27.
-   Owner spec: IBM Plex Sans SemiBold (not Serif), max -0.015em on Latin,
-   zero letter-spacing on Arabic, no text-wrap balance on hero, two block spans,
-   explicit font-size clamp that works down to 320px. */
-const copy = {
-  kicker: locale === "ar"
-    ? "وجدان · HCI & UI/UX"
-    : "Wejdan · HCI & UI/UX",
-  lineA: locale === "ar" ? "مصممة تجربة مستخدم وواجهات." : "UI & UX designer.",
-  lineB: locale === "ar" ? "أحوّل احتياج المستخدم إلى تجربة رقمية واضحة." : "I turn what users need into a clear digital experience.",
-  lede: locale === "ar"
-    ? "خريجة تفاعل الإنسان مع الحاسب من جامعة أم القرى. أجمع بين فهم المستخدم وتقييم التجربة وتصميم المنتجات الرقمية، من أول سؤال إلى نموذج قابل للتجربة. وفي تدريبي في Fairmont عملتُ على ملاحظات الضيوف ورحلاتهم وتقييم موقع الفندق."
-    : "HCI graduate from Umm Al-Qura University. I combine understanding users, evaluating experience and designing digital products, from the first question to a prototype you can try. In my Fairmont training I worked on guest feedback, guest journeys and the hotel website evaluation.",
-  ctaPrimary: locale === "ar" ? "عرض المشاريع" : "View case studies",
-  ctaSecondary: locale === "ar" ? "السيرة الذاتية" : "View CV",
-  ctaTertiary: locale === "ar" ? "عندك مشروع؟" : "Have a project?",
-  visualLabel: locale === "ar" ? "علامة وجدان" : "Wejdan monogram",
-};
-// CSS star field (no-JS baseline; the Galaxy island may layer over it in step 9).
-// [inline-start %, top %, px]. Kept clear of the headline column's text.
-const field: [number, number, number][] = [
-  // band above the copy (12–19 % from the top, below the header)
-  [8,14,7],[22,18,5],[38,13,8],[52,17,6],
-  // the inline-end visual column only (≥ 64 % from the inline-start)
-  [66,30,10],[78,24,6],[92,38,8],[96,62,5],[70,74,6],[88,84,7],[64,58,5],[84,52,6],
-];
-const workHref = localePath(locale, "") + "#work";
+const H = HOME;
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <Grain />
-  <div class="hero-sky" aria-hidden="true">
-    {field.map(([x, y, s], i) => (
-      <Star size={s} variant="solid" class="hero-twinkle" style={`inset-inline-start:${x}%;top:${y}%;animation-delay:${(i * 0.5).toFixed(1)}s`} />
-    ))}
-  </div>
   <div class="container-wide hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker"><span>{copy.kicker}</span></p>
+      <p class="hero-kicker">{H.kicker[locale]}</p>
       <h1 id="hero-title" class="hero-title">
-        <span class="hero-line hero-line-a">{copy.lineA}</span>
-        <span class="hero-line hero-line-b">{copy.lineB}</span>
+        {H.h1[locale].map((l) => <span class="hero-line">{l}</span>)}
       </h1>
-      <p class="hero-lede">{copy.lede}</p>
+      <p class="hero-lede">{H.lede[locale]}</p>
       <div class="hero-actions">
-        <a href={workHref} class="hero-cta">{copy.ctaPrimary}</a>
-        <a href={localePath(locale, "cv")} class="hero-link">{copy.ctaSecondary}</a>
-        <a href={localePath(locale, "services")} class="hero-link">{copy.ctaTertiary}</a>
+        <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}</a>
+        <a class="hero-link" href={localePath(locale, "services")}>{H.cta2[locale]}</a>
       </div>
+      <p class="hero-flow" aria-hidden="true">{H.flow[locale]}</p>
     </div>
-
-    <div class="hero-visual" role="img" aria-label={copy.visualLabel}>
-      <span class="hero-halo" aria-hidden="true"></span>
-      <svg class="hero-w" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill-rule="evenodd" clip-rule="evenodd" d={W_MONOGRAM_PATH} fill="var(--logo-primary)"/>
-      </svg>
-    </div>
+    <aside class="rail" aria-label={H.railTitle[locale]}>
+      <p class="rail-t">{H.railTitle[locale]}</p>
+      <ol class="rail-list">
+        {H.rail.map((r, i) => (
+          <li><span class="rail-n" dir="ltr">{String(i + 1).padStart(2, "0")}</span><span class="rail-l">{r[locale]}</span></li>
+        ))}
+      </ol>
+    </aside>
   </div>
-
-  <nav class="container-wide hero-tabs" aria-label={locale === "ar" ? "الأعمال المختارة" : "Selected work"}>
-    {FEATURED.map((f, i) => (
-      <a href={workHref} class="hero-tab" data-slug={f.slug}>
-        <span class="hero-tab-i" dir="ltr">{String(i + 1).padStart(2, "0")}</span>
-        <span>{f.title[locale]}</span>
-      </a>
-    ))}
-  </nav>
 </section>
-
 <style>
-  /* DSN-02 hero: aurora field + grain + CSS star field; the W free on a halo (never boxed);
-     the four project tabs peek at the fold so real work is visible at first paint. */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    margin-block-start: calc(-1 * var(--header-h));
-    padding-block-start: calc(var(--header-h) + clamp(40px, 6vw, 88px));
-    min-height: min(100svh, 980px);
-    display: flex;
-    flex-direction: column;
-    background: var(--aurora);
-  }
-  :global(:root[data-theme="light"]) .hero {
-    background: linear-gradient(180deg, #f2f7fe 0%, #e9f2fc 60%, #dfeaf9 100%);
-  }
-  .hero-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  /* One column on small screens: keep the sky to the band around the W so no star sits behind text. */
-  @media (max-width: 959px) { .hero-sky { bottom: auto; height: 300px; } }
-  .hero-sky :global(.hero-twinkle) {
-    position: absolute; color: var(--star-b);
-    animation: wj-twinkle 6s ease-in-out infinite;
-  }
-  @keyframes wj-twinkle { 0%, 82%, 100% { opacity: .35; transform: scale(.8); } 88% { opacity: 1; transform: scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .hero-sky :global(.hero-twinkle) { animation: none; opacity: .6; } }
-
-  .hero-grid {
-    position: relative; z-index: 1; flex: 1; width: 100%;
-    display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: center;
-    padding-block-end: var(--space-9);
-  }
-  @media (min-width: 960px) { .hero-grid { grid-template-columns: 7fr 5fr; gap: var(--space-5); } }
-
-  .hero-copy > * + * { margin-block-start: var(--space-4); }
-  .hero-kicker { margin: 0; font-size: var(--fs-small); font-weight: 500; color: var(--text-accent); }
-
-  /* Owner spec kept: IBM Plex Sans SemiBold, Arabic tracking 0, explicit clamp from 320 px. */
-  .hero-title {
-    margin: 0; color: var(--text-primary);
-    font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-    line-height: 1.1; letter-spacing: -0.015em; /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
-    max-width: 16ch;
-  }
-  html[lang="ar"] .hero-title { font-family: var(--font-arabic); letter-spacing: 0; line-height: 1.38; max-width: 12.5em; }
+  .hero { padding-block: clamp(40px, 6vw, 72px) clamp(40px, 6vw, 80px); }
+  .hero-grid { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 315px; gap: var(--space-8); } }
+  .hero-copy { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+  .hero-kicker { margin: 0; font-size: 1rem; font-weight: 500; color: var(--text-accent); white-space: pre-wrap; }
+  .hero-title { margin: 0; font-family: var(--font-serif); font-weight: 700; color: var(--text-primary);
+    font-size: clamp(2.5rem, 1rem + 6.4vw, 5.8rem); line-height: 1.14; letter-spacing: -0.015em; } /* rtl-check: ignore — Arabic override below */
+  html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.32; }
   .hero-line { display: block; }
-  .hero-line-a { color: var(--text-accent); font-size: .6em; font-weight: 500; letter-spacing: 0; margin-block-end: .3em; }
-
-  .hero-lede { margin: 0; max-width: 46ch; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
-  html[lang="ar"] .hero-lede { max-width: 50ch; }
-
-  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; margin-block-start: var(--space-6); }
-  .hero-cta {
-    display: inline-flex; align-items: center; min-height: 48px; padding-inline: 26px; border-radius: var(--radius-pill);
+  .hero-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); line-height: 1.65; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; }
+  .hero-cta { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 26px; border-radius: var(--radius-pill);
     background: linear-gradient(180deg, #ffffff, #bedaf7); color: #0e121c; font-weight: 600; text-decoration: none;
-    box-shadow: 0 0 0 6px rgb(190 218 247 / .12), 0 12px 40px -12px rgb(190 218 247 / .6);
-    transition: box-shadow var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
-  }
-  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
-  @media (hover: hover) and (pointer: fine) { .hero-cta:hover { box-shadow: 0 0 0 8px rgb(190 218 247 / .18), 0 16px 44px -12px rgb(190 218 247 / .75); } }
-  :global(:root[data-theme="light"]) .hero-cta { background: #0e121c; color: #fff; box-shadow: 0 12px 32px -16px rgb(14 18 28 / .6); }
-  .hero-cta:active, .hero-tab:active { transform: scale(.97); }
+    transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out); }
+  :global(:root[data-theme="light"]) .hero-cta { background: #0e121c; color: #fff; }
+  .hero-cta:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) { .hero-cta:hover { box-shadow: 0 10px 30px -12px rgb(190 218 247 / .6); } }
   .hero-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
   .hero-link:hover { color: var(--text-primary); }
-
-  .hero-visual { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; margin-inline-start: auto; display: grid; place-items: center; }
-  .hero-halo { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--halo); }
-  .hero-w { position: relative; width: 66%; height: auto; }
-  @media (max-width: 959px) {
-    .hero-visual { order: -1; max-width: 200px; margin-inline: 0; }
-  }
-
-  .hero-tabs { position: relative; z-index: 1; width: 100%; display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; }
-  .hero-tab {
-    flex: 0 0 auto; display: inline-flex; gap: 10px; align-items: center; min-height: 48px;
-    padding: 14px 22px 18px; border-radius: var(--radius-20) 20px 0 0;
-    background: color-mix(in oklab, var(--surface-default) 72%, transparent);
-    border: 1px solid var(--hairline); border-block-end: 0;
-    color: var(--text-primary); text-decoration: none; font-weight: 500;
-    transition: transform var(--motion-fast) var(--ease-out), background var(--motion-fast) var(--ease-out);
-  }
-  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
-  @media (hover: hover) and (pointer: fine) { .hero-tab:hover { transform: translateY(-4px); background: color-mix(in oklab, var(--surface-default) 90%, transparent); } }
-  .hero-tab-i { font-family: var(--font-latin); font-size: var(--fs-label); color: var(--text-accent); }
-  @media (prefers-reduced-motion: reduce) { .hero-tab:hover { transform: none; } }
-  @media (forced-colors: active) { .hero-cta { border: 1px solid ButtonText; } }
+  .hero-flow { margin: 0; color: var(--text-accent); font-weight: 500; font-size: 1.125rem; white-space: pre-wrap; }
+  .rail { background: var(--surface-subtle); border-radius: var(--radius-16); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
+  .rail-t { margin: 0; color: var(--text-accent); font-weight: 500; font-size: 1.1875rem; }
+  .rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-5); }
+  .rail-list li { display: flex; flex-direction: column; gap: 2px; }
+  .rail-n { font-family: var(--font-serif); font-weight: 900; font-size: clamp(3rem, 2rem + 3vw, 4.625rem); line-height: 1.05; color: var(--text-primary); text-align: start; }
+  .rail-l { color: var(--text-primary); font-weight: 500; font-size: 1.25rem; }
+  @media (max-width: 959px) { .rail-list { flex-direction: row; flex-wrap: wrap; gap: var(--space-5) var(--space-7); } }
 </style>

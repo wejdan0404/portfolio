@@ -1,0 +1,28 @@
+---
+import { type Locale } from "../../lib/i18n";
+import { HOME } from "../../data/home";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const H = HOME;
+---
+<section class="ap" aria-labelledby="ap-title">
+  <div class="container-wide">
+    <p class="ap-k">{H.procKicker[locale]}</p>
+    <h2 id="ap-title" class="ap-h">{H.procH[locale].map((l) => <span>{l}</span>)}</h2>
+    <ol class="ap-grid" role="list">
+      {H.proc.map((p) => (<li><p class="ap-t">{p.t[locale]}</p><p class="ap-d">{p.d[locale]}</p></li>))}
+    </ol>
+  </div>
+</section>
+<style>
+  .ap { padding-block: var(--space-8); }
+  .ap .container-wide { border-top: 1px solid var(--brand-primary); padding-block-start: var(--space-7); }
+  .ap-k { margin: 0; color: var(--text-accent); font-weight: 500; font-size: 1rem; }
+  .ap-h { margin: var(--space-3) 0 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.9rem, 1.1rem + 3vw, 3.5rem); line-height: 1.25; }
+  html[lang="ar"] .ap-h { line-height: 1.45; }
+  .ap-h span { display: block; }
+  .ap-grid { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 800px) { .ap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); } }
+  .ap-t { margin: 0 0 var(--space-3); color: var(--text-accent); font-weight: 500; font-size: 1rem; }
+  .ap-d { margin: 0; color: var(--text-secondary); font-size: 1.1875rem; line-height: 1.7; max-width: 22em; }
+</style>
