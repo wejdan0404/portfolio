@@ -2,8 +2,6 @@
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
-import Grain from "../brand/Grain.astro";
-import Star from "../brand/Star.astro";
 
 export interface Props { locale: Locale; level?: "h1" | "h2"; }
 const { locale, level = "h2" } = Astro.props;
@@ -36,8 +34,6 @@ const labels = {
 ---
 
 <section class="contact" aria-labelledby="contact-title">
-  <Grain />
-  <span class="contact-halo" aria-hidden="true"><Star size={120} /></span>
   <div class="container-wide contact-inner">
     <header class="contact-head">
       <span class="type-eyebrow">{pick(strings.home.contactEyebrow, locale)}</span>
@@ -142,13 +138,7 @@ const labels = {
 <style>
   .contact { position: relative; isolation: isolate; }
   .contact-inner { position: relative; z-index: 1; }
-  .contact { padding-block: var(--space-11); overflow: hidden; background: var(--aurora); }
-  :global(:root[data-theme="light"]) .contact { background: linear-gradient(180deg, #f2f7fe 0%, #dfeaf9 100%); }
-  /* One light source, at the inline-end, clear of the text column. Hidden where the text spans the full width. */
-  .contact-halo { position: absolute; z-index: 0; top: 50%; inset-inline-end: 6%; transform: translateY(-50%);
-    width: 380px; aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--halo); display: none; place-items: center; }
-  .contact-halo :global(.wj-star) { width: 48%; height: 48%; }
-  @media (min-width: 1200px) { .contact-halo { display: grid; } .contact-head, .email-row, .secondary { max-width: 52%; } }
+  .contact { padding-block: var(--space-11); overflow: hidden; background: none; border-top: 1px solid var(--brand-primary); }
 
   .contact-head {
     display: grid;
@@ -156,16 +146,17 @@ const labels = {
     max-width: 56ch;
     margin-block-end: clamp(2rem, 4vw, 3rem);
   }
-  .contact-heading {
+  .contact :global(.contact-heading) {
+    font-family: var(--font-serif);
     font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.015em; /* rtl-check: ignore — email, dir="ltr", Latin only */
     line-height: 1.14;
     color: var(--text-primary);
     text-wrap: pretty;
     max-width: 20ch;
   }
-  html[lang="ar"] .contact-heading { letter-spacing: 0; line-height: 1.35; }
+  html[lang="ar"] .contact :global(.contact-heading) { letter-spacing: 0; line-height: 1.35; }
   .contact-body {
     font-size: 1rem;
     line-height: 1.6;
