@@ -29,11 +29,11 @@ const nav = [
       <LangToggle locale={locale} path={path} />
       <ThemeToggle locale={locale} />
     </div>
-    <button class="menu-btn" aria-label={locale === "ar" ? "القائمة" : "Menu"} aria-expanded="false" data-menu-btn>
+    <button type="button" class="menu-btn" aria-controls="mobile-navigation" aria-label={locale === "ar" ? "القائمة" : "Menu"} aria-expanded="false" data-menu-btn>
       <span></span><span></span><span></span>
     </button>
   </div>
-  <div class="mobile-menu" data-mobile-menu hidden>
+  <div id="mobile-navigation" class="mobile-menu" data-mobile-menu hidden>
     <div class="container-page">
       <nav aria-label={locale === "ar" ? "القائمة المتنقّلة" : "Mobile"} class="mobile-nav">
         {nav.map((n) => (
@@ -92,6 +92,7 @@ const nav = [
   .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text-primary); }
   .mobile-menu { display: block; padding-block: var(--space-4) var(--space-5); }
   .mobile-menu[hidden] { display: none; }
+  @media (min-width: 900px) { .mobile-menu { display: none; } }
   .mobile-nav { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
   .mobile-link {
     display: flex; align-items: center; min-height: 48px; padding-inline: var(--space-3);
@@ -103,27 +104,56 @@ const nav = [
 
 <script is:inline>
   (function () {
-    // ClientRouter re-runs inline scripts on each navigation, so bind once.
+    // Delegation survives Astro ClientRouter page swaps.
     if (window.__wjMenuBound) return;
     window.__wjMenuBound = true;
-    document.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-menu-btn]");
-      if (!btn) return;
-      var menu = document.querySelector("[data-mobile-menu]");
+
+    function closeMenu(restoreFocus) {
+      var menu = document.getElementById("mobile-navigation");
+      var button = document.querySelector("[data-menu-btn]");
       if (!menu) return;
-      var opened = !menu.hasAttribute("hidden");
-      if (opened) { menu.setAttribute("hidden", ""); btn.setAttribute("aria-expanded", "false"); }
-      else { menu.removeAttribute("hidden"); btn.setAttribute("aria-expanded", "true"); }
+      menu.hidden = true;
+      if (button) {
+        button.setAttribute("aria-expanded", "false");
+        if (restoreFocus && !window.matchMedia("(min-width: 900px)").matches) button.focus();
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var button = target.closest("[data-menu-btn]");
+      var menu = document.getElementById("mobile-navigation");
+      if (!menu) return;
+      if (button) {
+        if (menu.hidden) {
+          menu.hidden = false;
+          button.setAttribute("aria-expanded", "true");
+        } else {
+          closeMenu(false);
+        }
+        return;
+      }
+      // A disclosure is not a modal: outside clicks dismiss it without trapping focus.
+      if (!menu.hidden && !target.closest(".site-header")) closeMenu(false);
     });
-    document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      var menu = document.querySelector("[data-mobile-menu]");
-      var btn = document.querySelector("[data-menu-btn]");
-      if (menu && !menu.hasAttribute("hidden")) { menu.setAttribute("hidden", ""); if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); } }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      var menu = document.getElementById("mobile-navigation");
+      if (menu && !menu.hidden) {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    });
+
+    var desktop = window.matchMedia("(min-width: 900px)");
+    desktop.addEventListener("change", function (event) {
+      if (event.matches) closeMenu(false);
     });
     function onScroll() {
-      var h = document.querySelector(".site-header");
-      if (h) h.classList.toggle("is-scrolled", window.scrollY > 8);
+      var header = document.querySelector(".site-header");
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("astro:page-load", onScroll);
