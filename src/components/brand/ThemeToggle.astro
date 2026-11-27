@@ -2,13 +2,14 @@
 import { type Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
-const label = locale === "ar" ? "تبديل السمة" : "Toggle theme";
+const label = locale === "ar" ? "الوضع الفاتح" : "Light mode";
 ---
 
 <button
   type="button"
   class="theme-toggle"
   aria-label={label}
+  aria-pressed="false"
   data-theme-toggle
 >
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="sun" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -46,22 +47,28 @@ const label = locale === "ar" ? "تبديل السمة" : "Toggle theme";
 
 <script is:inline>
   (function () {
-    // This component renders twice per page (header + mobile menu) and Astro
-    // emits `is:inline` scripts once per instance, so without this guard the
-    // document listener is bound twice and each click toggles twice — landing
-    // back on the theme it started from. ClientRouter re-runs the script on
-    // every navigation, so the guard has to live on `window`, not in closure.
     if (window.__wjThemeBound) return;
     window.__wjThemeBound = true;
-    document.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-theme-toggle]");
-      if (!btn) return;
-      var current = document.documentElement.dataset.theme;
-      if (!current) current = "dark";
-      var next = current === "dark" ? "light" : "dark";
+
+    function syncThemeButtons() {
+      var light = document.documentElement.dataset.theme === "light";
+      document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(light));
+      });
+    }
+
+    // Header and mobile controls must reflect saved choice after every Astro swap.
+    document.addEventListener("astro:page-load", syncThemeButtons);
+    document.addEventListener("click", function (event) {
+      var target = event.target;
+      if (!(target instanceof Element) || !target.closest("[data-theme-toggle]")) return;
+      var current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+      var next = current === "light" ? "dark" : "light";
       document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("wj-theme", next); } catch (err) {}
+      try { localStorage.setItem("wj-theme", next); } catch (error) { /* storage disabled */ }
       if (window.__wjThemeColor) window.__wjThemeColor(next);
+      syncThemeButtons();
     });
+    syncThemeButtons();
   })();
 </script>
