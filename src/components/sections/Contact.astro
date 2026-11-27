@@ -24,6 +24,7 @@ const siteHandle = "wejdan.info";
 const labels = {
   copy: { en: "Copy", ar: "نسخ" },
   copied: { en: "Copied", ar: "تم النسخ" },
+  copyFailed: { en: "Copy failed. Select and copy the email manually.", ar: "تعذّر النسخ. حددي البريد وانسخيه يدويًا." },
   linkedin: { en: "LinkedIn", ar: "لينكدإن" },
   x: { en: "X", ar: "إكس" },
   thisSite: { en: "This site", ar: "هذا الموقع" },
@@ -65,6 +66,7 @@ const labels = {
           {pick(labels.copy, locale)}
         </span>
       </button>
+      <span class="sr-only" role="status" data-copy-status data-copy-failed={pick(labels.copyFailed, locale)}></span>
     </div>
 
     <ul class="secondary" role="list">
@@ -106,6 +108,8 @@ const labels = {
       const label = btn.querySelector<HTMLElement>(".copy-label");
       const defaultText = label?.getAttribute("data-copy-label") || "Copy";
       const copiedText = label?.getAttribute("data-copied-label") || "Copied";
+      const status = btn.closest(".email-row")?.querySelector<HTMLElement>("[data-copy-status]");
+      if (status) status.textContent = "";
       let ok = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
@@ -126,10 +130,15 @@ const labels = {
       if (ok && label) {
         label.textContent = copiedText;
         btn.classList.add("is-copied");
+        btn.setAttribute("aria-label", copiedText);
+        if (status) status.textContent = copiedText;
         setTimeout(() => {
           label.textContent = defaultText;
           btn.classList.remove("is-copied");
+          btn.setAttribute("aria-label", defaultText);
         }, 1800);
+      } else if (!ok && status) {
+        status.textContent = status.getAttribute("data-copy-failed") || "Unable to copy";
       }
     });
   }
