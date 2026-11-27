@@ -138,7 +138,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://wejdan.info
       {locale === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
     </a>
     <Header locale={locale} path={path} />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />
