@@ -7,7 +7,7 @@ const bilingual = z.object({ en: z.string(), ar: z.string() });
 // personal role, teammate names, and team size. The fields stay optional only
 // so older content files do not break while they are cleaned up.
 const caseStudies = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/case-studies" }),
+  loader: glob({ pattern: ["**/*.json", "!**/petcare.json"], base: "./src/content/case-studies" }),
   schema: z
     .object({
       slug: z.string(),
