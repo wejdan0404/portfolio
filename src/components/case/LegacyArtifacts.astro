@@ -5,7 +5,78 @@ import { type Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; data: CaseData; }
 const { locale, data } = Astro.props;
 const items = data.artifacts ?? [];
+type Copy = Record<Locale, string>;
+type Metric = { label: Copy; value: number; max?: number; denominator?: boolean };
+type Story = { title: Copy; summary: Copy; note: Copy; metrics?: Metric[]; steps?: Copy[] };
+const stories: Record<string, Story> = {
+  arcadea: {
+    title: { ar: "حالة اللعبة تتحوّل إلى إحصاء حيّ", en: "A game status becomes a live statistic" },
+    summary: { ar: "صمّمتُ نظام الواجهة ونفّذتُ ست شاشات بـFlutter، منها البحث الفوري والإحصاءات. حالة واحدة تغذّي المكتبة والفلاتر والملخّص بدل إعادة تنظيم الألعاب يدويًا.", en: "I led the UI design system and implemented six Flutter screens, including live search and statistics. One status powers the library, filters and summary instead of making users reorganise games manually." },
+    metrics: [
+      { label: { ar: "متوسط قابلية الاستخدام (SUS)", en: "Mean usability score (SUS)" }, value: 79.5, max: 100, denominator: true },
+      { label: { ar: "مهام مكتملة في الاختبار", en: "Tasks completed during testing" }, value: 50, max: 50, denominator: true }
+    ],
+    note: { ar: "اختبار أكاديمي مع خمسة مشاركين على نموذج Flutter، وليس بيانات استخدام بعد الإطلاق. تقرير Arcadea، ص٣٢ و٣٨ و٧٢–٧٨.", en: "Academic Flutter prototype tested with five participants, not post-launch analytics. Arcadea report, pp. 32, 38 and 72–78." }
+  },
+  wraf: {
+    title: { ar: "من شاشات متفرّقة إلى نظام تصميم واحد", en: "From individual screens to one design system" },
+    summary: { ar: "ساهمتُ في مواصفات تطبيق وَرَف ونظام تصميمه وتحسيناته بعد الملاحظات. وحّد الفريق الأزرار والحقول والبطاقات في مكتبة Figma، وبسّط اختيار الخطوط إلى خطّين.", en: "I contributed to WRAF’s specification, design system and feedback-driven refinements. The team standardised buttons, inputs and cards in Figma and narrowed the type system to two families." },
+    steps: [{ ar: "مواصفات التجربة", en: "Experience specification" },{ ar: "مكوّنات موحّدة", en: "Reusable components" },{ ar: "تبسيط الخطوط", en: "Simplified typography" }],
+    note: { ar: "تسليم نظام التصميم ضمن مشروع وَرَف، لا نتيجة اختبار أداء. تقرير نظام التصميم، ص٥–٩.", en: "The design-system deliverable for WRAF, not a performance result. Design System report, pp. 5–9." }
+  },
+  vui: {
+    title: { ar: "الطلب يتغيّر، والحوار يكمّل من مكانه", en: "The order changes without restarting the conversation" },
+    summary: { ar: "ساهمتُ في سيناريوهات تخصيص الطلب ومعالجة الالتباس، وتولّيتُ مواصفات الطلب واختيار محرّك التعرّف على الكلام المقترح.", en: "I helped design order customisation and ambiguity-recovery scenarios, and owned the order specifications and selection of the proposed speech-recognition engine." },
+    steps: [{ ar: "خصّص الطلب", en: "Customise" }, { ar: "وضّح الالتباس", en: "Clarify" }, { ar: "أكّد قبل الاعتماد", en: "Confirm" }],
+    note: { ar: "تصوّر أكاديمي وخطة محاكاة، لا نظام مطبّق أو نتائج ميدانية. تقرير الطلب الصوتي، ص٤–٩ و٢٠–٢٢.", en: "Academic concept and simulation plan, not a deployed system or field result. Voice interaction report, pp. 4–9 and 20–22." }
+  },
+  "nusuk-accessibility": {
+    title: { ar: "تحويل مشكلات الإتاحة إلى أولويات قابلة للإصلاح", en: "Turning accessibility findings into actionable priorities" },
+    summary: { ar: "فصل التدقيق بين مشكلات التباين والأزرار غير المسماة لتوجيه الإصلاح إلى عناصر محددة، بدل الاكتفاء بدرجة عامة للإتاحة.", en: "The audit separated contrast problems from unlabelled controls to point to specific fixes, rather than relying on a single accessibility score." },
+    metrics: [
+      { label: { ar: "حالات تباين منخفض رصدتها WAVE", en: "Low-contrast instances flagged by WAVE" }, value: 85, max: 100 },
+      { label: { ar: "أزرار بلا تسمية رصدتها WAVE", en: "Empty buttons flagged by WAVE" }, value: 30, max: 100 }
+    ],
+    note: { ar: "أعداد رصدها WAVE في تدقيق أكاديمي؛ المحور ٠–١٠٠ حالة وليس نسبة. لا يُمثّل قياسًا للموقع الحالي. تقرير نُسُك، ص١ و٣.", en: "Counts from WAVE in an academic audit; 0–100 instances, not percentages. This does not assess the current site. Nusuk report, pp. 1, 3." }
+  },
+  mishkat: {
+    title: { ar: "من تسمية الشعور إلى أول خطوة عملية", en: "From naming a feeling to taking the first step" },
+    summary: { ar: "أعاد الفريق ترتيب البداية لتقديم الأنشطة على التحليلات. في النموذج المنفّذ، ينتقل الطالب من تسجيل شعوره إلى نشاط قصير بدل البحث عنه في أكثر من شاشة.", en: "The team redesigned the starting point to put activities ahead of analytics. The built prototype takes a student from checking in with a feeling to a short activity instead of making them hunt through screens." },
+    metrics: [
+      { label: { ar: "أكملوا السيناريوهات دون توجيه", en: "Participants completed the scenarios unaided" }, value: 6, max: 6, denominator: true },
+      { label: { ar: "حالات اختبار وظيفية نجحت", en: "Functional test cases passed" }, value: 15, max: 15, denominator: true }
+    ],
+    note: { ar: "اختبارا استخدام ووظائف منفصلان لنموذج أكاديمي؛ لا يقيسان أثرًا صحيًا. تقرير مِشكاة، ص٦١–٦٢ و٧٧–٨٢.", en: "Separate usability and functional tests of an academic prototype, not evidence of a health outcome. Mishkat report, pp. 61–62 and 77–82." }
+  },
+  "mental-health-platforms": {
+    title: { ar: "كشف لحظة التعثّر في حجز الموعد", en: "Finding the point where appointment booking breaks down" },
+    summary: { ar: "راجعتُ مسار حجز الموعد بمنهج التقييم الإرشادي، ورصدتُ غموض تفاصيل الدفع وصعوبة استكمال الحجز بعد التعثّر. أفرد الفريق تجربة استكشافية لتتبّع الانتباه قرب زر الحجز.", en: "I evaluated the booking flow and found that payment details were hard to find and recovery was difficult when payment stalled. Separately, the team piloted attention tracking around the booking button." },
+    steps: [{ ar: "تفاصيل الدفع", en: "Payment clarity" }, { ar: "التعافي من الخطأ", en: "Error recovery" }, { ar: "إبراز زر الحجز", en: "Booking visibility" }],
+    note: { ar: "تقييم أكاديمي لمسار محدد، وليس مراجعة حالية للمنصات أو اختبارًا لتصميم محسّن. تقرير قابلية الاستخدام، ص٧–٨ و٦٤–٦٨.", en: "Academic evaluation of a specific flow, not a current audit or validation of a redesign. Usability report, pp. 7–8 and 64–68." }
+  },
+};
+const story = stories[data.slug];
+const number = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en");
 ---
+{story && (
+  <section class="evidence" data-project-evidence={data.slug} aria-labelledby="project-evidence-title">
+    <div class="evidence-heading">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20h16M7 16v-5m5 5V7m5 9V4"/></svg>
+      <span>{locale === "ar" ? "الفكرة في لمحة" : "The idea at a glance"}</span>
+    </div>
+    <h3 id="project-evidence-title">{story.title[locale]}</h3>
+    <p>{story.summary[locale]}</p>
+    {story.metrics && <ul class="metrics" role="list">{story.metrics.map((m) => (
+      <li>
+        <strong><bdi dir="ltr">{number.format(m.value)}{m.denominator && m.max ? " / " + number.format(m.max) : ""}</bdi></strong>
+        <span>{m.label[locale]}</span>
+        {m.max && <span class="chart" aria-hidden="true"><span style={`inline-size: ${100 * m.value / m.max}%`}></span></span>}
+      </li>
+    ))}</ul>}
+    {story.steps && <ol class="steps">{story.steps.map((step, i) => <li><b aria-hidden="true">{number.format(i + 1)}</b>{step[locale]}</li>)}</ol>}
+    <p class="evidence-note">{story.note[locale]}</p>
+  </section>
+)}
 <ol class="la" role="list">
   {items.map((a) => (<li><h3>{a.t[locale]}</h3><p>{a.d[locale]}</p></li>))}
 </ol>
@@ -16,4 +87,17 @@ const items = data.artifacts ?? [];
   .la h3 { margin: 0; font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; }
   .la p { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
   .la-note { margin: var(--space-4) 0 0; color: var(--text-muted); font-size: var(--fs-small); }
+  .evidence { margin-block-end: clamp(1.4rem, 4vw, 2.8rem); padding: clamp(1rem, 4vw, 2.2rem); border: 1px solid var(--hairline); border-radius: var(--radius-l); background: var(--sheet); }
+  .evidence-heading { display: flex; align-items: center; gap: .6rem; color: var(--text-accent); font-weight: 650; font-size: .93rem; }
+  .evidence h3 { margin: .5rem 0; font-size: clamp(1.45rem, 4vw, 2.7rem); line-height: 1.45; }
+  .evidence p { max-inline-size: 65ch; margin-block: .55rem; line-height: 1.8; color: var(--text-secondary); }
+  .metrics,.steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .72rem; list-style: none; margin: 1rem 0; padding: 0; }
+  .metrics li,.steps li { border: 1px solid var(--hairline); padding: .75rem; border-radius: .6rem; min-inline-size: 0; }
+  .metrics li { display: grid; align-content: start; gap: .35rem; }
+  .metrics strong { color: var(--text-primary); font-size: clamp(1.5rem, 5vw, 2.35rem); line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .chart { display: block; border-radius: 99px; background: var(--hairline); block-size: .48rem; overflow: hidden; }
+  .chart span { display: block; background: var(--text-accent); block-size: 100%; border-radius: inherit; }
+  .steps li { display: flex; align-items: center; gap: .6rem; }
+  .steps b { display: grid; place-items: center; flex: 0 0 1.6rem; block-size: 1.6rem; border: 1px solid var(--hairline); border-radius: 50%; color: var(--text-accent); }
+  .evidence .evidence-note { margin-block-start: .85rem; font-size: .88rem; }
 </style>
