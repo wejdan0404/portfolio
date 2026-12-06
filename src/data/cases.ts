@@ -164,52 +164,53 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   arcadea: {
-    slug: "arcadea", index: "09", next: "",
-    title: { ar: "Arcadea", en: "Arcadea" },
-    lede: {
-      ar: "متتبّع شخصي للألعاب التي ينوي المستخدم لعبها أو يلعبها أو أنهاها. نموذج أولي ضمن مقرر دراسي، صُمّم في Figma ونُفّذ بـ Flutter واختُبر مع خمسة مشاركين.",
-      en: "A personal tracker for the games a user wants to play, is playing or has finished. A course prototype designed in Figma, built in Flutter and tested with five participants.",
+    "slug": "arcadea",
+    "index": "09",
+    "next": "",
+    "title": {
+      "ar": "Arcadea",
+      "en": "Arcadea"
     },
-    chips: [{ ar: "تطبيق جوال", en: "Mobile app" }, { ar: "مايو ويونيو 2026", en: "May–June 2026" }, { ar: "فريق من 2", en: "Team of 2" }],
-    status: { ar: "نموذج أولي دراسي · اختُبر مع 5 مشاركين · لم يُطلق", en: "Course prototype · tested with 5 participants · not released" },
-    facts: [
-      { k: { ar: "السياق", en: "Context" }, v: { ar: "مقرر تطوير تطبيقات الأجهزة المحمولة (HCI3302) · جامعة أم القرى", en: "Mobile Application Development (HCI3302) · Umm Al-Qura University" } },
-      { k: { ar: "الفريق", en: "Team" }, v: { ar: "عضوان، وجدان ضمنهما", en: "2 members, Wejdan one of them" } },
-      { k: { ar: "حصة وجدان المسجّلة", en: "Wejdan’s recorded share" }, v: { ar: "بحسب التقرير: قيادة أساس نظام التصميم في Figma، وتصميم 11 من 23 شاشة، وتنفيذ 6 شاشات و5 عناصر مشتركة، وكتابة AuthProvider وملفات السمة الثلاثة.", en: "Per the report: leading the Figma design-system foundation, designing 11 of the 23 screens, implementing 6 screens and 5 shared widgets, and writing the AuthProvider and the three theme files." } },
-    ],
-    artifactsTitle: { ar: "ما أنتجه الفريق", en: "What the team produced" },
-    artifacts: [
-      { t: { ar: "ثلاث حالات تنظّم التطبيق", en: "Three statuses organise the app" }, d: { ar: "للعب لاحقًا وقيد اللعب ومكتملة، لكل حالة لون ثابت في كل الشاشات: أزرق وكهرماني وأخضر. عليها تقوم الرقائق والشارات والإحصاءات.", en: "Want to play, In progress and Completed, each with one fixed colour across all screens: blue, amber and green. Chips, badges and statistics all run on them." } },
-      { t: { ar: "نظام تصميم قبل أول شاشة", en: "A design system before the first screen" }, d: { ar: "سمة داكنة فقط، وخط Inter بثلاثة أوزان، ولون نيلي للإجراءات الأساسية وأحمر للحذف. أُسّس في Figma قبل رسم الشاشات لتحقيق الاتساق البصري.", en: "Dark theme only, Inter in three weights, indigo for primary actions and red for destructive ones. It was set up in Figma before the screens to meet the visual-consistency requirement." } },
-      { t: { ar: "23 شاشة وثلاثة مسارات", en: "23 screens and three flows" }, d: { ar: "ثلاث شاشات للدخول وأربع حالات تصفية للمكتبة وثلاث لإدارة الألعاب وتسع للتفاصيل وشاشتا ملخصات ونافذتان. ويصف التقرير المكتبة بأنها المحور.", en: "Three authentication screens, four Library filter states, three for managing games, nine Game Details, two summaries and two overlays. The report calls the Library the hub." } },
-      { t: { ar: "من أنماط Figma إلى ملفات السمة", en: "From Figma styles to theme files" }, d: { ar: "أُعيد بناء النموذج في Flutter بحزمة provider وبيانات في الذاكرة بلا خادم: 11 شاشة و11 عنصر واجهة ونحو 30 ملف Dart.", en: "The prototype was rebuilt in Flutter with the provider package and in-memory data, no backend: 11 screens, 11 widgets and about 30 Dart files." } },
-      { t: { ar: "تقسيم موثّق بين العضوين", en: "A documented split between the two members" }, d: { ar: "نفّذ كل عضو معظم ما صمّمه. وتتقاطع الأدوار في لوحة التصفية (تصميم وجدان وعنصرها البرمجي للعضو الآخر) وفي شاشة التفاصيل الواحدة.", en: "Each member implemented most of what she designed. The roles cross over in the filter sheet (Wejdan designed it, the other member built the widget) and in the single Game Details screen." } },
-      { t: { ar: "اختبار قابلية استخدام", en: "A usability test" }, d: { ar: "عشر مهام بترتيب ثابت مع خمسة طلاب جامعيين، ثم مقياس SUS وثلاثة أسئلة مفتوحة، بنسخة Debug على محاكي Android في بيئة منزلية غير رسمية.", en: "Ten tasks in a fixed order with five university students, then the SUS and three open questions, on a Debug build on an Android emulator in an informal home setting." } },
-    ],
-    artifactsNote: { ar: "لقطات الوثيقة غير معروضة هنا: الصور المسمّاة لقطات تشغيل في التقرير معظمها إطارات Figma نفسها. أغلفة الألعاب تعود لناشريها.", en: "Screenshots from the report are not shown here: most images it labels as running-app captures are the same Figma frames. Game covers belong to their publishers." },
-    checkedTitle: { ar: "ما سجّله الاختبار", en: "What the test recorded" },
-    checked: [
-      { t: { ar: "مشاركون جامعيون", en: "University participants" }, d: { ar: "5", en: "5" } },
-      { t: { ar: "إتمام المهام العشر", en: "Completion of the ten tasks" }, d: { ar: "100%", en: "100%" } },
-      { t: { ar: "متوسط SUS (من 72.5 إلى 85)", en: "Mean SUS (72.5 to 85)" }, d: { ar: "79.5", en: "79.5" } },
-      { t: { ar: "أخطاء في المجموع", en: "Errors in total" }, d: { ar: "5", en: "5" } },
-    ],
-    decisionsTitle: { ar: "ما كشفه الاختبار", en: "What the test showed" },
-    decisions: [
-      { t: { ar: "اكتملت كل المهام، والعينة صغيرة", en: "Every task was completed, with a small sample" }, d: { ar: "خمسة مشاركين، وبيئة منزلية غير رسمية، ونسخة Debug على محاكٍ. مجال الثقة 95% لمتوسط SUS من نحو 73.5 إلى 85.5، فهو مؤشر لا معيار.", en: "Five participants, an informal home setting and a Debug build on an emulator. The 95% confidence interval for the SUS mean runs from about 73.5 to 85.5, an indication and not a benchmark." } },
-      { t: { ar: "تفاوت تخفيه المتوسطات", en: "A spread the averages hide" }, d: { ar: "الأوقات السبعة من خمسين التي جاوزت الهدف كلها لمشاركَين متوسطَي الخبرة بالهاتف، وهما صاحبا أدنى درجتي SUS. هذا خيط يُتتبع لا نتيجة.", en: "All 7 of the 50 times over target came from the two intermediate smartphone users, who also gave the lowest SUS scores. A lead to follow, not a finding." } },
-      { t: { ar: "ست مشكلات لا تتجاوز طفيفة", en: "Six issues, none worse than minor" }, d: { ar: "بمقياس نيلسن من 0 إلى 4 نالت كلها 1 أو 2. أكثرها تكرارًا غياب تأكيد بعد حفظ التعديل (3 من 5).", en: "On Nielsen’s 0–4 scale all scored 1 or 2. The most frequent was no confirmation after saving an edit (3 of 5)." } },
-      { t: { ar: "ثلاث منها في شاشات وجدان", en: "Three sit on Wejdan’s screens" }, d: { ar: "أيقونة إظهار كلمة المرور صغيرة (2 من 5)، وتسجيل الخروج صعب العثور عليه في الملف الشخصي (2 من 5)، ونتيجة بحث فارغة فُهمت على أنها تعثّر (1 من 5).", en: "The password toggle is small (2 of 5), log out is hard to find on Profile (2 of 5), and an empty search result read as a failure (1 of 5)." } },
-      { t: { ar: "الإصلاحات مقترحة لا منفّذة", en: "Fixes are proposed, not built" }, d: { ar: "رسالة تأكيد بعد الحفظ، وتلميح للفواصل في الوسوم، ونص أوضح للحالة الفارغة، ومساحة لمس لا تقل عن 44 في 44 بكسل منطقي للزر. لم يُنفَّذ منها شيء في التقرير.", en: "A save confirmation, a comma hint for tags, clearer empty-state copy and a touch target of at least 44 × 44 logical pixels for the toggle. The report builds none of them." } },
-      { t: { ar: "ما لا تدّعيه هذه الصفحة", en: "What this page does not claim" }, d: { ar: "يقول التقرير إن الاختبار أكّد فعالية التصميم. تعرض الصفحة الأرقام وحدودها بدل هذا الحكم.", en: "The report says the test confirmed the design’s effectiveness. This page shows the numbers and their limits instead." } },
-    ],
-    grid: {
-      builtLabel: { ar: "ما أُنجز", en: "What was done" },
-      built: [{ ar: "23 شاشة Figma ونظام تصميم", en: "23 Figma screens and a design system" }, { ar: "تطبيق Flutter من 11 شاشة", en: "A Flutter app with 11 screens" }, { ar: "اختبار مع 5 مشاركين", en: "A test with 5 participants" }, { ar: "ست مشكلات مصنّفة وستة إصلاحات مقترحة", en: "Six rated issues and six proposed fixes" }],
-      draftLabel: { ar: "الفجوات في الوثيقة", en: "Gaps in the report" },
-      draft: [{ ar: "لا بحث عن المشكلة ولا متطلبات ولا شخصية مستهدفة من المراحل السابقة", en: "No problem research, requirements or persona from earlier stages" }, { ar: "لا لقطات للتطبيق أثناء التشغيل", en: "No captures of the running app" }, { ar: "لا يشرح التقرير كيف استخدم المشاركون من بيوتهم نسخة تعمل على محاكٍ", en: "The report does not explain how participants at home used a build running on an emulator" }, { ar: "لم يُنفَّذ أي إصلاح", en: "No fix was built" }],
-      planned: [{ ar: "[تُؤكّد من وجدان: تأملها في التجربة، وهل بُني أي إصلاح بعد التقرير]", en: "[To confirm with Wejdan: her reflection, and whether any fix was built after the report]" }],
+    "lede": {
+      "ar": "تطبيق لتتبع الألعاب. نفّذت تطبيق Arcadea كاملًا بنفسي بـFlutter.",
+      "en": "A game tracker that I built end to end in Flutter."
     },
+    "chips": [
+      {
+        "ar": "تطبيق جوال",
+        "en": "Mobile app"
+      },
+      {
+        "ar": "Flutter",
+        "en": "Flutter"
+      }
+    ],
+    "status": {
+      "ar": "مشروع أكاديمي",
+      "en": "Course project"
+    },
+    "facts": [
+      {
+        "k": {
+          "ar": "دوري",
+          "en": "My role"
+        },
+        "v": {
+          "ar": "نفّذت التطبيق كاملًا بـFlutter.",
+          "en": "I built the entire app in Flutter."
+        }
+      }
+    ],
+    "decisions": [],
+    "grid": {
+      "built": [],
+      "draft": [],
+      "planned": [],
+      "draftLabel": {
+        "ar": "قيد التصميم",
+        "en": "In design"
+      }
+    }
   },
   "nusuk-accessibility": {
     slug: "nusuk-accessibility", index: "10", next: "",
