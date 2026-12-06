@@ -8,7 +8,7 @@ export interface Featured {
   slug: string; title: L; status: L; type: L; sub: L; signature: L; shots: Shot[]; hasPage: boolean;
 }
 const R = "/img/projects/rafiq/v6/";
-export const FEATURED: Featured[] = [
+const FEATURED_DRAFTS: Featured[] = [
   {
     slug: "wejdan-studio", hasPage: true, tools: ["HTML", "CSS", "JavaScript", "design-system"],
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
@@ -64,6 +64,9 @@ export const FEATURED: Featured[] = [
       alt: { ar: "مِسار — خريطة 16 أسبوعًا", en: "Masar — the 16-week roadmap" } }],
   },
 ];
+
+// Siraj stays in source while the portfolio feature is paused.
+export const FEATURED = FEATURED_DRAFTS.filter(({ slug }) => slug !== "rafiq");
 
 // Every tool here is evidenced in at least one SOURCE file (cycle 0010 check). No "user research":
 // Siraj (slug rafiq) has a feature-research page but no study with users.

@@ -506,8 +506,8 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "<bdi>Ittisaq</bdi>: يوم يُرتَّب بقواعد واضحة وسبب لكل اقتراح. سِراج: شاشتان للحاج والقائد ولحظة «الموقع غير متاح» مع حالة الساعة.",
-     "en": "<bdi>Ittisaq</bdi>: a day arranged by clear rules with a reason for each suggestion. Siraj: pilgrim and leader screens and the “location unavailable” moment with the watch’s state."
+     "ar": "<bdi>Ittisaq</bdi>: يوم يُرتَّب بقواعد واضحة وسبب لكل اقتراح.",
+     "en": "<bdi>Ittisaq</bdi>: a day arranged by clear rules with a reason for each suggestion."
     }
    }
   ],
@@ -546,8 +546,8 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "سِراج: تصميم للجوال والساعة في <bdi>Figma</bdi>. <bdi>Wejdan Studio</bdi>: واجهة ويب بالعربي والإنجليزي. لا أدّعي شهادة وصول أو إتقانًا موثقًا.",
-     "en": "Siraj: phone and watch design in <bdi>Figma</bdi>. <bdi>Wejdan Studio</bdi>: a web interface in Arabic and English. I claim no accessibility certification and no documented mastery."
+     "ar": "<bdi>Wejdan Studio</bdi>: واجهة ويب بالعربي والإنجليزي. لا أدّعي شهادة وصول أو إتقانًا موثقًا.",
+     "en": "<bdi>Wejdan Studio</bdi>: a web interface in Arabic and English. I claim no accessibility certification and no documented mastery."
     }
    }
   ],
@@ -586,16 +586,16 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "سِراج نموذج في <bdi>Figma</bdi> ببيانات تجريبية وليس منتجًا مكتملًا. <bdi>Ittisaq</bdi> و<bdi>Masar</bdi> منتجان مبنيان.",
-     "en": "Siraj is a <bdi>Figma</bdi> prototype with demo data, not a finished product. <bdi>Ittisaq</bdi> and <bdi>Masar</bdi> are built products."
+     "ar": "وراف: ثلاث درجات من دقة النماذج واختبار قابلية الاستخدام في إطار أكاديمي. <bdi>Ittisaq</bdi> و<bdi>Masar</bdi> منتجان مبنيان.",
+     "en": "WRAF spans three prototype fidelity levels and an academic usability test. <bdi>Ittisaq</bdi> and <bdi>Masar</bdi> are built products."
     }
    }
   ],
   "link": {
-   "slug": "rafiq",
+   "slug": "wraf",
    "t": {
-    "ar": "دراسة حالة سِراج",
-    "en": "Read the Siraj case study"
+    "ar": "دراسة حالة وراف",
+    "en": "Read the WRAF case study"
    }
   }
  },
@@ -626,8 +626,8 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "ملف سِراج في <bdi>Figma</bdi> فيه صفحة نظام تصميم، و<bdi>Wejdan Studio</bdi> يعمل بقواعد تصميم موحدة. لا أصف نظامًا بأنه مكتمل قبل مراجعة ملفه ومكوناته.",
-     "en": "The Siraj <bdi>Figma</bdi> file has a design-system page, and <bdi>Wejdan Studio</bdi> runs on shared design rules. I don’t call a system complete before its file and components have been reviewed."
+     "ar": "<bdi>Wejdan Studio</bdi> يعمل بقواعد تصميم موحدة. لا أصف نظامًا بأنه مكتمل قبل مراجعة ملفه ومكوناته.",
+     "en": "<bdi>Wejdan Studio</bdi> runs on shared design rules. I don’t call a system complete before its file and components have been reviewed."
     }
    }
   ],

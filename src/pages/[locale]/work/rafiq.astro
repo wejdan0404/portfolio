@@ -4,7 +4,7 @@ import CaseLayout from "../../../components/case/CaseLayout.astro";
 import RafiqRoles from "../../../components/case/RafiqRoles.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale } from "../../../lib/i18n";
-export function getStaticPaths() { return [{ params: { locale: "ar" } }, { params: { locale: "en" } }]; }
+export function getStaticPaths(): Array<{ params: { locale: Locale } }> { return []; /* Portfolio case paused by owner while Siraj is in development. */ }
 const locale = Astro.params.locale as Locale;
 const data = CASES.rafiq;
 ---

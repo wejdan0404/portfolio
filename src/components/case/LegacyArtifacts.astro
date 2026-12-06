@@ -55,6 +55,23 @@ const stories: Record<string, Story> = {
     note: { ar: "تقييم أكاديمي لمسار محدد، وليس مراجعة حالية للمنصات أو اختبارًا لتصميم محسّن. تقرير قابلية الاستخدام، ص٧–٨ و٦٤–٦٨.", en: "Academic evaluation of a specific flow, not a current audit or validation of a redesign. Usability report, pp. 7–8 and 64–68." }
   },
 };
+const stepIcons: Record<string, string[]> = {
+  "wraf": [
+    "M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8m-8 4h8",
+    "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
+    "M4 19l5-14 5 14m-8-5h6m4 0h4m-2 0v5"
+  ],
+  "vui": [
+    "M4 6h16M4 12h16M4 18h16 M8 4v4m8 2v4m-6 2v4",
+    "M4 5h16v11H9l-5 4z M10 9a2 2 0 1 1 2 2v1m0 2h.01",
+    "M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z M8 12l3 3 5-6"
+  ],
+  "mental-health-platforms": [
+    "M3 6h18v12H3z M3 10h18 M6 15h4",
+    "M5 8V4m0 4h4m-4 0a8 8 0 1 1-1 6",
+    "M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+  ]
+};
 const story = stories[data.slug];
 const number = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en");
 ---
@@ -73,7 +90,9 @@ const number = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en");
         {m.max && <span class="chart" aria-hidden="true"><span style={`inline-size: ${100 * m.value / m.max}%`}></span></span>}
       </li>
     ))}</ul>}
-    {story.steps && <ol class="steps">{story.steps.map((step, i) => <li><b aria-hidden="true">{number.format(i + 1)}</b>{step[locale]}</li>)}</ol>}
+    {story.steps && <ol class="steps" role="list">{story.steps.map((step, i) => (
+      <li><b aria-hidden="true">{stepIcons[data.slug]?.[i] ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d={stepIcons[data.slug][i]} /></svg> : number.format(i + 1)}</b><span>{step[locale]}</span></li>
+    ))}</ol>}
     <p class="evidence-note">{story.note[locale]}</p>
   </section>
 )}
@@ -98,6 +117,7 @@ const number = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en");
   .chart { display: block; border-radius: 99px; background: var(--hairline); block-size: .48rem; overflow: hidden; }
   .chart span { display: block; background: var(--text-accent); block-size: 100%; border-radius: inherit; }
   .steps li { display: flex; align-items: center; gap: .6rem; }
+  .steps span { min-inline-size: 0; overflow-wrap: anywhere; }
   .steps b { display: grid; place-items: center; flex: 0 0 1.6rem; block-size: 1.6rem; border: 1px solid var(--hairline); border-radius: 50%; color: var(--text-accent); }
   .evidence .evidence-note { margin-block-start: .85rem; font-size: .88rem; }
 </style>

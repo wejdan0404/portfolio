@@ -19,8 +19,8 @@ export const CASES: Record<string, CaseData> = {
     slug: "wraf", index: "05", next: "",
     title: { ar: "وراف", en: "WRAF" },
     lede: {
-      ar: "تصوّر لتطبيق يجمع محبي الشاي في مجتمع واحد، طوّره فريق من أربعة عبر أربعة مقررات عام 2024، من الفكرة حتى اختبار قابلية الاستخدام مع 7 مشاركين.",
-      en: "A tea-community app concept that a team of four took through four courses in 2024, from the brief to a usability test with 7 participants.",
+      ar: "وَرْف تجربة لاكتشاف وصفات الشاي ومشاركتها مع مجتمع المهتمين. الفكرة واحدة، لكن كل تسليم ركّز على جانب مختلف من التصميم.",
+      en: "WRAF is a concept for discovering and sharing tea recipes. Different course deliverables explored different parts of the same experience.",
     },
     chips: [{ ar: "تطبيق وموقع", en: "App and website" }, { ar: "2024", en: "2024" }, { ar: "فريق من 4", en: "Team of 4" }],
     status: { ar: "تصوّر أكاديمي · اختبار مكتمل مع 7 مشاركين · لا إعادة تصميم موثّقة", en: "Academic concept · test completed with 7 participants · no redesign documented" },
@@ -53,7 +53,7 @@ export const CASES: Record<string, CaseData> = {
       { t: { ar: "أيقونة الإضافة غير واضحة", en: "The add-post icon was unclear" }, d: { ar: "«+» لإضافة منشور في المجتمع، عند اثنين من سبعة.", en: "The community “+” icon for adding a post, for two of seven." } },
       { t: { ar: "ملاحظات القراءة والتخطيط", en: "Reading and layout comments" }, d: { ar: "توحيد الخطوط وتقليل الخط العريض، ونص المتجر صغير، والسعر بجانب الكمية في السلة.", en: "Standardise fonts and use less bold text, the store text is small, and the cart price should sit beside the quantity." } },
       { t: { ar: "ملاحظة إيجابية", en: "A positive remark" }, d: { ar: "«الألوان جذابة والخطوط سهلة القراءة» في سجل مشارك.", en: "One record says the colours are attractive and the fonts easy to read." } },
-      { t: { ar: "رقم النجاح لا يُعتمد", en: "The success figure is not used" }, d: { ar: "التقرير يذكر 83.3%، وهو لا يمكن أن يكون نسبة من 7 أشخاص، لذا تُعرض الأزمنة والنقرات والتعليقات.", en: "The report gives 83.3%, which cannot be a share of 7 people, so times, clicks and comments are shown instead." } },
+      { t: { ar: "لا نسبة نجاح موثّقة", en: "No verified success rate" }, d: { ar: "لا يوضح التقرير طريقة حساب نسبة النجاح. لذلك نعرض ما سُجّل مباشرة: الأزمنة والنقرات وملاحظات المشاركين.", en: "The report does not establish how the success rate was calculated. This case study shows the directly recorded times, clicks and participant comments instead." } },
     ],
     grid: {
       builtLabel: { ar: "ما أنتجه الفريق", en: "What the team produced" },
@@ -151,9 +151,9 @@ export const CASES: Record<string, CaseData> = {
       { t: { ar: "الخصوصية أهم عائق", en: "Privacy was the biggest barrier" }, d: { ar: "رأى 225 من 287 مشاركًا أن حماية معلوماتهم الشخصية مهمة، ولم يستخدم تطبيقًا للصحة النفسية أو التأمل من قبل سوى 74 منهم.", en: "225 of 287 respondents said protecting their personal information was important, and only 74 had used a mental-health or meditation app before." } },
       { t: { ar: "إزالة ما يضيف ضغطًا", en: "Removing what adds pressure" }, d: { ar: "لا ترتيب بين المستخدمين ولا مقارنة حالات عاطفية ولا عقوبات انقطاع. وبما أن 242 من 287 أرادوا مكافآت، قدّم التطبيق شاشات إتمام هادئة.", en: "No rankings, comparative emotional scores or streak penalties. Since 242 of 287 wanted rewards, the app offers calm completion screens." } },
       { t: { ar: "ست مشكلات صارت تعديلات", en: "Six problems became changes" }, d: { ar: "دائرة تنفّس متحركة، وتسجيل شعور بخطوة واحدة، وسياق لاقتراحات المساعد، ونقل الرسوم إلى «رحلتي»، ومهام بمدد داخل «التركيز»، وشاشة إتمام.", en: "An animated breathing circle, single-step mood logging, context on AI suggestions, charts moved to My Journey, tasks with durations in Focus, and a completion screen." } },
-      { t: { ar: "النموذج المعاد تصميمه (6 مشاركين)", en: "The redesigned prototype (6 participants)" }, d: { ar: "إنجاز المهام من 68% إلى 92%، وزمن المهمة من 2.4 إلى 1.3 دقيقة، والارتباك من 4 من 6 إلى 1. هذه أرقام ست جلسات لا معدلات عامة.", en: "Task completion rose from 68% to 92%, task time fell from 2.4 to 1.3 minutes, and confusion fell from 4 of 6 to 1. These come from six sessions, not population rates." } },
+      { t: { ar: "النموذج المعاد تصميمه (6 مشاركين)", en: "The redesigned prototype (6 participants)" }, d: { ar: "اختبر الفريق النموذج مع ستة مشاركين. التقرير يختلف في إسناد بعض النتائج للجولات، لذلك لا نعرض نسبة تحسّن.", en: "The team tested the prototype with six participants. The report assigns some results inconsistently across rounds, so no improvement percentage is reported." } },
       { t: { ar: "نية الاستخدام قول لا سلوك", en: "Intent to use is what they said, not behaviour" }, d: { ar: "قالت الطالبات الست إنهن ينوين استخدام التطبيق يوميًا. يحذّر التقرير من اعتبار ست جلسات دليلًا على الفاعلية.", en: "All six said they intended to use the app day to day. The report warns against treating six sessions as evidence of effectiveness." } },
-      { t: { ar: "تناقضان في التقرير يُعلنان هنا", en: "Two inconsistencies stated here" }, d: { ar: "يقول التقرير إنه لا سلاسل أيام ثم يعرض عدّاد أيام نشطة، وينسب 92% إلى جولتين مختلفتين في موضعين. لذا لا تُدمج نتائج الجولات.", en: "The report says there are no streaks yet shows an active-day count, and attributes 92% to two different rounds in two places, so the rounds are not merged." } },
+      { t: { ar: "تناقضان في التقرير يُعلنان هنا", en: "Two inconsistencies stated here" }, d: { ar: "يقول التقرير إنه لا سلاسل أيام ثم يعرض عدّاد أيام نشطة، وينسب نتيجة الإنجاز إلى جولتين مختلفتين في موضعين. لذا لا تُدمج نتائج الجولات.", en: "The report says there are no streaks yet shows an active-day count, and attributes the completion result to two different rounds, so the rounds are not merged." } },
     ],
     grid: {
       builtLabel: { ar: "ما أُنجز", en: "What was done" },
@@ -424,7 +424,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   "wejdan-studio": {
-    slug: "wejdan-studio", index: "01", next: "rafiq",
+    slug: "wejdan-studio", index: "01", next: "ittisaq",
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
     lede: {
       ar: "استوديو محتوى لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بهوية وجدان: 220 تصميمًا بالعربي والإنجليزي، فاتح وداكن. يُفتح التصميم، ويُعدَّل النص بالضغط عليه مباشرة، ثم يُحمَّل.",

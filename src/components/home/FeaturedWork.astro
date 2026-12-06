@@ -1,9 +1,13 @@
 ---
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
+import { FEATURED } from "../../data/featured";
+import { getCollection } from "astro:content";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
+const workCount = new Set([...FEATURED.map(({ slug }) => slug), ...(await getCollection("case-studies")).map(({ data }) => data.slug)]).size;
+const researchCase = {"ar":{"title":"دراسة حالة: مِشكاة","detail":"كيف أعاد فريق المشروع تصميم تجربة التعلّم بعد اختبار قابلية الاستخدام."},"en":{"title":"Case study: Mishkat","detail":"How the project team redesigned the learning experience after usability testing."}}[locale];
 ---
 <section id="work" class="fw" aria-labelledby="fw-title">
   <div class="container-wide">
@@ -11,7 +15,7 @@ const H = HOME;
     <h2 id="fw-title" class="fw-h">{H.workH[locale]}</h2>
     <p class="fw-s">{H.workSub[locale]}</p>
     <ul class="fw-grid" role="list">
-      {H.cards.map((c) => (
+      {H.cards.filter(({ slug }) => FEATURED.some((project) => project.slug === slug)).map((c) => (
         <li>
           <a class="card" href={localePath(locale, `work/${c.slug}`)}>
             <span class="card-c">{c.cat[locale]}</span>
@@ -22,7 +26,11 @@ const H = HOME;
         </li>
       ))}
     </ul>
-    <a class="fw-all" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال (12)" : "All work (12)"}</a>
+    <aside class="fw-research">
+      <a href={localePath(locale, "work/mishkat")}>{researchCase.title}</a>
+      <p>{researchCase.detail}</p>
+    </aside>
+    <a class="fw-all" href={localePath(locale, "work")}>{locale === "ar" ? `كل الأعمال (${workCount})` : `All work (${workCount})`}</a>
   </div>
 </section>
 <style>
@@ -46,4 +54,8 @@ const H = HOME;
   @media (hover: hover) and (pointer: fine) { .card:hover .card-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; } }
   .fw-all { display: inline-flex; align-items: center; min-height: 44px; margin-block-start: var(--space-6); color: var(--text-accent); font-weight: 500; text-decoration: none; }
   .fw-all:hover { color: var(--text-primary); }
+  .fw-research { margin-block-start: var(--space-6); padding: var(--space-4) var(--space-5); border-inline-start: 3px solid var(--brand-primary); background: var(--surface-subtle); }
+  .fw-research a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-accent); font-weight: 600; text-underline-offset: 4px; }
+  .fw-research a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .fw-research p { margin: 0; color: var(--text-secondary); }
 </style>

@@ -2,11 +2,18 @@
 // Shared DSN-02 case-study shell: aurora hero sheet, facts row, demo slot, decisions, checks, status grid, contribution, next.
 import { CASES, CONTRIBUTION_SLOT, type CaseData } from "../../data/cases";
 import { FEATURED } from "../../data/featured";
-import { type Locale, localePath } from "../../lib/i18n";
+import { type Locale, localePath, withBase } from "../../lib/i18n";
 
 export interface Props { locale: Locale; data: CaseData; demoTitle: { ar: string; en: string }; }
 const { locale, data, demoTitle } = Astro.props;
 const L = (x: { ar: string; en: string }) => x[locale];
+const publicText = (text: string) => { const copy = text.trim(); return copy.length > 0 && !(copy.startsWith("[") && copy.endsWith("]")); };
+const plannedCopy = data.grid.planned.map(L).filter(publicText);
+const contribution = L(CONTRIBUTION_SLOT);
+const roleFact = data.slug === "mishkat" ? data.facts.find((f) => f.k.en === "Wejdan’s documented tasks") : undefined;
+const caseJumps = locale === "ar"
+  ? [{ id: "case-role", label: "دوري في المشروع" }, { id: "dec-h", label: "قرارات التصميم" }, { id: "chk-h", label: "نتائج الاختبار" }]
+  : [{ id: "case-role", label: "My role" }, { id: "dec-h", label: "Design decisions" }, { id: "chk-h", label: "Test results" }];
 const t = {
   all: locale === "ar" ? "كل الأعمال" : "All work",
   decisions: locale === "ar" ? "القرارات" : "Decisions",
@@ -22,7 +29,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
 ---
 <article class="case">
   <section class="container-wide case-top">
-    <a class="case-back" href={localePath(locale, "") + "#work"}>{t.all}</a>
+    <a class="case-back" href={localePath(locale, "work")}>{t.all}</a>
     <div class="case-tab" aria-hidden="true"><span dir="ltr">{data.index}</span> · {L(data.title)}</div>
     <div class="case-hero">
       <h1 class="case-title">{L(data.title)}</h1>
@@ -32,8 +39,19 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
         <span class="chip chip-status">{L(data.status)}</span>
       </div>
     </div>
+    {data.slug === "mishkat" && <figure class="mishkat-cover">
+      <div class="mishkat-device"><img src={withBase("/img/projects/mishkat/activities.webp")} alt={locale === "ar" ? "واجهة الأنشطة في تطبيق مشكاة" : "Mishkat activity screen"} fetchpriority="high" decoding="async" /></div>
+      <figcaption>{locale === "ar" ? "واجهة الأنشطة من التطبيق. تعرض كل بطاقة نشاطًا يمكن للطالب اختياره." : "The original activity screen, with one card for each activity students can choose."}</figcaption>
+    </figure>}
+    {roleFact && data.checked?.length && (
+      <nav class="case-jumps" aria-label={locale === "ar" ? "داخل دراسة مِشكاة" : "In the Mishkat case study"}>
+        <ul role="list">
+          {caseJumps.map((jump) => <li><a href={"#" + jump.id}>{jump.label}</a></li>)}
+        </ul>
+      </nav>
+    )}
     <dl class="case-facts">
-      {data.facts.map((f) => (<div><dt>{L(f.k)}</dt><dd>{L(f.v)}</dd></div>))}
+      {data.facts.map((f) => (<div id={f === roleFact ? "case-role" : undefined}><dt>{L(f.k)}</dt><dd>{L(f.v)}</dd></div>))}
     </dl>
   </section>
 
@@ -69,20 +87,20 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   <section class="case-band case-band-alt" aria-labelledby="st-h">
     <div class="container-wide case-band-inner">
       <h2 id="st-h" class="case-h2">{t.status}</h2>
-      <div class="case-grid">
+      <div class:list={["case-grid", { "case-grid-two": !plannedCopy.length }]}>
         <div class="cell"><h3 class="ok">{data.grid.builtLabel ? L(data.grid.builtLabel) : t.built}</h3><ul>{data.grid.built.map((x) => <li>{L(x)}</li>)}</ul></div>
         <div class="cell"><h3 class="warn">{L(data.grid.draftLabel)}</h3><ul>{data.grid.draft.map((x) => <li>{L(x)}</li>)}</ul></div>
-        <div class="cell"><h3 class="plan">{t.planned}</h3><ul>{data.grid.planned.map((x) => <li>{L(x)}</li>)}</ul></div>
+        {plannedCopy.length > 0 && <div class="cell"><h3 class="plan">{t.planned}</h3><ul>{plannedCopy.map((item) => <li>{item}</li>)}</ul></div>}
       </div>
     </div>
   </section>
 
-  <section class="case-band" aria-labelledby="mine-h">
+  {publicText(contribution) && <section class="case-band" aria-labelledby="mine-h">
     <div class="container-wide case-band-inner">
       <h2 id="mine-h" class="case-h2">{t.mine}</h2>
-      <p class="case-owner">{L(CONTRIBUTION_SLOT)}</p>
+      <p class="case-owner">{contribution}</p>
     </div>
-  </section>
+  </section>}
 
   {next && (
     <a class="case-next" href={nextHref}>
@@ -101,6 +119,13 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .chip { padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: 500; background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-secondary); }
   .chip-status { background: transparent; border: 1px solid var(--star-b); color: var(--text-accent); }
+  .mishkat-cover { display: grid; justify-items: center; gap: 1rem; margin: clamp(1rem, 3vw, 2rem) 0; padding: clamp(1rem, 5vw, 3rem); border-radius: var(--radius-l); border: 1px solid var(--hairline); color: var(--text-secondary); text-align: center; background: radial-gradient(ellipse at center, color-mix(in oklab, var(--star-b) 23%, transparent), transparent 72%), var(--surface-subtle); }
+  .mishkat-device { width: min(100%, 14rem); padding: .35rem; border-radius: 1.5rem; border: 1px solid var(--hairline); background: #172132; box-shadow: 0 14px 25px #11182742; }
+  .mishkat-device img { display: block; width: 100%; height: auto; border-radius: 1.18rem; }
+  .case-jumps ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .4rem .7rem; margin: var(--space-4) 0 0; }
+  .case-jumps a { display: inline-flex; align-items: center; min-block-size: 44px; padding: .25rem .7rem; border: 1px solid var(--hairline); border-radius: var(--radius-m); color: var(--text-accent); text-decoration: underline; text-underline-offset: .2em; }
+  .case-jumps a:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 2px; }
+  #case-role { scroll-margin-block-start: calc(var(--header-h, 64px) + 1rem); }
   .case-facts { display: grid; gap: var(--space-4) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; padding-block: var(--space-5); border-block-end: 1px solid var(--hairline); }
   .case-facts dt { font-weight: 600; font-size: var(--fs-small); color: var(--text-primary); }
   .case-facts dd { margin: 4px 0 0; font-size: var(--fs-small); color: var(--text-muted); }
@@ -108,6 +133,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-band { padding-block: var(--space-9); }
   .case-band-alt { background: var(--sheet-deep); }
   .case-band-inner { display: flex; flex-direction: column; gap: var(--space-6); }
+  .case-h2[id] { scroll-margin-block-start: calc(var(--header-h, 64px) + 1rem); }
   .case-h2 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 700; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
   .case-decisions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 52em; }
   .case-decisions li { display: flex; gap: var(--space-4); }
@@ -132,4 +158,5 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-next-inner strong { font-family: var(--font-serif); font-size: var(--fs-h1); color: var(--text-primary); }
   /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
   @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }
+  @media (min-width: 800px) { .case-grid.case-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

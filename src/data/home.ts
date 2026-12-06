@@ -6,17 +6,17 @@ export const HOME = {
  },
  "h1": {
   "ar": [
-   "أفهم التعقيد.",
-   "وأصمم الوضوح."
+   "أنا وجدان.",
+   "أصمّم مواقع وتطبيقات."
   ],
   "en": [
-   "Human ideas.",
-   "Clear systems."
+   "I’m Wejdan.",
+   "I design websites and apps."
   ]
  },
  "lede": {
-  "ar": "أجمع بين فهم الإنسان، وتصميم التفاعل، وتطوير الحلول الرقمية لصناعة تجارب واضحة ومفيدة.",
-  "en": "I connect research, design and development to make complicated experiences feel clear."
+  "ar": "أصمّم واجهات وأنظمة تصميم، وأراجع خطوات مثل التسجيل والحجز والطلب عشان تكون أسهل من أول استخدام.",
+  "en": "I design interfaces and design systems, and make everyday flows like sign-up, booking, and checkout easier to use."
  },
  "railTitle": {
   "ar": "كيف أعمل",
@@ -49,16 +49,16 @@ export const HOME = {
   "en": "Services"
  },
  "workKicker": {
-  "ar": "أعمال مختارة  /  04",
-  "en": "SELECTED WORK  /  04"
+  "ar": "أعمال مختارة",
+  "en": "SELECTED WORK"
  },
  "workH": {
-  "ar": "مشاريع وراءها فكرة.",
-  "en": "Work with a reason."
+  "ar": "من أعمالي",
+  "en": "Selected projects"
  },
  "workSub": {
-  "ar": "أربعة مشاريع توضّح كيف ننتقل من المشكلة إلى القرار ثم إلى تجربة قابلة للاستخدام. كل مشروع موسوم بحالته.",
-  "en": "Four projects showing the path from problem to decision to something you can use. Each one is labelled with its status."
+  "ar": "تقدر تشوف الواجهات أولًا، وتفتح أي مشروع لمعرفة وش تغيّر فيه وليه.",
+  "en": "See the interfaces first, then open a project to learn how it was designed."
  },
  "cards": [
   {

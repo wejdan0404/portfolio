@@ -15,8 +15,8 @@ const H = HOME;
       </h1>
       <p class="hero-lede">{H.lede[locale]}</p>
       <div class="hero-actions">
-        <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}</a>
-        <a class="hero-link" href={localePath(locale, "services")}>{H.cta2[locale]}</a>
+        <a class="hero-cta" href={localePath(locale, "services")}>{locale === "ar" ? "استكشف الخدمات" : "Explore services"}</a>
+        <a class="hero-link" href={localePath(locale, "work")}>{H.cta1[locale]}</a>
       </div>
       <p class="hero-flow" aria-hidden="true">{H.flow[locale]}</p>
     </div>
