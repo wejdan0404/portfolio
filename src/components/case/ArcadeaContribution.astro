@@ -2,28 +2,15 @@
 import { type Locale, withBase } from "../../lib/i18n";
 const { locale } = Astro.props as { locale: Locale };
 const ar = locale === "ar";
-const groups = [
-  { x: 11, ar: "واجهة في Figma", en: "Figma views", detailAr: "١٠ شاشات ولوحة فلاتر واحدة", detailEn: "10 screen frames and one filter overlay" },
-  { x: 6, ar: "شاشات نفّذتها بـ Flutter", en: "Flutter screens I implemented", detailAr: "من الترحيب إلى الإحصاءات والملف الشخصي", detailEn: "From onboarding to statistics and profile" },
-  { x: 5, ar: "مكوّنات مشتركة برمجتها", en: "Reusable widgets I built", detailAr: "الأزرار وشريط التنقّل وشارة الحالة ووسم التصنيف", detailEn: "Buttons, navigation bar, status pill, and tag chip" },
-];
 const shots = [
   { file: "welcome.webp", ar: "الترحيب", en: "Welcome", detailAr: "نقطة الدخول التي يختار منها المستخدم مساره", detailEn: "The entry point where users choose a path" },
   { file: "stats.webp", ar: "الإحصاءات", en: "Statistics", detailAr: "ملخّص المكتبة بحسب حالة اللعب", detailEn: "A library summary grouped by play status" },
   { file: "profile.webp", ar: "الملف الشخصي", en: "Profile", detailAr: "عرض الحساب وخيار تسجيل الخروج", detailEn: "Account overview and the sign-out option" },
 ];
-const fmt = new Intl.NumberFormat(ar ? "ar-SA" : "en-US");
 ---
 <div data-arcadea-case>
-  <section class="scope" aria-labelledby="arcadea-scope-title">
-    <h2 id="arcadea-scope-title">{ar ? "من Figma إلى Flutter" : "From Figma to Flutter"}</h2>
-    <dl>
-      {groups.map((item) => <div><dt>{ar ? item.ar : item.en}</dt><dd>{fmt.format(item.x)}</dd><dd class="detail">{ar ? item.detailAr : item.detailEn}</dd></div>)}
-    </dl>
-    <p>{ar ? "الأرقام تصف ثلاثة جوانب مختلفة من شغلي في النموذج، وليست مجموع شاشات منفّذة." : "These numbers describe three different parts of my contribution, not a total of implemented screens."}</p>
-  </section>
   <section class="screen-section" aria-labelledby="arcadea-my-screens">
-    <h2 id="arcadea-my-screens">{ar ? "ثلاث شاشات من تنفيذي" : "Three screens I implemented"}</h2>
+    <h2 id="arcadea-my-screens">{ar ? "لقطات من التطبيق" : "Selected app screens"}</h2>
     <div class="frames">
       {shots.map((shot) => (
         <figure>
@@ -36,19 +23,14 @@ const fmt = new Intl.NumberFormat(ar ? "ar-SA" : "en-US");
 </div>
 <style>
 [data-arcadea-case]{display:grid;gap:clamp(1.3rem,4vw,2.8rem);margin-block-start:.35rem}
-.scope,.screen-section{display:grid;gap:.95rem}
-.scope{padding:clamp(1rem,4vw,2rem);border-block:1px solid var(--hairline);border-block-start:2px solid var(--text-accent);background:var(--surface-subtle)}
-.scope h2,.screen-section h2{font-size:clamp(1.45rem,2.3vw,2.5rem);line-height:1.4}
-.scope dl,.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.55rem,2vw,1rem);margin:0}
-.scope dl>div{display:flex;flex-direction:column;gap:.35rem;min-inline-size:0;padding:.65rem .35rem;border-block-start:1px solid var(--hairline)}
-.scope dt,.scope p,.detail,figcaption{color:var(--text-secondary);overflow-wrap:anywhere}
-.scope dt,figcaption strong{font-weight:700}
-.scope dd{margin:0}
-.scope dd:not(.detail){order:-1;color:var(--text-accent);font:700 clamp(1.85rem,5vw,3.35rem)/1 var(--font-body);font-variant-numeric:tabular-nums}
-.scope .detail,.scope p,figcaption span{font-size:.875rem}
+.screen-section{display:grid;gap:.95rem}
+.screen-section h2{font-size:clamp(1.45rem,2.3vw,2.5rem);line-height:1.4}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.55rem,2vw,1rem);margin:0}
+figcaption{color:var(--text-secondary);overflow-wrap:anywhere}
+figcaption strong{font-weight:700}
 figure{display:grid;justify-items:center;align-content:start;gap:.55rem;min-inline-size:0;padding:clamp(.45rem,2vw,1rem);margin:0;border-radius:1rem;border:1px solid var(--hairline);background:var(--surface-subtle)}
 .device{width:min(100%,12rem);padding:.28rem;border-radius:1.15rem;background:#181725;box-shadow:0 12px 24px #11182733}
 img{display:block;width:100%;height:auto;border-radius:.9rem}
 figcaption{display:grid;gap:.15rem;text-align:center;max-inline-size:100%}
-@media(max-width:34rem){.scope dl,.frames{grid-template-columns:minmax(0,1fr)}.scope dl>div{padding:.65rem 0}.frames figure{padding:.75rem;gap:.7rem}}
+@media(max-width:34rem){.frames{grid-template-columns:minmax(0,1fr)}.frames figure{padding:.75rem;gap:.7rem}}
 </style>
