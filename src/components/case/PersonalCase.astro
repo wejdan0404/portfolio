@@ -1,0 +1,21 @@
+---
+import { type Locale } from "../../lib/i18n";
+const { locale, slug } = Astro.props as { locale: Locale; slug: string };
+const rows: Record<string, string[][]> = {"mishkat":[["القصص المصوّرة","Storyboards","اشتغلت على القصص المصوّرة الأولى والنهائية، لتوضيح كيف يبدأ الطالب استخدام التطبيق.","I worked on the first and final storyboards to show how a student starts using the app."],["مخطط التنقّل","Navigation flow","ساهمت في تخطيط التنقّل بين أقسام التطبيق.","I contributed to mapping navigation between sections."],["تحديد المشكلة","Problem framing","ساهمت في المقارنة المرجعية وصياغة المشكلة والأهداف.","I contributed to the benchmark, problem statement and objectives."]],"arcadea":[["أساس نظام التصميم","Design system","قدت بناء أساس نظام التصميم في Figma، بما فيه الألوان والخطوط ومكوّنات الواجهات.","I led the Figma design-system foundation, including color, typography and interface components."],["تصميم الشاشات","Screen design","صمّمت ١١ شاشة وقدّمت تصميم لوحة الفلاتر لتسهيل الوصول للألعاب حسب حالتها.","I designed 11 screens and the filter sheet for finding games by status."],["التنفيذ بـ Flutter","Flutter implementation","نفّذت ٦ شاشات و٥ مكوّنات مشتركة، وكتبت ملفات المظهر ومنطق إدارة حالة الدخول.","I implemented six screens and five shared widgets, and wrote the theme files and sign-in state logic."]],"wraf":[["مواصفات التجربة","Experience specification","ساهمت في صياغة مواصفات تجربة لاكتشاف وصفات الشاي.","I contributed to the specification for discovering tea recipes."],["نظام التصميم","Design system","ساهمت في تصميم الأزرار والحقول والبطاقات وتحسين اتساقها بعد الملاحظات.","I contributed to designing buttons, fields and cards and refining their consistency after feedback."],["النماذج وتحليل الاختبار","Prototypes and test analysis","ساهمت في بناء النماذج بثلاث درجات من التفصيل وتحليل ملاحظات الاستخدام، وكتبت مقدّمة تقرير الاختبار.","I contributed to three levels of prototype fidelity and to analyzing usability observations. I wrote the test report introduction."]],"vui":[["مواصفات الطلب","Order specification","حدّدت المنتجات وخيارات الطلب وموقع الاستخدام المقترح.","I defined the products, ordering options and proposed deployment context."],["التخصيص والتأكيد","Customization and confirmation","ساهمت في إعداد سيناريوهات لتعديل الطلب وتوضيحه قبل التأكيد، واخترت محرّك التعرّف على الكلام المقترح.","I contributed to order customization and clarification scenarios, and selected the proposed speech recognition engine."]],"nusuk-accessibility":[["الإتاحة في نُسك","Accessibility in Nusuk","أعرض هنا أولويات المراجعة: أسماء واضحة للأزرار والحقول، وتباين يسهّل القراءة والتنقّل.","This case presents review priorities: clearly labelled controls and contrast that makes reading and navigation easier."]],"mental-health-platforms":[["وضوح حجز الموعد","Appointment booking clarity","أعرض هنا مسار حجز الموعد، وأين يفيد توضيح الخطوة التالية والتأكيد.","This case looks at appointment booking and where a clearer next step and confirmation would help."]],"fairmont-training":[["تجربة الضيوف والجودة","Guest experience and quality","تدرّبت في قسم تجربة الضيوف والجودة في Fairmont. أركّز هنا على نقاط التقاء رحلة الضيف بموقع الفندق.","My placement was in Guest Experience and Quality at Fairmont. This case focuses on how the website fits into the guest journey."]]};
+const ar = locale === "ar";
+const sections = rows[slug] ?? [];
+---
+<div data-personal-case class="my-work">
+  <p class="eyebrow">{["nusuk-accessibility","mental-health-platforms"].includes(slug) ? (ar ? "زاوية الدراسة" : "Case focus") : (ar ? "ما اشتغلت عليه" : "My contribution")}</p>
+  <div class="parts">
+    {sections.map((s, i) => <section class="part"><span dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h2>{s[ar ? 0 : 1]}</h2><p>{s[ar ? 2 : 3]}</p></section>)}
+  </div>
+</div>
+<style>
+.my-work{display:grid;gap:.8rem;font-family:var(--font-body)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.part{display:grid;align-content:start;gap:.7rem;min-inline-size:0;padding:clamp(1rem,4vw,1.7rem);border-radius:1rem;border:1px solid var(--hairline);background:var(--surface-subtle)}
+.part h2{font-size:clamp(1.25rem,1rem + 1.05vw,1.8rem);line-height:1.4}
+.part p{color:var(--text-secondary);overflow-wrap:anywhere}
+.part span,.eyebrow{color:var(--text-accent);font-weight:600}
+</style>

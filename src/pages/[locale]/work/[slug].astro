@@ -1,12 +1,10 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
 import Base from "../../../layouts/Base.astro";
+import PersonalCase from "../../../components/case/PersonalCase.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
-import CaseLayout from "../../../components/case/CaseLayout.astro";
-import WrafChapters from "../../../components/case/WrafChapters.astro";
-import LegacyArtifacts from "../../../components/case/LegacyArtifacts.astro";
 import { CASES } from "../../../data/cases";
-import { type Locale, LOCALES } from "../../../lib/i18n";
+import { type Locale, LOCALES, localePath } from "../../../lib/i18n";
 import { pick } from "../../../lib/strings";
 
 const DEFAULT_ORDER = ["mishkat", "arcadea", "rafiq", "wraf", "vui", "petcare"];
@@ -60,7 +58,7 @@ const title = pick(d.title, locale);
 const sub = pick(d.sub, locale);
 const pageTitle = title; // Base appends site title
 const caseData = CASES[entry.data.slug];
-const pageDescription = caseData ? caseData.lede[locale] : sub;
+const pageDescription = locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.";
 ---
 
 <Base
@@ -70,10 +68,14 @@ const pageDescription = caseData ? caseData.lede[locale] : sub;
   description={pageDescription}
 >
   {caseData ? (
-    <CaseLayout locale={locale} data={caseData} demoTitle={caseData.slug === "wraf" ? { ar: "فكرة واحدة، ثلاث زوايا", en: "One idea, three perspectives" } : (caseData.artifactsTitle ?? { ar: "ما تحويه الوثيقة", en: "What the document holds" })}>
-      {caseData.slug === "wraf" ? <WrafChapters locale={locale} /> : <LegacyArtifacts locale={locale} data={caseData} />}
-    </CaseLayout>
+    <article class="container-wide personal-page">
+      <a class="back" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال" : "All work"}</a>
+      <h1>{pageTitle}</h1>
+      <PersonalCase locale={locale} slug={entry.data.slug} />
+    </article>
   ) : (
     <ProjectView entry={entry} prev={prev} next={next} locale={locale} />
   )}
 </Base>
+
+<style>.personal-page { padding-block: clamp(2rem, 6vw, 4.5rem); display:grid; gap:1.3rem; }.personal-page h1 {font-size:clamp(2.35rem,7vw,5rem);}.back{justify-self:start;min-height:44px;display:inline-flex;align-items:center;color:var(--text-accent);}</style>

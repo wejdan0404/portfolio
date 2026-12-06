@@ -7,7 +7,7 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
 const workCount = new Set([...FEATURED.map(({ slug }) => slug), ...(await getCollection("case-studies")).map(({ data }) => data.slug)]).size;
-const researchCase = {"ar":{"title":"دراسة حالة: مِشكاة","detail":"كيف أعاد فريق المشروع تصميم تجربة التعلّم بعد اختبار قابلية الاستخدام."},"en":{"title":"Case study: Mishkat","detail":"How the project team redesigned the learning experience after usability testing."}}[locale];
+const researchCase = {"ar":{"title":"دراسة حالة: مِشكاة","detail":"القصص المصوّرة ومخطط التنقّل اللي اشتغلت عليها في مشكاة."},"en":{"title":"Case study: Mishkat","detail":"The storyboards and navigation flow I worked on for Mishkat."}}[locale];
 ---
 <section id="work" class="fw" aria-labelledby="fw-title">
   <div class="container-wide">

@@ -35,7 +35,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
       <h1 class="case-title">{L(data.title)}</h1>
       <p class="case-lede" set:html={L(data.lede)} />
       <div class="case-chips">
-        {data.chips.map((c) => <span class="chip">{L(c)}</span>)}
+        {data.chips.filter((chip) => publicText(L(chip))).map((c) => <span class="chip">{L(c)}</span>)}
         <span class="chip chip-status">{L(data.status)}</span>
       </div>
     </div>

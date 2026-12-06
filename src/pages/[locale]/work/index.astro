@@ -11,12 +11,8 @@ const ar = locale === "ar";
 const all = await getCollection("case-studies");
 const projects = new Map(all.map(({ data }) => [data.slug, data]));
 const lead = projects.get("mishkat")!;
-type Cover = { src: string; alt: Copy; w: number; h: number };
-const leadImages = Array.isArray(lead.posterScreens) ? (lead.posterScreens as Cover[]).slice(0, 2) : [];
-const leadFirst = leadImages[0];
-const leadSecond = leadImages[1];
 const arcadea = projects.get("arcadea")!;
-const secondary = [{ slug: arcadea.slug, title: arcadea.title, status: { ar: "تطبيق أكاديمي", en: "Course project" }, sub: { ar: "تطبيق ينظّم الألعاب اللي تلعبها واللي تبغى تجربها.", en: "An app for tracking games you play and want to try." }, shots: [{ src: "/img/projects/arcadea/components.webp", w: 908, h: 668, alt: { ar: "مكوّنات من نظام تصميم Arcadea", en: "Components from Arcadea’s design system" } }] }, ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
+const secondary = [{ slug: arcadea.slug, title: arcadea.title, status: { ar: "تطبيق أكاديمي", en: "Course project" }, sub: { ar: "تطبيق ينظّم الألعاب اللي تلعبها واللي تبغى تجربها.", en: "An app for tracking games you play and want to try." }, shots: [] }, ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
 const archiveOrder = ["ittisaq", "wraf", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
 const ownerStatuses: Record<string, Copy> = {
   tested: { ar: "اختُبر", en: "Tested" },
@@ -54,27 +50,7 @@ const leadPath = localePath(locale, "work/mishkat");
       <div class="folder-page" data-folder="mishkat">
         <div class="folder-tab" aria-hidden="true"><b>01</b>{lead.title[locale]}</div>
     <article class="lead folder-paper" aria-labelledby="mishkat-title">
-      {leadFirst && (
-        <a class="lead-media" data-preview-trigger href={withBase(leadFirst.src)} aria-label={ar ? "كبّر لقطات مِشكاة" : "Enlarge Mishkat screenshots"}>
-          <img class="lead-screen" src={withBase(leadFirst.src)} width={leadFirst.w} height={leadFirst.h} alt={leadFirst.alt[locale]} fetchpriority="high" decoding="async" />
-
-          <span class="preview-badge" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>{ar ? "تكبير اللقطات" : "Enlarge screenshots"}</span>
-        </a>
-      )}
-      {leadFirst && (
-        <dialog class="screen-preview" data-screen-preview aria-labelledby="screen-preview-title">
-          <div class="preview-head">
-            <h2 id="screen-preview-title">{lead.title[locale]}</h2>
-            <button type="button" data-preview-close autofocus>{ar ? "إغلاق" : "Close"}</button>
-          </div>
-          <img class="preview-image" src={withBase(leadFirst.src)} alt={leadFirst.alt[locale]} loading="lazy" />
-          <div class="preview-controls" hidden={!leadSecond}>
-            <button type="button" data-preview-prev>{ar ? "السابقة" : "Previous"}</button>
-            <span data-preview-count role="status" dir="ltr"></span>
-            <button type="button" data-preview-next>{ar ? "التالية" : "Next"}</button>
-          </div>
-        </dialog>
-      )}
+      <div class="project-wordmark" aria-hidden="true">{lead.title[locale]}</div>
       <div class="lead-copy">
         <p class="status">{t.leadLabel}</p>
         <h2 id="mishkat-title">{lead.title[locale]}</h2>
@@ -89,6 +65,7 @@ const leadPath = localePath(locale, "work/mishkat");
             <div class="folder-tab" aria-hidden="true"><b>0{index + 2}</b>{project.title[locale]}</div>
           <article class="folder-paper" id={"sheet-" + project.slug} aria-labelledby={"feature-" + project.slug}>
             <a class="feature-media" href={localePath(locale, "work/" + project.slug)} aria-labelledby={"feature-" + project.slug}>
+              {project.shots.length === 0 && <span class="project-wordmark" aria-hidden="true">{project.title[locale]}</span>}
               {project.shots.slice(0, 1).map((shot) => <img src={withBase(shot.src)} width={shot.w} height={shot.h} alt={shot.alt[locale]} loading="lazy" decoding="async" />)}
             </a>
             <div class="feature-copy">
@@ -122,6 +99,7 @@ const leadPath = localePath(locale, "work/mishkat");
   </div>
 </Base>
 <style>
+  .project-wordmark { display:grid;place-items:center;min-height:clamp(8rem,24vw,13rem);width:100%;font-size:clamp(1.6rem,6vw,3.75rem);font-weight:700;letter-spacing:.02em;border-radius:.85rem;background:linear-gradient(145deg,#f2ebf7,#d8c7e8);color:#332b3d; }
   .work-gallery { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
   .work-gallery :is(h1,h2,h3,p) { margin: 0; }
   .gallery-header { max-inline-size: 48rem; margin-block-end: clamp(1.5rem, 4vw, 3rem); }
@@ -246,43 +224,3 @@ const leadPath = localePath(locale, "work/mishkat");
   }
   @media (forced-colors: active) { .folder-tab,.folder-paper { border: 1px solid CanvasText; } }
 </style>
-<script>
-  function bindScreenPreview() {
-    const trigger = document.querySelector<HTMLAnchorElement>("[data-preview-trigger]");
-    const dialog = document.querySelector<HTMLDialogElement>("[data-screen-preview]");
-    if (!trigger || !dialog || typeof dialog.showModal !== "function" || trigger.dataset.ready) return;
-    const slides = Array.from(trigger.querySelectorAll("img"));
-    const full = dialog.querySelector<HTMLImageElement>(".preview-image");
-    const count = dialog.querySelector<HTMLElement>("[data-preview-count]");
-    if (!slides.length || !full || !count) return;
-    trigger.dataset.ready = "true";
-    trigger.setAttribute("aria-haspopup", "dialog");
-    const locale = document.documentElement.lang;
-    const number = new Intl.NumberFormat(locale);
-    let index = 0;
-    function show(at: number) {
-      index = (at + slides.length) % slides.length;
-      full!.src = slides[index].currentSrc || slides[index].src;
-      full!.alt = slides[index].alt;
-      count!.textContent = number.format(index + 1) + " / " + number.format(slides.length);
-    }
-    trigger.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      show(0);
-      dialog.showModal();
-    });
-    dialog.querySelector("[data-preview-close]")?.addEventListener("click", () => dialog.close());
-    dialog.querySelector("[data-preview-prev]")?.addEventListener("click", () => show(index - 1));
-    dialog.querySelector("[data-preview-next]")?.addEventListener("click", () => show(index + 1));
-    dialog.addEventListener("close", () => trigger.focus());
-    dialog.addEventListener("keydown", (event) => {
-      if (slides.length < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
-      event.preventDefault();
-      const rtl = getComputedStyle(dialog).direction === "rtl";
-      show(index + ((event.key === "ArrowLeft") === rtl ? 1 : -1));
-    });
-  }
-  bindScreenPreview();
-  document.addEventListener("astro:page-load", bindScreenPreview);
-</script>
