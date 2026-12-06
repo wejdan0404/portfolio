@@ -237,7 +237,8 @@ const leadPath = localePath(locale, "work/mishkat");
     .folder-page { position: sticky; inset-block-start: calc(var(--header-h, 4.5rem) + .6rem); z-index: 1; }
     .folder-page:nth-child(3) { z-index: 2; inset-block-start: calc(var(--header-h, 4.5rem) + 1.4rem); }
     .folder-page:nth-child(4) { z-index: 3; inset-block-start: calc(var(--header-h, 4.5rem) + 2.2rem); }
-    .folder-page:has(:focus-visible) { z-index: 4; }
+    .folder-page[data-folder="masar"] { z-index: 4; inset-block-start: calc(var(--header-h, 4.5rem) + 3rem); }
+  .folder-page:has(:focus-visible) { z-index: 5; }
   }
   @media (max-width: 600px) {
     .folder-paper .lead-media { aspect-ratio: 7 / 5; }
