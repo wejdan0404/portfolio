@@ -1,0 +1,47 @@
+---
+import type { Locale } from "../../lib/i18n";
+const { locale } = Astro.props as { locale: Locale };
+const ar = locale === "ar";
+const chapters = ar ? [
+  { id: "wraf-research", label: "بحث وتجربة الاكتشاف", heading: "كيف يلقى القارئ وصفة شاي؟", role: "وثّقت احتياجات المستخدمين، منها صعوبة العثور على أنواع شاي غير شائعة والحاجة إلى إرشادات تحضير أوضح.", context: "في نموذج التصميم الإقناعي، يبدأ التصفح من دون حساب، ويصل المستخدم إلى الوصفات عبر البحث والفلاتر. هذه خصائص نموذج أكاديمي، وليست نتائج قياس أثر.", steps: ["احتياجات المستخدم", "بحث وفلاتر", "وصفة واضحة"] },
+  { id: "wraf-design-system", label: "نظام التصميم", heading: "من عناصر متفرّقة إلى نظام واضح", role: "ساهمت في تحديد المواصفات وتصميم المكوّنات وتحسين اتساقها بعد المراجعة.", context: "شمل نظام Figma الأزرار وحقول الإدخال وعناصر التنقّل. وُحّدت قواعد الاستخدام واختُصر الاختيار إلى عائلتين للخط.", steps: ["أزرار", "حقول إدخال", "تنقّل"] },
+  { id: "wraf-prototypes", label: "النمذجة والاختبار", heading: "من الرسم الأول إلى نموذج قابل للتجربة", role: "ساهمت في النمذجة بثلاث درجات من الدقة وتحليل ملاحظات اختبار قابلية الاستخدام، وكتبت مقدمة التقرير.", context: "أظهرت الملاحظات صعوبة الوصول إلى التنقّل واكتشاف زر إضافة منشور. ذُكرت تعديلات بعد الاختبار، لكن لم يُقَس أثرها بإعادة اختبار.", steps: ["رسم أولي", "نموذج متوسط", "نموذج عالي الدقة"] },
+] : [
+  { id: "wraf-research", label: "Research and discovery", heading: "How do you find a tea recipe?", role: "I documented user needs, including difficulty finding uncommon teas and the need for clearer preparation guidance.", context: "The persuasive-design prototype let people browse without an account and find recipes through search and filters. These were academic prototype features, not measured outcomes.", steps: ["User needs", "Search and filters", "A clear recipe"] },
+  { id: "wraf-design-system", label: "Design system", heading: "From separate elements to a consistent system", role: "I contributed to the specification and component design, and refined their consistency after feedback.", context: "The Figma system included buttons, inputs and navigation elements. Shared usage rules and two font families kept the interface consistent.", steps: ["Buttons", "Inputs", "Navigation"] },
+  { id: "wraf-prototypes", label: "Prototyping and testing", heading: "From an initial sketch to a testable prototype", role: "I contributed to three prototype fidelity levels, analyzed usability observations, and wrote the test report introduction.", context: "The test recorded difficulty reaching navigation and finding the add-post control. The report notes post-test changes, but their effect was not measured in a follow-up test.", steps: ["Early sketch", "Mid-fidelity", "High-fidelity"] },
+];
+---
+<section class="wraf-portfolio" aria-label={ar ? "دراسة وَرَف" : "WRAF case study"}>
+  <p class="lead">{ar ? "فكرة واحدة لتجربة الشاي، تناولتها من البحث إلى نظام التصميم والنموذج التفاعلي." : "One tea experience, examined through research, a design system and an interactive prototype."}</p>
+  <nav aria-label={ar ? "داخل الدراسة" : "Inside the case study"}>
+    {chapters.map((chapter, i) => <a href={"#" + chapter.id}><span dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{chapter.label}</a>)}
+  </nav>
+  {chapters.map((chapter, i) => (
+    <section id={chapter.id} class="chapter" tabindex="-1" aria-labelledby={chapter.id + "-title"}>
+      <div class="text">
+        <p class="overline"><span dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span> {chapter.label}</p>
+        <h2 id={chapter.id + "-title"}>{chapter.heading}</h2>
+        <p>{chapter.role}</p>
+        <p class="context">{chapter.context}</p>
+      </div>
+      <ol aria-label={ar ? "مراحل ومكوّنات" : "Stages and components"}>
+        {chapter.steps.map((step, stepIndex) => <li><span dir="ltr" aria-hidden="true">{String(stepIndex + 1).padStart(2, "0")}</span>{step}</li>)}
+      </ol>
+    </section>
+  ))}
+</section>
+<style>
+  .wraf-portfolio{display:grid;gap:clamp(.8rem,2vw,1.4rem);font-family:var(--font-body)}
+  .lead{font-size:clamp(1.05rem,2vw,1.28rem);max-inline-size:54ch;color:var(--text-secondary)}
+  nav{display:flex;flex-wrap:wrap;gap:.45rem}
+  nav a{display:inline-flex;align-items:center;gap:.55rem;min-block-size:44px;padding:.45rem .8rem;border:1px solid var(--hairline);border-radius:999px;text-decoration:underline;text-underline-offset:.23em}
+  span,.overline{color:var(--text-accent);font-weight:700;font-variant-numeric:tabular-nums}
+  .chapter{display:grid;gap:1.05rem;align-items:center;grid-template-columns:minmax(0,1fr) minmax(9rem,16rem);padding:clamp(.9rem,3vw,2rem);background:var(--surface-subtle);border:1px solid var(--hairline);border-inline-start:3px solid var(--hairline);border-radius:1rem;scroll-margin-block-start:calc(var(--header-h,64px) + 1rem)}
+  .chapter:target,.chapter:focus-visible{border-inline-start-color:var(--text-accent);outline:2px solid var(--focus-ring);outline-offset:2px}
+  .text{display:grid;gap:.5rem}.text p{max-inline-size:59ch}.context{color:var(--text-secondary)}
+  h2{font-size:clamp(1.35rem,3vw,2.35rem);line-height:1.35}.overline{font-size:.87rem}
+  ol{display:grid;padding:0;margin:0;list-style:none;gap:.4rem}
+  li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.45rem;border:1px solid var(--hairline);border-radius:.6rem;padding:.5rem .7rem;line-height:1.5}
+  @media (max-width:42rem){.chapter{grid-template-columns:minmax(0,1fr)}}
+</style>

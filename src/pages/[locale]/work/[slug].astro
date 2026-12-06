@@ -1,6 +1,8 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
 import Base from "../../../layouts/Base.astro";
+import WrafPortfolio from "../../../components/case/WrafPortfolio.astro";
+import FileEvidence from "../../../components/case/FileEvidence.astro";
 import PersonalCase from "../../../components/case/PersonalCase.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
 import { CASES } from "../../../data/cases";
@@ -71,11 +73,31 @@ const pageDescription = locale === "ar" ? "من أعمال وجدان في تص�
     <article class="container-wide personal-page">
       <a class="back" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال" : "All work"}</a>
       <h1>{pageTitle}</h1>
-      <PersonalCase locale={locale} slug={entry.data.slug} />
+      {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
     </article>
   ) : (
     <ProjectView entry={entry} prev={prev} next={next} locale={locale} />
   )}
 </Base>
+
+<script>
+  // Preserve explicit chapter links when a newly loaded URL also carries search
+  // params. Astro's history initialization can leave these entries at the top.
+  function revealExplicitMishkatChapter() {
+    if (!location.search || !/^\/(?:ar|en)\/work\/mishkat\/?$/.test(location.pathname)) return;
+    const hash = location.hash;
+    if (!/^#mishkat-(?:idea|interface|takeaway)$/.test(hash)) return;
+    requestAnimationFrame(() => {
+      if (location.hash !== hash || scrollY !== 0) return;
+      const chapter = document.getElementById(hash.slice(1));
+      if (!chapter) return;
+      const rect = chapter.getBoundingClientRect();
+      if (rect.top >= innerHeight || rect.bottom <= 0) chapter.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  document.addEventListener("astro:page-load", revealExplicitMishkatChapter);
+  window.addEventListener("pageshow", revealExplicitMishkatChapter);
+  revealExplicitMishkatChapter();
+</script>
 
 <style>.personal-page { padding-block: clamp(2rem, 6vw, 4.5rem); display:grid; gap:1.3rem; }.personal-page h1 {font-size:clamp(2.35rem,7vw,5rem);}.back{justify-self:start;min-height:44px;display:inline-flex;align-items:center;color:var(--text-accent);}</style>

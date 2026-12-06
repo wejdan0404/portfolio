@@ -1,0 +1,76 @@
+---
+const {locale,slug}=Astro.props as {locale:'ar'|'en';slug:string};
+const ar=locale==='ar';
+const items = {
+  mishkat: ar ? {
+    eyebrow:'تصميم تجربة عربية',intro:'فكرة مِشكاة تبدأ بسؤال واحد: كيف يسمي الطالب شعوره ويلاقي خطوة بسيطة بعدها؟',
+    steps:[['الفكرة','بدل ما تبدأ التجربة بقائمة طويلة، تبدأ بلحظة واحدة واضحة: تسمية الشعور.'],['قرار الواجهة','الأيقونة والاسم يوضحان الخيار، وبعد الاختيار يظهر اقتراح واحد لنشاط بدل عرض كل الخيارات.'],['وش يوضّح المسار','كل خطوة لها غرض محدد: أسمي، أشوف اقتراح، ثم أفتح النشاط.']],
+    label:'رحلة قصيرة من الشاشة إلى النشاط',dialogue:[['١','اختيار الشعور'],['٢','عرض اقتراح واحد'],['٣','فتح النشاط']],note:'تصوّر تصميمي، وليس أداة تشخيص أو بديلًا عن الدعم المهني.'
+  } : {
+    eyebrow:'Arabic-first experience design',intro:'Mishkat asks a small question: how can a student name a feeling and find one manageable next step?',
+    steps:[['The idea','Rather than opening with a long list, the concept starts with one clear choice: naming a feeling.'],['The interface decision','A label and icon identify each mood, followed by one suggested activity rather than a full catalogue.'],['What the flow clarifies','Each step has one purpose: name a feeling, see a suggestion, and open the activity.']],
+    label:'From feeling to activity',dialogue:[['1','Choose a feeling'],['2','See one suggestion'],['3','Open the activity']],note:'This is a design concept, not a diagnostic tool or a substitute for professional support.'
+  },
+  vui: ar ? {
+    eyebrow:'تصميم تجربة صوتية',intro:'تصوّر أكاديمي للطلب الصوتي من السيارة، من اختيار الطلب إلى تأكيده.',
+    steps:[
+      ['أحدد خيارات الطلب','صغت مواصفات الطلب والخيارات المتاحة، وحددت سياق الاستخدام المقترح.'],
+      ['أراجع مواضع اللبس','ساهمت في كتابة سيناريوهات التفاعل اللي تغطي تخصيص الطلب وتوضيحه قبل التأكيد.'],
+      ['أختار طريقة التعرّف','اخترت محرك التعرّف على الكلام المقترح. التأكيد الصوتي جزء من التصوّر، مو نتيجة تطبيق ميداني.'],
+    ],label:'تصوّر للحوار',dialogue:[['طلب','أبغى الوجبة بدون صوص.'],['توضيح','بدون أي صوص؟'],['تأكيد','تمام، الوجبة بدون صوص.']],note:'مثال توضيحي؛ لا يمثل طلبًا فعليًا أو نتيجة اختبار.'
+  } : {
+    eyebrow:'Voice interaction design',intro:'An academic drive-through concept, from choosing order options to confirming the request.',
+    steps:[
+      ['Define the order options','I specified ordering options and the proposed setting.'],
+      ['Anticipate ambiguity','I contributed to interaction scenarios covering order customization and clarification before confirmation.'],
+      ['Select a recognition engine','I selected the proposed speech recognition engine. Voice confirmation was a concept, not a field result.'],
+    ],label:'Example dialogue',dialogue:[['Request','I’d like the meal without sauce.'],['Clarify','No sauce at all?'],['Confirm','Got it. One meal without sauce.']],note:'Illustrative example, not a real order or test result.'
+  },
+  'mental-health-platforms': ar ? {
+    eyebrow:'مراجعة قابلية الاستخدام',intro:'راجعت مسار حجز الموعد في موقع لبيه من منظور المستخدم، ضمن تقييم أكاديمي.',
+    steps:[
+      ['وضوح تفاصيل الدفع','رصدت أن تفاصيل الدفع ما كانت بارزة عند إتمام الحجز.'],
+      ['استكمال الحجز بعد التعثّر','رصدت أن تأخر خطوة الدفع قد يضطر المستخدم إلى بدء الحجز من جديد.'],
+    ],label:'اتجاه تصميمي لمعالجة الملاحظات',dialogue:[['قبل الدفع','أظهر ملخص الدفع قبل التأكيد.'],['إذا تأخر الدفع','وضّح الحالة والخطوة التالية قبل مطالبة المستخدم بالمحاولة من جديد.']],note:'هذه توصيات تصميمية، وليست إصلاحات مطبّقة أو نتائج دراسة جديدة.'
+  } : {
+    eyebrow:'Usability evaluation',intro:'I reviewed the Labayh website’s appointment booking flow in an academic heuristic evaluation.',
+    steps:[
+      ['Make payment details visible','I found that payment details were not prominent at checkout.'],
+      ['Help users recover','I found that a delay at payment could force users to restart booking.'],
+    ],label:'Design direction',dialogue:[['Before payment','Show a clear payment summary before confirmation.'],['If payment is delayed','Explain what is happening and what comes next before asking the user to try again.']],note:'Design recommendations, not shipped changes or new study results.'
+  }
+};
+const c=items[slug as keyof typeof items];
+const isMishkat=slug==='mishkat';
+const ids=['mishkat-idea','mishkat-interface','mishkat-takeaway'];
+---
+{c && <div class="file-evidence" data-file-evidence={slug}>
+  <p class="file-eyebrow">{c.eyebrow}</p>
+  <p class="file-intro">{c.intro}</p>
+  {isMishkat && <nav aria-label={ar?'فصول مِشكاة':'Mishkat chapters'} class="file-chapters">
+    {c.steps.map(([heading],index)=><a href={'#'+ids[index]}>{heading}</a>)}
+  </nav>}
+  <section aria-labelledby="personal-evidence-role">
+    <h2 id="personal-evidence-role">{isMishkat ? (ar ? 'الفكرة والواجهة' : 'The concept and interface') : (ar ? 'وش اشتغلت عليه' : 'My contribution')}</h2>
+    <ol class="file-steps">
+      {c.steps.map(([title,body],index) => <li id={isMishkat?ids[index]:undefined}><h3>{title}</h3><p>{body}</p></li>)}
+    </ol>
+  </section>
+  <figure class="file-example">
+    <figcaption>{c.label}</figcaption>
+    <ol>{c.dialogue.map(([label,body]) => <li><span>{label}</span><p>{body}</p></li>)}</ol>
+    <p class="example-note">{c.note}</p>
+  </figure>
+</div>}
+<style>
+  .file-evidence{display:grid;gap:1.35rem}
+  .file-eyebrow{color:var(--text-accent);font-weight:650}
+  .file-intro{font-size:clamp(1rem, .9rem + .65vw, 1.35rem);max-inline-size:62ch}
+  .file-evidence h2{font-size:clamp(1.35rem, 1rem + 1.5vw, 2rem);margin-block-end:.6rem}
+  .file-steps,.file-example ol{padding:0;margin:0;list-style:none;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+  .file-steps li,.file-example li{display:grid;align-content:start;gap:.45rem;min-inline-size:0;background:var(--surface-subtle);border:1px solid var(--hairline);border-radius:1rem;padding:clamp(.9rem,3vw,1.45rem);overflow-wrap:anywhere}
+  .file-steps h3,.file-example figcaption{font-size:1.2rem;font-weight:700}
+  .file-steps p,.example-note{color:var(--text-secondary)}
+  .file-example{background:var(--surface-subtle);display:grid;gap:.75rem;margin:0;border:1px solid var(--hairline);border-radius:1.25rem;padding:clamp(.85rem,3vw,1.5rem)}
+  .file-chapters{display:flex;flex-wrap:wrap;gap:.45rem}.file-chapters a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .8rem;border:1px solid var(--hairline);border-radius:99rem;color:var(--text-accent)}.file-steps li{scroll-margin-top:6rem}.file-example li span{font-weight:600;color:var(--text-accent)}
+</style>
