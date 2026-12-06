@@ -406,3 +406,5 @@ header .site-logo-mark { view-transition-name: site-logo; }
 ::view-transition-new(root) {
   animation-duration: 220ms;
 }
+
+:root[lang] body :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-heading); }

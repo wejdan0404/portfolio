@@ -26,7 +26,7 @@ export const CASES: Record<string, CaseData> = {
     status: { ar: "تصوّر أكاديمي · اختبار مكتمل مع 7 مشاركين · لا إعادة تصميم موثّقة", en: "Academic concept · test completed with 7 participants · no redesign documented" },
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "قسم التفاعل بين الإنسان والحاسب، جامعة أم القرى · مشروع دراسي", en: "Department of Human-Computer Interaction, Umm Al-Qura University · coursework" } },
-      { k: { ar: "المقررات", en: "Courses" }, v: { ar: "إدارة المشاريع · تقنيات الإقناع · أنظمة التصميم · أساليب النمذجة الأولية", en: "Project Management · Persuasive Techniques · Design Systems · Prototyping Methods" } },
+      { k: { ar: "المقررات", en: "Courses" }, v: { ar: "إدارة المشاريع · تقنيات الإقناع · أنظمة التصميم · أساليب النمذجة الأولية", en: "Persuasive Techniques · Design System · Prototyping Methods" } },
       { k: { ar: "حصة وجدان المسجّلة", en: "Wejdan’s recorded share" }, v: { ar: "25% من كل مستوى نماذج، و50% من عرض نتائج الاختبار وتحليلها، ومقدمة تقرير الاختبار كاملة", en: "25% of each prototype level, 50% of presenting and analysing the test results, and the whole introduction of the test report" } },
     ],
     artifactsTitle: { ar: "ما أنتجه الفريق", en: "What the team produced" },

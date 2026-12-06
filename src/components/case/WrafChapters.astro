@@ -1,0 +1,76 @@
+---
+import { type Locale, withBase } from "../../lib/i18n";
+const { locale } = Astro.props as { locale: Locale };
+const ar = locale === "ar";
+const chapters = ar ? [
+  { id: "wraf-behaviour", title: "تجربة اكتشاف الشاي", tag: "التصميم الإقناعي", text: "بدأنا من موقف بسيط: شخص يبحث عن وصفة شاي، لكنه ما يعرف من وين يبدأ. جمعنا الوصفات في واجهة واحدة بفلاتر واضحة، وخلّينا دخول الضيف خيارًا من البداية.", source: "تقرير التصميم الإقناعي، ص ٩–١٤." },
+  { id: "wraf-system", title: "مكوّنات تتكرر بنفس الشكل", tag: "نظام التصميم", text: "ساهمت في مواصفات التجربة ونظام تصميمها. وحّد الفريق شكل الأزرار وحقول الإدخال والبطاقات، واختصر الخطوط إلى عائلتين حتى تبقى الشاشات متسقة.", source: "تقرير نظام التصميم، ص ٥–٩." },
+  { id: "wraf-testing", title: "من رسم أولي إلى نموذج للاختبار", tag: "طرق النمذجة", text: "أنجز الفريق ثلاث درجات من النماذج واختبر المهمة مع سبعة مشاركين. من الملاحظات: صعوبة الوصول للتنقّل في بعض الشاشات وعدم وضوح زر إضافة منشور. اقترح الفريق تعديلات بعد الجلسات، وما قاس أثرها مرة ثانية.", source: "تقرير طرق النمذجة، ص ٢٧–٣٣." },
+] : [
+  { id: "wraf-behaviour", title: "Making tea recipes easier to find", tag: "Persuasive design", text: "We started with a simple task: finding a tea recipe without knowing where to look. We gathered recipes in one place with clear filters and made guest access available from the start.", source: "Persuasive Techniques report, pp. 9–14." },
+  { id: "wraf-system", title: "A consistent set of components", tag: "Design system", text: "I contributed to the experience specification and design system. The team standardised buttons, inputs and cards, and reduced the typography to two font families.", source: "Design System report, pp. 5–9." },
+  { id: "wraf-testing", title: "From a sketch to a testable prototype", tag: "Prototyping methods", text: "The team built three levels of fidelity and tested the prototype with seven participants. Some found navigation hard to reach or the add-post icon unclear. The team proposed changes after the sessions but did not measure their effect afterward.", source: "Prototyping Methods report, pp. 27–33." },
+];
+const screens = [
+  { file: "recipes-grid.webp", height: 958, ar: "تصفّح وصفات الشاي حسب النوع", en: "Browsing tea recipes by category" },
+  { file: "recipe-butterfly-pea.webp", height: 926, ar: "تفاصيل وصفة مع المكونات والخطوات", en: "A recipe detail with ingredients and steps" },
+];
+---
+<div class="wraf-story" data-wraf-story>
+  <nav aria-label={ar ? "فصول دراسة وَرْف" : "WRAF case study chapters"}>
+    {chapters.map((chapter, i) => <a href={"#" + chapter.id}><span aria-hidden="true" dir="ltr">0{i + 1}</span>{chapter.tag}</a>)}
+  </nav>
+  <figure class="wraf-inside">
+    <div class="wraf-mockups">
+      {screens.map((screen, index) => <div class="wraf-device"><img src={withBase("/img/projects/wraf/" + screen.file)} alt={screen[locale]} width="428" height={screen.height} loading={index === 0 ? "eager" : "lazy"} decoding="async" /></div>)}
+    </div>
+    <figcaption>{ar ? "لقطتان من واجهات المشروع: تختار الوصفة، ثم تشوف تفاصيلها." : "Two original screens: browse recipes, then open one to see the details."}</figcaption>
+  </figure>
+  <ol class="wraf-chapters" role="list">
+    {chapters.map((chapter, i) => (
+      <li id={chapter.id} tabindex="-1">
+        <span class="wraf-number" aria-hidden="true" dir="ltr">0{i + 1}</span>
+        <div>
+          <p class="wraf-tag">{chapter.tag}</p>
+          <h3>{chapter.title}</h3>
+          <p>{chapter.text}</p>
+          <p class="wraf-source">{chapter.source}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  function bindChapterNavigation() {
+    document.querySelectorAll<HTMLAnchorElement>(".wraf-story nav a").forEach((link) => {
+      if (link.dataset.ready) return;
+      link.dataset.ready = "true";
+      link.addEventListener("click", () => {
+        const target = document.getElementById(link.hash.slice(1));
+        requestAnimationFrame(() => target?.focus({ preventScroll: true }));
+      });
+    });
+  }
+  bindChapterNavigation();
+  document.addEventListener("astro:page-load", bindChapterNavigation);
+</script>
+<style>
+  .wraf-story { display: grid; gap: 1.5rem; font-family: var(--font-body); }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+  nav a { display: inline-flex; gap: .6rem; align-items: center; padding: .4rem .9rem; min-height: 44px; border: 1px solid var(--hairline); border-radius: 999px; color: var(--text-primary); text-decoration: none; }
+  nav a span, .wraf-number { font-variant-numeric: tabular-nums; color: var(--text-accent); }
+  nav a:hover { text-decoration: underline; }
+  .wraf-inside { margin: 0; padding: clamp(.75rem, 4vw, 2.4rem); display: grid; gap: .9rem; background: var(--surface-subtle); border: 1px solid var(--hairline); border-radius: 1.2rem; }
+  .wraf-mockups { display: grid; grid-template-columns: repeat(2,minmax(0, 12rem)); justify-content: center; gap: clamp(.55rem, 5vw, 4rem); }
+  .wraf-device { border-radius: 1.25rem; background: #222c24; border: 1px solid var(--hairline); padding: clamp(.25rem,1.5vw,.45rem); align-self: start; box-shadow: 0 .85rem 2rem #151d1e24; }
+  .wraf-device img { display: block; width: 100%; height: auto; border-radius: .86rem; }
+  figcaption { color: var(--text-secondary); text-align: center; font-size: .95rem; }
+  .wraf-chapters { margin: 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+  .wraf-chapters li { display: grid; align-items: start; grid-template-columns: 2.2rem minmax(0,1fr); gap: .6rem 1rem; background: var(--surface-subtle); border: 1px solid var(--hairline); border-radius: 1rem; padding: clamp(.75rem, 3vw, 1.6rem); scroll-margin-block-start: calc(var(--header-h, 64px) + 1rem); }
+  .wraf-chapters li:focus { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .wraf-chapters h3 { margin-block: .15rem .45rem; font-size: clamp(1.35rem, 3.3vw, 2rem); }
+  .wraf-chapters p { color: var(--text-secondary); }
+  p.wraf-tag, p.wraf-source { font-size: .9rem; color: var(--text-secondary); }
+  p.wraf-source { margin-block-start: .7rem; }
+  .wraf-number { padding-block-start: .15rem; font-weight: 700; }
+</style>
