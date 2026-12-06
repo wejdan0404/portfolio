@@ -12,7 +12,7 @@ const all = await getCollection("case-studies");
 const projects = new Map(all.map(({ data }) => [data.slug, data]));
 const lead = projects.get("mishkat")!;
 const arcadea = projects.get("arcadea")!;
-const secondary = [{ slug: arcadea.slug, title: arcadea.title, status: { ar: "تطبيق أكاديمي", en: "Course project" }, sub: { ar: "تطبيق ينظّم الألعاب اللي تلعبها واللي تبغى تجربها.", en: "An app for tracking games you play and want to try." }, shots: [] }, ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
+const secondary = [{ slug: arcadea.slug, title: arcadea.title, status: { ar: "تطبيق أكاديمي", en: "Course project" }, sub: { ar: "تطبيق ينظّم الألعاب اللي تلعبها واللي تبغى تجربها.", en: "An app for tracking games you play and want to try." }, shots: [{ src: "/img/projects/arcadea/welcome.webp", w: 402, h: 874, alt: { ar: "شاشة الترحيب من تنفيذ وجدان", en: "Welcome screen implemented by Wejdan" } }] }, ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
 const archiveOrder = ["ittisaq", "wraf", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
 const ownerStatuses: Record<string, Copy> = {
   tested: { ar: "اختُبر", en: "Tested" },
