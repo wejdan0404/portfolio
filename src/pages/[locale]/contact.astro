@@ -1,12 +1,71 @@
 ---
-// DSN-03 Contact — neutral voice (brand rule: no gendered imperatives); reuses the home Contact block (copy button, FIX-12).
+// Contact page: short form (React island), direct channels, and the FAQ.
+// Neutral voice (brand rule: no gendered imperatives).
 import Base from "../../layouts/Base.astro";
-import Contact from "../../components/sections/Contact.astro";
-import { type Locale, LOCALES } from "../../lib/i18n";
+import ContactForm from "../../components/contact/ContactForm.jsx";
+import Faq from "../../components/contact/Faq.astro";
+import "../../styles/contact.css";
+import { SITE_CONTACT } from "../../lib/site";
+import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
+const t = ar ? {
+  locale: "ar", name: "الاسم", namePh: "الاسم، واسم الجهة إن وُجدت", email: "البريد الإلكتروني",
+  topic: "وش الموضوع؟", topics: ["وظيفة", "مشروع", "سؤال", "شي ثاني"],
+  message: "الرسالة", messagePh: "تفاصيل الطلب، وأي موعد مهم",
+  send: "إرسال الرسالة", sending: "جارٍ الإرسال…",
+  noteDraft: "الإرسال يفتح تطبيق البريد والرسالة جاهزة فيه.", noteSend: "الرسالة توصل بريدي مباشرة.",
+  errName: "الاسم مطلوب.", errEmail: "البريد الإلكتروني غير مكتمل.", errMessage: "الرسالة قصيرة، والتفاصيل تساعدني أفهم الطلب.",
+  sentTitle: "وصلتني رسالتك", sentBody: "أرد عليك على البريد اللي في الرسالة.",
+  draftTitle: "الرسالة جاهزة في تطبيق البريد", draftBody: "تبقى خطوة الإرسال من هناك. ولو ما انفتح التطبيق، البريد المباشر في جنب الصفحة.",
+  another: "رسالة ثانية", failed: "تعذّر الإرسال الآن. البريد المباشر يوصلني:", subjectPrefix: "وجدان استديو",
+} : {
+  locale: "en", name: "Name", namePh: "Your name, and your organisation if any", email: "Email",
+  topic: "What is it about?", topics: ["A role", "A project", "A question", "Something else"],
+  message: "Message", messagePh: "What you need, and any important dates",
+  send: "Send message", sending: "Sending…",
+  noteDraft: "Sending opens your email app with the message ready.", noteSend: "The message goes straight to my inbox.",
+  errName: "Please add your name.", errEmail: "That email address looks incomplete.", errMessage: "A little more detail helps me understand the request.",
+  sentTitle: "Message received", sentBody: "I’ll reply to the email address you gave.",
+  draftTitle: "Your message is ready in your email app", draftBody: "Send it from there. If the app didn’t open, the direct email is beside the form.",
+  another: "Send another", failed: "The message couldn’t be sent right now. Direct email:", subjectPrefix: "Wejdan Studio",
+};
+const direct = [
+  { k: ar ? "البريد" : "Email", v: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ext: false },
+  { k: ar ? "لينكدإن" : "LinkedIn", v: SITE_CONTACT.linkedin.handle, href: SITE_CONTACT.linkedin.url, ext: true },
+  { k: "X", v: SITE_CONTACT.x.handle, href: SITE_CONTACT.x.url, ext: true },
+  { k: "GitHub", v: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
+];
 ---
-<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "فرصة وظيفية أو مشروع في تصميم الواجهات أو بحث تجربة المستخدم؟ هنا طرق التواصل معي، والبريد أسرعها." : "A job opportunity, or a UI design or UX research project? Here is how to reach me; email is the fastest."}>
-  <Contact locale={locale} level="h1" />
+<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير يوصل بريدي مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
+  <div class="container-wide ct">
+    <header class="ct-head">
+      <p class="sec-k"><span class="sec-num" dir="ltr">✦</span>{ar ? "تواصل" : "Contact"}{ar && <span class="sec-en" lang="en">Contact</span>}</p>
+      <h1 class="ct-h">{ar ? "تواصل معي" : "Get in touch"}</h1>
+      <p class="ct-lede">{ar ? "وظيفة، أو مشروع، أو سؤال؟ الرسالة توصلني مباشرة وأرد عليها بنفسي." : "A role, a project or a question? Your message comes straight to me, and I answer it myself."}
+        <a class="ct-jump" href="#faq">{ar ? "الأسئلة الشائعة" : "Common questions"}</a></p>
+    </header>
+
+    <div class="ct-grid">
+      <section class="ct-form" aria-label={ar ? "نموذج التواصل" : "Contact form"}>
+        <ContactForm client:visible t={t} email={SITE_CONTACT.email} formKey={SITE_CONTACT.formKey} />
+      </section>
+      <aside class="ct-direct" aria-labelledby="ct-direct-h">
+        <h2 id="ct-direct-h" class="ct-direct-h">{ar ? "أو مباشرة" : "Or directly"}</h2>
+        <ul role="list">
+          {direct.map((d) => (
+            <li><span class="ct-k">{d.k}</span>
+              <a href={d.href} dir="ltr" {...(d.ext ? { target: "_blank", rel: "noopener noreferrer me" } : {})}>{d.v}</a></li>
+          ))}
+        </ul>
+        <a class="ct-cv" href={localePath(locale, "cv")}>{ar ? "السيرة الذاتية" : "CV"} <span aria-hidden="true">{ar ? "←" : "→"}</span></a>
+      </aside>
+    </div>
+
+    <section id="faq" class="ct-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="ct-faq-h">{ar ? "أسئلة شائعة" : "Common questions"}</h2>
+      <Faq locale={locale} headingLevel="h3" />
+    </section>
+  </div>
 </Base>

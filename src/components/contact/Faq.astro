@@ -1,0 +1,36 @@
+---
+// FAQ accordion: native <details>, works without JS and with keyboard and screen readers.
+import { FAQ } from "../../data/faq";
+import type { Locale } from "../../lib/i18n";
+export interface Props { locale: Locale; ids?: string[]; headingLevel?: "h2" | "h3"; }
+const { locale, ids, headingLevel = "h2" } = Astro.props;
+const items = ids ? FAQ.filter((f) => ids.includes(f.id)) : FAQ;
+const H = headingLevel;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details class="faq-item" name="wj-faq">
+      <summary class="faq-q"><H class="faq-qt">{f.q[locale]}</H><span class="faq-icon" aria-hidden="true"></span></summary>
+      <p class="faq-a">{f.a[locale]}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { display: grid; border-block-start: 1px solid var(--border-subtle); }
+  .faq-item { border-block-end: 1px solid var(--border-subtle); }
+  .faq-q { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+    min-block-size: 64px; padding-block: var(--space-4); cursor: pointer; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-qt { margin: 0; font-family: var(--font-body); font-size: 1.125rem; font-weight: 600; line-height: 1.6; color: var(--text-primary); }
+  .faq-icon { position: relative; flex: none; inline-size: 32px; block-size: 32px; border-radius: 50%; border: 1px solid var(--border-strong); }
+  .faq-icon::before, .faq-icon::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 12px; block-size: 1.5px;
+    background: currentColor; translate: -50% -50%; transition: rotate 220ms ease; }
+  :global([dir="rtl"]) .faq-icon::before, :global([dir="rtl"]) .faq-icon::after { translate: 50% -50%; }
+  .faq-icon::after { rotate: 90deg; }
+  .faq-item[open] .faq-icon::after { rotate: 0deg; }
+  .faq-item[open] .faq-icon { background: var(--id-sky); border-color: var(--id-sky); color: var(--id-ink); }
+  .faq-q:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 8px; }
+  .faq-a { margin: 0 0 var(--space-5); max-inline-size: 60ch; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.8; }
+  @media (hover: hover) and (pointer: fine) { .faq-q:hover .faq-qt { color: var(--text-accent); } }
+  @media (prefers-reduced-motion: reduce) { .faq-icon::before, .faq-icon::after { transition: none; } }
+</style>

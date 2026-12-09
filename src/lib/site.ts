@@ -5,4 +5,6 @@ export const SITE_CONTACT = {
   linkedin: { url: "https://linkedin.com/in/wejdan-uiux", handle: "linkedin.com/in/wejdan-uiux", verified: true },
   x: { url: "https://x.com/Wejdan404ui", handle: "@Wejdan404ui" },
   github: { url: "https://github.com/wejdan0404", handle: "github.com/wejdan0404" },
+  // Web3Forms access key (public by design). Empty = the form opens the visitor's email app with the message filled in.
+  formKey: "",
 } as const;

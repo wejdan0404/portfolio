@@ -440,3 +440,20 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
   background: var(--id-sky); color: var(--id-ink); font-family: var(--font-latin, inherit); font-size: .8125rem; font-weight: 700; }
 .sec-en { color: var(--text-muted); font-family: var(--font-latin, inherit); font-weight: 500; font-size: .8125rem; letter-spacing: .02em; }
 .sec-rule { padding-block-end: var(--space-5); border-block-end: 1px solid var(--border-subtle); }
+
+/* Star cursor (src/scripts/cursor.ts). Pointer coordinates are physical, so the box is pinned top-left in both directions. */
+.wj-cursor { position: fixed; top: 0; left: 0; /* rtl-check: ignore — pointer clientX/Y are physical coordinates */
+  z-index: 2147483000; inline-size: 26px; block-size: 26px; margin: -13px 0 0 -13px; /* rtl-check: ignore — centres the hotspot on the pointer */
+  pointer-events: none; opacity: 0; transition: opacity 160ms ease; will-change: transform;
+  --cur-fill: var(--logo-primary); --cur-edge: var(--surface-default); }
+.wj-cursor.is-on { opacity: 1; }
+.wj-cursor-star { display: block; inline-size: 100%; block-size: 100%; overflow: visible; will-change: transform; }
+.wj-cursor-star path { fill: var(--cur-fill); stroke: var(--cur-edge); stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke;
+  filter: drop-shadow(0 1px 2px rgb(14 18 28 / .18)); transition: fill 160ms ease; }
+.wj-cursor.is-hot { --cur-fill: var(--id-violet); }
+:root[data-theme="dark"] .wj-cursor.is-hot { --cur-fill: var(--id-sky); --cur-edge: var(--id-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wj-cursor.is-hot { --cur-fill: var(--id-sky); --cur-edge: var(--id-ink); } }
+html.wj-cursor-on, html.wj-cursor-on * { cursor: none !important; }
+html.wj-cursor-on :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="button"], [type="range"]), textarea, [contenteditable="true"]) { cursor: text !important; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .wj-cursor { display: none; } }
+@media (forced-colors: active) { .wj-cursor { display: none; } html.wj-cursor-on, html.wj-cursor-on * { cursor: auto !important; } }

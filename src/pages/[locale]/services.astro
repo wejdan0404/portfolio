@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Faq from "../../components/contact/Faq.astro";
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath } from "../../lib/i18n";
 
@@ -100,6 +101,12 @@ function draft(service: string) {
       <p>{t.noPayment}</p>
     </section>
 
+    <section class="svc-faq" aria-labelledby="svc-faq-title">
+      <h2 id="svc-faq-title">{ar ? "أسئلة شائعة" : "Common questions"}</h2>
+      <Faq locale={locale} ids={["cost", "revisions", "after"]} headingLevel="h3" />
+      <a class="svc-faq-all" href={localePath(locale, "contact") + "#faq"}>{ar ? "كل الأسئلة" : "All questions"} <span aria-hidden="true">{ar ? "←" : "→"}</span></a>
+    </section>
+
     <section class="quote" id="quote" aria-labelledby="quote-title">
       <h2 id="quote-title">{t.request}</h2>
       <p id="draft-guide">{t.guide}</p>
@@ -118,6 +125,8 @@ function draft(service: string) {
   </div>
 </Base>
 <style>
+  .svc-faq { display: grid; gap: var(--space-5); max-inline-size: 52rem; margin-block: var(--space-8); }
+  .svc-faq-all { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); font-weight: 600; text-decoration: none; }
   .svc-page { padding-block: clamp(2rem, 6vw, 5.5rem); }
   .svc-hero { max-inline-size: 54rem; margin-block-end: clamp(2rem, 5vw, 4rem); }
   .svc-page h1, .svc-page h2, .svc-page h3, .svc-page p { margin: 0; }
