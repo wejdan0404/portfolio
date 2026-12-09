@@ -1,62 +1,99 @@
 ---
-// Home hero, from Figma 00K PORTFOLIO V2: kicker, two-line serif headline, lede, actions, flow line, and the "how I work" rail.
+// Home hero: who Wejdan is, what she does, and three of her own screens in the first viewport.
+// Identity layer: one halo (the single light source), one gradient star, grain on the panel only.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
+import Halo from "../brand/Halo.astro";
+import Star from "../brand/Star.astro";
+import Grain from "../brand/Grain.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
+const ar = locale === "ar";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const screens = [
+  { src: "/img/projects/mishkat/breathe-inspire.webp", w: 393, h: 852, alt: ar ? "مِشكاة: شاشة التنفّس من قسم اليقظة الذهنية" : "Mishkat: the breathing screen from the mindfulness section", href: "work/mishkat" },
+  { src: "/img/projects/wraf/tea-store.webp", w: 428, h: 958, alt: ar ? "ورف: متجر الشاي" : "WRAF: the tea store", href: "work/wraf" },
+  { src: "/img/projects/arcadea/welcome.webp", w: 402, h: 874, alt: ar ? "Arcadea: شاشة الترحيب" : "Arcadea: the welcome screen", href: "work/arcadea" },
+];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container-wide hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker">{H.kicker[locale]}</p>
+      <p class="hero-status"><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
       <h1 id="hero-title" class="hero-title">
         {H.h1[locale].map((l) => <span class="hero-line">{l}</span>)}
       </h1>
       <p class="hero-lede">{H.lede[locale]}</p>
+      <ul class="hero-tags" role="list">
+        {H.tags.map((t) => <li>{t[locale]}</li>)}
+      </ul>
       <div class="hero-actions">
-        <a class="hero-cta" href={localePath(locale, "services")}>{locale === "ar" ? "استكشف الخدمات" : "Explore services"}</a>
-        <a class="hero-link" href={localePath(locale, "work")}>{H.cta1[locale]}</a>
+        <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}</a>
+        <a class="hero-link" href={localePath(locale, "services")}>{H.cta2[locale]}</a>
+        <a class="hero-link" href={localePath(locale, "cv")}>{ar ? "السيرة الذاتية" : "CV"}</a>
       </div>
-      <p class="hero-flow" aria-hidden="true">{H.flow[locale]}</p>
     </div>
-    <aside class="rail" aria-label={H.railTitle[locale]}>
-      <p class="rail-t">{H.railTitle[locale]}</p>
-      <ol class="rail-list">
-        {H.rail.map((r, i) => (
-          <li><span class="rail-n" dir="ltr">{String(i + 1).padStart(2, "0")}</span><span class="rail-l">{r[locale]}</span></li>
+    <div class="hero-stage">
+      <Grain />
+      <Halo size="min(92%, 520px)" class="hero-halo" />
+      <Star size={28} class="hero-star" />
+      <ul class="hero-screens" role="list" aria-label={ar ? "من شاشاتي" : "Some of my screens"}>
+        {screens.map((s, i) => (
+          <li class={`hero-shot hero-shot-${i + 1}`}>
+            <a href={localePath(locale, s.href)} tabindex="-1" aria-hidden="true">
+              <img src={`${base}${s.src}`} alt={s.alt} width={s.w} height={s.h} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" />
+            </a>
+          </li>
         ))}
-      </ol>
-    </aside>
+      </ul>
+    </div>
   </div>
 </section>
 <style>
-  .hero { padding-block: clamp(40px, 6vw, 72px) clamp(40px, 6vw, 80px); }
-  .hero-grid { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: start; }
-  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr) 315px; gap: var(--space-8); } }
+  .hero { padding-block: clamp(32px, 5vw, 64px) clamp(40px, 6vw, 80px); }
+  .hero-grid { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-8); } }
   .hero-copy { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
-  .hero-kicker { margin: 0; font-size: 1rem; font-weight: 500; color: var(--text-accent); white-space: pre-wrap; }
-  .hero-title { margin: 0; font-family: var(--font-serif); font-weight: 700; color: var(--text-primary);
-    font-size: clamp(2.5rem, 1rem + 6.4vw, 5.8rem); line-height: 1.14; letter-spacing: -0.015em; } /* rtl-check: ignore — Arabic override below */
-  html[lang="ar"] .hero-title { letter-spacing: 0; line-height: 1.32; }
+  .hero-status { margin: 0; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; min-height: 36px; padding-inline: 14px;
+    border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-secondary); font-size: .9375rem; font-weight: 500; }
+  .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-success); box-shadow: 0 0 0 4px color-mix(in oklab, var(--status-success) 25%, transparent); }
+  .hero-title { margin: 0; font-family: var(--font-heading); font-weight: 700; color: var(--text-primary);
+    font-size: clamp(2.2rem, 1rem + 3.4vw, 3.6rem); line-height: 1.15; text-wrap: balance; }
+  html[lang="en"] .hero-title { letter-spacing: -0.015em; }
+  html[lang="ar"] .hero-title { line-height: 1.35; }
   .hero-line { display: block; }
-  .hero-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); line-height: 1.65; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; }
+  .hero-line:last-child { background: linear-gradient(90deg, var(--text-primary), var(--brand-secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  html[dir="rtl"] .hero-line:last-child { background: linear-gradient(270deg, var(--text-primary), var(--brand-secondary)); -webkit-background-clip: text; background-clip: text; }
+  .hero-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: clamp(1.0625rem, 1rem + .4vw, 1.375rem); line-height: 1.7; }
+  .hero-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-tags li { min-height: 32px; display: inline-flex; align-items: center; padding-inline: 12px; border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--brand-primary) 18%, transparent); color: var(--text-primary); font-size: .875rem; font-weight: 500; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; }
   .hero-cta { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 26px; border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, #ffffff, #bedaf7); color: #0e121c; font-weight: 600; text-decoration: none;
-    transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out); }
-  :global(:root[data-theme="light"]) .hero-cta { background: #0e121c; color: #fff; }
+    background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none;
+    transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out); }
+  :global(:root[data-theme="light"]) .hero-cta { color: #fff; }
   .hero-cta:active { transform: scale(.97); }
-  @media (hover: hover) and (pointer: fine) { .hero-cta:hover { box-shadow: 0 10px 30px -12px rgb(190 218 247 / .6); } }
-  .hero-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
-  .hero-link:hover { color: var(--text-primary); }
-  .hero-flow { margin: 0; color: var(--text-accent); font-weight: 500; font-size: 1.125rem; white-space: pre-wrap; }
-  .rail { background: var(--surface-subtle); border-radius: var(--radius-16); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
-  .rail-t { margin: 0; color: var(--text-accent); font-weight: 500; font-size: 1.1875rem; }
-  .rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-5); }
-  .rail-list li { display: flex; flex-direction: column; gap: 2px; }
-  .rail-n { font-family: var(--font-serif); font-weight: 900; font-size: clamp(3rem, 2rem + 3vw, 4.625rem); line-height: 1.05; color: var(--text-primary); text-align: start; unicode-bidi: isolate; }
-  html[dir="rtl"] .rail-n { text-align: right; direction: ltr; }
-  .rail-l { color: var(--text-primary); font-weight: 500; font-size: 1.25rem; }
-  @media (max-width: 959px) { .rail-list { flex-direction: row; flex-wrap: wrap; gap: var(--space-5) var(--space-7); } }
+  .hero-cta:focus-visible, .hero-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--action-hover); } .hero-link:hover { color: var(--text-primary); } }
+  .hero-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+
+  .hero-stage { position: relative; isolation: isolate; min-height: 380px; border-radius: var(--radius-32); overflow: hidden;
+    background: linear-gradient(160deg, var(--surface-subtle), var(--surface-default)); border: 1px solid var(--border-subtle);
+    display: grid; place-items: center; padding: var(--space-6) var(--space-4); }
+  @media (min-width: 960px) { .hero-stage { min-height: 520px; } }
+  .hero-stage :global(.hero-halo) { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; z-index: -1; }
+  html[dir="rtl"] .hero-stage :global(.hero-halo) { translate: 50% -50%; }
+  .hero-stage :global(.hero-star) { position: absolute; inset-block-start: 9%; inset-inline-end: 10%; }
+  .hero-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(10px, 2vw, 22px); width: min(100%, 520px); }
+  .hero-shot img { display: block; width: 100%; height: auto; border-radius: clamp(14px, 2vw, 24px); border: 1px solid var(--border-subtle);
+    box-shadow: 0 24px 60px -24px rgb(0 0 0 / .55); }
+  .hero-shot-2 { transform: translateY(-6%) scale(1.06); z-index: 1; }
+  .hero-shot-1 { transform: translateY(5%); }
+  .hero-shot-3 { transform: translateY(8%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-shot { transition: transform var(--motion-medium) var(--ease-flow); }
+    @media (hover: hover) and (pointer: fine) { .hero-stage:hover .hero-shot-2 { transform: translateY(-9%) scale(1.08); } }
+  }
 </style>

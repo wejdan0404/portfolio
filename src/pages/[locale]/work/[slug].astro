@@ -4,6 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import WrafPortfolio from "../../../components/case/WrafPortfolio.astro";
 import FileEvidence from "../../../components/case/FileEvidence.astro";
 import PersonalCase from "../../../components/case/PersonalCase.astro";
+import CaseShots from "../../../components/case/CaseShots.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale, LOCALES, localePath } from "../../../lib/i18n";
@@ -60,7 +61,8 @@ const title = pick(d.title, locale);
 const sub = pick(d.sub, locale);
 const pageTitle = title; // Base appends site title
 const caseData = CASES[entry.data.slug];
-const pageDescription = locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.";
+const plain = (v: unknown) => String(v ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const pageDescription = plain(sub) || (locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.");
 ---
 
 <Base
@@ -73,6 +75,7 @@ const pageDescription = locale === "ar" ? "من أعمال وجدان في تص�
     <article class="container-wide personal-page">
       <a class="back" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال" : "All work"}</a>
       <h1>{pageTitle}</h1>
+      {(entry.data.slug === "mishkat" || entry.data.slug === "wraf") && <CaseShots locale={locale} slug={entry.data.slug} />}
       {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
     </article>
   ) : (

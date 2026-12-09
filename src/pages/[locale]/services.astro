@@ -7,46 +7,48 @@ export function getStaticPaths() { return LOCALES.map((locale) => ({ params: { l
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
 const offers = ar ? [
-  { id: "ux-audit", title: "مراجعة تجربة المستخدم لمسار واحد", fit: "عندك موقع أو تطبيق، لكن فيه خطوة تتعطّل فيها رحلة المستخدم؟ نراجع مسارًا واحدًا مثل التسجيل أو الحجز أو إكمال الطلب.", outputs: ["مراجعة المسار مع لقطات مشروحة توضّح مواضع التعثّر.", "قائمة إصلاحات مرتّبة بالأولوية، مع توصية عملية لكل مشكلة."], note: "مراجعة من منظور مختص، وليست اختبارًا مع مستخدمين.", proof: "مثال: تقييم مسار الحجز", slug: "mental-health-platforms" },
-  { id: "product-design", title: "تصميم واجهة وتجربة لموقع أو تطبيق", fit: "لفكرة جديدة تحتاج واجهات واضحة، أو تجربة قائمة تحتاج إعادة ترتيب، بالعربي أو الإنجليزي حسب نطاق المشروع.", outputs: ["مسار المستخدم وتخطيطات أولية للشاشات المتفق عليها.", "واجهات على Figma وملاحظات تسليم توضّح الحالات والتفاعلات."], note: "الخدمة تصميم وتسليم ملفات، وليست برمجة أو نشرًا.", proof: "مثال: تصميم تجربة مِشكاة", slug: "mishkat" },
-  { id: "figma-prototype", title: "نموذج تفاعلي على Figma", fit: "إذا تبغى تعرض الفكرة على فريقك أو تجرّب خطواتها قبل ما تبدأ البرمجة.", outputs: ["نموذج قابل للنقر يربط الشاشات ضمن السيناريو المتفق عليه.", "رابط للنموذج وملاحظات توضّح وش يشتغل فيه ووش هو محاكاة."], note: "النموذج ما يتصل بقاعدة بيانات وما يعد تطبيقًا منشورًا.", proof: "مثال: نماذج وراف", slug: "wraf" },
+  { id: "ux-audit", title: "تقييم تجربة المستخدم وإمكانية الوصول", fit: "لمنتج قائم فيه خطوة يتعثر عندها المستخدمون، مثل التسجيل أو الحجز أو إكمال الطلب.", outputs: ["تقييم بمعايير قابلية الاستخدام ومراجعة إمكانية الوصول (WCAG)، مع لقطات مشروحة لمواضع التعثّر.", "قائمة إصلاحات مرتّبة بالأولوية، مع توصية عملية لكل مشكلة."], note: "يناسب: تحسين سريع لمسار واحد قبل الإطلاق أو بعده.", proof: "مثال: تقييم منصات الصحة النفسية", slug: "mental-health-platforms" },
+  { id: "usability-testing", title: "بحث المستخدمين واختبار قابلية الاستخدام", fit: "لما تحتاج قرارات تصميم مبنية على اللي يسويه المستخدمون فعلًا، مو على التوقّع.", outputs: ["خطة بحث وسيناريوهات مهام، وجلسات اختبار موجَّهة مع مستخدمين.", "تقرير بالنتائج ومواضع التعثّر، وتوصيات مرتّبة بالأولوية."], note: "يناسب: نموذج أو منتج يحتاج تأكيد قبل الاستثمار في البرمجة.", proof: "مثال: اختبار ورف مع 7 مشاركين", slug: "wraf" },
+  { id: "product-design", title: "تصميم واجهات وتجربة لموقع أو تطبيق", fit: "لفكرة جديدة تحتاج واجهات واضحة، أو تجربة قائمة تحتاج إعادة ترتيب، بالعربي أو الإنجليزي.", outputs: ["مسار المستخدم وتخطيطات أولية للشاشات المتفق عليها.", "واجهات على Figma بنظام تصميم، وملاحظات تسليم توضّح الحالات والتفاعلات."], note: "يناسب: منتج عربي أولًا يحتاج واجهات تُقرأ من اليمين لليسار صح.", proof: "مثال: تصميم مِشكاة", slug: "mishkat" },
+  { id: "figma-prototype", title: "نموذج تفاعلي قابل للتجربة", fit: "لعرض الفكرة على فريقك أو المستثمرين، أو لتجربة خطواتها مع مستخدمين قبل البرمجة.", outputs: ["نموذج قابل للنقر يربط الشاشات ضمن السيناريو المتفق عليه.", "رابط للنموذج، وملاحظات توضّح الجزء التفاعلي فيه."], note: "يناسب: فكرة تحتاج إقناع أو اختبار بسرعة.", proof: "مثال: نماذج Arcadea", slug: "arcadea" },
 ] : [
-  { id: "ux-audit", title: "UX audit for one user flow", fit: "Already have a website or app, but users may be getting stuck? I review one journey, such as sign-up, booking or checkout.", outputs: ["Annotated screenshots showing where friction occurs.", "A prioritized list of issues, with a practical recommendation for each."], note: "This is an expert review, not a test with users.", proof: "Case study: booking flow evaluation", slug: "mental-health-platforms" },
-  { id: "product-design", title: "UI/UX design for a website or app", fit: "For a new concept that needs clear screens, or an existing product that needs a rethink. Arabic or English, according to scope.", outputs: ["A user flow and wireframes for the agreed screens.", "Figma designs and handoff notes covering states and interactions."], note: "Design and handoff only. Development and publishing are not included.", proof: "Case study: Mishkat", slug: "mishkat" },
-  { id: "figma-prototype", title: "Interactive Figma prototype", fit: "Show your idea to a team or walk through the experience before investing in development.", outputs: ["A clickable prototype linking screens in the agreed scenario.", "A shareable link and notes distinguishing what is interactive from what is simulated."], note: "This is not a live app or a connection to a database.", proof: "Case study: WRAF prototypes", slug: "wraf" },
+  { id: "ux-audit", title: "UX and accessibility evaluation", fit: "For a live product with a step where people get stuck, such as sign-up, booking or checkout.", outputs: ["A usability evaluation and an accessibility (WCAG) review, with annotated screenshots of where friction occurs.", "A prioritized list of issues, with a practical recommendation for each."], note: "Best for: a quick improvement to one flow, before or after launch.", proof: "Case study: mental-health platforms evaluation", slug: "mental-health-platforms" },
+  { id: "usability-testing", title: "User research and usability testing", fit: "When design decisions need to rest on what people actually do, not on guesses.", outputs: ["A research plan, task scenarios and moderated test sessions with users.", "A findings report with friction points and prioritized recommendations."], note: "Best for: a prototype or product that needs confirming before development.", proof: "Case study: WRAF, tested with 7 participants", slug: "wraf" },
+  { id: "product-design", title: "UI/UX design for a website or app", fit: "For a new concept that needs clear screens, or an existing product that needs a rethink, in Arabic or English.", outputs: ["A user flow and wireframes for the agreed screens.", "Figma designs on a design system, with handoff notes covering states and interactions."], note: "Best for: Arabic-first products that must read right to left properly.", proof: "Case study: Mishkat", slug: "mishkat" },
+  { id: "figma-prototype", title: "Interactive prototype", fit: "To show the idea to a team or investors, or to test its steps with users before development.", outputs: ["A clickable prototype linking screens in the agreed scenario.", "A shareable link, with notes on what is interactive."], note: "Best for: an idea that needs convincing or testing quickly.", proof: "Case study: Arcadea prototypes", slug: "arcadea" },
 ];
 const t = ar ? {
-  title: "خدمات تصميم وتجربة المستخدم", intro: "إذا عندك فكرة لموقع أو تطبيق، أقدر أصمّم واجهاته أو أجهّز لك نموذج تجرّبه قبل البرمجة. وإذا عندك منتج قائم، أراجع معك الخطوة اللي يتعثر عندها عملاؤك.",
-  cta: "اطلب عرض سعر", view: "شوف الخدمات", receive: "وش تستلم؟", process: "كيف يبدأ المشروع؟",
-  steps: ["شارك فكرة المشروع أو رابط المسار، والهدف اللي تبغى تحققه.", "أراجع فكرتك وأسألك عن أي تفاصيل ناقصة.", "نتفق أولًا على المطلوب. بعدها أرسل لك عرض يوضّح وش بتستلم ومتى، وكم التكلفة."],
-  noPayment: "طلب عرض السعر ما يلزمك بشي، وما فيه دفع من الموقع.", request: "جهّز طلبك",
-  guide: "الرابط يفتح مسودة في تطبيق بريدك. أضف التفاصيل وراجعها قبل الإرسال؛ الموقع ما يرسل الطلب تلقائيًا.",
-  fallback: "ما فتح تطبيق البريد؟ انسخ العنوان وراسلني على", subject: "طلب عرض سعر لتصميم تجربة مستخدم",
+  title: "خدمات بحث وتصميم تجربة المستخدم", intro: "أقيّم تجربة منتجك وأختبرها مع مستخدمين، وأصمّم واجهاته أو نموذجًا تفاعليًا قبل البرمجة. بالعربي والإنجليزي.",
+  cta: "طلب عرض سعر", view: "الخدمات", receive: "المخرجات", process: "كيف يبدأ المشروع؟",
+  steps: ["توصلني فكرة المشروع أو رابط المسار، والهدف منه.", "أراجع الطلب وأسأل عن أي تفاصيل ناقصة.", "نتفق على المطلوب، ويوصلك عرض يوضّح المخرجات والمدة والتكلفة."],
+  noPayment: "طلب العرض بدون أي التزام، وما فيه دفع من الموقع.", request: "طلب خدمة",
+  guide: "كل رابط يجهّز رسالة بريد باسم الخدمة.",
+  fallback: "العنوان المباشر:", subject: "طلب عرض سعر لتصميم تجربة مستخدم",
   fields: ["اسم المشروع أو رابطه:", "الهدف من المشروع أو المشكلة الحالية:", "الموعد المتوقع (إن وجد):"], service: "الخدمة",
-  general: "غير محددة، أحتاج مساعدة في الاختيار", draft: "افتح مسودة البريد",
+  general: "غير محددة، أحتاج مساعدة في الاختيار", draft: "طلب هذه الخدمة",
 } : {
-  title: "UX and interface design services", intro: "I design websites and apps, create prototypes you can try before development, and review the steps where customers get stuck.",
-  cta: "Request a quote", view: "Explore services", receive: "What you get", process: "How a project starts",
-  steps: ["Share the idea or flow link and what you want to achieve.", "I review the request and ask any questions needed to define the scope.", "If it’s a fit, I send a proposal with deliverables, timeline and cost before work starts."],
-  noPayment: "Cost depends on scope. There is no payment or commitment on this site.", request: "Prepare your request",
-  guide: "The link opens a draft in your email app. Add your details and review it before sending. The site does not send it for you.",
-  fallback: "If your email app doesn’t open, copy this address and email me at", subject: "UX design quote request",
+  title: "UX research and design services", intro: "I evaluate your product’s experience and test it with users, and design its interfaces or an interactive prototype before development. In Arabic and English.",
+  cta: "Request a quote", view: "Services", receive: "What you get", process: "How a project starts",
+  steps: ["Send the idea or flow link and what you want to achieve.", "I review the request and ask about anything missing.", "We agree the scope, and you get a proposal with deliverables, timeline and cost."],
+  noPayment: "Requesting a quote is free of commitment. There is no payment on this site.", request: "Request a service",
+  guide: "Each link prepares an email with the service name.",
+  fallback: "Direct address:", subject: "UX design quote request",
   fields: ["Project name or link:", "Goal or current problem:", "Target date (if any):"], service: "Service",
-  general: "Not sure yet; I’d like help choosing", draft: "Open email draft",
+  general: "Not sure yet; I’d like help choosing", draft: "Request this service",
 };
 const auditSample = ar ? {
   heading: "كيف تكون الملاحظة في التقرير؟",
-  context: "مثال مبسّط من مراجعة خبير لمسار الحجز، بدون اختبار مستخدمين.",
+  context: "ملاحظة من تقييمي لمسار حجز الموعد في منصة لبيه للصحة النفسية.",
   rows: [
-    ["الملاحظة", "تفاصيل الدفع غير واضحة قبل التأكيد."],
+    ["الملاحظة", "تفاصيل الدفع ما كانت بارزة قبل تأكيد الحجز."],
     ["ليش تهم؟", "المستخدم يحتاج يعرف وش راح يدفع قبل ما يكمّل."],
-    ["التوصية", "اعرض ملخّص الدفع في خطوة المراجعة، قبل زر تأكيد الحجز."],
+    ["التوصية", "ملخّص الدفع يظهر في خطوة المراجعة، قبل زر تأكيد الحجز."],
   ],
 } : {
   heading: "What does an audit finding look like?",
-  context: "A simplified example from an expert booking-flow review, not a user test.",
+  context: "A finding from my evaluation of the appointment booking flow on Labayh, a mental-health platform.",
   rows: [
-    ["Finding", "Payment details are unclear before confirmation."],
+    ["Finding", "Payment details were not prominent before confirming the booking."],
     ["Why it matters", "People need to know what they’ll pay before they continue."],
     ["Recommendation", "Show a payment summary on the review step, before the booking confirmation button."],
   ],
@@ -135,9 +137,13 @@ function draft(service: string) {
   .offer { display: flex; flex-direction: column; gap: .7rem; min-inline-size: 0; }
   .offer:first-child { border-block-start: 3px solid var(--brand-primary); }
   .offer ul, .process ol { padding-inline-start: 1.3rem; margin: 0; }
-  .offer-actions { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-block-start: auto; }
+  .offer-actions { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-block-start: auto; min-inline-size: 0; }
+  .offer-actions > *, .quote > *, .quote li, .quote a { min-inline-size: 0; overflow-wrap: anywhere; }
+  .quote { min-inline-size: 0; }
   .audit-sample { border-inline-start: 2px solid var(--brand-primary); padding: .65rem .85rem; background: var(--sheet); }
-  .audit-sample dl { display: grid; gap: .45rem; margin: .55rem 0 0; }
+  .audit-sample { min-inline-size: 0; }
+  .audit-sample dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin: .55rem 0 0; }
+  .audit-sample dl > div, .audit-sample dd { min-inline-size: 0; overflow-wrap: anywhere; }
   .audit-sample dt { font-weight: 700; color: var(--text-primary); }
   .audit-sample dd { margin: 0; color: var(--text-secondary); line-height: 1.65; }
   .offer .note { font-size: .95rem; }

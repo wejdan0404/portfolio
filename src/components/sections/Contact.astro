@@ -1,14 +1,14 @@
 ---
 import { SITE_CONTACT } from "../../lib/site";
-import { type Locale } from "../../lib/i18n";
+import { type Locale, localePath } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
 
 export interface Props { locale: Locale; level?: "h1" | "h2"; }
 const { locale, level = "h2" } = Astro.props;
 const H = level;
 // Page variant (/contact) carries its own neutral-voice heading (DSN-03 ContactPage artboard).
-const heading = level === "h1" ? (locale === "ar" ? "للتواصل، البريد أسهل طريق." : "Email is the easiest way to reach me.") : pick(strings.home.contactHeading, locale);
-const body = level === "h1" ? (locale === "ar" ? "رسالة قصيرة عن المنتج والسؤال تكفي للبداية." : "A short note about the product and the question is enough to start.") : pick(strings.home.contactBody, locale);
+const heading = level === "h1" ? (locale === "ar" ? "فرصة وظيفية أو مشروع؟" : "A role or a project?") : pick(strings.home.contactHeading, locale);
+const body = level === "h1" ? (locale === "ar" ? "متاحة للوظائف والتدريب والبرامج، وللمشاريع المستقلة. كل مسار تحت يجهّز رسالة بعنوانها." : "Open to roles, training programmes and freelance projects. Each path below prepares an email with the right subject.") : pick(strings.home.contactBody, locale);
 
 /* Source: /home/claude/brand/source-copy.md — Page 27.
    Email as prominent typographic line with copy affordance.
@@ -19,7 +19,15 @@ const linkedinUrl = SITE_CONTACT.linkedin.url;
 const linkedinHandle = SITE_CONTACT.linkedin.handle;
 const xUrl = SITE_CONTACT.x.url;
 const xHandle = SITE_CONTACT.x.handle;
-const siteHandle = "wejdan.info";
+const ar = locale === "ar";
+const tracks = [
+  { k: ar ? "للتوظيف" : "Hiring", d: ar ? "وظيفة بدوام كامل، أو تدريب، أو برنامج تطوير." : "A full-time role, an internship or a graduate programme.",
+    mail: `mailto:${email}?subject=${encodeURIComponent(ar ? "فرصة وظيفية" : "Job opportunity")}`, mailT: ar ? "رسالة عن فرصة وظيفية" : "Email about a role",
+    extra: { href: localePath(locale, "cv"), t: ar ? "السيرة الذاتية" : "CV" } },
+  { k: ar ? "لمشروع" : "A project", d: ar ? "تقييم تجربة، أو اختبار مع مستخدمين، أو تصميم واجهات." : "A UX evaluation, user testing or interface design.",
+    mail: `mailto:${email}?subject=${encodeURIComponent(ar ? "طلب مشروع" : "Project request")}`, mailT: ar ? "رسالة عن مشروع" : "Email about a project",
+    extra: { href: localePath(locale, "services"), t: ar ? "الخدمات" : "Services" } },
+];
 
 const labels = {
   copy: { en: "Copy", ar: "نسخ" },
@@ -40,6 +48,21 @@ const labels = {
       <H id="contact-title" class="contact-heading">{heading}</H>
       <p class="contact-body">{body}</p>
     </header>
+
+    {level === "h1" && (
+      <ul class="tracks" role="list">
+        {tracks.map((tr) => (
+          <li class="track">
+            <h2 class="track-k">{tr.k}</h2>
+            <p class="track-d">{tr.d}</p>
+            <div class="track-a">
+              <a class="track-mail" href={tr.mail}>{tr.mailT}</a>
+              <a class="track-extra" href={tr.extra.href}>{tr.extra.t}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
 
     <div class="email-row">
       <a
@@ -84,10 +107,6 @@ const labels = {
       <li>
         <span class="sec-key">{pick(labels.github, locale)}</span>
         <a href={SITE_CONTACT.github.url} target="_blank" rel="noopener noreferrer me" dir="ltr" class="sec-link">{SITE_CONTACT.github.handle}</a>
-      </li>
-      <li>
-        <span class="sec-key">{pick(labels.thisSite, locale)}</span>
-        <span dir="ltr" class="sec-text">{siteHandle}</span>
       </li>
     </ul>
   </div>
@@ -260,4 +279,14 @@ const labels = {
     line-height: 1.4;
   }
   @media (hover: hover) and (pointer: fine) { .sec-link:hover { color: var(--text-accent); } }
+  .tracks { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .track { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-20); background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
+  .track-k { margin: 0; font-family: var(--font-heading); font-size: 1.5rem; }
+  .track-d { margin: 0; color: var(--text-secondary); line-height: 1.7; }
+  .track-a { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; margin-block-start: var(--space-2); }
+  .track-mail { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 22px; border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+  :global(:root[data-theme="light"]) .track-mail { color: #fff; }
+  .track-mail:active { transform: scale(.97); }
+  .track-extra { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-accent); font-weight: 500; text-underline-offset: 5px; }
+  .track-mail:focus-visible, .track-extra:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 </style>

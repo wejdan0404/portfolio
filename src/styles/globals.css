@@ -408,3 +408,6 @@ header .site-logo-mark { view-transition-name: site-logo; }
 }
 
 :root[lang] body :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-heading); }
+
+/* Long Arabic or Latin words in headings must wrap instead of pushing the page sideways at 200% text (WCAG 1.4.10). */
+h1, h2, h3, h4 { overflow-wrap: anywhere; }

@@ -1,0 +1,85 @@
+---
+// Top of a project page: my part in the project, the facts a reader scans for, and my own screens.
+import type { Locale } from "../../lib/i18n";
+import { withBase } from "../../lib/i18n";
+export interface Props { locale: Locale; slug: "mishkat" | "wraf"; }
+const { locale, slug } = Astro.props;
+const ar = locale === "ar";
+type Shot = { file: string; w: number; h: number; cap: string };
+const data = {
+  mishkat: {
+    role: ar
+      ? ["قدت البحث اللي يقوم عليه التطبيق كله، من فهم احتياج الطلبة إلى اختيار الأنشطة.", "صمّمت الشاشة الرئيسية.", "صمّمت الألعاب من البحث إلى تصميم الشخصيات وبنائها.", "صمّمت قسم اليقظة الذهنية كاملًا.", "بنيت الباكند، وشاركت في باقي الواجهات."]
+      : ["I led the research the whole app rests on, from understanding students’ needs to choosing the activities.", "I designed the home screen.", "I designed the games, from research to character design and building them.", "I designed the entire mindfulness section.", "I built the backend and worked on the remaining interfaces."],
+    facts: ar
+      ? [["المجال", "تطبيق جوال عربي للطلبة الموهوبين"], ["دوري", "بحث، تصميم، باكند"], ["الاختبار", "اختبار قابلية استخدام مع 6 طالبات"], ["المنصة", "تطبيق ويب تقدمي (PWA)"]]
+      : [["Domain", "An Arabic mobile app for gifted students"], ["My role", "Research, design, backend"], ["Testing", "Usability test with 6 students"], ["Platform", "Progressive web app (PWA)"]],
+    live: "https://pwa.mishkat.us/",
+    dir: "mishkat",
+    shots: [
+      { file: "breathe-inspire", w: 393, h: 852, cap: ar ? "اليقظة الذهنية: تمرين التنفّس" : "Mindfulness: the breathing exercise" },
+      { file: "mood-match-color", w: 393, h: 852, cap: ar ? "لعبة: طابق كل شعور بلونه" : "Game: match each feeling to a colour" },
+      { file: "mood-find-smile", w: 393, h: 852, cap: ar ? "لعبة: اعثر على الوجه المبتسم" : "Game: find the smiling face" },
+      { file: "activities", w: 393, h: 852, cap: ar ? "الأنشطة المقترحة" : "Suggested activities" },
+    ] as Shot[],
+  },
+  wraf: {
+    role: ar
+      ? ["صمّمت واجهات متجر الشاي وواجهات الوصفات بكل ما فيها.", "صمّمت النماذج بثلاث درجات من الدقة.", "حلّلت ملاحظات اختبار قابلية الاستخدام، وكتبت مقدمة تقرير الاختبار."]
+      : ["I designed the tea-store and recipe interfaces and everything inside them.", "I prototyped them at three levels of fidelity.", "I analysed the usability-test observations and wrote the introduction of the test report."],
+    facts: ar
+      ? [["المجال", "مجتمع وتطبيق لعشّاق الشاي"], ["دوري", "تصميم الواجهات، النمذجة، تحليل الاختبار"], ["الاختبار", "اختبار موجَّه مع 7 مشاركين"], ["الشاشات", "صور ثابتة من التصميم"]]
+      : [["Domain", "A community app for tea lovers"], ["My role", "Interface design, prototyping, test analysis"], ["Testing", "Moderated test with 7 participants"], ["Screens", "Static design frames"]],
+    live: undefined,
+    dir: "wraf",
+    shots: [
+      { file: "tea-store", w: 428, h: 958, cap: ar ? "متجر الشاي" : "Tea store" },
+      { file: "product-blackcurrant", w: 428, h: 958, cap: ar ? "صفحة المنتج" : "Product page" },
+      { file: "recipes-grid", w: 428, h: 958, cap: ar ? "الوصفات" : "Recipes" },
+      { file: "recipe-butterfly-pea", w: 428, h: 958, cap: ar ? "صفحة الوصفة" : "Recipe page" },
+    ] as Shot[],
+  },
+}[slug];
+---
+<section class="cs" aria-label={ar ? "دوري والشاشات" : "My role and screens"}>
+  <div class="cs-top">
+    <div class="cs-role">
+      <h2>{ar ? "وش سويت في المشروع" : "What I did"}</h2>
+      <ul>{data.role.map((r) => <li>{r}</li>)}</ul>
+      {data.live && <a class="cs-live" href={data.live} target="_blank" rel="noopener">{ar ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
+    </div>
+    <dl class="cs-facts">{data.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </div>
+  <ul class="cs-shots" role="list" aria-label={ar ? "من شاشاتي" : "My screens"}>
+    {data.shots.map((s) => (
+      <li><figure>
+        <img src={withBase(`/img/projects/${data.dir}/${s.file}.webp`)} width={s.w} height={s.h} alt={s.cap} loading="lazy" decoding="async" />
+        <figcaption>{s.cap}</figcaption>
+      </figure></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .cs { display: grid; gap: var(--space-6); }
+  .cs-top { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .cs-top { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+  .cs-role h2 { margin: 0 0 var(--space-3); font-family: var(--font-heading); font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
+  .cs-role ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-2); color: var(--text-secondary); line-height: 1.75; }
+  .cs-role li::marker { color: var(--brand-secondary); }
+  .cs-live { display: inline-flex; align-items: center; min-height: 48px; margin-block-start: var(--space-4); padding-inline: 22px; border-radius: var(--radius-pill);
+    background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+  :global(:root[data-theme="light"]) .cs-live { color: #fff; }
+  .cs-live:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .cs-live:active { transform: scale(.97); }
+  .cs-facts { margin: 0; display: grid; gap: 1px; border-radius: var(--radius-16); overflow: hidden; border: 1px solid var(--border-subtle); background: var(--border-subtle); }
+  .cs-facts div { background: var(--surface-subtle); padding: var(--space-3) var(--space-4); }
+  .cs-facts dt { color: var(--text-accent); font-size: .8125rem; font-weight: 500; }
+  .cs-facts dd { margin: 2px 0 0; color: var(--text-primary); font-weight: 500; }
+  .cs-shots { list-style: none; margin: 0; padding: var(--space-5); display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius-24); border: 1px solid var(--border-subtle);
+    background: radial-gradient(60% 80% at 50% 100%, color-mix(in oklab, var(--brand-primary) 35%, transparent), transparent 70%), var(--surface-subtle); }
+  @media (min-width: 760px) { .cs-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--space-6); } }
+  .cs-shots figure { margin: 0; display: grid; gap: var(--space-2); }
+  .cs-shots img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border-subtle); box-shadow: 0 18px 44px -20px rgb(0 0 0 / .55); }
+  .cs-shots figcaption { color: var(--text-secondary); font-size: .875rem; text-align: center; }
+</style>

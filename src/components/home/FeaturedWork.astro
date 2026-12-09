@@ -1,61 +1,108 @@
 ---
+// Home: a short look at five projects. Each card shows one real screen, my part in one line,
+// and the evidence behind it. Details live on the project page.
 import { type Locale, localePath } from "../../lib/i18n";
-import { HOME } from "../../data/home";
-import { FEATURED } from "../../data/featured";
-import { getCollection } from "astro:content";
+import Star from "../brand/Star.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
-const H = HOME;
-const workCount = new Set([...FEATURED.map(({ slug }) => slug), ...(await getCollection("case-studies")).map(({ data }) => data.slug)]).size;
-const researchCase = {"ar":{"title":"دراسة حالة: مِشكاة","detail":"القصص المصوّرة ومخطط التنقّل اللي اشتغلت عليها في مشكاة."},"en":{"title":"Case study: Mishkat","detail":"The storyboards and navigation flow I worked on for Mishkat."}}[locale];
+const ar = locale === "ar";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+type Card = { slug: string; img: string; w: number; h: number; kind: "phone" | "browser"; cat: string; title: string; role: string; proof: string; live?: string; alt: string };
+const cards: Card[] = [
+  { slug: "mishkat", img: "/img/projects/mishkat/mood-match-color.webp", w: 393, h: 852, kind: "phone",
+    cat: ar ? "بحث وتصميم تطبيق جوال" : "Research · mobile app",
+    title: ar ? "مِشكاة" : "Mishkat",
+    role: ar ? "قدت البحث، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند." : "I led the research, designed the home, games and mindfulness sections, and built the backend.",
+    proof: ar ? "اختبار مع 6 طالبات" : "Tested with 6 students",
+    live: "https://pwa.mishkat.us/",
+    alt: ar ? "مِشكاة: لعبة مطابقة الشعور باللون" : "Mishkat: match a feeling to a colour" },
+  { slug: "wraf", img: "/img/projects/wraf/recipes-grid.webp", w: 428, h: 958, kind: "phone",
+    cat: ar ? "تصميم واختبار قابلية الاستخدام" : "Design · usability testing",
+    title: ar ? "ورف" : "WRAF",
+    role: ar ? "صمّمت متجر الشاي والوصفات بكل شاشاتها، وحلّلت نتائج الاختبار." : "I designed the tea store and recipes, every screen inside them, and analysed the test results.",
+    proof: ar ? "اختبار مع 7 مشاركين" : "Tested with 7 participants",
+    alt: ar ? "ورف: شاشة الوصفات" : "WRAF: the recipes screen" },
+  { slug: "arcadea", img: "/img/projects/arcadea/library-all.webp", w: 402, h: 874, kind: "phone",
+    cat: ar ? "نظام تصميم وتطبيق Flutter" : "Design system · Flutter app",
+    title: "Arcadea",
+    role: ar ? "صمّمت نظام التصميم والتطبيق، وبنيته بـ Flutter." : "I designed the design system and the app, and built it in Flutter.",
+    proof: ar ? "متوسط SUS ‏79.5 مع 5 مشاركين" : "Mean SUS 79.5 with 5 participants",
+    alt: ar ? "Arcadea: مكتبة الألعاب" : "Arcadea: the game library" },
+  { slug: "wejdan-studio", img: "/img/projects/wejdan-studio/home.webp", w: 1440, h: 900, kind: "browser",
+    cat: ar ? "أداة ويب منشورة" : "Live web tool",
+    title: "Wejdan Studio",
+    role: ar ? "صمّمت وبنيت استوديو فيه 220 تصميمًا لمنشورات LinkedIn وX بالعربي والإنجليزي." : "I designed and built a studio of 220 LinkedIn and X post designs in Arabic and English.",
+    proof: ar ? "منشور ويشتغل" : "Live",
+    live: "https://wejdan0404.github.io/wejdan-studio/",
+    alt: ar ? "Wejdan Studio: الصفحة الرئيسية" : "Wejdan Studio: home" },
+  { slug: "masar", img: "/img/projects/masar/weeks.webp", w: 1440, h: 900, kind: "browser",
+    cat: ar ? "موقع تعليمي منشور" : "Live learning site",
+    title: ar ? "مِسار" : "Masar",
+    role: ar ? "صمّمت وبنيت خطة مذاكرة للقيادة النظرية: 48 درسًا خلال 16 أسبوعًا." : "I designed and built a driving-theory study plan: 48 lessons over 16 weeks.",
+    proof: ar ? "منشور ويشتغل" : "Live",
+    live: "https://wejdan0404.github.io/masar-bmw/",
+    alt: ar ? "مِسار: خريطة الأسابيع" : "Masar: the weeks map" },
+];
 ---
 <section id="work" class="fw" aria-labelledby="fw-title">
   <div class="container-wide">
-    <p class="fw-k">{H.workKicker[locale]}</p>
-    <h2 id="fw-title" class="fw-h">{H.workH[locale]}</h2>
-    <p class="fw-s">{H.workSub[locale]}</p>
+    <p class="fw-k"><Star size={14} />{ar ? "أعمال مختارة" : "Selected work"}</p>
+    <h2 id="fw-title" class="fw-h">{ar ? "مشاريع اشتغلت عليها من البحث إلى الواجهة" : "Projects I took from research to interface"}</h2>
+    <p class="fw-s">{ar ? "لمحة سريعة عن كل مشروع ودوري فيه، وصفحة المشروع فيها الشاشات والقرارات والاختبار." : "A quick look at each project and my part in it. Open a project for the screens, decisions and testing."}</p>
     <ul class="fw-grid" role="list">
-      {H.cards.filter(({ slug }) => FEATURED.some((project) => project.slug === slug)).map((c) => (
-        <li>
-          <a class="card" href={localePath(locale, `work/${c.slug}`)}>
-            <span class="card-c">{c.cat[locale]}</span>
-            <span class="card-t">{c.title[locale]}</span>
-            <span class="card-s">{c.summary[locale]}</span>
-            <span class="card-f">{c.focus[locale]}</span>
-          </a>
+      {cards.map((c, i) => (
+        <li class={i === 0 ? "fw-lead" : ""}>
+          <article class="card">
+            <div class={`card-media card-media-${c.kind}`}>
+              <img src={`${base}${c.img}`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+            </div>
+            <div class="card-body">
+              <p class="card-c">{c.cat}</p>
+              <h3 class="card-t"><a href={localePath(locale, `work/${c.slug}`)} class="card-link">{c.title}</a></h3>
+              <p class="card-s">{c.role}</p>
+              <p class="card-f"><span class="card-proof">{c.proof}</span>
+                {c.live && <a class="card-live" href={c.live} target="_blank" rel="noopener">{ar ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
+              </p>
+            </div>
+          </article>
         </li>
       ))}
     </ul>
-    <aside class="fw-research">
-      <a href={localePath(locale, "work/mishkat")}>{researchCase.title}</a>
-      <p>{researchCase.detail}</p>
-    </aside>
-    <a class="fw-all" href={localePath(locale, "work")}>{locale === "ar" ? `كل الأعمال (${workCount})` : `All work (${workCount})`}</a>
+    <a class="fw-all" href={localePath(locale, "work")}>{ar ? "كل الأعمال" : "All work"}</a>
   </div>
 </section>
 <style>
   .fw { padding-block: var(--space-8); }
-  .fw .container-wide { border-top: 1px solid var(--brand-primary); padding-block-start: var(--space-7); }
-  .fw-k { margin: 0; color: var(--text-accent); font-weight: 500; font-size: 1rem; white-space: pre-wrap; }
-  .fw-h { margin: var(--space-3) 0 0; font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 1.2rem + 3.4vw, 3.9rem); line-height: 1.2; }
-  html[lang="ar"] .fw-h { line-height: 1.4; }
-  .fw-s { margin: var(--space-3) 0 var(--space-7); max-width: 44em; color: var(--text-secondary); font-size: 1.25rem; line-height: 1.7; }
+  .fw-k { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--text-accent); font-weight: 500; font-size: 1rem; }
+  .fw-h { margin: var(--space-3) 0 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem); line-height: 1.25; text-wrap: balance; }
+  html[lang="ar"] .fw-h { line-height: 1.45; }
+  .fw-s { margin: var(--space-3) 0 var(--space-7); max-width: 44em; color: var(--text-secondary); font-size: 1.125rem; line-height: 1.7; }
   .fw-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 800px) { .fw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); } }
-  .card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); min-height: 294px; height: 100%; box-sizing: border-box;
-    padding: var(--space-6) var(--space-6) var(--space-5); border-radius: var(--radius-20); background: var(--surface-subtle); color: inherit; text-decoration: none; overflow: hidden; }
-  @media (min-width: 800px) { .card { min-height: 335px; padding: 40px 40px 32px; } }
-  .card::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: var(--brand-primary); }
-  .card-c { color: var(--text-accent); font-weight: 500; font-size: .9375rem; }
-  .card-t { font-family: var(--font-serif); font-weight: 700; font-size: clamp(1.875rem, 1.3rem + 1.8vw, 2.7rem); line-height: 1.3; color: var(--text-primary); }
-  .card-s { color: var(--text-secondary); font-size: clamp(1.0625rem, 1rem + .2vw, 1.1875rem); line-height: 1.7; }
-  .card-f { margin-block-start: auto; color: var(--text-accent); font-weight: 500; font-size: .875rem; }
-  .card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
-  @media (hover: hover) and (pointer: fine) { .card:hover .card-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; } }
-  .fw-all { display: inline-flex; align-items: center; min-height: 44px; margin-block-start: var(--space-6); color: var(--text-accent); font-weight: 500; text-decoration: none; }
-  .fw-all:hover { color: var(--text-primary); }
-  .fw-research { margin-block-start: var(--space-6); padding: var(--space-4) var(--space-5); border-inline-start: 3px solid var(--brand-primary); background: var(--surface-subtle); }
-  .fw-research a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-accent); font-weight: 600; text-underline-offset: 4px; }
-  .fw-research a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-  .fw-research p { margin: 0; color: var(--text-secondary); }
+  @media (min-width: 720px) { .fw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .fw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fw-lead { grid-column: span 2; } }
+  .card { position: relative; display: flex; flex-direction: column; height: 100%; min-width: 0; border-radius: var(--radius-20); overflow: hidden;
+    background: var(--surface-subtle); border: 1px solid var(--border-subtle); transition: border-color var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out); }
+  .card:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .card:hover { border-color: var(--brand-primary); transform: translateY(-2px); } }
+  .card-media { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(70% 90% at 50% 100%, color-mix(in oklab, var(--brand-primary) 45%, transparent), transparent 70%), var(--surface-elevated); }
+  .fw-lead .card-media { aspect-ratio: 16 / 8; }
+  .card-media-phone img { width: auto; height: 118%; margin-block-start: 18%; border-radius: 18px; border: 1px solid var(--border-subtle); box-shadow: 0 20px 50px -20px rgb(0 0 0 / .6); }
+  .card-media-browser img { width: 88%; height: auto; margin-block-start: 8%; border-radius: 10px 10px 0 0; border: 1px solid var(--border-subtle); box-shadow: 0 20px 50px -20px rgb(0 0 0 / .6); }
+  .card-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); flex: 1; min-width: 0; }
+  .card-c { margin: 0; color: var(--text-accent); font-weight: 500; font-size: .875rem; }
+  .card-t { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.3; }
+  .card-link { color: var(--text-primary); text-decoration: none; }
+  .card-link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+  .card-link:focus-visible { outline: none; }
+  .card-s { margin: 0; color: var(--text-secondary); line-height: 1.7; overflow-wrap: anywhere; }
+  .card-f { margin: auto 0 0; padding-block-start: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .card-proof { display: inline-flex; align-items: center; min-height: 28px; padding-inline: 10px; border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--brand-primary) 22%, transparent); color: var(--text-primary); font-size: .8125rem; font-weight: 500; }
+  .card-live { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; color: var(--text-accent); font-weight: 600; text-underline-offset: 5px; }
+  .card-live:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .fw-all { display: inline-flex; align-items: center; min-height: 48px; margin-block-start: var(--space-6); padding-inline: 22px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong); color: var(--text-primary); font-weight: 600; text-decoration: none; }
+  .fw-all:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .fw-all:hover { border-color: var(--brand-primary); } }
 </style>

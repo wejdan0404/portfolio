@@ -17,7 +17,7 @@ export const CONTRIBUTION_SLOT = OWNER;
 export const CASES: Record<string, CaseData> = {
   wraf: {
     slug: "wraf", index: "05", next: "",
-    title: { ar: "وراف", en: "WRAF" },
+    title: { ar: "ورف", en: "WRAF" },
     lede: {
       ar: "وَرْف تجربة لاكتشاف وصفات الشاي ومشاركتها مع مجتمع المهتمين. الفكرة واحدة، لكن كل تسليم ركّز على جانب مختلف من التصميم.",
       en: "WRAF is a concept for discovering and sharing tea recipes. Different course deliverables explored different parts of the same experience.",
@@ -522,7 +522,7 @@ export const CASES: Record<string, CaseData> = {
       en: "A personal Arabic site for studying Saudi driving theory: a 16-week path, 48 lessons, assessment and review questions, with progress saved on the device.",
     },
     chips: [{ ar: "موقع تعليمي PWA", en: "Learning site (PWA)" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
-    status: { ar: "منفّذ · المحتوى مسودة غير جاهزة للنشر", en: "Built · content is an unpublished draft" },
+    status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },
     facts: [
       { k: { ar: "المحتوى", en: "Content" }, v: { ar: "16 أسبوعًا · 48 درسًا · 48 سؤال درس · 36 سؤال مراجعة", en: "16 weeks · 48 lessons · 48 lesson questions · 36 review questions" } },
       { k: { ar: "التقنية", en: "Stack" }, v: { ar: "HTML · CSS · JavaScript بلا إطار، وبناء بـ Python", en: "HTML · CSS · JavaScript, no framework; built with Python" } },

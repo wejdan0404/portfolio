@@ -25,19 +25,19 @@
   --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", system-ui, sans-serif;
   --font-body: var(--font-latin);
   --font-display: var(--font-latin);
-  --font-heading: "Wejdan Heading Local", "Source Serif 4", Georgia, serif;
+  --font-heading: "Wejdan Heading Local", "IBM Plex Sans", system-ui, sans-serif;
 }
 
 :root {
-  /* Figma identity: display headings are serif, body is IBM Plex. Thmanyah Serif is the design font; until a
-     web-embedding licence and files exist (D014) the OFL stand-ins below carry the same editorial role. */
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  /* Headings: Thmanyah for visitors who installed it (local() only; its licence forbids serving the files,
+     CLAUDE.md §12.4), IBM Plex for everyone else. --font-serif is kept as an alias so existing call sites follow. */
+  --font-serif: var(--font-heading);
 }
 :root[lang="ar"] {
   --font-body: var(--font-arabic);
   --font-display: var(--font-arabic);
-  --font-heading: "Wejdan Heading Local", "Noto Naskh Arabic", "IBM Plex Sans Arabic", serif;
-  --font-serif: "Noto Naskh Arabic", "IBM Plex Sans Arabic", "Geeza Pro", serif;
+  --font-heading: "Wejdan Heading Local", "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", sans-serif;
+  --font-serif: var(--font-heading);
 }
 
 :root[data-theme="light"] {

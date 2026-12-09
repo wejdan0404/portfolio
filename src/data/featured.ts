@@ -53,7 +53,7 @@ const FEATURED_DRAFTS: Featured[] = [
   {
     slug: "masar", hasPage: true, tools: ["HTML", "CSS", "JavaScript", "PWA", "IndexedDB", "Python"],
     title: { ar: "مِسار", en: "Masar" },
-    status: { ar: "منفّذ · المحتوى مسودة", en: "Built · content in draft" },
+    status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },
     type: { ar: "موقع تعليمي", en: "Learning site" },
     sub: {
       ar: "مذاكرة القيادة النظرية في السعودية خلال 16 أسبوعًا: 48 درسًا وأسئلة تقييم ومراجعة، والتقدّم محفوظ على الجهاز.",

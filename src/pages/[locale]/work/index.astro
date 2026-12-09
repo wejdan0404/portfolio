@@ -12,8 +12,11 @@ const all = await getCollection("case-studies");
 const projects = new Map(all.map(({ data }) => [data.slug, data]));
 const lead = projects.get("mishkat")!;
 const arcadea = projects.get("arcadea")!;
-const secondary = [{ slug: arcadea.slug, title: arcadea.title, status: { ar: "تطبيق أكاديمي", en: "Course project" }, sub: { ar: "تطبيق ينظّم الألعاب اللي تلعبها واللي تبغى تجربها.", en: "An app for tracking games you play and want to try." }, shots: [{ src: "/img/projects/arcadea/welcome.webp", w: 402, h: 874, alt: { ar: "شاشة الترحيب من تنفيذ وجدان", en: "Welcome screen implemented by Wejdan" } }] }, ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
-const archiveOrder = ["ittisaq", "wraf", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
+const secondary = [
+  { slug: "wraf", title: { ar: "ورف", en: "WRAF" }, status: { ar: "تصميم واختبار · 7 مشاركين", en: "Design and testing · 7 participants" }, sub: { ar: "صمّمت متجر الشاي والوصفات بكل شاشاتها، وحلّلت نتائج اختبار قابلية الاستخدام.", en: "I designed the tea store and recipes, every screen inside them, and analysed the usability-test results." }, shots: [{ src: "/img/projects/wraf/tea-store.webp", w: 428, h: 958, alt: { ar: "ورف: متجر الشاي", en: "WRAF: the tea store" } }] },
+  { slug: arcadea.slug, title: arcadea.title, status: { ar: "نظام تصميم وتطبيق Flutter · SUS ‏79.5", en: "Design system and Flutter app · SUS 79.5" }, sub: { ar: "بنيت أساس نظام التصميم، وصمّمت تطبيقًا يرتّب الألعاب وبنيته بـ Flutter.", en: "I designed a game-tracking app, its design system included, and built it in Flutter." }, shots: [{ src: "/img/projects/arcadea/welcome.webp", w: 402, h: 874, alt: { ar: "Arcadea: شاشة الترحيب", en: "Arcadea: the welcome screen" } }] },
+  ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
+const archiveOrder = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
 const ownerStatuses: Record<string, Copy> = {
   tested: { ar: "اختُبر", en: "Tested" },
   planned: { ar: "مخطّط", en: "Planned" },
@@ -26,12 +29,12 @@ const archive = archiveOrder.flatMap((slug) => {
   return project ? [{ slug, title: project.title, description: project.sub, status: ownerStatuses[project.status] ?? { ar: "دراسة حالة", en: "Case study" } }] : [];
 });
 const t = ar ? {
-  title: "الأعمال", kicker: "ملف الأعمال / وجدان", intro: "مرّر بين لمحات المشاريع، وافتح اللي يهمك عشان تشوف التفاصيل.",
-  leadLabel: "مشروع التخرج · منفَّذ ومُختبَر أكاديميًا", leadCopy: "تطبيق عربي يساعد الطلبة الموهوبين على تسمية شعورهم واختيار نشاط قصير.",
-  selected: "أعمال مختارة أخرى", archive: "باقي الأعمال", case: "عرض المشروع", currency: "عندك مشروع مشابه؟", request: "اطلب عرض سعر",
+  title: "الأعمال", kicker: "ملف الأعمال / وجدان", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",
+  leadLabel: "بحث وتصميم تطبيق جوال · اختبار مع 6 طالبات", leadCopy: "قدت البحث اللي يقوم عليه التطبيق، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند.",
+  selected: "أعمال مختارة أخرى", archive: "باقي الأعمال", case: "عرض المشروع", currency: "عندك مشروع مشابه؟", request: "طلب عرض سعر",
 } : {
-  title: "Work", kicker: "Portfolio / Wejdan", intro: "Scroll through the previews, then open any project to see the details.",
-  leadLabel: "Graduation project · Built and tested academically", leadCopy: "An Arabic-first app that helps gifted students name a feeling and choose a short activity.",
+  title: "Work", kicker: "Portfolio / Wejdan", intro: "A look at each project and my part in it. The project page has the screens, decisions and testing.",
+  leadLabel: "Research and mobile app design · tested with 6 students", leadCopy: "I led the research the app rests on, designed the home, games and mindfulness sections, and built the backend.",
   selected: "More selected work", archive: "Also in the portfolio", case: "View project", currency: "Working on a similar project?", request: "Request a quote",
 };
 const arrow = ar ? "←" : "→";
@@ -50,7 +53,9 @@ const leadPath = localePath(locale, "work/mishkat");
       <div class="folder-page" data-folder="mishkat">
         <div class="folder-tab" aria-hidden="true"><b>01</b>{lead.title[locale]}</div>
     <article class="lead folder-paper" aria-labelledby="mishkat-title">
-      <div class="project-wordmark" aria-hidden="true">{lead.title[locale]}</div>
+      <a class="lead-media lead-shots" href={leadPath} tabindex="-1" aria-hidden="true">
+        {["breathe-inspire", "mood-match-color", "activities"].map((n) => <img src={withBase(`/img/projects/mishkat/${n}.webp`)} width="393" height="852" alt="" loading="eager" decoding="async" />)}
+      </a>
       <div class="lead-copy">
         <p class="status">{t.leadLabel}</p>
         <h2 id="mishkat-title">{lead.title[locale]}</h2>
@@ -99,7 +104,7 @@ const leadPath = localePath(locale, "work/mishkat");
   </div>
 </Base>
 <style>
-  .project-wordmark { display:grid;place-items:center;min-height:clamp(8rem,24vw,13rem);width:100%;font-size:clamp(1.6rem,6vw,3.75rem);font-weight:700;letter-spacing:.02em;border-radius:.85rem;background:linear-gradient(145deg,#f2ebf7,#d8c7e8);color:#332b3d; }
+  .project-wordmark { display:grid;place-items:center;min-height:clamp(8rem,24vw,13rem);width:100%;font-size:clamp(1.6rem,6vw,3.75rem);font-weight:700;letter-spacing:.02em;border-radius:.85rem;background:linear-gradient(145deg,#f2f7fe,#bedaf7);color:#2b3358; }
   .work-gallery { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
   .work-gallery :is(h1,h2,h3,p) { margin: 0; }
   .gallery-header { max-inline-size: 48rem; margin-block-end: clamp(1.5rem, 4vw, 3rem); }
@@ -155,7 +160,7 @@ const leadPath = localePath(locale, "work/mishkat");
     aspect-ratio: 6 / 5; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, .84fr);
     place-content: center; align-items: center; justify-items: center;
     padding: clamp(.85rem, 3vw, 1.8rem) clamp(1.15rem, 5vw, 3.25rem); gap: clamp(.5rem, 3vw, 1.5rem);
-    background: color-mix(in oklab, var(--sheet) 85%, #7f88b8);
+    background: color-mix(in oklab, var(--sheet) 85%, #6172b5);
     border: 1px solid var(--hairline);
   }
   .lead-media img { inline-size: auto; max-inline-size: 100%; max-block-size: min(100%, 20.5rem); min-block-size: 0; block-size: auto; object-fit: contain; border-radius: clamp(.45rem, 2vw, 1rem); box-shadow: 0 .6rem 1.4rem #161b3136; }
@@ -163,11 +168,11 @@ const leadPath = localePath(locale, "work/mishkat");
   .companion-screen { translate: 0 .4rem; }
   .feature-media {
     aspect-ratio: 16 / 11; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    background: color-mix(in oklab, var(--sheet) 87%, var(--work-tint, #6d829c));
+    background: color-mix(in oklab, var(--sheet) 87%, var(--work-tint, #6172b5));
     border: 1px solid var(--hairline); padding: clamp(.9rem, 4vw, 2rem); margin-block-end: .6rem;
   }
-  #sheet-wejdan-studio { --work-tint: #8b79a6; }
-  #sheet-masar { --work-tint: #588c83; }
+  #sheet-wejdan-studio { --work-tint: #6172b5; }
+  #sheet-masar { --work-tint: #9bc4ee; }
   .feature-media img { min-inline-size: 0; min-block-size: 0; inline-size: 100%; max-block-size: 100%; block-size: 100%; object-fit: contain; border-radius: .5rem; }
   @media (max-width: 479px) {
     .lead { gap: 1.1rem; }
@@ -188,22 +193,28 @@ const leadPath = localePath(locale, "work/mishkat");
   .screen-preview button:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 2px; }
   /* A document stack, advanced by native vertical scrolling, not by clicks. */
   .folder-stack { --tab-height: 2.25rem; isolation: isolate; }
-  .folder-page { --folder-paper: #ece6f3; --folder-tab: #d8c7e8; --folder-edge: #b6a2c9; position: relative; margin-block: 0 clamp(1.5rem, 5vh, 3.25rem); }
-  .folder-page:nth-child(3) { --folder-paper: #f2e7db; --folder-tab: #e7cab4; --folder-edge: #bf9c83; }
-  .folder-page:nth-child(4) { --folder-paper: #e0ebea; --folder-tab: #b9d9d4; --folder-edge: #8db4ad; }
-  .folder-tab { display: flex; align-items: center; gap: .55rem; inline-size: max-content; max-inline-size: 90%; min-block-size: var(--tab-height); box-sizing: border-box; padding: .2rem .9rem; border: 1px solid var(--folder-edge); border-block-end: 0; border-start-start-radius: .8rem; border-start-end-radius: 1.25rem; background: var(--folder-tab); color: #30253b; font-size: .83rem; font-weight: 700; }
+  .folder-page { --folder-paper: #f2f7fe; --folder-tab: #bedaf7; --folder-edge: #9bc4ee; position: relative; margin-block: 0 clamp(1.5rem, 5vh, 3.25rem); }
+  .folder-page:nth-child(3) { --folder-paper: color-mix(in oklab, #6172b5 12%, #ffffff); --folder-tab: color-mix(in oklab, #6172b5 32%, #ffffff); --folder-edge: color-mix(in oklab, #6172b5 55%, #ffffff); }
+  .folder-page:nth-child(4) { --folder-paper: #ffffff; --folder-tab: #dbe9fa; --folder-edge: #bedaf7; }
+  .folder-page:nth-child(5) { --folder-paper: color-mix(in oklab, #9bc4ee 22%, #ffffff); --folder-tab: #9bc4ee; --folder-edge: #6172b5; }
+  .folder-tab { display: flex; align-items: center; gap: .55rem; inline-size: max-content; max-inline-size: 90%; min-block-size: var(--tab-height); box-sizing: border-box; padding: .2rem .9rem; border: 1px solid var(--folder-edge); border-block-end: 0; border-start-start-radius: .8rem; border-start-end-radius: 1.25rem; background: var(--folder-tab); color: #0e121c; font-size: .83rem; font-weight: 700; }
   .folder-tab b { font-variant-numeric: tabular-nums; font-size: .72rem; }
   .folder-page:nth-child(3) .folder-tab { margin-inline-start: 11%; }
   .folder-page:nth-child(4) .folder-tab { margin-inline-start: 23%; }
-  .folder-paper { display: grid; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: clamp(1rem, 4vw, 2.8rem); background: var(--folder-paper); color: #231d2c; border: 1px solid var(--folder-edge); border-radius: 0 .9rem .9rem .9rem; box-shadow: 0 .5rem 1.7rem #15101b20; }
+  .folder-page:nth-child(5) .folder-tab { margin-inline-start: 35%; }
+  @media (max-width: 520px) { .folder-page .folder-tab { margin-inline-start: 0 !important; max-inline-size: 100%; } .folder-page, .folder-paper, .feature-copy { min-inline-size: 0; } }
+  .folder-paper { display: grid; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: clamp(1rem, 4vw, 2.8rem); background: var(--folder-paper); color: #0e121c; border: 1px solid var(--folder-edge); border-radius: 0 .9rem .9rem .9rem; box-shadow: 0 .5rem 1.7rem #0e121c20; }
   [dir="rtl"] .folder-paper { border-radius: .9rem 0 .9rem .9rem; }
-  .folder-paper p, .folder-paper a, .folder-paper .status { color: #332b3d; }
-  .folder-paper a:focus-visible { outline-color: #51436b; }
+  .folder-paper p, .folder-paper a, .folder-paper .status { color: #2b3358; }
+  .folder-paper a:focus-visible { outline-color: #6172b5; }
   .folder-paper .lead-media,.folder-paper .feature-media { background: #ffffff62; border-color: var(--folder-edge); }
   .folder-paper .case-jumps { border-color: var(--folder-edge); }
-  .folder-paper .feature-copy { display: grid; gap: .45rem; }
+  .folder-paper .feature-copy { display: grid; gap: .45rem; min-width: 0; }
+  .lead-shots { display: flex; justify-content: center; align-items: center; gap: clamp(.5rem, 2vw, 1.2rem); padding: clamp(.8rem, 3vw, 1.6rem); border-radius: 1rem; }
+  .lead-shots img { inline-size: 30%; block-size: auto; border-radius: .9rem; border: 1px solid var(--folder-edge); box-shadow: 0 16px 40px -18px rgb(14 18 28 / .45); }
+  .lead-shots img:nth-child(2) { transform: translateY(-6%); }
   .folder-paper .feature-copy h3 { font-size: clamp(1.8rem, 5vw, 3.7rem); font-family: var(--font-serif); }
-  .folder-paper .lead-copy h2, .folder-paper .feature-copy h3, .folder-paper .feature-copy h3 a { color: #231d2c; }
+  .folder-paper .lead-copy h2, .folder-paper .feature-copy h3, .folder-paper .feature-copy h3 a { color: #0e121c; }
   .folder-paper .feature-copy h3 a { text-underline-offset: .2em; }
   .folder-paper .feature-media { margin: 0; }
   .archive ul { gap: 1.5rem clamp(.85rem, 2.5vw, 1.6rem); }
