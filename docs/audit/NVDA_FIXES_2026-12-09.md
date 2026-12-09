@@ -14,6 +14,7 @@ Source: a real NVDA 2026.3.2 run on wejdan.info (Windows 11, Chrome for Testing 
 | A third `الذهاب إلى الصفحة الرئيسية` link inside the closing section | The decorative logo in the CTA panel was a link. | Logo.astro: new `decorative` mode (no link, `aria-hidden`), used in CtaPanel. |
 | `wejdan 4458 at gmail نقطة com` | The address sat inside Arabic content with no language. | `lang="en"` on email and handle links (footer, contact, services, about, form failure message). |
 | Contact page external links had no new-tab notice | — | Same visually hidden notice as the project links. |
+| `وجدان شَرطة مائلة خدمات مستقلة` (run 2, Naayf) | The slash in the Services eyebrow and the Work kicker is a decorative separator. | The slash is `aria-hidden`; the words keep their spaces. `UI/UX` and the «» quotes are content and stay. |
 
 Script used to find every fused name across all 51 built pages: `fused.py` (joins text the way NVDA did and flags
 words that are not words of the rendered text). Before: 96 distinct fusions on 33 pages. After: none; the only
@@ -33,3 +34,15 @@ axe-core after the change: 0 violations.
 | `clickable` before lists and the form | React attaches its event listeners to the island root, and Chrome reports that as clickable. Not a WCAG failure. |
 | 29 Arabic strings tagged English | Test-machine setting: NVDA's default voice was English (David). Names from labels carry no language, so they go to the default voice. An Arabic user's NVDA defaults to an Arabic voice. Re-test with Microsoft Naayf as the NVDA voice. |
 | `Linked In`, `i OS` | The source text is `LinkedIn` and `iOS`; the split is NVDA's speech processing. |
+
+## Run 2 (2026-12-10, fix branch c5150be, NVDA voice Microsoft Naayf)
+
+- Every expectation in home (Arabic and English) and contact passed: no "نقطة"/"dot" in the h1, no fused words,
+  new-tab notices read with the comma, two home links per page, and the form summary line read after the first error.
+- With an Arabic default voice, no Arabic string went to an English voice (run 1: 29).
+- First Tab missing the skip link: reproduced on a minimal control page with no site code, so it is NVDA with Chrome.
+- Enter on the skip link: NVDA reads the whole `main` in both languages and on the control page (NVDA behaviour).
+  Run 1's "empty" Arabic phrase was a capture gap in the test tool, not silence.
+- Tabs announced twice: the W3C APG tabs example repeats the same way (NVDA/Chrome behaviour).
+- Theme toggle "pressed" twice: NOT explained by NVDA. The APG toggle, a native button and a copy of the pattern
+  each say it once. Cause still open; isolating it in run 3.

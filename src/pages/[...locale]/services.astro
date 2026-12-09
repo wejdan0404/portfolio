@@ -64,7 +64,7 @@ function draft(service: string) {
 <Base locale={locale} path="/services" title={t.title} description={t.intro}>
   <div class="svc-page container-wide">
     <header class="svc-hero">
-      <p class="eyebrow">{ar ? "وجدان / خدمات مستقلة" : "Wejdan / Independent services"}</p>
+      <p class="eyebrow">{ar ? "وجدان" : "Wejdan"} <span aria-hidden="true">/</span> {ar ? "خدمات مستقلة" : "Independent services"}</p>
       <h1>{t.title}</h1>
       <p class="intro">{t.intro}</p>
       <div class="actions">
