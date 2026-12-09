@@ -48,6 +48,8 @@
     display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 3vw, 40px); padding-block-start: 24px;
     overflow: hidden; pointer-events: none; --pw: clamp(140px, 17%, 200px); }
   .file-papers-browser { --pw: clamp(220px, 28%, 360px); gap: clamp(14px, 2vw, 28px); }
+  /* The row sits a little toward the inline end (left in Arabic), away from the title side. */
+  @media (min-width: 721px) { .file-papers { padding-inline-start: 20%; } }
   .paper-slot { position: relative; flex: none; inline-size: var(--pw); }
   .paper-slot-1 { z-index: 2; }
   .paper { position: relative; margin: 0; padding: 7px; background: var(--id-white); color: var(--id-ink); border-radius: 12px; transform-origin: 50% 100%;
