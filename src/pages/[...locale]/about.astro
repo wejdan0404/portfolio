@@ -47,7 +47,7 @@ const how = ar
       {ABOUT.map((sec) => (
         <details class="row" id={sec.id}>
           <summary class="row-sum">
-            <h3 class="row-t">{sec.t[i]}</h3>
+            <h3 class="row-t">{sec.t[i]}</h3><span class="sr-only">&nbsp;</span>
             <p class="row-s">{sec.s[i]}</p>
             <span class="row-more" aria-hidden="true">{ar ? "المزيد" : "More"}</span>
           </summary>
@@ -56,7 +56,7 @@ const how = ar
             {"tools" in sec && <ul class="tools" dir="ltr">{sec.tools.map((x) => <li>{x}</li>)}</ul>}
             {"link" in sec && sec.link && <a class="rlink" href={localePath(locale, `work/${sec.link[0]}`)}>{sec.link[1][i]}</a>}
             {sec.id === "links" && (
-              <ul class="tools links" dir="ltr">
+              <ul class="tools links" dir="ltr" lang="en">
                 <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
                 <li><a href={contact.linkedin.url} rel="noopener">{contact.linkedin.handle}</a></li>
                 <li><a href={contact.x.url} rel="noopener">{contact.x.handle}</a></li>
@@ -74,7 +74,7 @@ const how = ar
       {CAPABILITIES.map((c) => (
         <details class="row" id={`cap-${c.id}`}>
           <summary class="row-sum">
-            <h3 class="row-t">{c.t[locale]}</h3>
+            <h3 class="row-t">{c.t[locale]}</h3><span class="sr-only">&nbsp;</span>
             <p class="row-s">{c.s[locale]}</p>
             <span class="row-more" aria-hidden="true">{ar ? "المزيد" : "More"}</span>
           </summary>

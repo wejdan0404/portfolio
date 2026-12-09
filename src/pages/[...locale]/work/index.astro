@@ -60,8 +60,8 @@ const leadPath = localePath(locale, "work/mishkat");
         {archive.map((project) => (
           <li id={"sheet-" + project.slug}>
             <a class="archive-link" href={localePath(locale, "work/" + project.slug)}>
-              <span class="status">{project.status[locale]}</span>
-              <h3>{project.title[locale]} <span aria-hidden="true">{arrow}</span></h3>
+              <span class="status">{project.status[locale]}</span><span class="sr-only">&nbsp;</span>
+              <h3>{project.title[locale]} <span aria-hidden="true">{arrow}</span></h3><span class="sr-only">&nbsp;</span>
               <p set:html={project.description[locale]} />
             </a>
           </li>

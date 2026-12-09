@@ -26,7 +26,7 @@ const t = {
 <div class="se" data-studio-editor data-shrank={t.shrank} data-toolong={t.tooLong}>
   <div class="se-controls">
     <p class="se-intro">{t.intro}</p>
-    <label class="se-label">{t.label}
+    <label class="se-label">{t.label}<span class="sr-only">&nbsp;</span>
       <textarea class="se-input" rows="3" maxlength="200" data-input dir="auto" hidden>{presets[0]}</textarea>
     </label>
     <div class="se-row" data-controls hidden>

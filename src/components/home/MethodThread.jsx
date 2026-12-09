@@ -40,7 +40,7 @@ function Step({ s, i, reduce, labels }) {
         <h3 className="mt-title">{s.title}</h3>
         <p className="mt-desc">{s.desc}</p>
         <a className="mt-proof" href={s.href}>
-          <span className="mt-proof-k">{labels.applied}</span>
+          <span className="mt-proof-k">{labels.applied}</span><span className="sr-only">{"\u00a0"}</span>
           <span className="mt-proof-v">{s.proof}</span>
           <span aria-hidden="true" className="mt-arrow" dangerouslySetInnerHTML={{ __html: iconSvg("arrow", 18, "icon-dir") }} />
         </a>

@@ -22,7 +22,7 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   <div class="container-wide hero-c">
     <p class="hero-status" data-hero-item><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
     <h1 id="hero-title" class="hero-title">
-      {H.h1[locale].map((l) => <span class="hero-line">{l}</span>)}
+      {H.h1[locale].map((l, n) => <Fragment>{n > 0 && <span class="sr-only">&nbsp;</span>}<span class="hero-line">{l}</span></Fragment>)}
     </h1>
     <p class="hero-lede" data-hero-item>{H.lede[locale]}</p>
     <ul class="hero-tags" role="list" data-hero-item>
