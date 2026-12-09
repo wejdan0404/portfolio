@@ -42,4 +42,4 @@ export const staggerAmount = (n: number, each: number = S.base) =>
 
 /** Selector for any element that needs the GSAP runtime. */
 export const MOTION_HOOKS =
-  "[data-reveal],[data-motion],[data-count-to],[data-split],[data-chapter],[data-hero]";
+  "[data-reveal],[data-motion],[data-count-to],[data-split],[data-chapter],[data-hero],[data-archive]";

@@ -42,6 +42,7 @@ async function init() {
     import("./effects/count"),
     import("./effects/hero"),
   ]);
+  const { archive } = await import("./effects/archive");
   if (gen !== generation) return;
   void Flip; void loadFlip;
 
@@ -65,6 +66,7 @@ async function init() {
       }
 
       const restoreHero = hero(root, c);
+      archive(root, c);
       reveal(root, c);
       const restoreCounts = count.countUp(root);
       const splits: Array<{ revert(): void }> = [];

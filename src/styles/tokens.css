@@ -83,6 +83,16 @@
 }
 
 /* D013: dark is the default theme; light is an explicit choice. */
+/* Identity primitives (CLAUDE.md §2): the four core brand colours, theme-independent.
+   For brand objects that keep their colour in both themes (archive files).
+   Component text still binds to semantic tokens. */
+:root {
+  --id-white: #ffffff;
+  --id-ink: #0e121c;
+  --id-sky: #bedaf7;
+  --id-violet: #6172b5;
+}
+
 :root,
 :root[data-theme="dark"] {
   --surface-default: #0e121c;
