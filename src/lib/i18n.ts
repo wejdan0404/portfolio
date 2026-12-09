@@ -33,7 +33,9 @@ export function withBase(path: string): string {
 /** Build a path for a route under a locale, with BASE prefixed. */
 export function localePath(locale: Locale, path = ""): string {
   const trimmed = path.replace(/^\/+/, "");
-  return trimmed ? `${BASE}/${locale}/${trimmed}` : `${BASE}/${locale}`;
+  // Trailing slash matches the built directory URLs (/ar/work/), so GitHub
+  // Pages serves the page directly instead of a 301 to the slashed URL.
+  return trimmed ? `${BASE}/${locale}/${trimmed.replace(/\/+$/, "")}/` : `${BASE}/${locale}/`;
 }
 
 /**
@@ -45,6 +47,6 @@ export function switchLocaleFromPath(current: string, to: Locale): string {
   const basePattern = BASE ? new RegExp(`^${BASE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) : null;
   const stripped = basePattern ? current.replace(basePattern, "") : current;
   const m = stripped.match(/^\/(ar|en)(\/.*)?$/);
-  const sub = m?.[2] ?? "/";
-  return `${BASE}/${to}${sub === "/" ? "" : sub}`;
+  const sub = (m?.[2] ?? "/").replace(/\/+$/, "");
+  return `${BASE}/${to}${sub}/`;
 }

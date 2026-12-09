@@ -7,6 +7,6 @@ export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale
 const locale = Astro.params.locale as Locale;
 const ar = locale === "ar";
 ---
-<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "للتواصل مع وجدان: البريد أسهل طريق." : "Get in touch with Wejdan — email is the easiest way."}>
+<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "فرصة وظيفية أو مشروع في تصميم الواجهات أو بحث تجربة المستخدم؟ هنا طرق التواصل معي، والبريد أسرعها." : "A job opportunity, or a UI design or UX research project? Here is how to reach me; email is the fastest."}>
   <Contact locale={locale} level="h1" />
 </Base>

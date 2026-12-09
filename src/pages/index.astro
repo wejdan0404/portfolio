@@ -1,13 +1,15 @@
 ---
-// Static redirect from `/` to a locale by Accept-Language approximation.
-// The build emits a plain HTML page with meta refresh + a script, so GH Pages
-// handles the root request without server middleware.
-// Base path is resolved from import.meta.env so the redirect works correctly
-// under both the GitHub Pages fallback (/portfolio/...) and the eventual
-// custom-domain root (wejdan.info/...).
+// wejdan.info/ — GitHub Pages has no server redirects, so this static page
+// sends the visitor to a language. Order: an explicit earlier choice
+// (localStorage "wj-lang", set by the language toggle) → the browser
+// languages (Arabic if listed at all, else English if listed) → Arabic. Without JS, the meta refresh goes to /ar/.
+// The page itself is not indexed; /ar/ and /en/ are the indexable homes and
+// point at each other with hreflang. x-default is /ar/.
+import { strings, pick } from "../lib/strings";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const arPath = `${base}/ar`;
-const enPath = `${base}/en`;
+const arPath = `${base}/ar/`;
+const enPath = `${base}/en/`;
+const site = Astro.site ?? new URL("https://wejdan.info");
 ---
 
 <!doctype html>
@@ -15,28 +17,37 @@ const enPath = `${base}/en`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wejdan — Portfolio</title>
-    <meta name="description" content="Loading portfolio…" />
-    <!-- Canonical URL is the future wejdan.info root — not the GitHub Pages fallback. -->
-    <link rel="canonical" href="https://wejdan.info/ar" />
-    <meta http-equiv="refresh" content={`0; url=${arPath}`} />
+    <title>{pick(strings.homeTitle, "ar")}</title>
+    <meta name="description" content="وجدان استديو: بحث وتصميم تجربة المستخدم والواجهات · Wejdan Studio: UX research and UI design." />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="alternate" hreflang="ar" href={new URL("/ar/", site).toString()} />
+    <link rel="alternate" hreflang="en" href={new URL("/en/", site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/ar/", site).toString()} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline define:vars={{ arPath, enPath }}>
       (function () {
+        var target = arPath;
         try {
-          var langs = (navigator.languages || [navigator.language || "ar"]).map(function (l) { return l.toLowerCase(); });
-          var en = langs.some(function (l) { return l.startsWith("en"); });
-          var ar = langs.some(function (l) { return l.startsWith("ar"); });
-          var target = ar ? arPath : en ? enPath : arPath;
-          window.location.replace(target);
-        } catch (e) {
-          window.location.replace(arPath);
-        }
+          var saved = localStorage.getItem("wj-lang");
+          if (saved === "ar" || saved === "en") {
+            target = saved === "en" ? enPath : arPath;
+          } else {
+            var langs = (navigator.languages || [navigator.language || "ar"]).map(function (l) { return String(l).toLowerCase(); });
+            // Arabic anywhere in the list wins (many Saudi phones run in English
+            // with Arabic second); English only when Arabic is absent.
+            var hasAr = langs.some(function (l) { return l.indexOf("ar") === 0; });
+            var hasEn = langs.some(function (l) { return l.indexOf("en") === 0; });
+            if (!hasAr && hasEn) target = enPath;
+          }
+        } catch (e) { /* keep Arabic */ }
+        window.location.replace(target + window.location.search + window.location.hash);
       })();
     </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${arPath}`} /></noscript>
   </head>
   <body>
     <p style="font-family:system-ui;padding:2rem;">
-      <a href={arPath}>العربية</a> · <a href={enPath}>English</a>
+      <a href={arPath} hreflang="ar" lang="ar">العربية</a> · <a href={enPath} hreflang="en" lang="en">English</a>
     </p>
   </body>
 </html>

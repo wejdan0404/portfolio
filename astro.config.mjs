@@ -25,7 +25,12 @@ export default defineConfig({
   },
   integrations: [
     tailwind({ applyBaseStyles: false }),
-    sitemap({ i18n: { defaultLocale: "ar", locales: { ar: "ar-SA", en: "en-US" } } }),
+    sitemap({
+      i18n: { defaultLocale: "ar", locales: { ar: "ar", en: "en" } },
+      // Only the indexable locale pages: the bare-domain language redirect and
+      // the 404 page stay out.
+      filter: (page) => /\/(ar|en)\//.test(new URL(page).pathname),
+    }),
   ],
   vite: {
     build: { assetsInlineLimit: 2048 },

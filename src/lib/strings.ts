@@ -5,7 +5,8 @@ type Bi = { en: string; ar: string };
 const t = (en: string, ar: string): Bi => ({ en, ar });
 
 export const strings = {
-  siteTitle: t("Wejdan — HCI & UI/UX", "وجدان — خريجة HCI ومصممة UI/UX"),
+  siteTitle: t("Wejdan Studio", "وجدان استديو"),
+  homeTitle: t("Wejdan Studio | UI and UX design", "وجدان استديو | تصميم واجهات وتجربة مستخدم"),
   siteDescription: t(
     "Wejdan holds a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University. Her professional areas include UI/UX design, UX research, product design, human–AI interaction, and customer experience (CX).",
     "وجدان حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى. تشمل مجالاتها المهنية تصميم UI/UX، وأبحاث تجربة المستخدم، وتصميم المنتجات، والتفاعل بين الإنسان والذكاء الاصطناعي، وتجربة العميل (CX).",

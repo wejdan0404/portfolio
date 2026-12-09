@@ -8,6 +8,8 @@ export interface CaseData {
   checked?: { t: L; d: L }[];
   grid: { built: L[]; draft: L[]; planned: L[]; draftLabel: L; builtLabel?: L };
   next: string;
+  /** A working public demo; shown as «تجربة المشروع ↗» on the case page. */
+  live?: string;
   // Legacy (early-work) case studies: what the source document holds, shown in the demo slot.
   artifactsTitle?: L; artifacts?: { t: L; d: L }[]; artifactsNote?: L; decisionsTitle?: L; checkedTitle?: L;
 }
@@ -425,6 +427,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   "wejdan-studio": {
+    live: "https://wejdan0404.github.io/wejdan-studio/",
     slug: "wejdan-studio", index: "01", next: "ittisaq",
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
     lede: {
@@ -515,6 +518,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   masar: {
+    live: "https://wejdan0404.github.io/masar-bmw/",
     slug: "masar", index: "04", next: "wejdan-studio",
     title: { ar: "مِسار", en: "Masar" },
     lede: {

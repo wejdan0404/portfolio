@@ -7,7 +7,7 @@ const otherLabel = other === "ar" ? "العربية" : "English";
 const current = `/${locale}${path.startsWith("/") ? path : "/" + path}`.replace(/\/+$/, "") || `/${locale}`;
 const target = switchLocaleFromPath(current, other);
 ---
-<a href={target} class="lang-toggle" data-lang-toggle hreflang={other} aria-label={other === "ar" ? "التبديل إلى العربية" : "Switch to English"}>
+<a href={target} class="lang-toggle" data-lang-toggle hreflang={other} lang={other} aria-label={other === "ar" ? "التبديل إلى العربية" : "Switch to English"}>
   <span>{otherLabel}</span>
 </a>
 
@@ -19,6 +19,8 @@ const target = switchLocaleFromPath(current, other);
       if (a.dataset.ready) return;
       a.dataset.ready = "1";
       a.addEventListener("click", () => {
+        // Remember an explicit choice so the bare domain opens this language next time.
+        try { localStorage.setItem("wj-lang", a.getAttribute("hreflang") || ""); } catch (e) { /* storage blocked */ }
         const url = new URL(a.href, location.href);
         url.search = location.search;
         url.hash = /^#wjs-/.test(location.hash) ? "" : location.hash;

@@ -8,7 +8,7 @@ export function getStaticPaths() { return [{ params: { locale: "ar" } }, { param
 const locale = Astro.params.locale as Locale;
 const data = CASES.masar;
 ---
-<Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/masar">
+<Base locale={locale} title={`${data.title[locale]}: ${locale === "ar" ? "موقع لمذاكرة القيادة النظرية" : "a driving-theory study site"}`} description={data.lede[locale]} path="/work/masar">
   <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: ثلاثة أسئلة من المشروع", en: "Try it: three questions from the project" }}>
     <MasarQuiz locale={locale} />
   </CaseLayout>
