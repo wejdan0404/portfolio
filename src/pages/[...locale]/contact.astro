@@ -20,7 +20,7 @@ const t = ar ? {
   errName: "الاسم مطلوب.", errEmail: "البريد الإلكتروني غير مكتمل.", errMessage: "الرسالة قصيرة، والتفاصيل تساعدني أفهم الطلب.",
   sentTitle: "وصلتني رسالتك", sentBody: "أرد عليك على البريد اللي في الرسالة.",
   draftTitle: "الرسالة جاهزة في تطبيق البريد", draftBody: "تبقى خطوة الإرسال من هناك. ولو ما انفتح التطبيق، البريد المباشر في جنب الصفحة.",
-  another: "رسالة ثانية", failed: "تعذّر الإرسال الآن. البريد المباشر يوصلني:", subjectPrefix: "وجدان استديو",
+  another: "رسالة ثانية", serviceLabel: "الخدمة", failed: "تعذّر الإرسال الآن. البريد المباشر يوصلني:", subjectPrefix: "وجدان استديو",
 } : {
   locale: "en", name: "Name", namePh: "Your name, and your organisation if any", email: "Email",
   topic: "What is it about?", topics: ["A role", "A project", "A question", "Something else"],
@@ -30,7 +30,7 @@ const t = ar ? {
   errName: "Please add your name.", errEmail: "That email address looks incomplete.", errMessage: "A little more detail helps me understand the request.",
   sentTitle: "Message received", sentBody: "I’ll reply to the email address you gave.",
   draftTitle: "Your message is ready in your email app", draftBody: "Send it from there. If the app didn’t open, the direct email is beside the form.",
-  another: "Send another", failed: "The message couldn’t be sent right now. Direct email:", subjectPrefix: "Wejdan Studio",
+  another: "Send another", serviceLabel: "Service", failed: "The message couldn’t be sent right now. Direct email:", subjectPrefix: "Wejdan Studio",
 };
 const direct = [
   { i: "mail", k: ar ? "البريد" : "Email", v: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ext: false },

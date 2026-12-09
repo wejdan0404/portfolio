@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/contact/Faq.astro";
 import Icon from "../../components/ui/Icon.astro";
+const contactFor = (loc: Locale, service?: string) => localePath(loc, "contact") + (service ? "?service=" + encodeURIComponent(service) : "");
 const OFFER_ICON: Record<string, string> = { "ux-audit": "search", "usability-testing": "users", "product-design": "layout", "figma-prototype": "cursor" };
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
@@ -23,7 +24,7 @@ const offers = ar ? [
 const t = ar ? {
   title: "خدمات بحث وتصميم تجربة المستخدم", intro: "أقيّم تجربة منتجك وأختبرها مع مستخدمين، وأصمّم واجهاته أو نموذجًا تفاعليًا قبل البرمجة. بالعربي والإنجليزي.",
   cta: "طلب عرض سعر", view: "الخدمات", receive: "المخرجات", process: "كيف يبدأ المشروع؟",
-  steps: ["توصلني فكرة المشروع أو رابط المسار، والهدف منه.", "أراجع الطلب وأسأل عن أي تفاصيل ناقصة.", "نتفق على المطلوب، ويوصلك عرض يوضّح المخرجات والمدة والتكلفة."],
+  steps: ["توصلني فكرة المشروع أو رابط المسار، والهدف منه.", "أراجع الطلب وأسأل عن أي تفاصيل ناقصة.", "نتفق على المطلوب، ويوصلك خلال 3 أيام عمل عرض مكتوب فيه المخرجات والمدة والتكلفة."],
   noPayment: "طلب العرض بدون أي التزام، وما فيه دفع من الموقع.", request: "طلب خدمة",
   guide: "كل رابط يجهّز رسالة بريد باسم الخدمة.",
   fallback: "العنوان المباشر:", subject: "طلب عرض سعر لتصميم تجربة مستخدم",
@@ -32,7 +33,7 @@ const t = ar ? {
 } : {
   title: "UX research and design services", intro: "I evaluate your product’s experience and test it with users, and design its interfaces or an interactive prototype before development. In Arabic and English.",
   cta: "Request a quote", view: "Services", receive: "What you get", process: "How a project starts",
-  steps: ["Send the idea or flow link and what you want to achieve.", "I review the request and ask about anything missing.", "We agree the scope, and you get a proposal with deliverables, timeline and cost."],
+  steps: ["Send the idea or flow link and what you want to achieve.", "I review the request and ask about anything missing.", "We agree the scope, and within 3 business days you get a written proposal with deliverables, timeline and cost."],
   noPayment: "Requesting a quote is free of commitment. There is no payment on this site.", request: "Request a service",
   guide: "Each link prepares an email with the service name.",
   fallback: "Direct address:", subject: "UX design quote request",
@@ -56,10 +57,6 @@ const auditSample = ar ? {
     ["Recommendation", "Show a payment summary on the review step, before the booking confirmation button."],
   ],
 };
-function draft(service: string) {
-  const body = [t.service + ": " + service, "", ...t.fields.map((field) => field + "\r\n")].join("\r\n");
-  return "mailto:" + SITE_CONTACT.email + "?subject=" + encodeURIComponent(t.subject) + "&body=" + encodeURIComponent(body);
-}
 ---
 <Base locale={locale} path="/services" title={t.title} description={t.intro}>
   <div class="svc-page container-wide">
@@ -68,7 +65,7 @@ function draft(service: string) {
       <h1>{t.title}</h1>
       <p class="intro">{t.intro}</p>
       <div class="actions">
-        <a class="button" href="#quote">{t.cta}</a>
+        <a class="button" href={contactFor(locale)}><Icon name="mail" size={18} />{t.cta}</a>
         <a class="link" href="#services">{t.view}</a>
       </div>
     </header>
@@ -90,7 +87,7 @@ function draft(service: string) {
             </section>
           )}
           <div class="offer-actions">
-            <a class="link offer-request" href={"#quote-" + offer.id} aria-label={t.cta + ": " + offer.title}>{t.cta}</a>
+            <a class="button offer-request" href={contactFor(locale, offer.title)}>{t.draft}<span class="sr-only">: {offer.title}</span><Icon name="arrow" size={18} dir /></a>
             <a class="link" href={localePath(locale, "work/" + offer.slug)}>{offer.proof}</a>
           </div>
         </article>
@@ -99,8 +96,9 @@ function draft(service: string) {
 
     <section class="process" id="process" aria-labelledby="process-title">
       <h2 id="process-title">{t.process}</h2>
-      <ol>{t.steps.map((step) => <li>{step}</li>)}</ol>
-      <p>{t.noPayment}</p>
+      <ol class="steps">{t.steps.map((step, k) => (
+        <li class="step"><span class="step-n" dir="ltr">{String(k + 1).padStart(2, "0")}</span><svg class="step-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" /></svg><p>{step}</p></li>
+      ))}</ol>
     </section>
 
     <section class="svc-faq" aria-labelledby="svc-faq-title">
@@ -110,19 +108,14 @@ function draft(service: string) {
     </section>
 
     <section class="quote" id="quote" aria-labelledby="quote-title">
-      <h2 id="quote-title">{t.request}</h2>
-      <p id="draft-guide">{t.guide}</p>
-      <ul class="drafts" role="list">
-        {[...offers, { id: "unsure", title: t.general }].map((option) => (
-          <li>
-            <a class="draft-option" id={"quote-" + option.id} href={draft(option.title)} aria-describedby="draft-guide">
-              <span>{option.title}</span>
-              <span class="draft-action">{t.draft} <span aria-hidden="true">{ar ? "↖" : "↗"}</span></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p>{t.fallback}: <a class="link email" dir="ltr" href={"mailto:" + SITE_CONTACT.email}>{SITE_CONTACT.email}</a></p>
+      <div>
+        <h2 id="quote-title">{ar ? "عندك مشروع؟" : "Have a project in mind?"}</h2>
+        <p>{t.noPayment}</p>
+      </div>
+      <div class="quote-actions">
+        <a class="button" href={contactFor(locale)}><Icon name="send" size={18} dir />{t.cta}</a>
+        <a class="link email" dir="ltr" href={"mailto:" + SITE_CONTACT.email}><Icon name="mail" size={16} />{SITE_CONTACT.email}</a>
+      </div>
     </section>
   </div>
 </Base>
@@ -142,7 +135,17 @@ function draft(service: string) {
   .intro { font-size: clamp(1.1rem, 2vw, 1.4rem); max-inline-size: 43rem; }
   .actions { display: flex; gap: .65rem 1.4rem; align-items: center; flex-wrap: wrap; margin-block-start: 1.4rem; }
   .button, .link, .draft-option { min-height: 44px; }
-  .button { display: inline-flex; align-items: center; justify-content: center; padding-inline: 1.35rem; background: #d8e9ff; color: #0e121c; border-radius: var(--radius-pill); font-weight: 700; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding-inline: 1.4rem; background: var(--action-default); color: var(--text-inverse); border-radius: var(--radius-pill); font-weight: 700; text-decoration: none; }
+  :global(:root[data-theme="light"]) .button { color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .button:hover { background: var(--action-hover); } }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .steps { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); counter-reset: none; }
+  .step { position: relative; display: grid; gap: 10px; padding: 22px; border-radius: 20px; background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
+  .step-n { justify-self: start; color: var(--text-accent); font-weight: 700; font-size: .9rem; }
+  .step-star { position: absolute; inset-block-start: 20px; inset-inline-end: 20px; inline-size: 18px; block-size: 18px; fill: var(--glow-accent); opacity: .8; }
+  .step p { color: var(--text-primary) !important; }
+  .quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .quote .email { display: inline-flex; gap: 8px; }
   .link { display: inline-flex; align-items: center; color: var(--text-accent); text-decoration: underline; text-underline-offset: .25em; font-weight: 600; flex-wrap: wrap; column-gap: .35rem; }
   .button:focus-visible, .link:focus-visible, .draft-option:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 3px; }
   .offers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
@@ -150,7 +153,7 @@ function draft(service: string) {
   .offer { display: flex; flex-direction: column; gap: .7rem; min-inline-size: 0; }
   .offer:first-child { border-block-start: 3px solid var(--brand-primary); }
   .offer ul, .process ol { padding-inline-start: 1.3rem; margin: 0; }
-  .offer-actions { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-block-start: auto; min-inline-size: 0; }
+  .offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-block-start: auto; padding-block-start: .6rem; min-inline-size: 0; }
   .offer-actions > *, .quote > *, .quote li, .quote a { min-inline-size: 0; overflow-wrap: anywhere; }
   .quote { min-inline-size: 0; }
   .audit-sample { border-inline-start: 2px solid var(--brand-primary); padding: .65rem .85rem; background: var(--sheet); }
@@ -161,6 +164,7 @@ function draft(service: string) {
   .audit-sample dd { margin: 0; color: var(--text-secondary); line-height: 1.65; }
   .offer .note { font-size: .95rem; }
   .process, .quote { margin-block-start: clamp(1.5rem, 4vw, 3rem); display: grid; gap: .8rem; }
+  .quote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); }
   .process ol { display: grid; gap: .4rem; }
   .drafts { list-style: none; padding: 0; margin: .25rem 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .draft-option { display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-block-size: 100%; padding: .7rem .95rem; border: 1px solid var(--hairline); border-radius: .65rem; color: var(--text-primary); background: var(--sheet); scroll-margin-block-start: 7rem; }

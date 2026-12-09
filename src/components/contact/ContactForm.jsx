@@ -1,7 +1,7 @@
 // Contact form island. Sends through Web3Forms when a key is configured;
 // without a key it opens the visitor's email app with the message filled in.
 // Inline errors, a hidden honeypot field, and a success state that replaces the form.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { iconSvg } from "../../lib/icons";
 const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
 
@@ -14,6 +14,14 @@ export default function ContactForm({ t, email, formKey }) {
   const [state, setState] = useState("idle"); // idle | sending | sent | drafted | failed
   const formRef = useRef(null);
   const statusRef = useRef(null);
+  // Arriving from a service card (?service=…): pick "project" and start the message with the service name.
+  useEffect(() => {
+    const service = new URLSearchParams(location.search).get("service");
+    const box = formRef.current?.elements?.message;
+    if (!service || !box || box.value) return;
+    setTopic(t.topics[1]);
+    box.value = `${t.serviceLabel}: ${service}\n`;
+  }, []);
 
   const validate = (fd) => {
     const e = {};

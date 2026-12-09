@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/page/PageHero.astro";
 import Section from "../../components/page/Section.astro";
 import Cards from "../../components/page/Cards.astro";
+import Path from "../../components/page/Path.astro";
 import { ABOUT } from "../../data/about";
 import { CAPABILITIES } from "../../data/services";
 import { ACADEMIC } from "../../data/academic";
@@ -42,6 +43,9 @@ const how = ar
   <PageHero kicker={ar ? "عنّي" : "About"} title={ar ? "عن وجدان." : "About Wejdan."} lede={lede}>
     <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </PageHero>
+  <Section title={ar ? "مساري." : "My path."} id="path">
+    <Path locale={locale} />
+  </Section>
   <Section title={ar ? "السيرة باختصار." : "The CV in brief."} id="cv-brief">
     <div class="rows">
       {ABOUT.map((sec) => (
@@ -85,7 +89,7 @@ const how = ar
         </details>
       ))}
     </div>
-    <a class="rlink" href={localePath(locale, "services")}>{ar ? "الخدمات السبع" : "The seven services"}</a>
+    <a class="rlink" href={localePath(locale, "services")}>{ar ? "الخدمات" : "Services"}</a>
   </Section>
   <Section title={ACADEMIC.title[locale]} id="academic">
     <p class="acad-lede">{ACADEMIC.lede[locale]}</p>

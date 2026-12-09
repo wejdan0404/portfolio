@@ -23,20 +23,26 @@ const edu = ar
 const exp = ar
   ? { t: "تدريب تعاوني: تجربة الضيف والجودة", p: "Fairmont Makkah Clock Royal Tower", d: "2025 · خمسة أشهر", n: ["حلّلت آراء الضيوف في TrustYou وقارنتها بمعايير LQA.", "رسمت خرائط رحلة الضيف.", "قيّمت موقع الفندق بمعايير Nielsen، وراجعت إمكانية الوصول (WCAG)."] }
   : { t: "Co-op training: guest experience and quality", p: "Fairmont Makkah Clock Royal Tower", d: "2025 · five months", n: ["Analysed guest reviews in TrustYou against LQA standards.", "Mapped the guest journey.", "Evaluated the hotel website with Nielsen’s heuristics and reviewed its accessibility (WCAG)."] };
+const KHZ = "https://wejdan0404.github.io/Khuzama/";
+// Same order as the project archive on the home page.
 const projects = ar ? [
   ["مِشكاة", "قدت البحث، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند. اختبار مع 6 طالبات.", "work/mishkat"],
-  ["ورف", "صمّمت متجر الشاي والوصفات، ونمذجتها بثلاث درجات دقة، وحلّلت اختبارًا مع 7 مشاركين.", "work/wraf"],
+  ["خُزامى", "بحثت وصمّمت وبنيت تطبيق عناية: روتين للوجه والشعر والجسم، وتنبيه لو تعارض منتجان. منشور ويشتغل، هاكاثون نمكّن.", KHZ],
+  ["سِراج", "صمّمت تطبيقًا للحج والعمرة على الجوال والساعة لتجربة الحاج وقائد المجموعة، بنحو 250 إطارًا فاتحًا وداكنًا.", "work/rafiq"],
   ["Arcadea", "صمّمت نظام التصميم والتطبيق وبنيته بـ Flutter. متوسط SUS ‏79.5 مع 5 مشاركين.", "work/arcadea"],
+  ["Wejdan Studio", "صمّمت وبنيت استوديو فيه 220 تصميمًا لمنشورات LinkedIn وX بالعربي والإنجليزي.", "work/wejdan-studio"],
+  ["ورف", "صمّمت متجر الشاي والوصفات، ونمذجتها بثلاث درجات دقة، وحلّلت اختبارًا مع 7 مشاركين.", "work/wraf"],
   ["تقييم منصات الصحة النفسية", "قيّمت تجربة حجز الجلسات في منصات الصحة النفسية بأكثر من أسلوب تقييم.", "work/mental-health-platforms"],
   ["إمكانية الوصول في نسك", "راجعت خدمة في موقع نسك بمعايير WCAG.", "work/nusuk-accessibility"],
-  ["Wejdan Studio", "صمّمت وبنيت استوديو فيه 220 تصميمًا لمنشورات LinkedIn وX بالعربي والإنجليزي.", "work/wejdan-studio"],
 ] : [
   ["Mishkat", "Led the research, designed the home, games and mindfulness sections, and built the backend. Tested with 6 students.", "work/mishkat"],
-  ["WRAF", "Designed the tea store and recipes, prototyped them at three fidelity levels, and analysed a test with 7 participants.", "work/wraf"],
+  ["Khuzama", "Researched, designed and built a self-care app: face, hair and body routines, with a warning when two products clash. Live; Nmakkin hackathon.", KHZ],
+  ["Siraj", "Designed a Hajj and Umrah app for phone and watch, covering the pilgrim and group-leader journeys in about 250 light and dark frames.", "work/rafiq"],
   ["Arcadea", "Designed the design system and the app, and built it in Flutter. Mean SUS 79.5 with 5 participants.", "work/arcadea"],
+  ["Wejdan Studio", "Designed and built a studio of 220 LinkedIn and X post designs in Arabic and English.", "work/wejdan-studio"],
+  ["WRAF", "Designed the tea store and recipes, prototyped them at three fidelity levels, and analysed a test with 7 participants.", "work/wraf"],
   ["Mental-health platforms evaluation", "Evaluated session booking on mental-health platforms with several evaluation methods.", "work/mental-health-platforms"],
   ["Nusuk accessibility", "Reviewed a service on the Nusuk website against WCAG.", "work/nusuk-accessibility"],
-  ["Wejdan Studio", "Designed and built a studio of 220 LinkedIn and X post designs in Arabic and English.", "work/wejdan-studio"],
 ];
 const skills = ar ? [
   ["البحث", "مقابلات، استبانات، اختبار قابلية الاستخدام، التقييم الاستدلالي، مراجعة إمكانية الوصول (WCAG)، خرائط الرحلة، الشخصيات"],
@@ -73,7 +79,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
       <div class="row"><div><h3>{exp.t}</h3><p class="meta" dir="auto">{exp.p}</p><ul>{exp.n.map((n) => <li>{n}</li>)}</ul></div><p class="date">{exp.d}</p></div>
     </section>
     <section aria-labelledby="cv-proj"><h2 id="cv-proj">{T.projects}</h2>
-      <ul class="proj" role="list">{projects.map(([t, d, h]) => <li><h3><a href={localePath(locale, h)}>{t}</a></h3><p>{d}</p></li>)}</ul>
+      <ul class="proj" role="list">{projects.map(([t, d, h]) => <li><h3><a href={h.startsWith("http") ? h : localePath(locale, h)} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{t}</a></h3><p>{d}</p></li>)}</ul>
     </section>
     <section aria-labelledby="cv-skills"><h2 id="cv-skills">{T.skills}</h2>
       <dl class="skills">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

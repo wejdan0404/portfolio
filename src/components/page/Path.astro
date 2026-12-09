@@ -1,0 +1,49 @@
+---
+// "My path": dated milestones on the identity thread; each star marks a real, dated fact
+// already stated elsewhere on the site (about data, academic data, case pages).
+import type { Locale } from "../../lib/i18n";
+import { localePath } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const items = ar ? [
+  { when: "2025", t: "مِشكاة، المرحلة الأولى", d: "بحث مشروع التخرج بمقابلات واستبانة ومقارنة مرجعية، ونموذج Figma اختبرته مرتين.", href: "work/mishkat" },
+  { when: "مارس – أغسطس 2025", t: "تدريب تعاوني في Fairmont", d: "تجربة الضيف والجودة: خريطة رحلة الضيف، وتحليل ملاحظات الضيوف، وتقييم موقع الفندق.", href: "work/fairmont-training" },
+  { when: "2026", t: "مِشكاة، المرحلة الثانية", d: "صمّمت الرئيسية والألعاب واليقظة الذهنية وبنيت الباكند، واختبرت التطبيق مع 6 طالبات.", href: "work/mishkat" },
+  { when: "28 يونيو 2026", t: "التخرّج", d: "بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى، بمعدل 3.59 من 4.00 ومرتبة الشرف الثانية." },
+  { when: "أكتوبر 2026", t: "وثيقة العمل الحر", d: "وثيقة ممارسة العمل الحر في هندسة البرمجيات، وبدأت أقدّم خدمات البحث والتصميم." , href: "services" },
+  { when: "اليوم", t: "وجدان استديو", d: "متاحة للوظائف والتدريب والمشاريع المستقلة في تصميم الواجهات وبحث تجربة المستخدم.", href: "contact", now: true },
+] : [
+  { when: "2025", t: "Mishkat, phase one", d: "Graduation-project research with interviews, a survey and a benchmark, and a Figma prototype I tested twice.", href: "work/mishkat" },
+  { when: "Mar – Aug 2025", t: "Co-op training at Fairmont", d: "Guest experience and quality: a guest journey map, guest-feedback analysis and a website evaluation.", href: "work/fairmont-training" },
+  { when: "2026", t: "Mishkat, phase two", d: "I designed the home, games and mindfulness sections, built the backend, and tested the app with 6 students.", href: "work/mishkat" },
+  { when: "28 June 2026", t: "Graduation", d: "B.Sc. in Human-Computer Interaction, Umm Al-Qura University, GPA 3.59/4.00 with Second Honors." },
+  { when: "October 2026", t: "Freelance licence", d: "A freelance licence in software engineering; I started offering research and design services.", href: "services" },
+  { when: "Today", t: "Wejdan Studio", d: "Open to roles, training programmes and freelance projects in interface design and UX research.", href: "contact", now: true },
+];
+---
+<ol class="path" role="list">
+  {items.map((it) => (
+    <li class:list={["path-i", { "is-now": it.now }]} data-reveal>
+      <svg class="path-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" /></svg>
+      <p class="path-when">{it.when}</p>
+      <h3 class="path-t">{it.href ? <a href={localePath(locale, it.href)}>{it.t}</a> : it.t}</h3>
+      <p class="path-d">{it.d}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: var(--space-6); max-inline-size: 52rem; }
+  .path::before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: 11px; inline-size: 2px; border-radius: 2px;
+    background: linear-gradient(180deg, color-mix(in oklab, var(--id-sky) 70%, transparent), color-mix(in oklab, var(--id-violet) 70%, transparent)); }
+  .path-i { position: relative; padding-inline-start: 48px; display: grid; gap: 4px; }
+  .path-star { position: absolute; inset-inline-start: 0; inset-block-start: 2px; inline-size: 24px; block-size: 24px; fill: var(--surface-default); stroke: var(--text-accent); stroke-width: 1.2; }
+  .is-now .path-star { fill: var(--id-sky); stroke: var(--id-sky); filter: drop-shadow(0 0 10px color-mix(in oklab, var(--id-sky) 70%, transparent)); }
+  :global(:root[data-theme="light"]) .is-now .path-star { fill: var(--id-violet); stroke: var(--id-violet); }
+  .path-when { margin: 0; color: var(--text-accent); font-weight: 600; font-size: .9rem; }
+  .path-t { margin: 0; font-family: var(--font-heading); font-size: clamp(1.3rem, 1rem + 1vw, 1.7rem); line-height: 1.45; }
+  .path-t a { color: var(--text-primary); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--text-accent) 50%, transparent); text-underline-offset: 6px; }
+  .path-t a:hover { text-decoration-color: currentColor; }
+  .path-t a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+  .path-d { margin: 0; color: var(--text-secondary); line-height: 1.8; max-inline-size: 46em; }
+</style>
