@@ -1,9 +1,12 @@
 ---
+// Work page: the project archive (same files as home), then the remaining work as small
+// closed folders, then a call to action. Identity tones only; logical properties.
 import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
 import ProjectArchive from "../../../components/work/ProjectArchive.astro";
-import { type Locale, LOCALES, localePath, withBase, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+import Icon from "../../../components/ui/Icon.astro";
+import { type Locale, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 
 type Copy = Record<Locale, string>;
@@ -11,35 +14,32 @@ const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const all = await getCollection("case-studies");
 const projects = new Map(all.map(({ data }) => [data.slug, data]));
-const lead = projects.get("mishkat")!;
-const arcadea = projects.get("arcadea")!;
-const secondary = [
-  { slug: "wraf", title: { ar: "ورف", en: "WRAF" }, status: { ar: "تصميم واختبار · 7 مشاركين", en: "Design and testing · 7 participants" }, sub: { ar: "صمّمت متجر الشاي والوصفات بكل شاشاتها، وحلّلت نتائج اختبار قابلية الاستخدام.", en: "I designed the tea store and recipes, every screen inside them, and analysed the usability-test results." }, shots: [{ src: "/img/projects/wraf/tea-store.webp", w: 428, h: 958, alt: { ar: "ورف: متجر الشاي", en: "WRAF: the tea store" } }] },
-  { slug: arcadea.slug, title: arcadea.title, status: { ar: "نظام تصميم وتطبيق Flutter · SUS ‏79.5", en: "Design system and Flutter app · SUS 79.5" }, sub: { ar: "بنيت أساس نظام التصميم، وصمّمت تطبيقًا يرتّب الألعاب وبنيته بـ Flutter.", en: "I designed a game-tracking app, its design system included, and built it in Flutter." }, shots: [{ src: "/img/projects/arcadea/welcome.webp", w: 402, h: 874, alt: { ar: "Arcadea: شاشة الترحيب", en: "Arcadea: the welcome screen" } }] },
-  ...["wejdan-studio", "masar"].map((slug) => FEATURED.find((project) => project.slug === slug)!)];
-const archiveOrder = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
-const ownerStatuses: Record<string, Copy> = {
-  tested: { ar: "اختُبر", en: "Tested" },
-  planned: { ar: "مخطّط", en: "Planned" },
-  early: { ar: "مرحلة مبكرة", en: "Early concept" },
+// The kind of work each remaining project shows (what a reader skims for).
+const KIND: Record<string, Copy> = {
+  "ittisaq": { ar: "تطبيق ويب · منفّذ", en: "Web app · built" },
+  "nusuk-accessibility": { ar: "تدقيق إمكانية الوصول", en: "Accessibility audit" },
+  "mental-health-platforms": { ar: "تقييم تجربة · 3 منصات", en: "UX evaluation · 3 platforms" },
+  "fairmont-training": { ar: "تدريب تعاوني · تجربة الضيف", en: "Co-op training · guest experience" },
+  "vui": { ar: "مفهوم مساعد صوتي · خطة اختبار", en: "Voice assistant concept · test plan" },
 };
-const archive = archiveOrder.flatMap((slug) => {
+const TONES = ["sky", "violet", "white", "ink", "sky"];
+const order = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
+const others = order.flatMap((slug) => {
   const featured = FEATURED.find((p) => p.slug === slug);
-  if (featured) return [{ slug, title: featured.title, description: featured.sub, status: featured.status }];
   const project = projects.get(slug);
-  return project ? [{ slug, title: project.title, description: project.sub, status: ownerStatuses[project.status] ?? { ar: "دراسة حالة", en: "Case study" } }] : [];
+  const title = featured?.title ?? project?.title;
+  const sub = featured?.sub ?? project?.sub;
+  return title && sub ? [{ slug, title, sub, kind: KIND[slug] }] : [];
 });
 const t = ar ? {
-  title: "الأعمال", kicker: "ملف الأعمال / وجدان", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",
-  leadLabel: "بحث وتصميم تطبيق جوال · اختبار مع 6 طالبات", leadCopy: "قدت البحث اللي يقوم عليه التطبيق، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند.",
-  selected: "أعمال مختارة أخرى", archive: "باقي الأعمال", case: "عرض المشروع", currency: "عندك مشروع مشابه؟", request: "طلب عرض سعر",
+  title: "الأعمال", kicker: "ملف الأعمال", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",
+  selected: "المشاريع الرئيسية", more: "أعمال أخرى", moreIntro: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.",
+  cta: "عندك مشروع مشابه؟", request: "طلب عرض سعر",
 } : {
-  title: "Work", kicker: "Portfolio / Wejdan", intro: "A look at each project and my part in it. The project page has the screens, decisions and testing.",
-  leadLabel: "Research and mobile app design · tested with 6 students", leadCopy: "I led the research the app rests on, designed the home, games and mindfulness sections, and built the backend.",
-  selected: "More selected work", archive: "Also in the portfolio", case: "View project", currency: "Working on a similar project?", request: "Request a quote",
+  title: "Work", kicker: "Portfolio", intro: "A look at each project and my part in it. The project page has the screens, decisions and testing.",
+  selected: "Main projects", more: "More work", moreIntro: "Smaller evaluations and experiments; each file opens its own page.",
+  cta: "Working on a similar project?", request: "Request a quote",
 };
-const arrow = ar ? "←" : "→";
-const leadPath = localePath(locale, "work/mishkat");
 ---
 <Base locale={locale} title={t.title} description={t.intro} path="/work">
   <div class="work-gallery container-wide">
@@ -54,156 +54,80 @@ const leadPath = localePath(locale, "work/mishkat");
       <ProjectArchive locale={locale} />
     </section>
 
-    <section class="archive" id="more-work" aria-labelledby="archive-title">
-      <h2 id="archive-title">{t.archive}</h2>
-      <ul>
-        {archive.map((project) => (
-          <li id={"sheet-" + project.slug}>
-            <a class="archive-link" href={localePath(locale, "work/" + project.slug)}>
-              <span class="status">{project.status[locale]}</span>
-              <h3>{project.title[locale]} <span aria-hidden="true">{arrow}</span></h3>
-              <p set:html={project.description[locale]} />
+    <section class="minis" id="more-work" aria-labelledby="more-title">
+      <h2 id="more-title">{t.more}</h2>
+      <p class="minis-intro">{t.moreIntro}</p>
+      <ul class="mini-list" role="list">
+        {others.map((p, i) => (
+          <li class="mini" data-tone={TONES[i % TONES.length]}>
+            <a class="mini-file" href={localePath(locale, "work/" + p.slug)}>
+              <span class="mini-tab" aria-hidden="true"><b dir="ltr">{String(i + 7).padStart(2, "0")}</b></span>
+              <span class="mini-sheet" aria-hidden="true"></span>
+              <span class="mini-body">
+                <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span>
+                <h3 class="mini-title">{p.title[locale]}</h3>
+                <span class="mini-sub" set:html={p.sub[locale]} />
+                <span class="mini-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span>
+              </span>
             </a>
           </li>
         ))}
       </ul>
     </section>
+
     <aside class="work-cta">
-      <h2>{t.currency}</h2>
-      <a class="case-link" href={localePath(locale, "services") + "#quote"}>{t.request} <span aria-hidden="true">{arrow}</span></a>
+      <h2>{t.cta}</h2>
+      <a class="cta-btn" href={localePath(locale, "contact")}><Icon name="mail" size={18} />{t.request}</a>
     </aside>
   </div>
 </Base>
 <style>
-  .work-archive { margin-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 8vw, 6rem); }
-  .project-wordmark { display:grid;place-items:center;min-height:clamp(8rem,24vw,13rem);width:100%;font-size:clamp(1.6rem,6vw,3.75rem);font-weight:700;letter-spacing:.02em;border-radius:.85rem;background:linear-gradient(145deg,#f2f7fe,#bedaf7);color:#2b3358; }
-  .work-gallery { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
-  .work-gallery :is(h1,h2,h3,p) { margin: 0; }
+  .work-gallery { padding-block: clamp(2.5rem, 6vw, 5.25rem) var(--space-section); }
+  .work-gallery :is(h1, h2, h3, p) { margin: 0; }
   .gallery-header { max-inline-size: 48rem; margin-block-end: clamp(1.5rem, 4vw, 3rem); }
-  .work-gallery h1, .work-gallery h2 { font-family: var(--font-serif); }
-  .work-gallery h1 { font-size: clamp(3rem, 8vw, 7rem); line-height: 1.12; margin-block: .35rem .6rem; }
-  .work-gallery h2 { font-size: clamp(1.65rem, 4vw, 2.8rem); line-height: 1.4; }
-  .work-gallery h3 { font-size: clamp(1.2rem, 2.35vw, 1.65rem); line-height: 1.5; }
-  .work-gallery p { color: var(--text-secondary); line-height: 1.8; }
-  .work-gallery .kicker, .work-gallery .status { color: var(--text-accent); font-size: .93rem; font-weight: 600; }
-  .intro { font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
-  .lead { display: grid; align-items: center; gap: clamp(1rem, 4vw, 4rem); padding-block-end: clamp(1.5rem, 5vw, 4rem); border-block-end: 1px solid var(--hairline); }
-  .lead-media, .feature-media { display: grid; place-content: center; place-items: center; overflow: hidden; border-radius: var(--radius-20); min-inline-size: 0; }
-  .lead-copy { display: grid; gap: .45rem; }
-  .lead-copy h2 { font-size: clamp(2.1rem, 6vw, 4.5rem); }
-  .case-link { display: inline-flex; gap: .45rem; align-items: center; min-block-size: 44px; justify-self: start; color: var(--text-accent); text-decoration: underline; text-underline-offset: .25em; font-weight: 600; }
-  .case-jumps { border-block-start: 1px solid var(--hairline); margin-block-start: .6rem; padding-block-start: .65rem; }
-  .case-jumps p { font-size: .95rem; font-weight: 600; }
-  .case-jumps ul { display: flex; flex-wrap: wrap; column-gap: 1rem; margin: 0; padding: 0; list-style: none; }
-  .case-jumps a { display: inline-flex; align-items: center; gap: .3rem; min-block-size: 44px; text-decoration: underline; text-underline-offset: .22em; color: var(--text-accent); font-size: .93rem; }
-  .selected, .archive, .work-cta { margin-block-start: clamp(2.4rem, 6vw, 5rem); }
-  .selected h2, .archive h2 { margin-block-end: 1.2rem; }
-  .feature-grid { display: grid; gap: clamp(1.8rem, 4vw, 3rem); }
-  .feature-grid article { display: grid; align-content: start; gap: .4rem; min-inline-size: 0; }
-  .feature-grid h3 a { color: var(--text-primary); text-underline-offset: .2em; }
-  .archive ul { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(.65rem, 2vw, 1rem); }
-  .archive li { min-inline-size: 0; }
-  .archive-link {
-    position: relative; display: grid; gap: .36rem; align-content: start; min-block-size: 100%;
-    padding: clamp(.9rem, 2.5vw, 1.4rem); color: var(--text-primary); text-decoration: none;
-    box-sizing: border-box; border: 1px solid var(--hairline); border-radius: var(--radius-l);
-    background: var(--sheet);
-  }
-  .archive-link :is(.status,h3) { padding-inline-end: 2.55rem; }
-  .archive-link .status { font-size: .84rem; }
-  .archive-link h3 { font-size: clamp(1.18rem, 2.2vw, 1.5rem); line-height: 1.45; }
-  .archive-link h3 span {
-    position: absolute; inset-inline-end: clamp(.9rem, 2.5vw, 1.4rem);
-    inset-block-start: clamp(.9rem, 2.5vw, 1.4rem); display: grid; place-items: center;
-    inline-size: 2rem; block-size: 2rem; border: 1px solid var(--hairline);
-    border-radius: 50%; color: var(--text-accent); font-size: 1rem;
-  }
-  .archive-link p { max-inline-size: 54ch; overflow-wrap: anywhere; }
-  .archive-link:is(:hover,:focus-visible) { border-color: var(--text-accent); }
-  .archive-link:is(:hover,:focus-visible) h3 { text-decoration: underline; text-underline-offset: .25em; }
-  .work-cta { border-block-start: 1px solid var(--hairline); padding-block-start: 1.6rem; }
-  .work-gallery [id] { scroll-margin-block-start: 6rem; }
-  .work-gallery a:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 3px; }
+  .kicker { color: var(--text-accent); font-size: .95rem; font-weight: 600; }
+  .work-gallery h1 { font-family: var(--font-heading); font-size: clamp(3rem, 8vw, 6rem); line-height: 1.15; margin-block: .35rem .6rem; }
+  .work-gallery h2 { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.35; }
+  .intro, .minis-intro { color: var(--text-secondary); line-height: 1.8; font-size: clamp(1.05rem, 2vw, 1.2rem); }
+  .work-archive { margin-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 10vw, 7rem); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (min-width: 720px) { .feature-grid, .archive ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-  @media (min-width: 860px) { .lead { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
-  /* Let the original project screenshots lead; no cropping or stretched phone frames. */
-  .lead-media {
-    aspect-ratio: 6 / 5; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, .84fr);
-    place-content: center; align-items: center; justify-items: center;
-    padding: clamp(.85rem, 3vw, 1.8rem) clamp(1.15rem, 5vw, 3.25rem); gap: clamp(.5rem, 3vw, 1.5rem);
-    background: color-mix(in oklab, var(--sheet) 85%, #6172b5);
-    border: 1px solid var(--hairline);
+
+  /* Small closed folders: a tab, a sheet that peeks out on hover, and the brief on the cover. */
+  .minis-intro { margin-block: .5rem var(--space-6); }
+  .mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .mini-file { position: relative; display: grid; grid-template-rows: 30px auto; color: var(--on); text-decoration: none; block-size: 100%;
+    transition: transform var(--motion-base) var(--ease-out); }
+  .mini-tab { grid-row: 1; justify-self: start; display: flex; align-items: center; padding-inline: 14px; min-inline-size: 72px;
+    background: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); border-start-start-radius: 12px; border-start-end-radius: 12px; font-size: .8rem; }
+  [data-tone="ink"] .mini-tab { background: color-mix(in oklab, var(--tone) 86%, var(--id-white)); }
+  .mini-sheet { position: absolute; z-index: 0; inset-block-start: 30px; inset-inline: 11%; block-size: 44px;
+    background: var(--id-white); border-radius: 8px 8px 0 0; box-shadow: 0 -4px 12px -6px rgb(5 8 14 / .4);
+    transform: translateY(-5px); transition: transform var(--motion-base) var(--ease-out); }
+  .mini-body { grid-row: 2; grid-column: 1; position: relative; z-index: 1; display: grid; gap: 8px; align-content: start; block-size: 100%;
+    padding: 22px 22px 24px; border-radius: 0 16px 16px 16px; border: 1px solid color-mix(in oklab, var(--on) 20%, transparent);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--tone) 86%, #fff) 0%, var(--tone) 40%);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 22px 40px -28px rgb(5 8 14 / .8); }
+  [dir="rtl"] .mini-body { border-radius: 16px 0 16px 16px; }
+  [data-tone="ink"] .mini-body { background: linear-gradient(180deg, color-mix(in oklab, var(--tone) 84%, var(--id-sky)) 0%, var(--tone) 45%); }
+  .mini-kind { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; }
+  .mini-title { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--on); padding-inline-end: 44px; }
+  .mini-sub { font-size: .98rem; line-height: 1.75; }
+  .mini-go { position: absolute; inset-block-start: 20px; inset-inline-end: 18px; display: grid; place-items: center; inline-size: 36px; block-size: 36px;
+    border-radius: 50%; background: var(--on); color: var(--tone); }
+  .mini-file:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 16px; }
+  @media (hover: hover) and (pointer: fine) {
+    .mini-file:hover { transform: translateY(-4px); }
+    .mini-file:hover .mini-sheet, .mini-file:focus-visible .mini-sheet { transform: translateY(-24px); }
   }
-  .lead-media img { inline-size: auto; max-inline-size: 100%; max-block-size: min(100%, 20.5rem); min-block-size: 0; block-size: auto; object-fit: contain; border-radius: clamp(.45rem, 2vw, 1rem); box-shadow: 0 .6rem 1.4rem #161b3136; }
-  .lead-screen { translate: 0 -.4rem; }
-  .companion-screen { translate: 0 .4rem; }
-  .feature-media {
-    aspect-ratio: 16 / 11; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    background: color-mix(in oklab, var(--sheet) 87%, var(--work-tint, #6172b5));
-    border: 1px solid var(--hairline); padding: clamp(.9rem, 4vw, 2rem); margin-block-end: .6rem;
-  }
-  #sheet-wejdan-studio { --work-tint: #6172b5; }
-  #sheet-masar { --work-tint: #9bc4ee; }
-  .feature-media img { min-inline-size: 0; min-block-size: 0; inline-size: 100%; max-block-size: 100%; block-size: 100%; object-fit: contain; border-radius: .5rem; }
-  @media (max-width: 479px) {
-    .lead { gap: 1.1rem; }
-    .lead-media, .feature-media { border-radius: var(--radius-l); }
-    .lead-copy { gap: .6rem; }
-    .feature-grid { gap: 1.65rem; }
-  }
-  .lead-media { position: relative; padding-block-end: clamp(2.5rem, 5vw, 3.4rem); }
-  .preview-badge { position: absolute; inset-block-end: .52rem; inset-inline-end: .6rem; display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .6rem; border: 1px solid var(--hairline); border-radius: 99px; background: var(--sheet); color: var(--text-primary); font-size: .8rem; }
-  .lead-media:is(:hover,:focus-visible) .preview-badge { color: var(--text-accent); border-color: currentColor; }
-  .screen-preview { position: fixed; inset: 0; margin: auto; box-sizing: border-box; inline-size: min(34rem, calc(100% - 1.25rem)); max-block-size: calc(100dvh - 1.25rem); overflow: auto; padding: clamp(.75rem, 3vw, 1.3rem); border: 1px solid var(--hairline); border-radius: var(--radius-20); background: var(--sheet); color: var(--text-primary); }
-  .screen-preview::backdrop { background: rgba(11,14,26,.78); }
-  .preview-head,.preview-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-  .preview-controls[hidden] { display: none; }
-  .preview-head h2 { font-size: 1.4rem; }
-  .preview-image { display: block; margin: .55rem auto; inline-size: auto; max-inline-size: 100%; block-size: min(64dvh, 34rem); object-fit: contain; }
-  .screen-preview button { min-block-size: 44px; padding-inline: .7rem; border: 1px solid var(--hairline); border-radius: .55rem; background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
-  .screen-preview button:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 2px; }
-  /* A document stack, advanced by native vertical scrolling, not by clicks. */
-  .folder-stack { --tab-height: 2.25rem; isolation: isolate; }
-  .folder-page { --folder-paper: #f2f7fe; --folder-tab: #bedaf7; --folder-edge: #9bc4ee; position: relative; margin-block: 0 clamp(1.5rem, 5vh, 3.25rem); }
-  .folder-page:nth-child(3) { --folder-paper: color-mix(in oklab, #6172b5 12%, #ffffff); --folder-tab: color-mix(in oklab, #6172b5 32%, #ffffff); --folder-edge: color-mix(in oklab, #6172b5 55%, #ffffff); }
-  .folder-page:nth-child(4) { --folder-paper: #ffffff; --folder-tab: #dbe9fa; --folder-edge: #bedaf7; }
-  .folder-page:nth-child(5) { --folder-paper: color-mix(in oklab, #9bc4ee 22%, #ffffff); --folder-tab: #9bc4ee; --folder-edge: #6172b5; }
-  .folder-tab { display: flex; align-items: center; gap: .55rem; inline-size: max-content; max-inline-size: 90%; min-block-size: var(--tab-height); box-sizing: border-box; padding: .2rem .9rem; border: 1px solid var(--folder-edge); border-block-end: 0; border-start-start-radius: .8rem; border-start-end-radius: 1.25rem; background: var(--folder-tab); color: #0e121c; font-size: .83rem; font-weight: 700; }
-  .folder-tab b { font-variant-numeric: tabular-nums; font-size: .72rem; }
-  .folder-page:nth-child(3) .folder-tab { margin-inline-start: 11%; }
-  .folder-page:nth-child(4) .folder-tab { margin-inline-start: 23%; }
-  .folder-page:nth-child(5) .folder-tab { margin-inline-start: 35%; }
-  @media (max-width: 520px) { .folder-page .folder-tab { margin-inline-start: 0 !important; max-inline-size: 100%; } .folder-page, .folder-paper, .feature-copy { min-inline-size: 0; } }
-  .folder-paper { display: grid; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); padding: clamp(1rem, 4vw, 2.8rem); background: var(--folder-paper); color: #0e121c; border: 1px solid var(--folder-edge); border-radius: 0 .9rem .9rem .9rem; box-shadow: 0 .5rem 1.7rem #0e121c20; }
-  [dir="rtl"] .folder-paper { border-radius: .9rem 0 .9rem .9rem; }
-  .folder-paper p, .folder-paper a, .folder-paper .status { color: #2b3358; }
-  .folder-paper a:focus-visible { outline-color: #6172b5; }
-  .folder-paper .lead-media,.folder-paper .feature-media { background: #ffffff62; border-color: var(--folder-edge); }
-  .folder-paper .case-jumps { border-color: var(--folder-edge); }
-  .folder-paper .feature-copy { display: grid; gap: .45rem; min-width: 0; }
-  .lead-shots { display: flex; justify-content: center; align-items: center; gap: clamp(.5rem, 2vw, 1.2rem); padding: clamp(.8rem, 3vw, 1.6rem); border-radius: 1rem; }
-  .lead-shots img { inline-size: 30%; block-size: auto; border-radius: .9rem; border: 1px solid var(--folder-edge); box-shadow: 0 16px 40px -18px rgb(14 18 28 / .45); }
-  .lead-shots img:nth-child(2) { transform: translateY(-6%); }
-  .folder-paper .feature-copy h3 { font-size: clamp(1.8rem, 5vw, 3.7rem); font-family: var(--font-serif); }
-  .folder-paper .lead-copy h2, .folder-paper .feature-copy h3, .folder-paper .feature-copy h3 a { color: #0e121c; }
-  .folder-paper .feature-copy h3 a { text-underline-offset: .2em; }
-  .folder-paper .feature-media { margin: 0; }
-  .archive ul { gap: 1.5rem clamp(.85rem, 2.5vw, 1.6rem); }
-  .archive li { position: relative; padding-block-start: 1.25rem; }
-  .archive li::before { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: .9rem; block-size: 1.26rem; inline-size: 40%; border: 1px solid var(--hairline); border-block-end: 0; border-start-start-radius: .55rem; border-start-end-radius: .9rem; background: var(--sheet); }
-  .archive li:nth-child(even)::before { inset-inline-start: auto; inset-inline-end: .9rem; }
-  @media (min-width: 860px) { .folder-paper { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: no-preference) and (min-height: 690px) {
-    .folder-page { position: sticky; inset-block-start: calc(var(--header-h, 4.5rem) + .6rem); z-index: 1; }
-    .folder-page:nth-child(3) { z-index: 2; inset-block-start: calc(var(--header-h, 4.5rem) + 1.4rem); }
-    .folder-page:nth-child(4) { z-index: 3; inset-block-start: calc(var(--header-h, 4.5rem) + 2.2rem); }
-    .folder-page[data-folder="masar"] { z-index: 4; inset-block-start: calc(var(--header-h, 4.5rem) + 3rem); }
-  .folder-page:has(:focus-visible) { z-index: 5; }
-  }
-  @media (max-width: 600px) {
-    .folder-paper .lead-media { aspect-ratio: 7 / 5; }
-    .folder-paper .feature-media { aspect-ratio: 15 / 9; }
-  }
-  @media (forced-colors: active) { .folder-tab,.folder-paper { border: 1px solid CanvasText; } }
+  @media (prefers-reduced-motion: reduce) { .mini-file, .mini-sheet { transition: none; } }
+
+  .work-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+    margin-block-start: clamp(3rem, 8vw, 6rem); padding: clamp(24px, 4vw, 40px); border-radius: 24px;
+    background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; min-block-size: 52px; padding-inline: 26px; border-radius: var(--radius-pill);
+    background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+  :global(:root[data-theme="light"]) .cta-btn { color: #fff; }
+  .cta-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .cta-btn:hover { background: var(--action-hover); } }
 </style>

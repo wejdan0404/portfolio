@@ -1,0 +1,35 @@
+---
+// "Not found" content, one language per page (no mixing).
+import Icon from "../ui/Icon.astro";
+import { type Locale, localePath } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const t = ar
+  ? { h: "الصفحة هذي مو موجودة", p: "يمكن الرابط تغيّر أو انكتب غلط. هذي طرق ترجعك:", home: "الرئيسية", work: "الأعمال" }
+  : { h: "This page doesn’t exist", p: "The link may have changed or been mistyped. These will get you back:", home: "Home", work: "Work" };
+---
+<section class="nf container-wide">
+  <svg class="nf-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" /></svg>
+  <p class="nf-code" dir="ltr">404</p>
+  <h1>{t.h}</h1>
+  <p>{t.p}</p>
+  <div class="nf-actions">
+    <a class="nf-btn" href={localePath(locale)}>{t.home}<Icon name="arrow" size={18} dir /></a>
+    <a class="nf-link" href={localePath(locale, "work")}>{t.work}</a>
+  </div>
+</section>
+<style>
+  .nf { display: grid; justify-items: center; text-align: center; gap: var(--space-4); padding-block: clamp(5rem, 14vw, 10rem); }
+  .nf-star { inline-size: 56px; block-size: 56px; fill: var(--id-sky); filter: drop-shadow(0 0 22px color-mix(in oklab, var(--id-sky) 70%, transparent)); }
+  :global(:root[data-theme="light"]) .nf-star { fill: var(--id-violet); }
+  .nf-code { margin: 0; color: var(--text-accent); font-weight: 700; letter-spacing: .2em; } /* rtl-check: ignore — Latin digits only */
+  .nf h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem); line-height: 1.35; }
+  .nf p { margin: var(--space-3) auto 0; max-inline-size: 40ch; color: var(--text-secondary); line-height: 1.8; }
+  .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-5); margin-block-start: var(--space-6); }
+  .nf-btn { display: inline-flex; align-items: center; gap: 10px; min-block-size: 52px; padding-inline: 26px; border-radius: var(--radius-pill);
+    background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+  :global(:root[data-theme="light"]) .nf-btn { color: #fff; }
+  .nf-link { display: inline-flex; align-items: center; min-block-size: 48px; color: var(--text-accent); font-weight: 600; }
+  .nf-btn:focus-visible, .nf-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+</style>
