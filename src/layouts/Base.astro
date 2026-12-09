@@ -121,6 +121,13 @@ const canonical = urlFor(locale);
           } catch (e) { /* ignore */ }
         }
         applyTheme();
+        // Hero pre-hide (MOTION_GUIDELINES §3.2): full motion only, once per session.
+        // A CSS failsafe in globals.css reveals the items at 1.2s if the module never boots.
+        try {
+          if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && !sessionStorage.getItem("wj-hero-seen")) {
+            document.documentElement.classList.add("wj-motion");
+          }
+        } catch (e) { /* storage blocked: no pre-hide */ }
         if (window.__wjSwapBound) return;
         window.__wjSwapBound = true;
         document.addEventListener("astro:before-swap", function (ev) {

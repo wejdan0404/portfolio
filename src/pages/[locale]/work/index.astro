@@ -58,7 +58,7 @@ const leadPath = localePath(locale, "work/mishkat");
       </a>
       <div class="lead-copy">
         <p class="status">{t.leadLabel}</p>
-        <h2 id="mishkat-title">{lead.title[locale]}</h2>
+        <h2 id="mishkat-title" transition:name="title-mishkat">{lead.title[locale]}</h2>
         <p>{t.leadCopy}</p>
         <a class="case-link" href={leadPath}>{t.case}<span class="sr-only">: {lead.title[locale]}</span> <span aria-hidden="true">{arrow}</span></a>
       </div>
@@ -75,7 +75,7 @@ const leadPath = localePath(locale, "work/mishkat");
             </a>
             <div class="feature-copy">
             <p class="status">{project.status[locale]}</p>
-            <h3 id={"feature-" + project.slug}><a href={localePath(locale, "work/" + project.slug)}>{project.title[locale]} <span aria-hidden="true">{arrow}</span></a></h3>
+            <h3 id={"feature-" + project.slug} transition:name={"title-" + project.slug}><a href={localePath(locale, "work/" + project.slug)}>{project.title[locale]} <span aria-hidden="true">{arrow}</span></a></h3>
             <p set:html={project.sub[locale]} /><a class="case-link" href={localePath(locale, "work/" + project.slug)}>{t.case} <span aria-hidden="true">{arrow}</span></a>
           </div>
           </article>

@@ -13,25 +13,25 @@ const { locale } = Astro.props;
 const H = HOME;
 const ar = locale === "ar";
 ---
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="container-wide hero-grid">
     <div class="hero-copy">
-      <p class="hero-status"><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
+      <p class="hero-status" data-hero-item><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
       <h1 id="hero-title" class="hero-title">
         {H.h1[locale].map((l) => <span class="hero-line">{l}</span>)}
       </h1>
-      <p class="hero-lede">{H.lede[locale]}</p>
-      <ul class="hero-tags" role="list">
+      <p class="hero-lede" data-hero-item>{H.lede[locale]}</p>
+      <ul class="hero-tags" role="list" data-hero-item>
         {H.tags.map((t) => <li>{t[locale]}</li>)}
       </ul>
-      <div class="hero-actions">
+      <div class="hero-actions" data-hero-item>
         <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}</a>
         <a class="hero-link" href={localePath(locale, "services")}>{H.cta2[locale]}</a>
         <a class="hero-link" href={localePath(locale, "cv")}>{ar ? "السيرة الذاتية" : "CV"}</a>
       </div>
     </div>
     <!-- Identity only: no project screens on the first screen (owner's call). Screens live in the project sections. -->
-    <div class="hero-stage" aria-hidden="true">
+    <div class="hero-stage" aria-hidden="true" data-hero-item data-tilt>
       <Pattern family="harlequin" level={3} fade class="hero-pattern" />
       <Grain />
       <Halo size="min(92%, 520px)" class="hero-halo" />
@@ -78,5 +78,9 @@ const ar = locale === "ar";
   .hero-mark { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; width: min(46%, 240px); height: auto; }
   html[dir="rtl"] .hero-mark { translate: 50% -50%; }
   .hero-stage :global(.hero-pattern) { position: absolute; inset: 0; z-index: -2; opacity: .5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-stage :global(.hero-halo) { animation: hero-breathe 7s ease-in-out 1.2s infinite alternate; }
+  }
+  @keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.06); } }
   .hero-stage :global(.hero-star) { position: absolute; inset-block-start: 9%; inset-inline-end: 10%; }
 </style>

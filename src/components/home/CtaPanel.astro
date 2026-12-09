@@ -8,7 +8,7 @@ const { locale } = Astro.props;
 const H = HOME;
 ---
 <section class="cta container-wide" aria-labelledby="cta-title">
-  <div class="cta-panel">
+  <div class="cta-panel" data-reveal>
     <div class="cta-copy">
       <h2 id="cta-title" class="cta-h">{H.ctaH[locale].map((l) => <span>{l}</span>)}</h2>
       <div class="cta-actions">

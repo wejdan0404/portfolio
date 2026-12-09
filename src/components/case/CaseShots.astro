@@ -51,8 +51,8 @@ const data = {
     <dl class="cs-facts">{data.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </div>
   <ul class="cs-shots" role="list" aria-label={ar ? "من شاشاتي" : "My screens"}>
-    {data.shots.map((s) => (
-      <li><figure>
+    {data.shots.map((s, i) => (
+      <li data-reveal data-reveal-delay={i}><figure>
         <img src={withBase(`/img/projects/${data.dir}/${s.file}.webp`)} width={s.w} height={s.h} alt={s.cap} loading="lazy" decoding="async" />
         <figcaption>{s.cap}</figcaption>
       </figure></li>

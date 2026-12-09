@@ -37,9 +37,10 @@ async function init() {
     Promise.resolve(null),
     hasSplit ? loadSplit() : Promise.resolve(null),
   ]);
-  const [{ reveal }, count] = await Promise.all([
+  const [{ reveal }, count, { hero }] = await Promise.all([
     import("./effects/reveal"),
     import("./effects/count"),
+    import("./effects/hero"),
   ]);
   if (gen !== generation) return;
   void Flip; void loadFlip;
@@ -63,6 +64,7 @@ async function init() {
         return;
       }
 
+      const restoreHero = hero(root, c);
       reveal(root, c);
       const restoreCounts = count.countUp(root);
       const splits: Array<{ revert(): void }> = [];
@@ -93,6 +95,7 @@ async function init() {
         // Runs on matchMedia change or mm.revert().
         splits.splice(0).forEach((s) => s.revert());
         restoreCounts();
+        restoreHero();
       };
     },
   );

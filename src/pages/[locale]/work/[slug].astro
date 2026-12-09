@@ -103,7 +103,7 @@ const pageDescription = SEO_DESC[entry.data.slug]?.[locale] || plain(sub) || (lo
   {caseData ? (
     <article class="container-wide personal-page">
       <a class="back" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال" : "All work"}</a>
-      <h1>{pageTitle}</h1>
+      <h1 transition:name={`title-${entry.data.slug}`}>{pageTitle}</h1>
       {(entry.data.slug === "mishkat" || entry.data.slug === "wraf") && <CaseShots locale={locale} slug={entry.data.slug} />}
       {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
     </article>

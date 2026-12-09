@@ -46,19 +46,19 @@ const cards: Card[] = [
 ---
 <section id="work" class="fw" aria-labelledby="fw-title">
   <div class="container-wide">
-    <p class="fw-k"><Star size={14} />{ar ? "أعمال مختارة" : "Selected work"}</p>
-    <h2 id="fw-title" class="fw-h">{ar ? "مشاريع اشتغلت عليها من البحث إلى الواجهة" : "Projects I took from research to interface"}</h2>
-    <p class="fw-s">{ar ? "لمحة سريعة عن كل مشروع ودوري فيه، وصفحة المشروع فيها الشاشات والقرارات والاختبار." : "A quick look at each project and my part in it. Open a project for the screens, decisions and testing."}</p>
+    <p class="fw-k" data-reveal><Star size={14} />{ar ? "أعمال مختارة" : "Selected work"}</p>
+    <h2 id="fw-title" class="fw-h" data-split>{ar ? "مشاريع اشتغلت عليها من البحث إلى الواجهة" : "Projects I took from research to interface"}</h2>
+    <p class="fw-s" data-reveal>{ar ? "لمحة سريعة عن كل مشروع ودوري فيه، وصفحة المشروع فيها الشاشات والقرارات والاختبار." : "A quick look at each project and my part in it. Open a project for the screens, decisions and testing."}</p>
     <ul class="fw-grid" role="list">
       {cards.map((c, i) => (
-        <li class={i === 0 ? "fw-lead" : ""}>
+        <li class={i === 0 ? "fw-lead" : ""} data-reveal data-reveal-delay={i % 3}>
           <article class="card">
-            <div class={`card-media card-media-${c.kind}`}>
+            <div class={`card-media card-media-${c.kind}`} data-tilt>
               <img src={`${base}${c.img}`} alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
             </div>
             <div class="card-body">
               <p class="card-c">{c.cat}</p>
-              <h3 class="card-t"><a href={localePath(locale, `work/${c.slug}`)} class="card-link">{c.title}</a></h3>
+              <h3 class="card-t" transition:name={`title-${c.slug}`}><a href={localePath(locale, `work/${c.slug}`)} class="card-link">{c.title}</a></h3>
               <p class="card-s">{c.role}</p>
               <p class="card-f"><span class="card-proof">{c.proof}</span>
                 {c.live && <a class="card-live" href={c.live} target="_blank" rel="noopener">{ar ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
