@@ -4,6 +4,7 @@
 import Base from "../../layouts/Base.astro";
 import ContactForm from "../../components/contact/ContactForm.jsx";
 import Faq from "../../components/contact/Faq.astro";
+import Icon from "../../components/ui/Icon.astro";
 import "../../styles/contact.css";
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
@@ -32,16 +33,16 @@ const t = ar ? {
   another: "Send another", failed: "The message couldn’t be sent right now. Direct email:", subjectPrefix: "Wejdan Studio",
 };
 const direct = [
-  { k: ar ? "البريد" : "Email", v: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ext: false },
-  { k: ar ? "لينكدإن" : "LinkedIn", v: SITE_CONTACT.linkedin.handle, href: SITE_CONTACT.linkedin.url, ext: true },
-  { k: "X", v: SITE_CONTACT.x.handle, href: SITE_CONTACT.x.url, ext: true },
-  { k: "GitHub", v: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
+  { i: "mail", k: ar ? "البريد" : "Email", v: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ext: false },
+  { i: "linkedin", k: ar ? "لينكدإن" : "LinkedIn", v: SITE_CONTACT.linkedin.handle, href: SITE_CONTACT.linkedin.url, ext: true },
+  { i: "x", k: "X", v: SITE_CONTACT.x.handle, href: SITE_CONTACT.x.url, ext: true },
+  { i: "github", k: "GitHub", v: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
 ];
 ---
 <Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير يوصل بريدي مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
   <div class="container-wide ct">
     <header class="ct-head">
-      <p class="sec-k"><span class="sec-num" dir="ltr">✦</span>{ar ? "تواصل" : "Contact"}{ar && <span class="sec-en" lang="en">Contact</span>}</p>
+      <p class="sec-k"><span class="sec-num" dir="ltr">✦</span>{ar ? "تواصل" : "Contact"}</p>
       <h1 class="ct-h">{ar ? "تواصل معي" : "Get in touch"}</h1>
       <p class="ct-lede">{ar ? "وظيفة، أو مشروع، أو سؤال؟ الرسالة توصلني مباشرة وأرد عليها بنفسي." : "A role, a project or a question? Your message comes straight to me, and I answer it myself."}
         <a class="ct-jump" href="#faq">{ar ? "الأسئلة الشائعة" : "Common questions"}</a></p>
@@ -55,11 +56,11 @@ const direct = [
         <h2 id="ct-direct-h" class="ct-direct-h">{ar ? "أو مباشرة" : "Or directly"}</h2>
         <ul role="list">
           {direct.map((d) => (
-            <li><span class="ct-k">{d.k}</span>
+            <li><span class="ct-ic"><Icon name={d.i} size={20} /></span><span class="ct-k">{d.k}</span>
               <a href={d.href} dir="ltr" {...(d.ext ? { target: "_blank", rel: "noopener noreferrer me" } : {})}>{d.v}</a></li>
           ))}
         </ul>
-        <a class="ct-cv" href={localePath(locale, "cv")}>{ar ? "السيرة الذاتية" : "CV"} <span aria-hidden="true">{ar ? "←" : "→"}</span></a>
+        <a class="ct-cv" href={localePath(locale, "cv")}><Icon name="file" size={18} />{ar ? "السيرة الذاتية" : "CV"}</a>
       </aside>
     </div>
 

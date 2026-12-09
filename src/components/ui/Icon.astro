@@ -1,0 +1,7 @@
+---
+// Identity icon (src/lib/icons.ts). Decorative: the text beside it carries the meaning.
+import { iconSvg } from "../../lib/icons";
+export interface Props { name: string; size?: number; dir?: boolean; class?: string; }
+const { name, size = 20, dir = false, class: cls = "" } = Astro.props;
+---
+<Fragment set:html={iconSvg(name, size, `${dir ? "icon-dir" : ""} ${cls}`.trim())} />

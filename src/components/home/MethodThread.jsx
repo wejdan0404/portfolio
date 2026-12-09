@@ -7,6 +7,7 @@
 // the stars animate. Reduced motion: thread drawn, stars lit.
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useInView, useReducedMotion } from "motion/react";
+import { iconSvg } from "../../lib/icons";
 
 const STAR = "M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z";
 
@@ -41,7 +42,7 @@ function Step({ s, i, reduce, labels }) {
         <a className="mt-proof" href={s.href}>
           <span className="mt-proof-k">{labels.applied}</span>
           <span className="mt-proof-v">{s.proof}</span>
-          <span aria-hidden="true" className="mt-arrow">{labels.arrow}</span>
+          <span aria-hidden="true" className="mt-arrow" dangerouslySetInnerHTML={{ __html: iconSvg("arrow", 18, "icon-dir") }} />
         </a>
       </div>
     </li>

@@ -7,7 +7,7 @@ const H = HOME;
 ---
 <section class="ap" aria-labelledby="ap-title">
   <div class="container-wide">
-    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{H.procKicker[locale]}{locale === "ar" && <span class="sec-en" lang="en">How I work</span>}</p>
+    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{H.procKicker[locale]}</p>
     <h2 id="ap-title" class="ap-h" data-split>{H.procH[locale].map((l) => <span>{l}</span>)}</h2>
     <ol class="ap-grid" role="list">
       {H.proc.map((p, i) => (<li data-reveal data-reveal-delay={i}><p class="ap-t">{p.t[locale]}</p><p class="ap-d">{p.d[locale]}</p></li>))}
