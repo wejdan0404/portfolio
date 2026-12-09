@@ -85,6 +85,8 @@ const t = {
   .mq-opt[data-state="right"] { border-color: var(--status-success); background: color-mix(in oklab, var(--status-success) 12%, transparent); }
   .mq-opt[data-state="right"]::after { content: "  ✓"; }
   .mq-opt[data-state="wrong"] { border-color: var(--status-error); background: color-mix(in oklab, var(--status-error) 12%, transparent); }
+  /* WCAG 1.4.1: a wrong answer was marked by red alone; the right one already had ✓. */
+  .mq-opt[data-state="wrong"]::after { content: "  ✗"; }
   .mq-why summary { cursor: pointer; color: var(--text-accent); min-height: 44px; display: flex; align-items: center; }
   .mq-why p { margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--star-b); color: var(--text-secondary); line-height: 1.75; }
   .mq-next, .mq-again { align-self: flex-start; min-height: 44px; padding-inline: 22px; border-radius: var(--radius-pill); font: inherit; font-weight: 600; cursor: pointer; }

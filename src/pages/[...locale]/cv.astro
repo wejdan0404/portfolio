@@ -11,11 +11,11 @@ const C = SITE_CONTACT;
 const T = ar ? {
   title: "السيرة الذاتية", name: "وجدان", role: "مصممة تجربة مستخدم وواجهات، وباحثة UX",
   summary: "خريجة تفاعل الإنسان مع الحاسب. أخطط للبحث وأختبر التصاميم مع مستخدمين، وأقيّم التجارب بمعايير قابلية الاستخدام وإمكانية الوصول، وأصمّم الواجهات وأنظمة التصميم بالعربي والإنجليزي، وأبنيها بالكود لما يحتاج المشروع.",
-  print: "حفظ كـ PDF أو طباعة", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", langs: "اللغات",
+  print: "حفظ كـ PDF أو طباعة", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", courses: "البرامج والدورات", langs: "اللغات",
 } : {
   title: "CV", name: "Wejdan", role: "UX and interface designer, UX researcher",
   summary: "An HCI graduate. I plan research and test designs with users, evaluate experiences for usability and accessibility, design interfaces and design systems in Arabic and English, and build them in code when a project needs it.",
-  print: "Save as PDF or print", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", langs: "Languages",
+  print: "Save as PDF or print", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", courses: "Programmes and courses", langs: "Languages",
 };
 const edu = ar
   ? { t: "بكالوريوس تفاعل الإنسان مع الحاسب", p: "جامعة أم القرى · كلية الحاسبات، قسم هندسة البرمجيات", d: "يونيو 2026", n: "المعدل 3.59 من 4.00، بتقدير ممتاز مع مرتبة الشرف الثانية." }
@@ -23,6 +23,11 @@ const edu = ar
 const exp = ar
   ? { t: "تدريب تعاوني: تجربة الضيف والجودة", p: "Fairmont Makkah Clock Royal Tower", d: "2025 · خمسة أشهر", n: ["حلّلت آراء الضيوف في TrustYou وقارنتها بمعايير LQA.", "رسمت خرائط رحلة الضيف.", "قيّمت موقع الفندق بمعايير Nielsen، وراجعت إمكانية الوصول (WCAG)."] }
   : { t: "Co-op training: guest experience and quality", p: "Fairmont Makkah Clock Royal Tower", d: "2025 · five months", n: ["Analysed guest reviews in TrustYou against LQA standards.", "Mapped the guest journey.", "Evaluated the hotel website with Nielsen’s heuristics and reviewed its accessibility (WCAG)."] };
+// In progress (stated by Wejdan, 2026-12-09; seen on the programme page). Wording follows the
+// association's own policy: no "accredited" without an accreditation document.
+const course = ar
+  ? { t: "برنامج تعزيز التوعية وبناء القدرات", p: "جمعية الحوسبة السحابية · 120 ساعة على ثلاثة أشهر", d: "نوفمبر 2026 – يناير 2027 · قيد الإكمال", n: "مسارات الذكاء الاصطناعي في الأعمال والأمن السيبراني والحوسبة السحابية، ومشروع تطبيقي يبدأ بفهم المستخدم وينتهي باختبار نموذج أولي." }
+  : { t: "Awareness and Capacity Building Programme", p: "Cloud Computing Association · 120 hours over three months", d: "Nov 2026 – Jan 2027 · in progress", n: "Tracks in AI for business, cybersecurity and cloud computing, with an applied project from understanding users to testing a prototype." };
 const KHZ = "https://wejdan0404.github.io/Khuzama/";
 // Same order as the project archive on the home page.
 const projects = ar ? [
@@ -77,6 +82,9 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
     </section>
     <section aria-labelledby="cv-exp"><h2 id="cv-exp">{T.exp}</h2>
       <div class="row"><div><h3>{exp.t}</h3><p class="meta" dir="auto">{exp.p}</p><ul>{exp.n.map((n) => <li>{n}</li>)}</ul></div><p class="date">{exp.d}</p></div>
+    </section>
+    <section aria-labelledby="cv-courses"><h2 id="cv-courses">{T.courses}</h2>
+      <div class="row"><div><h3>{course.t}</h3><p class="meta">{course.p}</p><p>{course.n}</p></div><p class="date">{course.d}</p></div>
     </section>
     <section aria-labelledby="cv-proj"><h2 id="cv-proj">{T.projects}</h2>
       <ul class="proj" role="list">{projects.map(([t, d, h]) => <li><h3><a href={h.startsWith("http") ? h : localePath(locale, h)} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{t}</a></h3><p>{d}</p></li>)}</ul>

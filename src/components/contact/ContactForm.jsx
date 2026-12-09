@@ -86,7 +86,7 @@ export default function ContactForm({ t, email, formKey }) {
   }
 
   const field = (id) => ({
-    id: `cf-${id}`, name: id,
+    id: `cf-${id}`, name: id, required: true,
     "aria-invalid": errors[id] ? "true" : undefined,
     "aria-describedby": errors[id] ? `cf-${id}-err` : undefined,
     onInput: () => errors[id] && setErrors((p) => ({ ...p, [id]: undefined })),
@@ -94,7 +94,10 @@ export default function ContactForm({ t, email, formKey }) {
   const Err = ({ id }) => errors[id] ? <p className="cf-err" id={`cf-${id}-err`}>{errors[id]}</p> : null;
 
   return (
-    <form ref={formRef} className="cf" noValidate onSubmit={onSubmit} aria-describedby="cf-note">
+    <form ref={formRef} className="cf" noValidate onSubmit={onSubmit} aria-describedby="cf-req cf-note">
+      {/* WCAG 3.3.2: say up front that every field is required; `required` below exposes it to screen readers.
+          noValidate stays so the custom inline errors replace the browser's bubbles. */}
+      <p className="cf-note" id="cf-req">{t.required}</p>
       <div className="cf-row">
         <div className="cf-field">
           <label htmlFor="cf-name">{t.name}</label>

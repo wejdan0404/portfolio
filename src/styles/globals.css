@@ -361,9 +361,14 @@ html[lang="ar"] .numeric {
   padding: 10px 16px;
   z-index: 100;
   text-decoration: none;
-  border-radius: 0 0 8px 0;
+  border-end-end-radius: 8px; /* logical, so the rounded corner follows dir (was a physical bottom-right) */
 }
 .skip-link:focus { transform: none; }
+/* WCAG 2.4.11 (technique C43): the header is sticky, so when focus moves backwards the browser scrolled the
+   focused control to the top edge, under the header. scroll-padding keeps it below the header. */
+html { scroll-padding-block-start: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 16px); }
+/* main takes focus from the skip link (tabindex="-1"); it is a landmark, not a control, so no ring around the page. */
+main:focus { outline: none; }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Reveal on scroll ([data-reveal])
@@ -427,6 +432,9 @@ header .site-logo-mark { view-transition-name: site-logo; }
 /* The hero star uses the spark twinkle once the sequence has finished. */
 .wj-star[data-twinkle="true"] { --wj-spark-rest: .8; animation: wj-spark-twinkle 6.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 @media (prefers-reduced-motion: reduce) { .wj-star[data-twinkle="true"] { animation: none; } }
+/* WCAG 2.2.2 Pause, Stop, Hide: decorative motion that starts on its own must not run past 5 seconds.
+   Hero.astro adds .wj-still 5s after each page load; the stars then rest (keyframes 0% = 100% = rest). */
+:root.wj-still :is(.wj-star, .wj-spark)[data-twinkle="true"] { animation: none; }
 
 :root[lang] body :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-heading); }
 

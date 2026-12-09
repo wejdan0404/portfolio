@@ -78,6 +78,8 @@ const t = {
   .se-seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: 4px; border-radius: var(--radius-pill); border: 1px solid var(--hairline); }
   .se-seg button { min-height: 40px; padding-inline: 16px; border-radius: var(--radius-pill); border: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--fs-small); cursor: pointer; }
   .se-seg button[aria-pressed="true"] { background: var(--star-b); color: #0e121c; }
+  /* WCAG 1.4.11: on white, the sky fill (#bedaf7) is 1.44:1, too faint to show which option is pressed. */
+  :global(:root[data-theme="light"]) .se-seg button[aria-pressed="true"] { background: var(--action-default); color: var(--text-inverse); }
   .se-warn { margin: 0; padding: 12px 16px; border-radius: var(--radius-12); border: 1px solid color-mix(in oklab, var(--status-warning) 50%, transparent);
     background: color-mix(in oklab, var(--status-warning) 10%, transparent); color: var(--status-warning); font-size: var(--fs-small); }
   .se-warn[hidden] { display: none; }

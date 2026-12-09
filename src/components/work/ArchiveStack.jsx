@@ -134,7 +134,7 @@ function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
               ) : null}
               {f.live ? (
                 <a className={f.href ? "file-live" : "file-more"} href={f.live} target="_blank" rel="noopener">
-                  {labels.live}<Ic n="external" s={17} /><span className="sr-only">{labels.newTab}</span>
+                  {labels.live}<span className="sr-only">: {f.title}</span><Ic n="external" s={17} /><span className="sr-only">{labels.newTab}</span>
                 </a>
               ) : null}
             </div>

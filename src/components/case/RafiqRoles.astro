@@ -57,6 +57,8 @@ const phText = locale === "ar" ? "صورة تُضاف بعد اكتمال الت
   .rr-tabs button { min-height: 44px; padding-inline: 20px; border-radius: var(--radius-pill); font: inherit; font-size: var(--fs-small); cursor: pointer;
     border: 1px solid var(--hairline); background: transparent; color: var(--text-primary); }
   .rr-tabs button[aria-selected="true"] { background: var(--star-b); border-color: var(--star-b); color: #0e121c; }
+  /* WCAG 1.4.11: on white, the sky fill (#bedaf7) is 1.44:1, too faint to show which tab is selected. */
+  :global(:root[data-theme="light"]) .rr-tabs button[aria-selected="true"] { background: var(--action-default); border-color: var(--action-default); color: var(--text-inverse); }
   .rr-tabs button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .rr-panel { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); min-width: 0; align-items: center;
     padding: clamp(20px, 3vw, 40px); border-radius: var(--radius-l); background: var(--sheet); border: 1px solid var(--hairline); }

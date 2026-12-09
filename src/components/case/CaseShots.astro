@@ -5,7 +5,9 @@ import { withBase } from "../../lib/i18n";
 export interface Props { locale: Locale; slug: "mishkat" | "wraf"; }
 const { locale, slug } = Astro.props;
 const ar = locale === "ar";
-type Shot = { file: string; w: number; h: number; cap: string };
+// cap = the visible caption (the screen's name). alt = what the screen shows, so a screen-reader user
+// gets the content rather than the caption read twice (axe image-redundant-alt; WCAG 1.1.1).
+type Shot = { file: string; w: number; h: number; cap: string; alt: string };
 const data = {
   mishkat: {
     role: ar
@@ -17,10 +19,14 @@ const data = {
     live: "https://pwa.mishkat.us/",
     dir: "mishkat",
     shots: [
-      { file: "breathe-inspire", w: 393, h: 852, cap: ar ? "اليقظة الذهنية: تمرين التنفّس" : "Mindfulness: the breathing exercise" },
-      { file: "mood-match-color", w: 393, h: 852, cap: ar ? "لعبة: طابق كل شعور بلونه" : "Game: match each feeling to a colour" },
-      { file: "mood-find-smile", w: 393, h: 852, cap: ar ? "لعبة: اعثر على الوجه المبتسم" : "Game: find the smiling face" },
-      { file: "activities", w: 393, h: 852, cap: ar ? "الأنشطة المقترحة" : "Suggested activities" },
+      { file: "breathe-inspire", w: 393, h: 852, cap: ar ? "اليقظة الذهنية: تمرين التنفّس" : "Mindfulness: the breathing exercise",
+        alt: ar ? "شاشة «خطوات ترجّعك للحظة»: ثلاث خطوات مرقّمة في الأعلى، وتمرين مدته دقيقة، وزر بدء التمرين في الأسفل." : "The “steps that bring you back to the moment” screen: three numbered steps at the top, a one-minute exercise, and a Start exercise button at the bottom." },
+      { file: "mood-match-color", w: 393, h: 852, cap: ar ? "لعبة: طابق كل شعور بلونه" : "Game: match each feeling to a colour",
+        alt: ar ? "شاشة لعبة «طابق كل شعور بلونه»: ثلاث بطاقات لشخصيات ملوّنة، وأزرار مشاعر لكل منها لون، مثل سعيد وحزين وغاضب، وزر بدء اللعب." : "The “match each feeling to its colour” game: three coloured character cards, colour-coded feeling buttons such as happy, sad and angry, and a Start playing button." },
+      { file: "mood-find-smile", w: 393, h: 852, cap: ar ? "لعبة: اعثر على الوجه المبتسم" : "Game: find the smiling face",
+        alt: ar ? "شاشة لعبة «اعثر على الوجه المبتسم»: شبكة من تسع شخصيات ملوّنة بينها وجه مبتسم واحد، وطريقة اللعب في ثلاث خطوات، وزر بدء اللعب." : "The “find the smiling face” game: a grid of nine coloured characters with one smiling face among them, three-step instructions, and a Start playing button." },
+      { file: "activities", w: 393, h: 852, cap: ar ? "الأنشطة المقترحة" : "Suggested activities",
+        alt: ar ? "شاشة «منطقة اللعب»: بطاقتا لعبتين، «الوجه المبتسم» و«بطاقات المشاعر»، لكل منهما مدتها وزر للبدء، وتحتها شريط تنقّل بخمسة أقسام." : "The “play zone” screen: two game cards, Smiling face and Feeling cards, each with its duration and a Start button, above a five-tab navigation bar." },
     ] as Shot[],
   },
   wraf: {
@@ -33,10 +39,14 @@ const data = {
     live: undefined,
     dir: "wraf",
     shots: [
-      { file: "tea-store", w: 428, h: 958, cap: ar ? "متجر الشاي" : "Tea store" },
-      { file: "product-blackcurrant", w: 428, h: 958, cap: ar ? "صفحة المنتج" : "Product page" },
-      { file: "recipes-grid", w: 428, h: 958, cap: ar ? "الوصفات" : "Recipes" },
-      { file: "recipe-butterfly-pea", w: 428, h: 958, cap: ar ? "صفحة الوصفة" : "Recipe page" },
+      { file: "tea-store", w: 428, h: 958, cap: ar ? "متجر الشاي" : "Tea store",
+        alt: ar ? "واجهة متجر الشاي: باقات مصوّرة في الأعلى، ثم منتجات الشاي مع فلاتر حسب النوع، ثم إكسسوارات الشاي بأسعارها، وشريط تنقّل سفلي." : "Tea store screen: photographed gift packages at the top, tea products with filters by type, tea accessories with prices, and a bottom navigation bar." },
+      { file: "product-blackcurrant", w: 428, h: 958, cap: ar ? "صفحة المنتج" : "Product page",
+        alt: ar ? "صفحة منتج شاي الكشمش الأسود: صورة كوب شاي أحمر، وتقييم بالنجوم، وسعر المنتج، وعدّاد للكمية، وزر الإضافة إلى السلة، ثم وصف المنتج ومكوّناته." : "Product page for blackcurrant teabags: a cup of red tea, a star rating, the price, a quantity stepper, an Add to cart button, then the description and ingredients." },
+      { file: "recipes-grid", w: 428, h: 958, cap: ar ? "الوصفات" : "Recipes",
+        alt: ar ? "شبكة الوصفات: فلاتر في الأعلى (الكل، شاي ساخن، أعشاب، شاي مثلّج، ماتشا)، وبطاقات وصفات مصوّرة مثل الشاي الأحمر والشاي الأخضر، لكل بطاقة زر للتحضير." : "Recipe grid: filters at the top (all, hot tea, herbal, iced tea, matcha) and photographed recipe cards such as red tea and green tea, each with a Make it button." },
+      { file: "recipe-butterfly-pea", w: 428, h: 958, cap: ar ? "صفحة الوصفة" : "Recipe page",
+        alt: ar ? "صفحة وصفة لاتيه زهرة البازلاء الفراشية المثلّج: صورة الكأس، والمدة 10 دقائق لحصة واحدة، وتبويبات المكوّنات والتحضير والفيديو، وتحتها قائمة المكوّنات." : "Recipe page for an iced butterfly-pea flower latte: a photo of the glass, 10 minutes for one serving, tabs for ingredients, preparation and video, and the ingredient list below." },
     ] as Shot[],
   },
 }[slug];
@@ -53,7 +63,7 @@ const data = {
   <ul class="cs-shots" role="list" aria-label={ar ? "من شاشاتي" : "My screens"}>
     {data.shots.map((s, i) => (
       <li data-reveal data-reveal-delay={i}><figure>
-        <img src={withBase(`/img/projects/${data.dir}/${s.file}.webp`)} width={s.w} height={s.h} alt={s.cap} loading="lazy" decoding="async" />
+        <img src={withBase(`/img/projects/${data.dir}/${s.file}.webp`)} width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" />
         <figcaption>{s.cap}</figcaption>
       </figure></li>
     ))}
