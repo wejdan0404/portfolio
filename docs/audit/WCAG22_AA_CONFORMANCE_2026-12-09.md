@@ -4,15 +4,15 @@
 - **Scope:** all 34 pages in the sitemap (17 Arabic, 17 English), both themes (dark default, light), 1280px desktop, 390px and 320px mobile.
 - **Build reviewed:** branch `fix/a11y-wcag22-2026-12-09` (local `astro build` + `astro preview`). The live site matches this only after the branch is merged.
 - **Method:** criterion by criterion against WCAG 2.2 (W3C Recommendation, 5 Oct 2023): axe-core 4 on every page, Playwright + Chrome scripted checks (listed per row), keyboard traversal (forward and Shift+Tab), accessibility-tree snapshots, pixel and token contrast measurement, source review.
-- **Result:** 55 of 55 Level A and AA success criteria **pass or do not apply** on this build. 9 of them passed only after the fixes listed below.
+- **Result:** 55 of 55 Level A and AA success criteria **pass or do not apply** on this build. 7 of them failed on the live site and pass only after the fixes on this branch; 4 more already passed and were strengthened.
 
-Status: **Pass**, **Pass (fixed)** = failed on the live site and fixed on this branch, **N/A** = the site has no content the criterion applies to.
+Status: **Pass**; **Pass (fixed)** = failed on the live site, fixed on this branch; **Pass (improved)** = already passed, made more robust; **N/A** = the site has no content the criterion applies to.
 
 ## Perceivable
 
 | SC | Level | Status | Evidence |
 |---|---|---|---|
-| 1.1.1 Non-text Content | A | Pass (fixed) | Every `img` has alt; decorative SVG and patterns are `aria-hidden`. Mishkat/WRAF screenshots repeated their caption as alt (axe `image-redundant-alt`, 16 nodes); alt now describes each screen. |
+| 1.1.1 Non-text Content | A | Pass (improved) | Every `img` has alt; decorative SVG and patterns are `aria-hidden`. Mishkat/WRAF screenshots repeated their caption as alt (axe `image-redundant-alt`, 16 nodes); alt now describes each screen. |
 | 1.2.1 Audio-only and Video-only | A | N/A | No `audio`, `video` or embedded media in `src/`. |
 | 1.2.2 Captions (Prerecorded) | A | N/A | No video. |
 | 1.2.3 Audio Description or Media Alternative | A | N/A | No video. |
@@ -43,10 +43,10 @@ Status: **Pass**, **Pass (fixed)** = failed on the live site and fixed on this b
 | 2.2.1 Timing Adjustable | A | N/A | No time limits. |
 | 2.2.2 Pause, Stop, Hide | A | Pass | After 5.5s on every page there are no running infinite animations (`document.getAnimations()`); entrance motion ends sooner; archive motion follows the user's scroll; `prefers-reduced-motion` is respected. |
 | 2.3.1 Three Flashes or Below Threshold | A | Pass | No flashing content. |
-| 2.4.1 Bypass Blocks | A | Pass (fixed) | Skip link is the first focusable element; it now moves focus into `main` (`tabindex="-1"`). |
+| 2.4.1 Bypass Blocks | A | Pass (improved) | Skip link is the first focusable element; it now moves focus into `main` (`tabindex="-1"`). |
 | 2.4.2 Page Titled | A | Pass | 34 unique, descriptive titles. |
 | 2.4.3 Focus Order | A | Pass | Order follows reading order (header, hero, archive, method, footer). |
-| 2.4.4 Link Purpose (In Context) | A | Pass (fixed) | Three "تجربة المشروع" links now carry the project name for screen readers. |
+| 2.4.4 Link Purpose (In Context) | A | Pass (improved) | Passed through card context; three "تجربة المشروع" links now also carry the project name for screen readers. |
 | 2.4.5 Multiple Ways | AA | Pass | Header nav, footer nav and the work index. |
 | 2.4.6 Headings and Labels | AA | Pass | Headings name their section; form labels name their field. |
 | 2.4.7 Focus Visible | AA | Pass | 2px outline on every control, both themes. |
@@ -56,7 +56,7 @@ Status: **Pass**, **Pass (fixed)** = failed on the live site and fixed on this b
 | 2.5.3 Label in Name | A | Pass | Every `aria-label` contains the visible text (34 pages). |
 | 2.5.4 Motion Actuation | A | N/A | No device-motion input. |
 | 2.5.7 Dragging Movements | AA | N/A | No drag interactions. |
-| 2.5.8 Target Size (Minimum) | AA | Pass (fixed) | No target under 24×24 on any page at 390px (inline sentence links excepted). The English "CV" hero link was 20px wide, now 44×48. |
+| 2.5.8 Target Size (Minimum) | AA | Pass (improved) | No target under 24×24 on any page at 390px (inline sentence links excepted). The English "CV" hero link was 20px wide (likely passing on the spacing exception), now 44×48. |
 
 ## Understandable
 
