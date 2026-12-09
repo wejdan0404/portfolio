@@ -1,6 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/contact/Faq.astro";
+import Icon from "../../components/ui/Icon.astro";
+const OFFER_ICON: Record<string, string> = { "ux-audit": "search", "usability-testing": "users", "product-design": "layout", "figma-prototype": "cursor" };
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
 
@@ -74,7 +76,7 @@ function draft(service: string) {
     <section class="offers" id="services" aria-label={t.title}>
       {offers.map((offer, index) => (
         <article class="offer" aria-labelledby={offer.id}>
-          <p class="eyebrow" aria-hidden="true" dir="ltr">{String(index + 1).padStart(2, "0")}</p>
+          <p class="eyebrow offer-k" aria-hidden="true"><span class="offer-ic"><Icon name={OFFER_ICON[offer.id] ?? "star"} size={22} /></span><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></p>
           <h2 id={offer.id}>{offer.title}</h2>
           <p>{offer.fit}</p>
           <h3>{t.receive}</h3>
@@ -125,6 +127,8 @@ function draft(service: string) {
   </div>
 </Base>
 <style>
+  .offer-k { display: flex; align-items: center; gap: 12px; }
+  .offer-ic { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 14px; background: color-mix(in oklab, var(--id-sky) 16%, transparent); color: var(--text-accent); }
   .svc-faq { display: grid; gap: var(--space-5); max-inline-size: 52rem; margin-block: var(--space-8); }
   .svc-faq-all { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); font-weight: 600; text-decoration: none; }
   .svc-page { padding-block: clamp(2rem, 6vw, 5.5rem); }

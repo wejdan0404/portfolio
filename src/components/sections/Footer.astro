@@ -8,6 +8,7 @@ import { CREDENTIAL } from "../../data/academic";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const year = new Date().getFullYear();
+import Icon from "../ui/Icon.astro";
 ---
 
 <footer class="site-footer">
@@ -28,7 +29,7 @@ const year = new Date().getFullYear();
       <a href={localePath(locale, "cv")}>{pick(strings.nav.cv, locale)}</a>
     </nav>
     <div class="contact">
-      <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr" class="type-small">{SITE_CONTACT.email}</a>
+      <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr" class="type-small foot-mail"><Icon name="mail" size={16} />{SITE_CONTACT.email}</a>
     </div>
   </div>
   <div class="container-wide cred-wrap">
@@ -46,6 +47,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .foot-mail { display: inline-flex; align-items: center; gap: 8px; }
   .site-footer {
     margin-top: 6rem;
     border-top: 1px solid var(--hairline);

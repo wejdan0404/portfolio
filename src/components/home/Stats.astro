@@ -1,0 +1,82 @@
+---
+// Home stats. Every number is real and traceable:
+// 18 = usability-test participants on the case pages (WRAF 7, Arcadea 5, Mishkat 6);
+// 287 = Mishkat survey respondents (cases.ts); 11 = published project pages under /work.
+// Visitors come live from GoatCounter and the tile only appears once that is configured.
+import Icon from "../ui/Icon.astro";
+import { SITE_ANALYTICS } from "../../lib/site";
+import type { Locale } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const items = [
+  { icon: "users", n: 18, l: ar ? "مستخدم اختبرت معهم تصاميمي" : "people tested my designs" },
+  { icon: "survey", n: 287, l: ar ? "مشارك في استبانات أبحاثي" : "survey respondents in my research" },
+  { icon: "folder", n: 11, l: ar ? "مشروع منشور في الموقع" : "projects published here" },
+];
+const gc = SITE_ANALYTICS.goatcounter;
+---
+<ul class="stats" role="list" data-hero-item>
+  {items.map((s) => (
+    <li class="stat">
+      <span class="stat-ic"><Icon name={s.icon} size={22} /></span>
+      <span class="stat-n" dir="ltr" data-count={s.n}>{s.n}</span>
+      <span class="stat-l">{s.l}</span>
+    </li>
+  ))}
+  {gc && (
+    <li class="stat" data-visitors={`https://${gc}.goatcounter.com/counter/TOTAL.json`} hidden>
+      <span class="stat-ic"><Icon name="eye" size={22} /></span>
+      <span class="stat-n" dir="ltr" data-count="0">0</span>
+      <span class="stat-l">{ar ? "زائر للموقع" : "site visitors"}</span>
+    </li>
+  )}
+</ul>
+<script>
+  // Count up once when the row comes into view; reduced motion shows the final number.
+  const run = () => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animate = (el: HTMLElement) => {
+      const to = Number(el.dataset.count || 0);
+      if (calm || !to) { el.textContent = to.toLocaleString("en"); return; }
+      const t0 = performance.now(), dur = 1400 + Math.min(to, 400);
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e).toLocaleString("en");
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const row = document.querySelector<HTMLElement>(".stats");
+    if (!row || row.dataset.bound) return;
+    row.dataset.bound = "1";
+    const v = row.querySelector<HTMLElement>("[data-visitors]");
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      row.querySelectorAll<HTMLElement>(".stat:not([hidden]) [data-count]").forEach(animate);
+    }, { threshold: 0.4 });
+    if (v) {
+      fetch(v.dataset.visitors!).then((r) => r.ok ? r.json() : null).then((d) => {
+        const n = d ? parseInt(String(d.count).replace(/\D/g, ""), 10) : NaN;
+        if (!Number.isFinite(n) || n <= 0) return;
+        const el = v.querySelector<HTMLElement>("[data-count]")!;
+        el.dataset.count = String(n); v.hidden = false; animate(el);
+      }).catch(() => {});
+    }
+    io.observe(row);
+  };
+  document.addEventListener("astro:page-load", run);
+</script>
+<style>
+  .stats { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); inline-size: min(100%, 980px); }
+  .stat { display: grid; justify-items: center; gap: 6px; padding: 22px 18px; border-radius: 22px; text-align: center;
+    background: color-mix(in oklab, var(--surface-subtle) 70%, transparent); border: 1px solid var(--border-subtle); }
+  .stat[hidden] { display: none; }
+  .stat-ic { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%;
+    background: color-mix(in oklab, var(--id-sky) 18%, transparent); color: var(--text-accent); }
+  .stat-n { font-family: var(--font-body); font-weight: 700; font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem); line-height: 1.1; color: var(--text-primary);
+    font-variant-numeric: tabular-nums; }
+  .stat-l { color: var(--text-secondary); font-size: .9375rem; line-height: 1.5; }
+</style>
