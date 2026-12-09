@@ -1,10 +1,9 @@
 ---
 // Home hero: centred statement, no pattern and no project screens.
-// Identity: one soft halo as the light source and a few twinkling stars; the real numbers sit below.
+// Identity: one soft halo as the light source and a few twinkling stars.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
 import Icon from "../ui/Icon.astro";
-import Stats from "../home/Stats.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
@@ -34,7 +33,6 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
       <a class="hero-link" href={localePath(locale, "services")}><Icon name="star" size={14} />{H.cta2[locale]}</a>
       <a class="hero-link" href={localePath(locale, "cv")}><Icon name="file" size={18} />{ar ? "السيرة الذاتية" : "CV"}</a>
     </div>
-    <Stats locale={locale} />
   </div>
 </section>
 <style>

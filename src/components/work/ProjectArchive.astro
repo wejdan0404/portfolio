@@ -14,7 +14,8 @@ const { locale, files = ARCHIVE } = Astro.props;
 const ar = locale === "ar";
 const items = files.map((f) => ({
   slug: f.slug, tone: f.tone, kind: f.kind, w: f.w, h: f.h,
-  img: withBase(f.img), alt: f.alt[locale], cat: f.cat[locale], title: f.title[locale],
+  shots: [{ img: f.img, w: f.w, h: f.h, alt: f.alt }, ...f.more].map((x) => ({ img: withBase(x.img), w: x.w, h: x.h, alt: x.alt[locale] })),
+  alt: f.alt[locale], cat: f.cat[locale], title: f.title[locale],
   role: f.role[locale], proof: f.proof[locale], live: f.live ?? null,
   href: f.page === false ? null : localePath(locale, `work/${f.slug}`),
 }));

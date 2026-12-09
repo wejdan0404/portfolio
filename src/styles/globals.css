@@ -438,7 +438,6 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .sec-k { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--text-accent); font-weight: 600; font-size: 1rem; }
 .sec-num { display: inline-grid; place-items: center; min-inline-size: 36px; block-size: 28px; padding-inline: 8px; border-radius: 8px;
   background: var(--id-sky); color: var(--id-ink); font-family: var(--font-latin, inherit); font-size: .8125rem; font-weight: 700; }
-.sec-en { color: var(--text-muted); font-family: var(--font-latin, inherit); font-weight: 500; font-size: .8125rem; letter-spacing: .02em; }
 .sec-rule { padding-block-end: var(--space-5); border-block-end: 1px solid var(--border-subtle); }
 
 /* Star cursor (src/scripts/cursor.ts). Pointer coordinates are physical, so the box is pinned top-left in both directions. */
