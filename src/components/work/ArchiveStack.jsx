@@ -2,8 +2,8 @@
 // Each project is a real folder: a back with its tab, three screens kept INSIDE
 // as papers, and the front pocket carrying the brief. As a file lands, it stands
 // up from a slight lean and its papers rise out of the pocket one after another.
-// On a fine pointer the folder opens: the pocket tips forward, the papers lift and
-// fan out, and the whole file tilts toward the cursor. Papers never leave the folder.
+// On a fine pointer the folder opens: the pocket tips forward, the papers lift
+// evenly, and the whole file tilts toward the cursor. Papers never leave the folder.
 // Reduced motion: no transforms; the papers rest fanned and visible.
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion, useMotionValue, useSpring } from "motion/react";
@@ -14,16 +14,16 @@ const SPRING = { type: "spring", stiffness: 240, damping: 22 };
 
 function Paper({ shot, k, enter, open, reduce, rtl, kind }) {
   const side = rtl ? -1 : 1;
-  // Fan: outer papers lean out, the middle one stands on top with the clip.
-  const rest = [-6, 1.5, 7][k] * side;
+  // An even row: same size, same gap, the same top line; only a slight, symmetric lean.
+  const rest = [-1.5, 0, 1.5][k] * side;
   const rise = useTransform(enter, [0.05 + k * 0.12, 0.55 + k * 0.12], ["78%", "0%"]);
-  const lift = [10, 26, 14][k];
+  const lift = 14;
   return (
     <motion.div className={`paper-slot paper-slot-${k}`} style={reduce ? undefined : { y: rise }}>
       <motion.figure
         className={`paper paper-${kind}`}
         initial={false}
-        animate={reduce ? { rotate: rest } : { rotate: open ? rest * 1.7 : rest, y: open ? -lift : 0, x: open ? (k - 1) * 18 * side : 0 }}
+        animate={reduce ? { rotate: rest } : { rotate: open ? rest * 2 : rest, y: open ? -lift : 0, x: open ? (k - 1) * 10 * side : 0 }}
         transition={SPRING}
       >
         {k === 1 ? (
