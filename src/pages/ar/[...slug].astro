@@ -1,0 +1,32 @@
+---
+// Legacy /ar/... URLs (the site used /ar/ until 2026-12-09). Arabic now lives at
+// the domain root, so each old address forwards to its new one. GitHub Pages has
+// no server redirects: an instant meta refresh plus a canonical link is the
+// static equivalent search engines treat as a permanent move.
+import { getCollection } from "astro:content";
+import { localePath } from "../../lib/i18n";
+export async function getStaticPaths() {
+  const fixed = ["", "about", "contact", "cv", "services", "work", "work/rafiq", "work/masar", "work/wejdan-studio", "work/ittisaq"];
+  const cases = (await getCollection("case-studies"))
+    .map((e) => e.data.slug)
+    .filter((s) => !["rafiq", "masar", "wejdan-studio", "ittisaq"].includes(s))
+    .map((s) => `work/${s}`);
+  return [...fixed, ...cases].map((p) => ({ params: { slug: p || undefined }, props: { to: localePath("ar", p) } }));
+}
+const { to } = Astro.props;
+const site = Astro.site ?? new URL("https://wejdan.info");
+const abs = new URL(to, site).toString();
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>وجدان استديو</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={abs} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <script is:inline define:vars={{ to }}>location.replace(to + location.search + location.hash);</script>
+  </head>
+  <body><p><a href={to}>{abs}</a></p></body>
+</html>

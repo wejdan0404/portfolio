@@ -7,16 +7,16 @@ export const HOME = {
  "h1": {
   "ar": [
    "أنا وجدان.",
-   "أصمّم مواقع وتطبيقات."
+   "أبحث مع المستخدمين، وأصمّم على اللي أتعلّمه منهم."
   ],
   "en": [
    "I’m Wejdan.",
-   "I design websites and apps."
+   "I research with users, then design from what I learn."
   ]
  },
  "lede": {
-  "ar": "أصمّم واجهات وأنظمة تصميم، وأراجع خطوات مثل التسجيل والحجز والطلب عشان تكون أسهل من أول استخدام.",
-  "en": "I design interfaces and design systems, and make everyday flows like sign-up, booking, and checkout easier to use."
+  "ar": "مصممة تجربة مستخدم وواجهات. أخطط للبحث وأختبر التصاميم مع مستخدمين حقيقيين، وأصمّم الواجهات وأنظمة التصميم، وأبنيها بالكود لما يحتاج المشروع.",
+  "en": "A UX and interface designer. I plan research and test designs with real users, design interfaces and design systems, and build them in code when a project needs it."
  },
  "railTitle": {
   "ar": "كيف أعمل",
@@ -41,8 +41,8 @@ export const HOME = {
   "en": "DISCOVER  →  DESIGN  →  BUILD"
  },
  "cta1": {
-  "ar": "عرض الأعمال",
-  "en": "View the work"
+  "ar": "أعمالي",
+  "en": "See my work"
  },
  "cta2": {
   "ar": "الخدمات",
@@ -95,8 +95,8 @@ export const HOME = {
     "en": "Saudi driving theory in 16 weeks: 48 lessons and review questions."
    },
    "focus": {
-    "ar": "منفّذ · المحتوى مسودة",
-    "en": "Built · content in draft"
+    "ar": "منفّذ · موقع منشور",
+    "en": "Built · live site"
    }
   },
   {
@@ -197,5 +197,31 @@ export const HOME = {
  "ctaBtn": {
   "ar": "التواصل بالبريد",
   "en": "Email me"
- }
+ },
+ "status": {
+  "ar": "متاحة للوظائف والمشاريع المستقلة",
+  "en": "Open to roles and freelance projects"
+ },
+ "tags": [
+  {
+   "ar": "بحث المستخدمين",
+   "en": "User research"
+  },
+  {
+   "ar": "اختبار قابلية الاستخدام",
+   "en": "Usability testing"
+  },
+  {
+   "ar": "تقييم الواجهات",
+   "en": "UX evaluation"
+  },
+  {
+   "ar": "تصميم الواجهات",
+   "en": "UI design"
+  },
+  {
+   "ar": "أنظمة التصميم",
+   "en": "Design systems"
+  }
+ ]
 } as const;

@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
   .brand p { margin-top: 0.75rem; max-width: 36ch; }
   .footer-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
     gap: 0.5rem 1rem;
   }
   .footer-nav a {

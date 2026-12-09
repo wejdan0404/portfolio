@@ -1,0 +1,137 @@
+---
+// CV on the page, ready to read or save as PDF from the browser (print styles below).
+// No public PDF file: the downloadable copy would carry details the site does not publish.
+import { SITE_CONTACT } from "../../lib/site";
+import Base from "../../layouts/Base.astro";
+import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+const C = SITE_CONTACT;
+const T = ar ? {
+  title: "السيرة الذاتية", name: "وجدان", role: "مصممة تجربة مستخدم وواجهات، وباحثة UX",
+  summary: "خريجة تفاعل الإنسان مع الحاسب. أخطط للبحث وأختبر التصاميم مع مستخدمين، وأقيّم التجارب بمعايير قابلية الاستخدام وإمكانية الوصول، وأصمّم الواجهات وأنظمة التصميم بالعربي والإنجليزي، وأبنيها بالكود لما يحتاج المشروع.",
+  print: "حفظ كـ PDF أو طباعة", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", langs: "اللغات",
+} : {
+  title: "CV", name: "Wejdan", role: "UX and interface designer, UX researcher",
+  summary: "An HCI graduate. I plan research and test designs with users, evaluate experiences for usability and accessibility, design interfaces and design systems in Arabic and English, and build them in code when a project needs it.",
+  print: "Save as PDF or print", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", langs: "Languages",
+};
+const edu = ar
+  ? { t: "بكالوريوس تفاعل الإنسان مع الحاسب", p: "جامعة أم القرى · كلية الحاسبات، قسم هندسة البرمجيات", d: "يونيو 2026", n: "المعدل 3.59 من 4.00، بتقدير ممتاز مع مرتبة الشرف الثانية." }
+  : { t: "B.Sc. Human-Computer Interaction", p: "Umm Al-Qura University · College of Computing, Software Engineering", d: "June 2026", n: "GPA 3.59 / 4.00, Excellent, with Second Honors." };
+const exp = ar
+  ? { t: "تدريب تعاوني: تجربة الضيف والجودة", p: "Fairmont Makkah Clock Royal Tower", d: "2025 · خمسة أشهر", n: ["حلّلت آراء الضيوف في TrustYou وقارنتها بمعايير LQA.", "رسمت خرائط رحلة الضيف.", "قيّمت موقع الفندق بمعايير Nielsen، وراجعت إمكانية الوصول (WCAG)."] }
+  : { t: "Co-op training: guest experience and quality", p: "Fairmont Makkah Clock Royal Tower", d: "2025 · five months", n: ["Analysed guest reviews in TrustYou against LQA standards.", "Mapped the guest journey.", "Evaluated the hotel website with Nielsen’s heuristics and reviewed its accessibility (WCAG)."] };
+const projects = ar ? [
+  ["مِشكاة", "قدت البحث، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند. اختبار مع 6 طالبات.", "work/mishkat"],
+  ["ورف", "صمّمت متجر الشاي والوصفات، ونمذجتها بثلاث درجات دقة، وحلّلت اختبارًا مع 7 مشاركين.", "work/wraf"],
+  ["Arcadea", "صمّمت نظام التصميم والتطبيق وبنيته بـ Flutter. متوسط SUS ‏79.5 مع 5 مشاركين.", "work/arcadea"],
+  ["تقييم منصات الصحة النفسية", "قيّمت تجربة حجز الجلسات في منصات الصحة النفسية بأكثر من أسلوب تقييم.", "work/mental-health-platforms"],
+  ["إمكانية الوصول في نسك", "راجعت خدمة في موقع نسك بمعايير WCAG.", "work/nusuk-accessibility"],
+  ["Wejdan Studio", "صمّمت وبنيت استوديو فيه 220 تصميمًا لمنشورات LinkedIn وX بالعربي والإنجليزي.", "work/wejdan-studio"],
+] : [
+  ["Mishkat", "Led the research, designed the home, games and mindfulness sections, and built the backend. Tested with 6 students.", "work/mishkat"],
+  ["WRAF", "Designed the tea store and recipes, prototyped them at three fidelity levels, and analysed a test with 7 participants.", "work/wraf"],
+  ["Arcadea", "Designed the design system and the app, and built it in Flutter. Mean SUS 79.5 with 5 participants.", "work/arcadea"],
+  ["Mental-health platforms evaluation", "Evaluated session booking on mental-health platforms with several evaluation methods.", "work/mental-health-platforms"],
+  ["Nusuk accessibility", "Reviewed a service on the Nusuk website against WCAG.", "work/nusuk-accessibility"],
+  ["Wejdan Studio", "Designed and built a studio of 220 LinkedIn and X post designs in Arabic and English.", "work/wejdan-studio"],
+];
+const skills = ar ? [
+  ["البحث", "مقابلات، استبانات، اختبار قابلية الاستخدام، التقييم الاستدلالي، مراجعة إمكانية الوصول (WCAG)، خرائط الرحلة، الشخصيات"],
+  ["التصميم", "تصميم الواجهات، أنظمة التصميم، النماذج التفاعلية، تصميم عربي من اليمين لليسار"],
+  ["البناء", "HTML وCSS وJavaScript وReact وTypeScript، وتطبيقات Flutter وFirebase"],
+] : [
+  ["Research", "Interviews, surveys, usability testing, heuristic evaluation, accessibility review (WCAG), journey maps, personas"],
+  ["Design", "Interface design, design systems, interactive prototypes, right-to-left Arabic design"],
+  ["Build", "HTML, CSS, JavaScript, React and TypeScript; Flutter and Firebase apps"],
+];
+const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Firebase", "React", "TypeScript", "Python"];
+---
+<Base locale={locale} path="/cv" title={T.title} description={ar ? "السيرة الذاتية لوجدان: التعليم والتدريب والمشاريع والمهارات." : "Wejdan’s CV: education, training, projects and skills."}>
+  <article class="cv container-page">
+    <header class="cv-head">
+      <div>
+        <h1>{T.name}</h1>
+        <p class="cv-role">{T.role}</p>
+      </div>
+      <ul class="cv-links" role="list">
+        <li><a href={`mailto:${C.email}`} dir="ltr">{C.email}</a></li>
+        <li><a href={C.linkedin.url} dir="ltr">{C.linkedin.handle}</a></li>
+        <li><a href={C.github.url} dir="ltr">{C.github.handle}</a></li>
+        <li><a href="https://wejdan.info" dir="ltr">wejdan.info</a></li>
+      </ul>
+    </header>
+    <p class="cv-sum">{T.summary}</p>
+    <button type="button" class="cv-print" data-print>{T.print}</button>
+
+    <section aria-labelledby="cv-edu"><h2 id="cv-edu">{T.edu}</h2>
+      <div class="row"><div><h3>{edu.t}</h3><p class="meta">{edu.p}</p><p>{edu.n}</p></div><p class="date">{edu.d}</p></div>
+    </section>
+    <section aria-labelledby="cv-exp"><h2 id="cv-exp">{T.exp}</h2>
+      <div class="row"><div><h3>{exp.t}</h3><p class="meta" dir="auto">{exp.p}</p><ul>{exp.n.map((n) => <li>{n}</li>)}</ul></div><p class="date">{exp.d}</p></div>
+    </section>
+    <section aria-labelledby="cv-proj"><h2 id="cv-proj">{T.projects}</h2>
+      <ul class="proj" role="list">{projects.map(([t, d, h]) => <li><h3><a href={localePath(locale, h)}>{t}</a></h3><p>{d}</p></li>)}</ul>
+    </section>
+    <section aria-labelledby="cv-skills"><h2 id="cv-skills">{T.skills}</h2>
+      <dl class="skills">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <h3 class="tools-h">{T.tools}</h3>
+      <ul class="tools" role="list">{tools.map((t) => <li dir="ltr">{t}</li>)}</ul>
+    </section>
+    <section aria-labelledby="cv-creds"><h2 id="cv-creds">{T.creds}</h2>
+      <p>{ar ? "مستقلة مسجّلة رسميًا: وثيقة ممارسة العمل الحر (هندسة برمجيات)، سارية حتى 6 أكتوبر 2027." : "Registered freelancer: Saudi freelance practice document (software engineering), valid until 6 October 2027."}</p>
+    </section>
+    <section aria-labelledby="cv-langs"><h2 id="cv-langs">{T.langs}</h2>
+      <p>{ar ? "العربية والإنجليزية." : "Arabic and English."}</p>
+    </section>
+  </article>
+</Base>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+  });
+</script>
+<style>
+  .cv { padding-block: clamp(2rem, 5vw, 4rem); display: grid; gap: var(--space-6); max-width: 60rem; }
+  .cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-5); align-items: end; padding-block-end: var(--space-5); border-block-end: 1px solid var(--border-subtle); }
+  .cv h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.4rem, 1.5rem + 3vw, 3.6rem); line-height: 1.2; }
+  .cv-role { margin: var(--space-2) 0 0; color: var(--text-accent); font-size: 1.125rem; font-weight: 500; }
+  .cv-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .cv-links a { display: inline-flex; min-height: 32px; align-items: center; color: var(--text-secondary); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .cv-sum { margin: 0; color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; max-width: 46em; }
+  .cv-print { justify-self: start; min-height: 48px; padding-inline: 24px; border-radius: var(--radius-pill); border: 0; cursor: pointer;
+    background: var(--action-default); color: var(--text-inverse); font: inherit; font-weight: 600; }
+  :global(:root[data-theme="light"]) .cv-print { color: #fff; }
+  .cv-print:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .cv-print:active { transform: scale(.97); }
+  .cv section { display: grid; gap: var(--space-3); }
+  .cv h2 { margin: 0; font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary); padding-block-end: var(--space-2); border-block-end: 2px solid var(--brand-primary); justify-self: start; }
+  .cv h3 { margin: 0; font-size: 1.125rem; color: var(--text-primary); }
+  .cv p, .cv li { color: var(--text-secondary); line-height: 1.75; }
+  .row { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+  .row > div { min-width: 0; flex: 1 1 20rem; }
+  .meta { margin: 2px 0 var(--space-2); color: var(--text-accent) !important; }
+  .date { margin: 0; color: var(--text-muted); white-space: nowrap; }
+  .row ul { margin: 0; padding-inline-start: 1.2em; }
+  .proj { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .proj li { padding: var(--space-4); border-radius: var(--radius-16); background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
+  .proj a { color: var(--text-primary); text-underline-offset: 4px; }
+  .proj p { margin: var(--space-2) 0 0; }
+  .skills { margin: 0; display: grid; gap: var(--space-3); }
+  .skills dt { color: var(--text-primary); font-weight: 600; }
+  .skills dd { margin: 2px 0 0; color: var(--text-secondary); line-height: 1.75; }
+  .tools-h { margin-block-start: var(--space-3) !important; }
+  .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools li { min-height: 32px; display: inline-flex; align-items: center; padding-inline: 12px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--brand-primary) 18%, transparent); color: var(--text-primary); font-size: .875rem; }
+  @media print {
+    :global(.site-header), :global(footer), :global(.skip-link), .cv-print { display: none !important; }
+    :global(html), :global(body) { background: #fff !important; color: #0e121c !important; }
+    .cv { padding: 0; gap: 14px; max-width: none; }
+    .cv p, .cv li, .skills dd, .cv-links a, .date { color: #2b3358 !important; }
+    .cv h1, .cv h2, .cv h3, .proj a, .skills dt, .tools li { color: #0e121c !important; }
+    .proj li { background: #fff; border-color: #bedaf7; break-inside: avoid; }
+    .tools li { background: #f2f7fe; }
+  }
+</style>

@@ -14,12 +14,13 @@ const nav = [
   { key: "about", href: localePath(locale, "about"), label: pick(strings.nav.about, locale) },
   { key: "services", href: localePath(locale, "services"), label: pick(strings.nav.services, locale) },
   { key: "contact", href: localePath(locale, "contact"), label: pick(strings.nav.contact, locale) },
+  { key: "cv", href: localePath(locale, "cv"), label: locale === "ar" ? "السيرة الذاتية" : "CV" },
 ];
 ---
 
 <header class="site-header">
   <div class="container-wide header-inner">
-    <Logo locale={locale} size={40} />
+    <Logo locale={locale} size={32} />
     <nav aria-label={locale === "ar" ? "القائمة الرئيسية" : "Primary"} class="primary-nav">
       {nav.map((n) => (
         <a href={n.href} class="nav-link" aria-current={n.key && here.startsWith(n.key) ? "page" : undefined}>{n.label}</a>
@@ -39,9 +40,6 @@ const nav = [
         {nav.map((n) => (
           <a href={n.href} class="mobile-link" aria-current={here.startsWith(n.key) ? "page" : undefined}>{n.label}</a>
         ))}
-        <a href={localePath(locale, "cv")} class="mobile-link mobile-link-cv">
-          {pick(strings.actions.viewCV, locale)}
-        </a>
       </nav>
       <div class="mobile-actions">
         <LangToggle locale={locale} path={path} />

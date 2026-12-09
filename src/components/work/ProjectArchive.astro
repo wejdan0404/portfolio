@@ -1,0 +1,28 @@
+---
+/**
+ * Project archive: one file per project, stacked as you scroll.
+ * Markup + motion live in ArchiveStack.jsx (React island, hydrated when
+ * visible); this wrapper resolves links, image paths and labels per locale.
+ * Colours: identity primitives only (sky, violet, white, ink).
+ */
+import "../../styles/archive.css";
+import ArchiveStack from "./ArchiveStack.jsx";
+import { type Locale, localePath, withBase } from "../../lib/i18n";
+import { ARCHIVE, type ArchiveFile } from "../../data/archive";
+export interface Props { locale: Locale; files?: ArchiveFile[]; }
+const { locale, files = ARCHIVE } = Astro.props;
+const ar = locale === "ar";
+const items = files.map((f) => ({
+  slug: f.slug, tone: f.tone, kind: f.kind, w: f.w, h: f.h,
+  img: withBase(f.img), alt: f.alt[locale], cat: f.cat[locale], title: f.title[locale],
+  role: f.role[locale], proof: f.proof[locale], live: f.live ?? null,
+  href: f.page === false ? null : localePath(locale, `work/${f.slug}`),
+}));
+const labels = {
+  more: ar ? "المزيد عن المشروع" : "More about the project",
+  live: ar ? "تجربة المشروع" : "Try it live",
+  newTab: ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)",
+  arrow: ar ? "←" : "→",
+};
+---
+<ArchiveStack client:visible files={items} labels={labels} rtl={ar} />

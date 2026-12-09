@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/sections/Hero.astro";
+import FeaturedWork from "../../components/home/FeaturedWork.astro";
+import Method from "../../components/home/Method.astro";
+import CtaPanel from "../../components/home/CtaPanel.astro";
+import { type Locale, localeFrom, localeStaticPaths } from "../../lib/i18n";
+
+export function getStaticPaths() { return localeStaticPaths(); }
+
+const locale = localeFrom(Astro.params.locale);
+
+const title = locale === "ar"
+  ? "الرئيسية"
+  : "Home";
+
+const description = locale === "ar"
+  ? "أنا وجدان، أبحث مع المستخدمين وأصمّم واجهات المواقع والتطبيقات على اللي أتعلّمه منهم: بحث المستخدمين، واختبار قابلية الاستخدام، وتقييم الواجهات وتصميمها."
+  : "I’m Wejdan. I research with users and design website and app interfaces from what I learn: user research, usability testing, UX evaluation and UI design.";
+---
+
+<Base locale={locale} title={title} description={description} path="">
+  <Hero locale={locale} />
+  <FeaturedWork locale={locale} />
+  <Method locale={locale} />
+  <CtaPanel locale={locale} />
+</Base>

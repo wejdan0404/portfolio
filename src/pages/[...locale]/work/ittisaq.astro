@@ -3,12 +3,12 @@ import Base from "../../../layouts/Base.astro";
 import CaseLayout from "../../../components/case/CaseLayout.astro";
 import IttisaqDay from "../../../components/case/IttisaqDay.astro";
 import { CASES } from "../../../data/cases";
-import { type Locale } from "../../../lib/i18n";
-export function getStaticPaths() { return [{ params: { locale: "ar" } }, { params: { locale: "en" } }]; }
-const locale = Astro.params.locale as Locale;
+import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
 const data = CASES.ittisaq;
 ---
-<Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/ittisaq">
+<Base locale={locale} title={`${data.title[locale]}: ${locale === "ar" ? "تطبيق ويب لترتيب اليوم" : "a web app for planning the day"}`} description={data.lede[locale]} path="/work/ittisaq">
   <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: يوم يُرتَّب مع سبب كل بند", en: "Try it: a day arranged in front of you, with reasons" }}>
     <IttisaqDay locale={locale} />
   </CaseLayout>

@@ -4,9 +4,10 @@ import Base from "../../../layouts/Base.astro";
 import WrafPortfolio from "../../../components/case/WrafPortfolio.astro";
 import FileEvidence from "../../../components/case/FileEvidence.astro";
 import PersonalCase from "../../../components/case/PersonalCase.astro";
+import CaseShots from "../../../components/case/CaseShots.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
 import { CASES } from "../../../data/cases";
-import { type Locale, LOCALES, localePath } from "../../../lib/i18n";
+import { type Locale, LOCALES, localePath, localeFrom, localeParam } from "../../../lib/i18n";
 import { pick } from "../../../lib/strings";
 
 const DEFAULT_ORDER = ["mishkat", "arcadea", "rafiq", "wraf", "vui", "petcare"];
@@ -25,7 +26,7 @@ export async function getStaticPaths() {
   });
 
   const paths: Array<{
-    params: { locale: Locale; slug: string };
+    params: { locale: string | undefined; slug: string };
     props: {
       entry: CollectionEntry<"case-studies">;
       prev?: CollectionEntry<"case-studies">;
@@ -36,7 +37,7 @@ export async function getStaticPaths() {
   for (const l of LOCALES) {
     for (let i = 0; i < all.length; i++) {
       paths.push({
-        params: { locale: l, slug: all[i].data.slug },
+        params: { locale: localeParam(l), slug: all[i].data.slug },
         props: {
           entry: all[i],
           prev: i > 0 ? all[i - 1] : undefined,
@@ -53,26 +54,57 @@ const { entry, prev, next } = Astro.props as {
   prev?: CollectionEntry<"case-studies">;
   next?: CollectionEntry<"case-studies">;
 };
-const locale = Astro.params.locale as Locale;
+const locale = localeFrom(Astro.params.locale);
 
 const d = entry.data as any;
 const title = pick(d.title, locale);
 const sub = pick(d.sub, locale);
 const pageTitle = title; // Base appends site title
 const caseData = CASES[entry.data.slug];
-const pageDescription = locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.";
+const plain = (v: unknown) => String(v ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+// Search titles: the project name plus what it is (the h1 keeps the bare name).
+const SEO_TITLE: Record<string, { ar: string; en: string }> = {
+  mishkat: { ar: "مِشكاة: تطبيق عافية للطلبة الموهوبين", en: "Mishkat: a wellness app for gifted students" },
+  wraf: { ar: "ورف: تطبيق لمجتمع الشاي", en: "WRAF: a tea-community app" },
+  arcadea: { ar: "Arcadea: تطبيق لمتابعة قائمة الألعاب", en: "Arcadea: a game backlog tracker app" },
+};
+// Search descriptions for cases whose card subtitle is too short for a result snippet.
+const SEO_DESC: Record<string, { ar: string; en: string }> = {
+  mishkat: {
+    ar: "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: صمّمت الرئيسية والألعاب وقسم اليقظة الذهنية، وبنيت الخلفية، واختُبر مع ست طالبات.",
+    en: "Mishkat, an Arabic wellness app for gifted students: I designed the home, games and mindfulness sections, built the backend, and it was tested with six students.",
+  },
+  wraf: {
+    ar: "ورف تطبيق لمجتمع الشاي: صمّمت واجهات متجر الشاي والوصفات وكل ما فيها، واختُبر التطبيق مع سبعة مشاركين.",
+    en: "WRAF, a tea-community app: I designed the tea store and recipe interfaces end to end, and the app was tested with seven participants.",
+  },
+  "nusuk-accessibility": {
+    ar: "تدقيق إمكانية الوصول لموقع Nusuk بأدوات WAVE وSilktide وAccessibility Cloud Lite، وتحويل النتائج إلى إصلاحات عملية في التباين وتسميات العناصر.",
+    en: "An accessibility audit of the Nusuk website with WAVE, Silktide and Accessibility Cloud Lite, turned into practical fixes for contrast and control labels.",
+  },
+  "mental-health-platforms": {
+    ar: "تقييم مقارن لمسارات الحجز في Labayh وTetamman وEstenarh: ربطت كل مشكلة بمبادئ Nielsen وقدّرت شدتها، في رحلة يدخلها المستخدم وهو قلق على خصوصيته.",
+    en: "A comparative evaluation of booking flows on Labayh, Tetamman and Estenarh: each issue mapped to Nielsen’s heuristics and rated for severity, in a journey where privacy worries run high.",
+  },
+  "fairmont-training": {
+    ar: "تدريب تعاوني في Fairmont: خريطة رحلة الضيف، وتحليل مراجعات TrustYou، وتقييم الموقع بمبادئ Nielsen وWCAG، وتوصيات مرتّبة حسب الأولوية.",
+    en: "Cooperative training at Fairmont: a guest journey map, TrustYou review analysis, a Nielsen and WCAG review of the website, and prioritized recommendations.",
+  },
+};
+const pageDescription = SEO_DESC[entry.data.slug]?.[locale] || plain(sub) || (locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.");
 ---
 
 <Base
   locale={locale}
   path={`/work/${entry.data.slug}`}
-  title={pageTitle}
+  title={SEO_TITLE[entry.data.slug]?.[locale] ?? pageTitle}
   description={pageDescription}
 >
   {caseData ? (
     <article class="container-wide personal-page">
       <a class="back" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال" : "All work"}</a>
-      <h1>{pageTitle}</h1>
+      <h1 transition:name={`title-${entry.data.slug}`}>{pageTitle}</h1>
+      {(entry.data.slug === "mishkat" || entry.data.slug === "wraf") && <CaseShots locale={locale} slug={entry.data.slug} />}
       {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
     </article>
   ) : (

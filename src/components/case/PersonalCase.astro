@@ -7,7 +7,7 @@ const ar = locale === "ar";
 const sections = rows[slug] ?? [];
 ---
 <div data-personal-case class="my-work">
-  {slug === "arcadea" && <p class="arcadea-credit">{ar ? "نفّذت تطبيق Arcadea كاملًا بنفسي بـFlutter." : "I built the full Arcadea app myself in Flutter."}</p>}
+  {slug === "arcadea" && <p class="arcadea-credit">{ar ? "صمّمت تطبيق Arcadea وبنيته بـ Flutter." : "I designed Arcadea and built it in Flutter."}</p>}
   <p class="eyebrow">{["nusuk-accessibility","mental-health-platforms"].includes(slug) ? (ar ? "زاوية الدراسة" : "Case focus") : (ar ? "ما اشتغلت عليه" : "My contribution")}</p>
   <div class="parts">
     {sections.map((s, i) => <section class="part"><span dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span><h2>{s[ar ? 0 : 1]}</h2><p>{s[ar ? 2 : 3]}</p></section>)}

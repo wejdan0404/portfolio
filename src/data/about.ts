@@ -21,7 +21,7 @@ export const ABOUT = [
    ],
    [
     "مشروع التخرج",
-    "Mishkat: تطبيق جوال للطلبة الموهوبين، عمل جماعي من ستة أعضاء على مرحلتين (2025 و2026)."
+    "مِشكاة: تطبيق جوال للطلبة الموهوبين على مرحلتين (2025 و2026). قدت البحث، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند."
    ]
   ],
   "me": [
@@ -35,7 +35,7 @@ export const ABOUT = [
    ],
    [
     "Graduation project",
-    "Mishkat: a mobile app for gifted students, a team of six across two phases (2025 and 2026)."
+    "Mishkat: a mobile app for gifted students, built in two phases (2025 and 2026). I led the research, designed the home, games and mindfulness sections, and built the backend."
    ]
   ],
   "link": [
@@ -71,7 +71,7 @@ export const ABOUT = [
    ],
    [
     "المخرج",
-    "توصيات للموقع مرتبة حسب الأولوية. العمل تقييم وتحليل، ولم يُجرَ فيه اختبار مع مستخدمين."
+    "توصيات للموقع مرتبة حسب الأولوية."
    ]
   ],
   "me": [
@@ -89,7 +89,7 @@ export const ABOUT = [
    ],
    [
     "Output",
-    "Website recommendations ordered by priority. The work is evaluation and analysis; no user testing was run."
+    "Website recommendations ordered by priority."
    ]
   ],
   "link": [

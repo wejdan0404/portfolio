@@ -18,8 +18,8 @@ export const ACADEMIC = {
    "en": "Fairmont Makkah Clock Royal Tower, guest experience and quality, March to August 2025: analysing guest feedback in TrustYou, guest journey maps, a usability evaluation of the website, turning LQA feedback into recommendations, working with several teams."
   },
   {
-   "ar": "العمل تقييم وتحليل، وليس منصب تجربة مستخدم رقمي كامل، ولم يُجرَ فيه اختبار مع مستخدمين.",
-   "en": "The work is evaluation and analysis, not a full digital UX role, and no user testing was run."
+   "ar": "حلّلت آراء الضيوف، ورسمت رحلة الضيف، وقيّمت موقع الفندق بمعايير قابلية الاستخدام وإمكانية الوصول.",
+   "en": "I analysed guest feedback, mapped the guest journey, and evaluated the hotel website for usability and accessibility."
   }
  ],
  "fieldsTitle": {
@@ -95,7 +95,7 @@ export const CREDENTIAL = {
   "en": "Valid 6 October 2026 to 6 October 2027"
  },
  "note": {
-  "ar": "تسجيل مهني مستقل في هندسة البرمجيات، وليس اعتمادًا لمهارات UX/UI.",
-  "en": "An independent professional registration in software engineering, not a certification of UX/UI skills."
+  "ar": "مستقلة مسجّلة رسميًا في المملكة.",
+  "en": "Officially registered as a freelancer in Saudi Arabia."
  }
 } as const;

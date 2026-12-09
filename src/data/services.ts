@@ -187,8 +187,8 @@ export const SERVICES: Service[] = [
   "ex": {
    "slug": "fairmont-training",
    "t": {
-    "ar": "مراجعة تجربة ضيف (نيلسن و<bdi>WCAG</bdi>) ضمن تدريبي التعاوني في <bdi>Fairmont</bdi>. تقييم وتحليل بلا اختبار مع مستخدمين.",
-    "en": "A guest-experience review (Nielsen and <bdi>WCAG</bdi>) in my co-op training at <bdi>Fairmont</bdi>. Evaluation and analysis, no user testing."
+    "ar": "مراجعة تجربة ضيف (نيلسن و<bdi>WCAG</bdi>) ضمن تدريبي التعاوني في <bdi>Fairmont</bdi>.",
+    "en": "A guest-experience review (Nielsen and <bdi>WCAG</bdi>) in my co-op training at <bdi>Fairmont</bdi>."
    }
   }
  },
@@ -466,8 +466,8 @@ export const CAPABILITIES: Capability[] = [
      "en": "What I have actually done"
     },
     "v": {
-     "ar": "مراجعة إرشادية وتحليل لتقييمات ضيوف في تدريبي التعاوني في <bdi>Fairmont</bdi>. لا يوجد في أعمالي بحث ميداني أو اختبار منشور مع مستخدمين.",
-     "en": "A heuristic review and an analysis of guest reviews in my co-op training at <bdi>Fairmont</bdi>. My work has no published field research or test with users."
+     "ar": "مراجعة إرشادية وتحليل لتقييمات ضيوف في تدريبي التعاوني في <bdi>Fairmont</bdi>.",
+     "en": "A heuristic review and an analysis of guest reviews in my co-op training at <bdi>Fairmont</bdi>."
     }
    }
   ],
@@ -546,8 +546,8 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "<bdi>Wejdan Studio</bdi>: واجهة ويب بالعربي والإنجليزي. لا أدّعي شهادة وصول أو إتقانًا موثقًا.",
-     "en": "<bdi>Wejdan Studio</bdi>: a web interface in Arabic and English. I claim no accessibility certification and no documented mastery."
+     "ar": "<bdi>Wejdan Studio</bdi>: واجهة ويب بالعربي والإنجليزي.",
+     "en": "<bdi>Wejdan Studio</bdi>: a web interface in Arabic and English."
     }
    }
   ],
@@ -586,7 +586,7 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "وراف: ثلاث درجات من دقة النماذج واختبار قابلية الاستخدام في إطار أكاديمي. <bdi>Ittisaq</bdi> و<bdi>Masar</bdi> منتجان مبنيان.",
+     "ar": "ورف: ثلاث درجات من دقة النماذج واختبار قابلية الاستخدام في إطار أكاديمي. <bdi>Ittisaq</bdi> و<bdi>Masar</bdi> منتجان مبنيان.",
      "en": "WRAF spans three prototype fidelity levels and an academic usability test. <bdi>Ittisaq</bdi> and <bdi>Masar</bdi> are built products."
     }
    }
@@ -594,7 +594,7 @@ export const CAPABILITIES: Capability[] = [
   "link": {
    "slug": "wraf",
    "t": {
-    "ar": "دراسة حالة وراف",
+    "ar": "دراسة حالة ورف",
     "en": "Read the WRAF case study"
    }
   }
