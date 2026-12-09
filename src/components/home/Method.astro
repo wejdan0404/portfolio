@@ -1,0 +1,42 @@
+---
+// Home: "My method" — five steps, each with the project where it was applied.
+// Copy is first person and every proof line matches the project's own page.
+import "../../styles/method.css";
+import MethodThread from "./MethodThread.jsx";
+import { type Locale, localePath } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const S = [
+  { slug: "mishkat",
+    title: { ar: "أفهم الناس قبل الشاشة", en: "People before screens" },
+    desc: { ar: "أبدأ بمين بيستخدم المنتج ووين يتعثر اليوم، وبعدها أفكر في الواجهة.", en: "I start with who will use the product and where they struggle today. The interface comes after." },
+    proof: { ar: "مِشكاة: البحث اللي قام عليه التطبيق", en: "Mishkat: the research the app rests on" } },
+  { slug: "rafiq",
+    title: { ar: "أرتّب الهيكل قبل الشكل", en: "Structure before style" },
+    desc: { ar: "أرسم الأدوار والمسارات أول، فكل مستخدم يلقى طريقه بدون زحمة.", en: "I map roles and paths first, so each person finds their way without clutter." },
+    proof: { ar: "سِراج: تطبيق واحد بدورين، الحاج وقائد المجموعة", en: "Siraj: one app, two roles, pilgrim and group leader" } },
+  { slug: "wraf",
+    title: { ar: "أختبر مع مستخدمين حقيقيين", en: "Testing with real users" },
+    desc: { ar: "أراقب المستخدم وهو يستخدم التصميم، وأعدّل على اللي أشوفه مو على رأيي.", en: "I watch people use the design and change it based on what I see, not on my opinion." },
+    proof: { ar: "ورف: جلسات مع 7 مشاركين كشفت مشكلة التنقل", en: "WRAF: sessions with 7 participants surfaced a navigation problem" } },
+  { slug: "arcadea",
+    title: { ar: "أصمّم شي ينبني", en: "Design that gets built" },
+    desc: { ar: "أبرمج بنفسي، فأسلّم نظام تصميم واضح وشاشات جاهزة للبناء.", en: "I code too, so I hand over a clear design system and screens ready to build." },
+    proof: { ar: "Arcadea: نظام تصميم وتطبيق بنيته بـ Flutter", en: "Arcadea: a design system and an app I built in Flutter" } },
+  { slug: "mental-health-platforms",
+    title: { ar: "أقيّم المنتج وهو شغّال", en: "Evaluating what is live" },
+    desc: { ar: "بعد ما ينزل المنتج أقيّمه من جديد: وين يتعب المستخدم، ووش أولوية الإصلاح.", en: "I go back to products once they are live, and measure where people struggle and what to fix first." },
+    proof: { ar: "منصات الصحة النفسية: تقييم مسارات الحجز في 3 منصات", en: "Mental health platforms: booking flows evaluated on 3 platforms" } },
+];
+const steps = S.map((s) => ({ title: s.title[locale], desc: s.desc[locale], proof: s.proof[locale], href: localePath(locale, `work/${s.slug}`) }));
+const labels = { applied: ar ? "طبّقتها في" : "Applied in", arrow: ar ? "←" : "→" };
+---
+<section class="method" aria-labelledby="method-title">
+  <div class="container-wide">
+    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{ar ? "منهجيتي" : "My method"}{ar && <span class="sec-en" lang="en">My method</span>}</p>
+    <h2 id="method-title" class="method-h">{ar ? "كل خطوة لها مشروع يشهد عليها." : "Every step has a project behind it."}</h2>
+    <p class="method-s sec-rule">{ar ? "النجمة في هويتي تعني دليل. هنا كل نجمة توصلك للمشروع اللي طبّقت فيه الخطوة." : "In my identity a star marks evidence. Here each star leads to the project where I applied that step."}</p>
+    <MethodThread client:visible steps={steps} labels={labels} />
+  </div>
+</section>
