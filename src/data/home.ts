@@ -6,11 +6,11 @@ export const HOME = {
  },
  "h1": {
   "ar": [
-   "أنا وجدان.",
+   "حيّاك الله، أنا وجدان",
    "أبحث مع المستخدمين، وأصمّم على اللي أتعلّمه منهم."
   ],
   "en": [
-   "I’m Wejdan.",
+   "Welcome, I’m Wejdan",
    "I research with users, then design from what I learn."
   ]
  },
