@@ -4,22 +4,30 @@
 // up from a slight lean and its papers rise out of the pocket one after another.
 // On a fine pointer the folder opens: the pocket tips forward, the papers lift
 // evenly, and the whole file tilts toward the cursor. Papers never leave the folder.
-// Reduced motion: no transforms; the papers rest fanned and visible.
-import { useRef, useState } from "react";
+// Reduced motion: no transforms; the papers rest in their row, fully visible.
+// Scroll-linked styles are attached only after mount (`live`), so the server HTML is the
+// finished, static layout: right for no-JS and reduced motion, and hydration stays clean.
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion, useMotionValue, useSpring } from "motion/react";
 import { iconSvg } from "../../lib/icons";
 
 const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
 const SPRING = { type: "spring", stiffness: 240, damping: 22 };
 
-function Paper({ shot, k, enter, open, reduce, rtl, kind }) {
+function Paper({ shot, k, enter, open, reduce, live, rtl, kind, dx }) {
   const side = rtl ? -1 : 1;
   // An even row: same size, same gap, the same top line; only a slight, symmetric lean.
   const rest = [-1.5, 0, 1.5][k] * side;
-  const rise = useTransform(enter, [0.05 + k * 0.12, 0.55 + k * 0.12], ["78%", "0%"]);
+  // Arrival: the three screens rise out of the pocket as one stack (the middle on top),
+  // then grow and spread into their places in the row.
+  const rise = useTransform(enter, [0.02, 0.42], ["80%", "0%"]);
+  const spread = useTransform(enter, [0.42, 0.86], [0, 1]);
+  const x = useTransform(spread, (v) => (1 - v) * dx);
+  const scale = useTransform(spread, [0, 1], [0.86, 1]);
+  const turn = useTransform(spread, [0, 1], [[-5, 0, 5][k] * side, 0]);
   const lift = 14;
   return (
-    <motion.div className={`paper-slot paper-slot-${k}`} style={reduce ? undefined : { y: rise }}>
+    <motion.div className={`paper-slot paper-slot-${k}`} style={live ? { y: rise, x, scale, rotate: turn } : undefined}>
       <motion.figure
         className={`paper paper-${kind}`}
         initial={false}
@@ -39,7 +47,27 @@ function Paper({ shot, k, enter, open, reduce, rtl, kind }) {
 
 function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
   const ref = useRef(null);
+  const papersRef = useRef(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => { setLive(!reduce); }, [reduce]);
   const [open, setOpen] = useState(false);
+  // Distance from each paper to the middle one, for the stacked start (layout offsets ignore transforms).
+  const [dx, setDx] = useState([0, 0, 0]);
+  useLayoutEffect(() => {
+    const box = papersRef.current;
+    if (!box) return;
+    const measure = () => {
+      const slots = [...box.children];
+      if (slots.length < 2) return;
+      const c = (el) => el.offsetLeft + el.offsetWidth / 2;
+      const mid = c(slots[1]);
+      setDx(slots.map((el) => mid - c(el)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, []);
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start 30%"] });
   const tilt = (i % 2 ? 1.6 : -1.6) * (rtl ? -1 : 1);
   const back = 1 - (n - 1 - i) * 0.035;
@@ -66,7 +94,7 @@ function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
       <motion.article
         className="file"
         aria-labelledby={`file-${f.slug}`}
-        style={reduce ? undefined : { scale, rotate, rotateX, rotateY, transformPerspective: 1400 }}
+        style={live ? { scale, rotate, rotateX, rotateY, transformPerspective: 1400 } : undefined}
         onPointerEnter={onEnter}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
@@ -79,9 +107,9 @@ function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
             <span>{f.title}</span>
           </button>
         </div>
-        <div className={`file-papers file-papers-${f.kind}`}>
+        <div ref={papersRef} className={`file-papers file-papers-${f.kind}`}>
           {f.shots.slice(0, 3).map((shot, k) => (
-            <Paper key={shot.img} shot={shot} k={k} enter={enter} open={open} reduce={reduce} rtl={rtl} kind={f.kind} />
+            <Paper key={shot.img} shot={shot} k={k} enter={enter} open={open} reduce={reduce} live={live} rtl={rtl} kind={f.kind} dx={dx[k] ?? 0} />
           ))}
         </div>
         <motion.div
