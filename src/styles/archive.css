@@ -7,6 +7,10 @@
     position: sticky;
     inset-block-start: calc(var(--header-h) + 16px + var(--i) * var(--step));
   }
+  /* WCAG 2.2 SC 2.4.11 Focus Not Obscured: later files are sticky and paint over earlier ones,
+     so a keyboard user tabbing into a file under the stack could not see the focused link.
+     Lift the file that holds focus above the rest while it has focus. */
+  .arc-item:focus-within { z-index: 10; }
   /* Only the painted parts of a file take the pointer: the transparent tab row of the next
      file must not cover the buttons of the file underneath it. */
   .arc-item, .file { pointer-events: none; }

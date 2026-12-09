@@ -30,11 +30,11 @@ const nav = [
       <LangToggle locale={locale} path={path} />
       <ThemeToggle locale={locale} />
     </div>
-    <button class="menu-btn" aria-label={locale === "ar" ? "القائمة" : "Menu"} aria-expanded="false" data-menu-btn>
-      <span></span><span></span><span></span>
+    <button type="button" class="menu-btn" aria-label={locale === "ar" ? "القائمة" : "Menu"} aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
   </div></div>
-  <div class="container-wide mobile-wrap"><div class="mobile-menu" data-mobile-menu hidden>
+  <div class="container-wide mobile-wrap"><div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <div>
       <nav aria-label={locale === "ar" ? "القائمة المتنقّلة" : "Mobile"} class="mobile-nav">
         {nav.map((n) => (
@@ -84,7 +84,12 @@ const nav = [
   .menu-btn { display: inline-flex; flex-direction: column; gap: 5px; width: 44px; height: 44px; align-items: center; justify-content: center;
     border: 1px solid var(--border-subtle); background: color-mix(in oklab, var(--surface-default) 40%, transparent); border-radius: var(--radius-pill); cursor: pointer; }
   @media (min-width: 900px) { .menu-btn { display: none; } }
-  .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text-primary); }
+  .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text-primary); transition: transform var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out); }
+  /* Open state shows as ✕ (Nielsen #1, visibility of system status), driven by the same aria-expanded screen readers hear. */
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) { .menu-btn span { transition: none; } }
   .mobile-menu { display: block; margin-block-start: 8px; padding: var(--space-3); border-radius: 24px; }
   .mobile-menu[hidden] { display: none; }
   .mobile-nav { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
