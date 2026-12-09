@@ -29,3 +29,10 @@ manual keyboard pass, accessibility-tree snapshot, pixel contrast measurement, `
 - Real screen-reader runs (NVDA, JAWS, VoiceOver on iPhone). Protocol: NVDA `H` headings, `D` landmarks, `Insert+F7` links list, `F` form fields; VoiceOver rotor → Headings / Links / Form controls. Expected: every project announced by name, every link by destination, every field with its label and "required", errors read without searching.
 - Privacy notice for the contact form (PDPL) — content decision, tracked separately.
 - Security headers — GitHub Pages cannot set them; needs Cloudflare in front.
+
+## Second round, same day — full WCAG 2.2 AA review
+
+All 55 Level A and AA criteria were then reviewed one by one: `docs/audit/WCAG22_AA_CONFORMANCE_2026-12-09.md`.
+It found and fixed five more: sticky header hiding focus on Shift+Tab (2.4.11, `scroll-padding`), theme button state (4.1.2),
+light-theme selected tab/option contrast (1.4.11), Masar wrong answer shown by colour only (1.4.1), and two position/shape-only
+instructions (1.3.3).

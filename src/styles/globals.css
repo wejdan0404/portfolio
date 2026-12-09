@@ -364,6 +364,9 @@ html[lang="ar"] .numeric {
   border-end-end-radius: 8px; /* logical, so the rounded corner follows dir (was a physical bottom-right) */
 }
 .skip-link:focus { transform: none; }
+/* WCAG 2.4.11 (technique C43): the header is sticky, so when focus moves backwards the browser scrolled the
+   focused control to the top edge, under the header. scroll-padding keeps it below the header. */
+html { scroll-padding-block-start: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 16px); }
 /* main takes focus from the skip link (tabindex="-1"); it is a landmark, not a control, so no ring around the page. */
 main:focus { outline: none; }
 
