@@ -31,15 +31,16 @@ const n = files.length;
         </figure>
         <div class="file-front">
           <p class="file-cat">{f.cat[locale]}</p>
-          <H id={`file-${f.slug}`} class="file-title" transition:name={`title-${f.slug}`}>{f.title[locale]}</H>
+          <H id={`file-${f.slug}`} class="file-title" transition:name={f.page === false ? undefined : `title-${f.slug}`}>{f.title[locale]}</H>
           <p class="file-role">{f.role[locale]}</p>
           <div class="file-foot">
             <p class="file-proof"><span aria-hidden="true">✦</span>{f.proof[locale]}</p>
             <div class="file-actions">
-              <a class="file-more" href={localePath(locale, `work/${f.slug}`)}>
+              {f.page !== false && <a class="file-more" href={localePath(locale, `work/${f.slug}`)}>
                 {ar ? "المزيد عن المشروع" : "More about the project"}<span class="sr-only">: {f.title[locale]}</span> <span aria-hidden="true">{arrow}</span>
-              </a>
-              {f.live && <a class="file-live" href={f.live} target="_blank" rel="noopener">{ar ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
+              </a>}
+              {f.page === false && f.live && <a class="file-more" href={f.live} target="_blank" rel="noopener">{ar ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
+              {f.page !== false && f.live && <a class="file-live" href={f.live} target="_blank" rel="noopener">{ar ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
             </div>
           </div>
         </div>
