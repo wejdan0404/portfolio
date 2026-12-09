@@ -1,5 +1,6 @@
 ---
 import { type Locale, otherLocale, switchLocaleFromPath } from "../../lib/i18n";
+import Icon from "../ui/Icon.astro";
 export interface Props { locale: Locale; path: string; }
 const { locale, path } = Astro.props;
 const other = otherLocale(locale);
@@ -8,7 +9,7 @@ const current = `/${locale}${path.startsWith("/") ? path : "/" + path}`.replace(
 const target = switchLocaleFromPath(current, other);
 ---
 <a href={target} class="lang-toggle" data-lang-toggle hreflang={other} lang={other} aria-label={other === "ar" ? "التبديل إلى العربية" : "Switch to English"}>
-  <span>{otherLabel}</span>
+  <Icon name="globe" size={18} /><span>{otherLabel}</span>
 </a>
 
 <script>
@@ -36,6 +37,7 @@ const target = switchLocaleFromPath(current, other);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     padding: 0 1rem;
     height: 42px;
     border-radius: var(--radius-pill);

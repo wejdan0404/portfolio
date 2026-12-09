@@ -2,6 +2,8 @@
 // without a key it opens the visitor's email app with the message filled in.
 // Inline errors, a hidden honeypot field, and a success state that replaces the form.
 import { useRef, useState } from "react";
+import { iconSvg } from "../../lib/icons";
+const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
@@ -125,7 +127,7 @@ export default function ContactForm({ t, email, formKey }) {
 
       <div className="cf-actions">
         <button type="submit" className="cf-submit" disabled={state === "sending"}>
-          {state === "sending" ? t.sending : t.send}
+          {state === "sending" ? t.sending : t.send}<Ic n="send" d />
         </button>
         <p className="cf-note" id="cf-note">{formKey ? t.noteSend : t.noteDraft}</p>
       </div>

@@ -11,20 +11,34 @@
      so a keyboard user tabbing into a file under the stack could not see the focused link.
      Lift the file that holds focus above the rest while it has focus. */
   .arc-item:focus-within { z-index: 10; }
+  /* Only the painted parts of a file take the pointer: the transparent tab row of the next
+     file must not cover the buttons of the file underneath it. */
+  .arc-item, .file { pointer-events: none; }
+  .file-back, .file-tab, .file-front { pointer-events: auto; }
   [data-tone="sky"]    { --tone: var(--id-sky);    --on: var(--id-ink); }
   [data-tone="violet"] { --tone: var(--id-violet); --on: var(--id-white); }
   [data-tone="white"]  { --tone: var(--id-white);  --on: var(--id-ink); }
   [data-tone="ink"]    { --tone: var(--id-ink);    --on: var(--id-white); }
 
-  .file { position: relative; display: grid; grid-template-rows: var(--tab-h) clamp(150px, 24vh, 230px) auto; color: var(--on); transform-origin: 50% 0; }
+  .file { position: relative; display: grid; grid-template-rows: var(--tab-h) clamp(190px, 27vh, 260px) auto; color: var(--on); transform-origin: 50% 100%;
+    transform-style: preserve-3d; --back: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); }
+  [data-tone="ink"] .file { --back: color-mix(in oklab, var(--tone) 86%, var(--id-white)); }
+  /* Paper edges under the front panel: the folder has thickness. */
+  .file::before, .file::after { content: ""; position: absolute; z-index: 0; border-radius: 0 0 22px 22px; pointer-events: none;
+    background: color-mix(in oklab, var(--tone) 70%, var(--id-ink)); }
+  .file::after { inset-inline: 12px; inset-block-end: -9px; block-size: 24px; }
+  .file::before { inset-inline: 26px; inset-block-end: -17px; block-size: 24px; background: color-mix(in oklab, var(--tone) 55%, var(--id-ink)); }
+  [data-tone="ink"] .file::after { background: color-mix(in oklab, var(--tone) 78%, var(--id-white)); }
+  [data-tone="ink"] .file::before { background: color-mix(in oklab, var(--tone) 68%, var(--id-white)); }
 
   /* Back panel + tab: one colour, one outline. */
-  .file-back { position: absolute; inset: var(--tab-h) 0 0 0; background: var(--tone); border: 1px solid color-mix(in oklab, var(--on) 22%, transparent);
-    border-radius: 24px; }
+  .file-back { position: absolute; inset: var(--tab-h) 0 0 0; background: var(--back); border: 1px solid color-mix(in oklab, var(--on) 22%, transparent);
+    border-radius: 24px; box-shadow: 0 40px 70px -40px rgb(5 8 14 / .75); }
   .file-tab { font: inherit; color: inherit; cursor: pointer; text-align: start; position: absolute; inset-block-end: 100%; inset-block-start: auto; margin-block-end: -1px;
     inset-inline-start: calc(var(--i) * (100% - min(240px, 58%)) / max(1, var(--n) - 1));
     inline-size: min(240px, 58%); block-size: var(--tab-h); display: flex; align-items: center; gap: 10px; padding-inline: 16px;
-    background: var(--tone); border: 1px solid color-mix(in oklab, var(--on) 22%, transparent); border-block-end: 0;
+    background: var(--back); border: 1px solid color-mix(in oklab, var(--on) 22%, transparent); border-block-end: 0;
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 22%, transparent);
     border-start-start-radius: 16px; border-start-end-radius: 16px; font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; }
   .file-tab b { font-family: var(--font-latin, inherit); font-weight: 700; }
   .file-tab span { overflow: hidden; text-overflow: ellipsis; }
@@ -32,20 +46,29 @@
   .arc-item:first-child .file-back { border-start-start-radius: 0; }
   .arc-item:last-child:not(:first-child) .file-back { border-start-end-radius: 0; }
 
-  /* The paper inside the folder: one screen, peeking out above the front. */
-  .file-sheet { grid-row: 2 / 4; grid-column: 1; align-self: start; justify-self: end; position: relative; z-index: 1;
-    margin: 18px 6% 0; padding: 10px; inline-size: clamp(150px, 30%, 280px); background: var(--id-white); color: var(--id-ink);
-    border-radius: 12px; box-shadow: 0 18px 40px -22px rgb(14 18 28 / .55); rotate: 4deg; }
-  html[dir="rtl"] .file-sheet { rotate: -4deg; }
-  .file-sheet-browser { inline-size: clamp(220px, 44%, 460px); }
-  .file-sheet img { display: block; inline-size: 100%; block-size: clamp(220px, 34vh, 340px); object-fit: cover; object-position: 50% 22%; border-radius: 6px; }
-  .file-sheet-browser img { block-size: clamp(150px, 26vh, 260px); }
-  .file-clip { position: absolute; inline-size: 16px; block-size: 38px; inset-block-start: -14px; inset-inline-end: 22%; color: var(--id-ink); opacity: .75; }
+  /* The papers inside the folder: three screens fanned between the back and the front pocket.
+     The container is clipped to the folder, so a paper can rise and fan but never leave it. */
+  .file-papers { position: absolute; z-index: 1; inset-block-start: calc(var(--tab-h) + 6px); inset-block-end: 16px; inset-inline: 4%;
+    display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 3vw, 40px); padding-block-start: 24px;
+    overflow: hidden; pointer-events: none; --pw: clamp(140px, 17%, 200px); }
+  .file-papers-browser { --pw: clamp(220px, 28%, 360px); gap: clamp(14px, 2vw, 28px); }
+  /* The row sits a little toward the inline end (left in Arabic), away from the title side. */
+  @media (min-width: 721px) { .file-papers { padding-inline-start: 20%; } }
+  .paper-slot { position: relative; flex: none; inline-size: var(--pw); }
+  .paper-slot-1 { z-index: 2; }
+  .paper { position: relative; margin: 0; padding: 7px; background: var(--id-white); color: var(--id-ink); border-radius: 12px; transform-origin: 50% 100%;
+    box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 16px 34px -18px rgb(5 8 14 / .75), 0 2px 6px -2px rgb(5 8 14 / .35); }
+  .paper img { display: block; inline-size: 100%; block-size: auto; border-radius: 7px; }
+  .paper-clip { position: absolute; inline-size: 15px; block-size: 36px; inset-block-start: -12px; inset-inline-end: 26%; color: var(--id-ink); opacity: .8; }
+  .file-papers .ic { display: none; }
 
   /* Front panel: the brief. */
   .file-front { grid-row: 3; grid-column: 1; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px;
-    padding: clamp(20px, 3vw, 36px); background: var(--tone); border: 1px solid color-mix(in oklab, var(--on) 22%, transparent);
-    border-radius: 24px; box-shadow: 0 -14px 30px -22px rgb(14 18 28 / .6); }
+    padding: clamp(20px, 3vw, 36px); border: 1px solid color-mix(in oklab, var(--on) 22%, transparent);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--tone) 86%, #fff) 0%, var(--tone) 34%);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 -18px 36px -22px rgb(5 8 14 / .7), 0 28px 50px -34px rgb(5 8 14 / .8); }
+  [data-tone="ink"] .file-front { background: linear-gradient(180deg, color-mix(in oklab, var(--tone) 84%, var(--id-sky)) 0%, var(--tone) 40%); }
   .file-front > * { margin: 0; max-inline-size: 40rem; color: var(--on); }
   .file-front :is(h2, h3, p) { color: var(--on); }
   .file-cat { font-size: .95rem; font-weight: 500; }
@@ -53,6 +76,8 @@
   html[lang="ar"] .file-title { line-height: 1.35; }
   .file-role { font-size: 1.0625rem; line-height: 1.75; }
   .file-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-block-start: 6px; max-inline-size: none; }
+  .file-proof .ic, .file-more .ic, .file-live .ic { display: inline-flex; }
+  .file-live { gap: 6px; }
   .file-proof { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 12px; border: 1.5px solid currentColor; border-radius: 8px;
     font-weight: 600; font-size: .9rem; rotate: -1.5deg; }
   html[dir="rtl"] .file-proof { rotate: 1.5deg; }
@@ -65,12 +90,11 @@
 
   @media (max-width: 720px) {
     .arc-item { --step: 12px; --tab-h: 40px; }
-    .file { grid-template-rows: var(--tab-h) 120px auto; }
+    .file { grid-template-rows: var(--tab-h) 150px auto; }
     .file-tab { inline-size: min(200px, 62%); inset-inline-start: calc(var(--i) * (100% - min(200px, 62%)) / max(1, var(--n) - 1)); font-size: .9rem; }
-    .file-sheet { inline-size: 46%; margin-inline: 5%; }
-    .file-sheet-browser { inline-size: 70%; }
-    .file-sheet img { block-size: 200px; }
-    .file-sheet-browser img { block-size: 140px; }
+    .file-papers { --pw: 29%; gap: 3%; inset-inline: 3%; padding-block-start: 18px; }
+    .file-papers-browser { --pw: 30%; gap: 2.5%; }
+    .paper { padding: 5px; border-radius: 10px; }
     .file-role { font-size: 1rem; }
     .file-foot { flex-direction: column; align-items: flex-start; }
   }

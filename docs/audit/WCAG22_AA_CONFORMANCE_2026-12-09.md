@@ -4,7 +4,8 @@
 - **Scope:** all 34 pages in the sitemap (17 Arabic, 17 English), both themes (dark default, light), 1280px desktop, 390px and 320px mobile.
 - **Build reviewed:** branch `fix/a11y-wcag22-2026-12-09` (local `astro build` + `astro preview`). The live site matches this only after the branch is merged.
 - **Method:** criterion by criterion against WCAG 2.2 (W3C Recommendation, 5 Oct 2023): axe-core 4 on every page, Playwright + Chrome scripted checks (listed per row), keyboard traversal (forward and Shift+Tab), accessibility-tree snapshots, pixel and token contrast measurement, source review.
-- **Result:** 55 of 55 Level A and AA success criteria **pass or do not apply** on this build. 7 of them failed on the live site and pass only after the fixes on this branch; 4 more already passed and were strengthened.
+- **Result:** 55 of 55 Level A and AA success criteria **pass or do not apply** on this build. 8 of them failed (7 on the live site, 1 introduced by the latest main merge) and pass only after the fixes on this branch; 4 more already passed and were strengthened.
+- **Re-checked after merging main `5d44274`** (glass header, centred hero, three screens per folder): all checks below re-run on the merged build.
 
 Status: **Pass**; **Pass (fixed)** = failed on the live site, fixed on this branch; **Pass (improved)** = already passed, made more robust; **N/A** = the site has no content the criterion applies to.
 
@@ -28,10 +29,10 @@ Status: **Pass**; **Pass (fixed)** = failed on the live site, fixed on this bran
 | 1.4.3 Contrast (Minimum) | AA | Pass (fixed) | Text checked in both themes on 9 page types by computed colour, gradient text by pixel. Hero gradient end in light theme was #9bc4ee on white = 1.82:1; now #4e5c96 = 6.37:1. |
 | 1.4.4 Resize Text | AA | Pass | `html { font-size: 200% }` on all 34 pages at 1280px: no clipped text, no horizontal scroll. |
 | 1.4.5 Images of Text | AA | Pass | All text is live text. Project screenshots are images of interfaces (essential). |
-| 1.4.10 Reflow | AA | Pass | All 34 pages at 320px: `scrollWidth` = 320, no clipped text. |
+| 1.4.10 Reflow | AA | Pass | All 34 pages at 320px: `scrollWidth` = 320, no clipped text (the hero clips only its decorative, `aria-hidden` halo). |
 | 1.4.11 Non-text Contrast | AA | Pass (fixed) | Selected tab (Siraj) and pressed options (Wejdan Studio) in light theme were sky on white = 1.44:1; now violet fill = 4.58:1. Form fields and chips use `--border-strong`; focus rings ≥ 3:1. |
 | 1.4.12 Text Spacing | AA | Pass | WCAG spacing override on all 34 pages: no loss of content. The Wejdan Studio preview card clips its sample post by design, as the tool it demonstrates does; the full text stays available in the editable field and the clip is announced in a status message. |
-| 1.4.13 Content on Hover or Focus | AA | Pass | No content appears on hover or focus (no tooltips, popovers or hover-revealed text). The star cursor is decorative, `aria-hidden`, and off for touch and reduced motion. |
+| 1.4.13 Content on Hover or Focus | AA | Pass | No content appears on hover or focus (no tooltips, popovers or hover-revealed text). Folders "open" on hover as motion only: their three screens and text are always visible. The star cursor is decorative, `aria-hidden`, and off for touch and reduced motion. |
 
 ## Operable
 
@@ -41,7 +42,7 @@ Status: **Pass**; **Pass (fixed)** = failed on the live site, fixed on this bran
 | 2.1.2 No Keyboard Trap | A | Pass | Tab traversal up to 160 steps on all 34 pages: focus never stuck. Mobile menu closes with Escape and returns focus. |
 | 2.1.4 Character Key Shortcuts | A | N/A | No single-key shortcuts (arrow keys act only inside a focused tablist). |
 | 2.2.1 Timing Adjustable | A | N/A | No time limits. |
-| 2.2.2 Pause, Stop, Hide | A | Pass | After 5.5s on every page there are no running infinite animations (`document.getAnimations()`); entrance motion ends sooner; archive motion follows the user's scroll; `prefers-reduced-motion` is respected. |
+| 2.2.2 Pause, Stop, Hide | A | Pass (fixed) | The centred hero (main `5d44274`) added seven stars that twinkle forever. They now stop 5s after each page load (`.wj-still`, re-armed on client navigation): 7 looping animations at 2.5s, 0 at 5.7s. No other page has looping motion; archive motion follows the user's scroll; `prefers-reduced-motion` stops all of it. |
 | 2.3.1 Three Flashes or Below Threshold | A | Pass | No flashing content. |
 | 2.4.1 Bypass Blocks | A | Pass (improved) | Skip link is the first focusable element; it now moves focus into `main` (`tabindex="-1"`). |
 | 2.4.2 Page Titled | A | Pass | 34 unique, descriptive titles. |

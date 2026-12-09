@@ -19,7 +19,7 @@ const nav = [
 ---
 
 <header class="site-header">
-  <div class="container-wide header-inner">
+  <div class="container-wide header-wrap"><div class="header-inner">
     <Logo locale={locale} size={32} />
     <nav aria-label={locale === "ar" ? "القائمة الرئيسية" : "Primary"} class="primary-nav">
       {nav.map((n) => (
@@ -33,9 +33,9 @@ const nav = [
     <button type="button" class="menu-btn" aria-label={locale === "ar" ? "القائمة" : "Menu"} aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
-  </div>
-  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-    <div class="container-page">
+  </div></div>
+  <div class="container-wide mobile-wrap"><div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div>
       <nav aria-label={locale === "ar" ? "القائمة المتنقّلة" : "Mobile"} class="mobile-nav">
         {nav.map((n) => (
           <a href={n.href} class="mobile-link" aria-current={here.startsWith(n.key) ? "page" : undefined}>{n.label}</a>
@@ -46,46 +46,43 @@ const nav = [
         <ThemeToggle locale={locale} />
       </div>
     </div>
-  </div>
+  </div></div>
 </header>
 
 <style>
-  /* DSN-02: transparent over the aurora; surface + hairline only after scroll. */
-  .site-header {
-    position: sticky; top: 0; z-index: 50;
-    background: transparent;
-    border-bottom: 1px solid transparent;
-    transition: background var(--motion-base) var(--ease-out), border-color var(--motion-base) var(--ease-out);
+  /* Floating glass bar: translucent surface, blur, a hairline and a top highlight.
+     It gets denser once the page scrolls so text under it stays out of the way. */
+  .site-header { position: sticky; top: 0; z-index: 50; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); pointer-events: none; }
+  .header-wrap, .mobile-wrap { pointer-events: none; }
+  .header-inner, .mobile-menu {
+    pointer-events: auto;
+    background: color-mix(in oklab, var(--surface-default) 52%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid color-mix(in oklab, var(--text-primary) 12%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 14%, transparent), 0 12px 32px -20px rgb(14 18 28 / .7);
+    transition: background var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out);
   }
-  .site-header.is-scrolled, .site-header:has(.mobile-menu:not([hidden])) {
-    background: color-mix(in oklab, var(--surface-default) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px);
-    -webkit-backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom-color: var(--hairline);
+  .site-header.is-scrolled .header-inner, .site-header:has(.mobile-menu:not([hidden])) .header-inner {
+    background: color-mix(in oklab, var(--surface-default) 78%, transparent);
   }
-  /* viewport-fit=cover: keep the bar clear of the notch / Dynamic Island */
-  .site-header { padding-top: env(safe-area-inset-top, 0px); }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: var(--header-h); }
-  .primary-nav { display: none; gap: var(--space-6); align-items: center; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+    min-height: calc(var(--header-h) - 8px); padding-inline: 10px; border-radius: var(--radius-pill); }
+  .header-inner :global(.logo) { padding-inline-start: 6px; }
+  .primary-nav { display: none; gap: 2px; align-items: center; padding: 4px; border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--text-primary) 5%, transparent); }
   @media (min-width: 900px) { .primary-nav { display: flex; } }
-  .nav-link {
-    display: inline-flex; align-items: center; min-height: 44px;
-    color: var(--text-secondary); text-decoration: none;
-    font-size: 0.9375rem; font-weight: 500; white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease;
-  }
+  .nav-link { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 14px; border-radius: var(--radius-pill);
+    color: var(--text-secondary); text-decoration: none; font-size: 0.9375rem; font-weight: 500; white-space: nowrap;
+    transition: color var(--motion-fast) ease, background var(--motion-fast) ease; }
   html[lang="ar"] .nav-link { font-size: 1rem; }
-  .nav-link:hover { color: var(--text-primary); }
-  .nav-link[aria-current="page"] { color: var(--text-primary); border-bottom-color: var(--star-b); }
+  @media (hover: hover) and (pointer: fine) { .nav-link:hover { color: var(--text-primary); background: color-mix(in oklab, var(--text-primary) 7%, transparent); } }
+  .nav-link[aria-current="page"] { color: var(--text-primary); background: var(--surface-elevated);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 12%, transparent), 0 4px 12px -6px rgb(14 18 28 / .6), inset 0 -2px 0 var(--id-sky); }
+  .nav-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .header-actions { display: none; align-items: center; gap: var(--space-2); }
   @media (min-width: 900px) { .header-actions { display: inline-flex; } }
-  .menu-btn {
-    display: inline-flex; flex-direction: column; gap: 5px; width: 44px; height: 44px;
-    align-items: center; justify-content: center;
-    border: 1px solid var(--hairline); background: color-mix(in oklab, var(--surface-default) 30%, transparent);
-    border-radius: var(--radius-pill); cursor: pointer;
-  }
+  .menu-btn { display: inline-flex; flex-direction: column; gap: 5px; width: 44px; height: 44px; align-items: center; justify-content: center;
+    border: 1px solid var(--border-subtle); background: color-mix(in oklab, var(--surface-default) 40%, transparent); border-radius: var(--radius-pill); cursor: pointer; }
   @media (min-width: 900px) { .menu-btn { display: none; } }
   .menu-btn span { display: block; width: 16px; height: 1.5px; background: var(--text-primary); transition: transform var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out); }
   /* Open state shows as ✕ (Nielsen #1, visibility of system status), driven by the same aria-expanded screen readers hear. */
@@ -93,15 +90,16 @@ const nav = [
   .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   @media (prefers-reduced-motion: reduce) { .menu-btn span { transition: none; } }
-  .mobile-menu { display: block; padding-block: var(--space-4) var(--space-5); }
+  .mobile-menu { display: block; margin-block-start: 8px; padding: var(--space-3); border-radius: 24px; }
   .mobile-menu[hidden] { display: none; }
-  .mobile-nav { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
-  .mobile-link {
-    display: flex; align-items: center; min-height: 48px; padding-inline: var(--space-3);
-    border-radius: var(--radius-m); color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 1.125rem;
+  .mobile-nav { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+  .mobile-link { display: flex; align-items: center; min-height: 48px; padding-inline: var(--space-4); border-radius: 16px;
+    color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 1.125rem; }
+  .mobile-link:hover, .mobile-link[aria-current="page"] { background: color-mix(in oklab, var(--id-sky) 12%, transparent); }
+  .mobile-actions { display: flex; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .header-inner, .mobile-menu { background: var(--surface-elevated); }
   }
-  .mobile-link:hover, .mobile-link[aria-current="page"] { background: color-mix(in oklab, var(--star-b) 8%, transparent); }
-  .mobile-actions { display: flex; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
 </style>
 
 <script is:inline>

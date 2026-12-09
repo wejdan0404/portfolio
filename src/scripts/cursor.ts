@@ -15,6 +15,30 @@ if (!w.__wjCursor && fine.matches && !calm.matches) {
   let x = -100, y = -100, lastX = 0, lastY = 0, lastT = 0;
   let vx = 0, vy = 0, spin = 0, hover = 0, hoverT = 0, press = 1, pressT = 1;
   let visible = false, moved = false, raf = 0;
+  let lastTarget: Element | null = null;
+  const rgb = (c: string) => (c.match(/[\d.]+/g) || []).map(Number);
+  const lum = ([r, g, b]: number[]) => {
+    const f = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  // First painted surface from the pointer target up; a gradient panel inside a project file counts as the file's colour.
+  const surfaceOf = (t: Element | null): number => {
+    for (let n = t as HTMLElement | null; n && n !== document.documentElement; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      const c = rgb(cs.backgroundColor);
+      if (c.length >= 3 && (c[3] ?? 1) > 0.5) return lum(c);
+      if (cs.backgroundImage !== "none") {
+        const toned = n.closest<HTMLElement>("[data-tone]");
+        if (toned) { const v = getComputedStyle(toned).getPropertyValue("--tone").trim(); const probe = document.createElement("i"); probe.style.color = v; document.body.appendChild(probe); const l = lum(rgb(getComputedStyle(probe).color)); probe.remove(); return l; }
+      }
+    }
+    return lum(rgb(getComputedStyle(document.body).backgroundColor));
+  };
+  const paint = (l: number) => {
+    const c = el(); if (!c) return;
+    const light = l > 0.32;
+    c.dataset.on = light ? "light" : "dark";
+  };
 
   const el = () => document.querySelector<HTMLElement>(".wj-cursor");
   const show = (on: boolean) => { visible = on; el()?.classList.toggle("is-on", on); };
@@ -25,12 +49,12 @@ if (!w.__wjCursor && fine.matches && !calm.matches) {
     if (!moved) { vx *= 0.7; vy *= 0.7; }            // decay quickly once the mouse stops
     moved = false;
     const speed = Math.hypot(vx, vy);                  // px per second
-    const stretch = 1 + Math.min(speed / 2600, 0.32);
+    const stretch = 1 + Math.min(speed / 2600, 0.32) * (1 - hover);
     const ang = Math.atan2(vy, vx);
     if (speed < 40) spin += (Math.round(spin / 90) * 90 - spin) * 0.22; // settle upright (4-fold star)
     hover += (hoverT - hover) * 0.25;
     press += (pressT - press) * 0.35;
-    const s = (1 + hover * 0.7) * press;
+    const s = (0.6 + hover * 0.24) * press;  // the svg is drawn at full size and only scaled down: stays crisp
     c.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     const star = c.firstElementChild as HTMLElement | null;
     if (star) star.style.transform =
@@ -51,6 +75,8 @@ if (!w.__wjCursor && fine.matches && !calm.matches) {
     if (inText === visible) show(!inText);
     hoverT = !inText && t?.closest?.(HOT) ? 1 : 0;
     el()?.classList.toggle("is-hot", hoverT === 1);
+    // Contrast: read the colour actually under the pointer and pick ink or white against it.
+    if (!inText && t !== lastTarget) { lastTarget = t; paint(surfaceOf(t)); }
     kick();
   }, { passive: true });
   addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { pressT = 0.8; kick(); } }, { passive: true });
