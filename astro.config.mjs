@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
+import react from "@astrojs/react";
 
 // Deployment base-path.
 // Custom domain wejdan.info is bound at GitHub Pages (DNS check
@@ -25,6 +26,7 @@ export default defineConfig({
   },
   integrations: [
     tailwind({ applyBaseStyles: false }),
+    react(),
     sitemap({
       i18n: { defaultLocale: "ar", locales: { ar: "ar", en: "en" } },
       // Only the indexable locale pages: the bare-domain language redirect and

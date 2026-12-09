@@ -20,7 +20,7 @@ const nav = [
 
 <header class="site-header">
   <div class="container-wide header-inner">
-    <Logo locale={locale} size={40} />
+    <Logo locale={locale} size={32} />
     <nav aria-label={locale === "ar" ? "القائمة الرئيسية" : "Primary"} class="primary-nav">
       {nav.map((n) => (
         <a href={n.href} class="nav-link" aria-current={n.key && here.startsWith(n.key) ? "page" : undefined}>{n.label}</a>

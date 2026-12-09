@@ -25,7 +25,8 @@
   --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", system-ui, sans-serif;
   --font-body: var(--font-latin);
   --font-display: var(--font-latin);
-  --font-heading: "Wejdan Heading Local", "IBM Plex Sans", system-ui, sans-serif;
+  /* Identity guide §04: display = Thmanyah Serif Text (local only, licence), previews fall back to Source Serif 4 / Noto Naskh Arabic. */
+  --font-heading: "Wejdan Heading Local", "Source Serif 4", Georgia, serif;
 }
 
 :root {
@@ -36,7 +37,7 @@
 :root[lang="ar"] {
   --font-body: var(--font-arabic);
   --font-display: var(--font-arabic);
-  --font-heading: "Wejdan Heading Local", "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", sans-serif;
+  --font-heading: "Wejdan Heading Local", "Noto Naskh Arabic", "Source Serif 4", Georgia, serif;
   --font-serif: var(--font-heading);
 }
 

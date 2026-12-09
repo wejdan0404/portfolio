@@ -1,13 +1,9 @@
 ---
-// Home hero: who Wejdan is and what she does, beside an identity composition (W, halo, pattern). No project screens here.
+// Home hero: who Wejdan is and what she does, beside the Harlequin field from the identity guide. No project screens here.
 // Identity layer: one halo (the single light source), one gradient star, grain on the panel only.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
-import Halo from "../brand/Halo.astro";
-import Star from "../brand/Star.astro";
-import Grain from "../brand/Grain.astro";
 import Pattern from "../brand/Pattern.astro";
-import { W_MONOGRAM_PATH } from "../../lib/logo";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
@@ -30,13 +26,10 @@ const ar = locale === "ar";
         <a class="hero-link" href={localePath(locale, "cv")}>{ar ? "السيرة الذاتية" : "CV"}</a>
       </div>
     </div>
-    <!-- Identity only: no project screens on the first screen (owner's call). Screens live in the project sections. -->
-    <div class="hero-stage" aria-hidden="true" data-hero-item data-tilt>
-      <Pattern family="harlequin" level={3} fade class="hero-pattern" />
-      <Grain />
-      <Halo size="min(92%, 520px)" class="hero-halo" />
-      <svg class="hero-mark" viewBox="0 0 48 48" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d={W_MONOGRAM_PATH} fill="var(--logo-primary)" /></svg>
-      <Star size={28} class="hero-star" />
+    <!-- Identity guide §06: one symbol per composition. The hero uses the Harlequin field
+         ("main expressive field"); the W stays the logo only (no echo, no box around it). -->
+    <div class="hero-stage" aria-hidden="true" data-hero-item>
+      <Pattern family="harlequin" level={3} class="hero-field" />
     </div>
   </div>
 </section>
@@ -69,18 +62,7 @@ const ar = locale === "ar";
   @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--action-hover); } .hero-link:hover { color: var(--text-primary); } }
   .hero-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
-  .hero-stage { position: relative; isolation: isolate; min-height: 260px; border-radius: var(--radius-32); overflow: hidden;
-    background: linear-gradient(160deg, var(--surface-subtle), var(--surface-default)); border: 1px solid var(--border-subtle);
-    display: grid; place-items: center; padding: var(--space-6) var(--space-4); }
+  .hero-stage { position: relative; isolation: isolate; min-height: 260px; border-radius: 24px; overflow: hidden; background: var(--surface-default); }
   @media (min-width: 960px) { .hero-stage { min-height: 520px; } }
-  .hero-stage :global(.hero-halo) { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; z-index: -1; }
-  html[dir="rtl"] .hero-stage :global(.hero-halo) { translate: 50% -50%; }
-  .hero-mark { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; width: min(46%, 240px); height: auto; }
-  html[dir="rtl"] .hero-mark { translate: 50% -50%; }
-  .hero-stage :global(.hero-pattern) { position: absolute; inset: 0; z-index: -2; opacity: .5; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-stage :global(.hero-halo) { animation: hero-breathe 7s ease-in-out 1.2s infinite alternate; }
-  }
-  @keyframes hero-breathe { from { transform: scale(1); } to { transform: scale(1.06); } }
-  .hero-stage :global(.hero-star) { position: absolute; inset-block-start: 9%; inset-inline-end: 10%; }
+  .hero-stage :global(.hero-field) { --wj-pattern-opacity: 1; --wj-pattern-scale: 1; background: transparent; }
 </style>

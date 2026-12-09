@@ -2,7 +2,6 @@
 // Home: the project archive. Each file is a brief (my part + evidence);
 // the project page holds the details. Data: src/data/archive.ts.
 import { type Locale, localePath } from "../../lib/i18n";
-import Star from "../brand/Star.astro";
 import ProjectArchive from "../work/ProjectArchive.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -10,9 +9,9 @@ const ar = locale === "ar";
 ---
 <section id="work" class="fw" aria-labelledby="fw-title">
   <div class="container-wide">
-    <p class="fw-k" data-reveal><Star size={14} />{ar ? "أرشيف المشاريع" : "Project archive"}</p>
+    <p class="sec-k" data-reveal><span class="sec-num" dir="ltr">01</span>{ar ? "أرشيف المشاريع" : "Project archive"}{ar && <span class="sec-en" lang="en">Project archive</span>}</p>
     <h2 id="fw-title" class="fw-h" data-split>{ar ? "مشاريع اشتغلت عليها من البحث إلى الواجهة" : "Projects I took from research to interface"}</h2>
-    <p class="fw-s" data-reveal>{ar ? "نبذة عن كل مشروع ودوري فيه، والتفاصيل كاملة في صفحة المشروع." : "A brief on each project and my part in it. The full story is on the project page."}</p>
+    <p class="fw-s sec-rule" data-reveal>{ar ? "نبذة عن كل مشروع ودوري فيه، والتفاصيل كاملة في صفحة المشروع." : "A brief on each project and my part in it. The full story is on the project page."}</p>
     <ProjectArchive locale={locale} />
     <a class="fw-all" href={localePath(locale, "work")}>{ar ? "كل الأعمال" : "All work"}</a>
   </div>
