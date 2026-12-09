@@ -2,10 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/contact/Faq.astro";
 import { SITE_CONTACT } from "../../lib/site";
-import { type Locale, LOCALES, localePath } from "../../lib/i18n";
+import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
 
-export function getStaticPaths() { return LOCALES.map((locale) => ({ params: { locale } })); }
-const locale = Astro.params.locale as Locale;
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const offers = ar ? [
   { id: "ux-audit", title: "تقييم تجربة المستخدم وإمكانية الوصول", fit: "لمنتج قائم فيه خطوة يتعثر عندها المستخدمون، مثل التسجيل أو الحجز أو إكمال الطلب.", outputs: ["تقييم بمعايير قابلية الاستخدام ومراجعة إمكانية الوصول (WCAG)، مع لقطات مشروحة لمواضع التعثّر.", "قائمة إصلاحات مرتّبة بالأولوية، مع توصية عملية لكل مشكلة."], note: "يناسب: تحسين سريع لمسار واحد قبل الإطلاق أو بعده.", proof: "مثال: تقييم منصات الصحة النفسية", slug: "mental-health-platforms" },

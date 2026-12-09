@@ -8,9 +8,9 @@ import { ABOUT } from "../../data/about";
 import { CAPABILITIES } from "../../data/services";
 import { ACADEMIC } from "../../data/academic";
 import { SITE_CONTACT } from "../../lib/site";
-import { type Locale, LOCALES, localePath } from "../../lib/i18n";
-export function getStaticPaths() { return LOCALES.map((l) => ({ params: { locale: l } })); }
-const locale = Astro.params.locale as Locale;
+import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const facts = ar
   ? [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "28 يونيو 2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]]

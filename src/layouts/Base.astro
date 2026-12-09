@@ -18,7 +18,7 @@ import "../styles/globals.css";
 import Header from "../components/sections/Header.astro";
 import Footer from "../components/sections/Footer.astro";
 import { ClientRouter } from "astro:transitions";
-import { type Locale, dirOf, withBase } from "../lib/i18n";
+import { type Locale, dirOf, withBase, localePath } from "../lib/i18n";
 import { strings, pick } from "../lib/strings";
 
 export interface Props {
@@ -38,10 +38,10 @@ const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejd
 const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|ittisaq|masar)$/);
 const jsonLd = noindex ? null
   : path === "" ? { "@context": "https://schema.org", "@graph": [
-      { "@type": "WebSite", name: pick(strings.siteTitle, locale), alternateName: pick(strings.siteTitle, locale === "ar" ? "en" : "ar"), url: new URL(`/${locale}/`, SITE).toString(), inLanguage: locale },
+      { "@type": "WebSite", name: pick(strings.siteTitle, locale), alternateName: pick(strings.siteTitle, locale === "ar" ? "en" : "ar"), url: new URL(localePath(locale), SITE).toString(), inLanguage: locale },
       person,
     ] }
-  : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(`/${locale}${path}/`, SITE).toString() }
+  : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(localePath(locale, path), SITE).toString() }
   : null;
 const dir = dirOf(locale);
 // Home: "وجدان استديو | تصميم واجهات وتجربة مستخدم"; other pages: "<page> | وجدان استديو".
@@ -52,7 +52,7 @@ const pageTitle = path === "" && !noindex
     : pick(strings.siteTitle, locale);
 const pageDescription = description ?? pick(strings.siteDescription, locale);
 const SITE_URL = Astro.site ?? new URL("https://wejdan.info");
-const urlFor = (l: string) => new URL(`/${l}${path}`.replace(/\/?$/, "/"), SITE_URL).toString();
+const urlFor = (l: Locale) => new URL(localePath(l, path), SITE_URL).toString();
 const canonical = urlFor(locale);
 ---
 
@@ -98,6 +98,13 @@ const canonical = urlFor(locale);
     <meta property="og:locale:alternate" content={locale === "ar" ? "en_US" : "ar_SA"} />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {locale === "ar" && path === "" && (
+      <script is:inline define:vars={{ en: localePath("en") }}>
+        // The Arabic home is the domain root. A visitor who picked English with the
+        // language toggle before goes back to English; nobody else is redirected.
+        try { if (localStorage.getItem("wj-lang") === "en") location.replace(en + location.search + location.hash); } catch (e) {}
+      </script>
+    )}
     <!-- Pre-paint theme application. Runs on initial load AND before every
          view-transition page swap so the theme never flashes during navigation. -->
     <script is:inline>

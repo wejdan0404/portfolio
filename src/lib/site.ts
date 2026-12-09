@@ -6,5 +6,5 @@ export const SITE_CONTACT = {
   x: { url: "https://x.com/Wejdan404ui", handle: "@Wejdan404ui" },
   github: { url: "https://github.com/wejdan0404", handle: "github.com/wejdan0404" },
   // Web3Forms access key (public by design). Empty = the form opens the visitor's email app with the message filled in.
-  formKey: "",
+  formKey: "9de792a1-dc42-43f5-81b2-88db31736b70",
 } as const;

@@ -30,23 +30,43 @@ export function withBase(path: string): string {
   return `${BASE}${slash}${path}`;
 }
 
+/** URL prefix of a locale: Arabic lives at the domain root, English under /en. */
+export function prefixOf(locale: Locale): string {
+  return locale === "ar" ? "" : "/en";
+}
+
+/** Route param for the [...locale] pages: undefined builds the root (Arabic). */
+export function localeParam(locale: Locale): string | undefined {
+  return locale === "ar" ? undefined : locale;
+}
+
+/** Locale of a [...locale] page from its route param. */
+export function localeFrom(param: string | undefined): Locale {
+  return param === "en" ? "en" : "ar";
+}
+
+/** getStaticPaths for pages that exist once per locale. */
+export function localeStaticPaths() {
+  return LOCALES.map((l) => ({ params: { locale: localeParam(l) } }));
+}
+
 /** Build a path for a route under a locale, with BASE prefixed. */
 export function localePath(locale: Locale, path = ""): string {
-  const trimmed = path.replace(/^\/+/, "");
-  // Trailing slash matches the built directory URLs (/ar/work/), so GitHub
-  // Pages serves the page directly instead of a 301 to the slashed URL.
-  return trimmed ? `${BASE}/${locale}/${trimmed.replace(/\/+$/, "")}/` : `${BASE}/${locale}/`;
+  const trimmed = path.replace(/^\/+/, "").replace(/\/+$/, "");
+  // Trailing slash matches the built directory URLs, so GitHub Pages serves the
+  // page directly instead of a 301 to the slashed URL.
+  return `${BASE}${prefixOf(locale)}/${trimmed ? trimmed + "/" : ""}`;
 }
 
 /**
  * Convert the current path to the other locale, preserving the subpath.
- * Handles paths that include BASE as well as logical (no-BASE) paths.
+ * Handles paths that include BASE as well as logical (no-BASE) paths,
+ * and the legacy /ar/ prefix.
  */
 export function switchLocaleFromPath(current: string, to: Locale): string {
-  // Strip BASE if present, then match against logical shape.
   const basePattern = BASE ? new RegExp(`^${BASE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) : null;
-  const stripped = basePattern ? current.replace(basePattern, "") : current;
-  const m = stripped.match(/^\/(ar|en)(\/.*)?$/);
-  const sub = (m?.[2] ?? "/").replace(/\/+$/, "");
-  return `${BASE}/${to}${sub}/`;
+  const stripped = (basePattern ? current.replace(basePattern, "") : current) || "/";
+  const m = stripped.match(/^\/(?:ar|en)(\/.*)?$/);
+  const sub = (m ? (m[1] ?? "/") : stripped).replace(/\/+$/, "");
+  return localePath(to, sub);
 }

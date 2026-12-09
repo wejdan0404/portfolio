@@ -20,7 +20,7 @@ export default defineConfig({
     locales: ["ar", "en"],
     defaultLocale: "ar",
     routing: {
-      prefixDefaultLocale: true,
+      prefixDefaultLocale: false,
       redirectToDefaultLocale: false,
     },
   },
@@ -29,9 +29,9 @@ export default defineConfig({
     react(),
     sitemap({
       i18n: { defaultLocale: "ar", locales: { ar: "ar", en: "en" } },
-      // Only the indexable locale pages: the bare-domain language redirect and
-      // the 404 page stay out.
-      filter: (page) => /\/(ar|en)\//.test(new URL(page).pathname),
+      // Arabic lives at the root, English under /en/. The legacy /ar/ redirect
+      // pages and the 404 page stay out.
+      filter: (page) => { const p = new URL(page).pathname; return !/^\/ar\//.test(p) && !/404/.test(p); },
     }),
   ],
   vite: {

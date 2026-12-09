@@ -4,16 +4,11 @@ import Hero from "../../components/sections/Hero.astro";
 import FeaturedWork from "../../components/home/FeaturedWork.astro";
 import Method from "../../components/home/Method.astro";
 import CtaPanel from "../../components/home/CtaPanel.astro";
-import { type Locale } from "../../lib/i18n";
+import { type Locale, localeFrom, localeStaticPaths } from "../../lib/i18n";
 
-export function getStaticPaths() {
-  return [
-    { params: { locale: "ar" } },
-    { params: { locale: "en" } },
-  ];
-}
+export function getStaticPaths() { return localeStaticPaths(); }
 
-const locale = Astro.params.locale as Locale;
+const locale = localeFrom(Astro.params.locale);
 
 const title = locale === "ar"
   ? "الرئيسية"

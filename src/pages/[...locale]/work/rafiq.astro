@@ -3,9 +3,9 @@ import Base from "../../../layouts/Base.astro";
 import CaseLayout from "../../../components/case/CaseLayout.astro";
 import RafiqRoles from "../../../components/case/RafiqRoles.astro";
 import { CASES } from "../../../data/cases";
-import { type Locale } from "../../../lib/i18n";
-export function getStaticPaths(): Array<{ params: { locale: Locale } }> { return [{ params: { locale: "ar" } }, { params: { locale: "en" } }]; /* Unpaused 2026-12-09: the owner listed Siraj in the archive. */ }
-const locale = Astro.params.locale as Locale;
+import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); /* Unpaused 2026-12-09: the owner listed Siraj in the archive. */ }
+const locale = localeFrom(Astro.params.locale);
 const data = CASES.rafiq;
 ---
 <Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/rafiq">

@@ -3,11 +3,11 @@ import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
 import ProjectArchive from "../../../components/work/ProjectArchive.astro";
-import { type Locale, LOCALES, localePath, withBase } from "../../../lib/i18n";
-export function getStaticPaths() { return LOCALES.map((locale) => ({ params: { locale } })); }
+import { type Locale, LOCALES, localePath, withBase, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
 
 type Copy = Record<Locale, string>;
-const locale = Astro.params.locale as Locale;
+const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const all = await getCollection("case-studies");
 const projects = new Map(all.map(({ data }) => [data.slug, data]));
