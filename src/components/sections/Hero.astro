@@ -1,21 +1,17 @@
 ---
-// Home hero: who Wejdan is, what she does, and three of her own screens in the first viewport.
+// Home hero: who Wejdan is and what she does, beside an identity composition (W, halo, pattern). No project screens here.
 // Identity layer: one halo (the single light source), one gradient star, grain on the panel only.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
 import Halo from "../brand/Halo.astro";
 import Star from "../brand/Star.astro";
 import Grain from "../brand/Grain.astro";
+import Pattern from "../brand/Pattern.astro";
+import { W_MONOGRAM_PATH } from "../../lib/logo";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
 const ar = locale === "ar";
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const screens = [
-  { src: "/img/projects/mishkat/breathe-inspire.webp", w: 393, h: 852, alt: ar ? "مِشكاة: شاشة التنفّس من قسم اليقظة الذهنية" : "Mishkat: the breathing screen from the mindfulness section", href: "work/mishkat" },
-  { src: "/img/projects/wraf/tea-store.webp", w: 428, h: 958, alt: ar ? "ورف: متجر الشاي" : "WRAF: the tea store", href: "work/wraf" },
-  { src: "/img/projects/arcadea/welcome.webp", w: 402, h: 874, alt: ar ? "Arcadea: شاشة الترحيب" : "Arcadea: the welcome screen", href: "work/arcadea" },
-];
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="container-wide hero-grid">
@@ -34,19 +30,13 @@ const screens = [
         <a class="hero-link" href={localePath(locale, "cv")}>{ar ? "السيرة الذاتية" : "CV"}</a>
       </div>
     </div>
-    <div class="hero-stage">
+    <!-- Identity only: no project screens on the first screen (owner's call). Screens live in the project sections. -->
+    <div class="hero-stage" aria-hidden="true">
+      <Pattern family="harlequin" level={3} fade class="hero-pattern" />
       <Grain />
       <Halo size="min(92%, 520px)" class="hero-halo" />
+      <svg class="hero-mark" viewBox="0 0 48 48" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d={W_MONOGRAM_PATH} fill="var(--logo-primary)" /></svg>
       <Star size={28} class="hero-star" />
-      <ul class="hero-screens" role="list" aria-label={ar ? "من شاشاتي" : "Some of my screens"}>
-        {screens.map((s, i) => (
-          <li class={`hero-shot hero-shot-${i + 1}`}>
-            <a href={localePath(locale, s.href)} tabindex="-1" aria-hidden="true">
-              <img src={`${base}${s.src}`} alt={s.alt} width={s.w} height={s.h} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" />
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   </div>
 </section>
@@ -79,21 +69,14 @@ const screens = [
   @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--action-hover); } .hero-link:hover { color: var(--text-primary); } }
   .hero-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
-  .hero-stage { position: relative; isolation: isolate; min-height: 380px; border-radius: var(--radius-32); overflow: hidden;
+  .hero-stage { position: relative; isolation: isolate; min-height: 260px; border-radius: var(--radius-32); overflow: hidden;
     background: linear-gradient(160deg, var(--surface-subtle), var(--surface-default)); border: 1px solid var(--border-subtle);
     display: grid; place-items: center; padding: var(--space-6) var(--space-4); }
   @media (min-width: 960px) { .hero-stage { min-height: 520px; } }
   .hero-stage :global(.hero-halo) { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; z-index: -1; }
   html[dir="rtl"] .hero-stage :global(.hero-halo) { translate: 50% -50%; }
+  .hero-mark { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; width: min(46%, 240px); height: auto; }
+  html[dir="rtl"] .hero-mark { translate: 50% -50%; }
+  .hero-stage :global(.hero-pattern) { position: absolute; inset: 0; z-index: -2; opacity: .5; }
   .hero-stage :global(.hero-star) { position: absolute; inset-block-start: 9%; inset-inline-end: 10%; }
-  .hero-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(10px, 2vw, 22px); width: min(100%, 520px); }
-  .hero-shot img { display: block; width: 100%; height: auto; border-radius: clamp(14px, 2vw, 24px); border: 1px solid var(--border-subtle);
-    box-shadow: 0 24px 60px -24px rgb(0 0 0 / .55); }
-  .hero-shot-2 { transform: translateY(-6%) scale(1.06); z-index: 1; }
-  .hero-shot-1 { transform: translateY(5%); }
-  .hero-shot-3 { transform: translateY(8%); }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-shot { transition: transform var(--motion-medium) var(--ease-flow); }
-    @media (hover: hover) and (pointer: fine) { .hero-stage:hover .hero-shot-2 { transform: translateY(-9%) scale(1.08); } }
-  }
 </style>
