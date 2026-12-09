@@ -7,6 +7,10 @@
     position: sticky;
     inset-block-start: calc(var(--header-h) + 16px + var(--i) * var(--step));
   }
+  /* WCAG 2.2 SC 2.4.11 Focus Not Obscured: later files are sticky and paint over earlier ones,
+     so a keyboard user tabbing into a file under the stack could not see the focused link.
+     Lift the file that holds focus above the rest while it has focus. */
+  .arc-item:focus-within { z-index: 10; }
   [data-tone="sky"]    { --tone: var(--id-sky);    --on: var(--id-ink); }
   [data-tone="violet"] { --tone: var(--id-violet); --on: var(--id-white); }
   [data-tone="white"]  { --tone: var(--id-white);  --on: var(--id-ink); }

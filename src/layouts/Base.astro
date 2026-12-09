@@ -157,7 +157,8 @@ const canonical = urlFor(locale);
       {locale === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
     </a>
     <Header locale={locale} path={path} />
-    <main id="main">
+    <!-- tabindex="-1" lets the skip link actually move focus into main (some mobile screen readers ignore the hash alone). -->
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />

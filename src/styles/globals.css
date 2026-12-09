@@ -361,9 +361,11 @@ html[lang="ar"] .numeric {
   padding: 10px 16px;
   z-index: 100;
   text-decoration: none;
-  border-radius: 0 0 8px 0;
+  border-end-end-radius: 8px; /* logical, so the rounded corner follows dir (was a physical bottom-right) */
 }
 .skip-link:focus { transform: none; }
+/* main takes focus from the skip link (tabindex="-1"); it is a landmark, not a control, so no ring around the page. */
+main:focus { outline: none; }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Reveal on scroll ([data-reveal])
