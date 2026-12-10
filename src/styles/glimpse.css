@@ -1,0 +1,99 @@
+/* Home glimpse (Glimpse.jsx). Global because React renders the markup.
+   Default = static list (no JS, reduced motion). `data-live` = pinned stage driven by the scroll position. */
+
+.gl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(56px, 9vw, 104px); }
+.gl-item { --tone: var(--id-sky); --on: var(--id-ink);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 4vw, 40px); align-items: center; }
+.gl-item[data-tone="sky"]    { --tone: var(--id-sky);    --on: var(--id-ink); }
+.gl-item[data-tone="violet"] { --tone: var(--id-violet); --on: var(--id-white); }
+.gl-item[data-tone="white"]  { --tone: var(--id-white);  --on: var(--id-ink); }
+.gl-item[data-tone="ink"]    { --tone: var(--id-ink);    --on: var(--id-white); }
+@media (min-width: 860px) { .gl-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); } }
+
+/* Copy */
+.gl-copy { display: grid; gap: 12px; align-content: center; justify-items: start; min-inline-size: 0; }
+.gl-copy > * { margin: 0; }
+.gl-cat { color: var(--text-accent); font-weight: 600; font-size: .95rem; }
+.gl-title { font-family: var(--font-heading); font-weight: 700; color: var(--text-primary);
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.25rem); line-height: 1.15; text-wrap: balance; }
+html[lang="ar"] .gl-title { line-height: 1.35; }
+.gl-role { color: var(--text-secondary); font-size: 1.125rem; line-height: 1.75; max-inline-size: 30em; }
+.gl-more { display: inline-flex; align-items: center; gap: 8px; min-block-size: 48px; margin-block-start: 8px; padding-inline: 24px;
+  border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+.gl-more .ic { display: inline-flex; }
+.gl-more:focus-visible, .gl-nav button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .gl-more:hover { background: var(--action-hover); } }
+:root[data-theme="light"] .gl-more:hover { color: #fff; }
+
+/* Visual: a coloured file behind, one phone in front. */
+.gl-visual { --r: clamp(28px, 4.2svh, 40px); position: relative; display: grid; place-items: center; min-inline-size: 0;
+  --back: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); padding-block: 18px 8px; }
+.gl-item[data-tone="ink"] .gl-visual { --back: color-mix(in oklab, var(--tone) 82%, var(--id-white)); }
+.gl-phone { position: relative; z-index: 2; margin: 0; padding: 6px; background: var(--id-ink); border-radius: var(--r);
+  border: 1px solid color-mix(in oklab, var(--id-white) 24%, var(--id-ink));
+  inline-size: min(100%, 300px); aspect-ratio: var(--w) / var(--h);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 34px 60px -30px rgb(5 8 14 / .9), 0 8px 18px -10px rgb(5 8 14 / .55); }
+.gl-phone img { position: absolute; inset: 6px; display: block; inline-size: calc(100% - 12px); block-size: calc(100% - 12px); object-fit: cover; border-radius: calc(var(--r) - 6px); }
+.gl-sheet { position: absolute; z-index: 0; inset-block: 4% 0; inset-inline: 8%; border-radius: 26px; background: var(--back);
+  border: 1px solid color-mix(in oklab, var(--on) 22%, transparent); transform-origin: 50% 100%; }
+.gl-sheet-b { transform: rotate(3.5deg); opacity: .55; }
+.gl-sheet-a { z-index: 1; transform: rotate(-2.5deg); display: flex; align-items: flex-start; gap: 10px; padding: 14px 18px; color: var(--on);
+  font-weight: 600; font-size: .95rem; box-shadow: 0 26px 50px -34px rgb(5 8 14 / .8); }
+html[dir="rtl"] .gl-sheet-b { transform: rotate(-3.5deg); }
+html[dir="rtl"] .gl-sheet-a { transform: rotate(2.5deg); }
+.gl-sheet b, .gl-nav b { font-family: var(--font-latin); font-weight: 700; }
+
+.gl-nav { display: none; }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Live: pinned stage ---------- */
+.gl[data-live] { block-size: calc(100svh + var(--n) * 64svh); }
+.gl[data-live] .gl-stage { position: sticky; inset-block-start: calc(var(--header-h) + 12px); block-size: calc(100svh - var(--header-h) - 28px);
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; }
+.gl[data-live] .gl-list { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 0; min-block-size: 0; block-size: 100%; }
+.gl[data-live] .gl-item { grid-area: 1 / 1; min-block-size: 0; block-size: 100%; pointer-events: none; }
+.gl[data-live] .gl-item[data-rel="0"] { pointer-events: auto; }
+.gl[data-live] .gl-visual { block-size: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.gl[data-live] .gl-phone { block-size: 100%; inline-size: auto; min-block-size: 0; max-inline-size: 100%; max-block-size: 640px; justify-self: center; align-self: center; }
+.gl[data-live] .gl-sheet { inset-block: 7% 2%; }
+
+.gl[data-live] .gl-visual, .gl[data-live] .gl-copy {
+  transition: transform var(--motion-slow) var(--ease-flow), opacity var(--motion-base) var(--ease-out); }
+.gl[data-live] .gl-copy { transition-duration: var(--motion-medium), var(--motion-base); }
+/* in front */
+.gl[data-live] [data-rel="0"] .gl-visual, .gl[data-live] [data-rel="0"] .gl-copy { transform: none; opacity: 1; }
+/* waiting behind: a hint of depth */
+.gl[data-live] [data-rel="1"] .gl-visual { transform: translateY(6%) scale(.93) rotate(-2deg); opacity: .35; }
+.gl[data-live] [data-rel="2"] .gl-visual { transform: translateY(11%) scale(.88); opacity: 0; }
+/* already passed: lifted away; coming back up it settles down from here */
+.gl[data-live] [data-rel="-1"] .gl-visual { transform: translateY(-9%) scale(.95) rotate(2.5deg); opacity: 0; }
+.gl[data-live] [data-rel="1"] .gl-copy, .gl[data-live] [data-rel="2"] .gl-copy { transform: translateY(14px); opacity: 0; }
+.gl[data-live] [data-rel="-1"] .gl-copy { transform: translateY(-14px); opacity: 0; }
+html[dir="rtl"] .gl[data-live] [data-rel="1"] .gl-visual { transform: translateY(6%) scale(.93) rotate(2deg); }
+html[dir="rtl"] .gl[data-live] [data-rel="-1"] .gl-visual { transform: translateY(-9%) scale(.95) rotate(-2.5deg); }
+
+.gl[data-live] .gl-nav { display: block; }
+.gl-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.gl-nav button { font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px;
+  border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: transparent; color: var(--text-primary); font-weight: 600; font-size: .95rem;
+  transition: background var(--motion-fast) ease, color var(--motion-fast) ease; }
+.gl-nav button[aria-current="true"] { background: var(--action-default); border-color: var(--action-default); color: var(--text-inverse); }
+@media (hover: hover) and (pointer: fine) { .gl-nav button:not([aria-current="true"]):hover { background: color-mix(in oklab, var(--text-primary) 7%, transparent); } }
+
+/* Phone-sized screens: the file on top, the copy below it, everything inside one viewport. */
+@media (max-width: 859px) {
+  .gl[data-live] .gl-item { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
+  .gl[data-live] .gl-visual { order: -1; padding-block: 10px 0; block-size: auto; min-block-size: 0; }
+  .gl[data-live] .gl-copy { gap: 6px; justify-items: center; text-align: center; }
+  .gl[data-live] .gl-cat { display: none; }
+  .gl[data-live] .gl-title { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .gl[data-live] .gl-role { font-size: 1rem; line-height: 1.6; }
+  .gl[data-live] .gl-more { margin-block-start: 4px; }
+  .gl[data-live] .gl-nav button { padding-inline: 12px; font-size: .875rem; }
+  .gl-sheet { border-radius: 20px; }
+  .gl-sheet-a { font-size: 0; padding: 0; }
+}
+@media (max-height: 640px) and (max-width: 859px) { .gl[data-live] .gl-role { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .gl[data-live] .gl-visual, .gl[data-live] .gl-copy { transition: none; }
+}

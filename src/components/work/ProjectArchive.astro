@@ -8,9 +8,9 @@
 import "../../styles/archive.css";
 import ArchiveStack from "./ArchiveStack.jsx";
 import { type Locale, localePath, withBase } from "../../lib/i18n";
-import { ARCHIVE, type ArchiveFile } from "../../data/archive";
-export interface Props { locale: Locale; files?: ArchiveFile[]; }
-const { locale, files = ARCHIVE } = Astro.props;
+import { SHOWCASE, type ArchiveFile } from "../../data/archive";
+export interface Props { locale: Locale; files?: ArchiveFile[]; flat?: boolean; }
+const { locale, files = SHOWCASE, flat = false } = Astro.props;
 const ar = locale === "ar";
 const items = files.map((f) => ({
   slug: f.slug, tone: f.tone, kind: f.kind, w: f.w, h: f.h,
@@ -26,4 +26,4 @@ const labels = {
   arrow: ar ? "←" : "→",
 };
 ---
-<ArchiveStack client:visible files={items} labels={labels} rtl={ar} />
+<ArchiveStack client:visible files={items} labels={labels} rtl={ar} flat={flat} />

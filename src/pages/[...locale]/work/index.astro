@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
 import ProjectArchive from "../../../components/work/ProjectArchive.astro";
+import WorkTabs from "../../../components/work/WorkTabs.astro";
 import Icon from "../../../components/ui/Icon.astro";
 import { type Locale, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
@@ -51,7 +52,8 @@ const t = ar ? {
 
     <section class="work-archive" aria-labelledby="selected-title">
       <h2 id="selected-title" class="sr-only">{t.selected}</h2>
-      <ProjectArchive locale={locale} />
+      <WorkTabs locale={locale} more={{ href: "#more-work", label: t.more }} />
+      <ProjectArchive locale={locale} flat />
     </section>
 
     <section class="minis" id="more-work" aria-labelledby="more-title">

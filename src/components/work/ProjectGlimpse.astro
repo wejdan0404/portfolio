@@ -1,0 +1,29 @@
+---
+/**
+ * Home glimpse: one real screen per project inside one shared phone mockup, switching with the scroll.
+ * Markup + motion live in Glimpse.jsx (React island, `client:idle` so the layout is settled before the
+ * visitor reaches it); this wrapper resolves links, image paths and labels per locale.
+ * Held (client) material never reaches this list: see SHOWCASE in src/data/archive.ts.
+ */
+import "../../styles/archive.css";
+import "../../styles/glimpse.css";
+import Glimpse from "./Glimpse.jsx";
+import { type Locale, localePath, withBase } from "../../lib/i18n";
+import { SHOWCASE } from "../../data/archive";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+// The mockup is a phone: browser-sized work (Wejdan Studio) lives on the work page instead.
+const items = SHOWCASE.filter((f) => f.kind === "phone").map((f) => ({
+  slug: f.slug, tone: f.tone, w: f.w, h: f.h,
+  shots: [{ img: withBase(f.img), w: f.w, h: f.h, alt: f.alt[locale] }],
+  cat: f.cat[locale], title: f.title[locale], role: f.role[locale],
+  href: f.page === false ? null : localePath(locale, `work/${f.slug}`),
+}));
+const labels = {
+  more: ar ? "الملف كامل" : "The full file",
+  nav: ar ? "التنقل بين المشاريع" : "Jump between projects",
+  status: ar ? "المشروع {i} من {n}: {title}" : "Project {i} of {n}: {title}",
+};
+---
+<Glimpse client:idle files={items} labels={labels} rtl={ar} />

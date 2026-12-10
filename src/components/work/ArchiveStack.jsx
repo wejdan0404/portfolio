@@ -4,6 +4,7 @@
 // up from a slight lean and its papers rise out of the pocket one after another.
 // On a fine pointer the folder opens: the pocket tips forward, the papers lift
 // evenly, and the whole file tilts toward the cursor. Papers never leave the folder.
+// `flat` (work page): the files sit one after another with natural scrolling, no sticky stacking.
 // Reduced motion: no transforms; the papers rest in their row, fully visible.
 // Scroll-linked styles are attached only after mount (`live`), so the server HTML is the
 // finished, static layout: right for no-JS and reduced motion, and hydration stays clean.
@@ -45,7 +46,7 @@ function Paper({ shot, k, enter, open, reduce, live, rtl, kind, dx }) {
   );
 }
 
-function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
+function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab, flat }) {
   const ref = useRef(null);
   const papersRef = useRef(null);
   const [live, setLive] = useState(false);
@@ -94,7 +95,7 @@ function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
       <motion.article
         className="file"
         aria-labelledby={`file-${f.slug}`}
-        style={live ? { scale, rotate, rotateX, rotateY, transformPerspective: 1400 } : undefined}
+        style={live ? (flat ? { rotateX, rotateY, transformPerspective: 1400 } : { scale, rotate, rotateX, rotateY, transformPerspective: 1400 }) : undefined}
         onPointerEnter={onEnter}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
@@ -145,7 +146,7 @@ function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab }) {
   );
 }
 
-export default function ArchiveStack({ files, labels, rtl }) {
+export default function ArchiveStack({ files, labels, rtl, flat = false }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -154,9 +155,9 @@ export default function ArchiveStack({ files, labels, rtl }) {
     if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
   return (
-    <ol ref={ref} className="arc" role="list" style={{ "--n": files.length }}>
+    <ol ref={ref} className={flat ? "arc arc-flat" : "arc"} role="list" style={{ "--n": files.length }}>
       {files.map((f, i) => (
-        <FileCard key={f.slug} f={f} i={i} n={files.length} progress={scrollYProgress} reduce={reduce} rtl={rtl} labels={labels} onTab={onTab} />
+        <FileCard key={f.slug} f={f} i={i} n={files.length} progress={scrollYProgress} reduce={reduce} rtl={rtl} labels={labels} onTab={onTab} flat={flat} />
       ))}
     </ol>
   );

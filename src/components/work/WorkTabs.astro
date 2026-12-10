@@ -1,0 +1,86 @@
+---
+/**
+ * Tabs for the work page: one per project file, sticky under the header.
+ * They are real anchors (work without JS); the script adds smooth scrolling and a scroll-spy that
+ * marks the file in view. The page scrolls normally: nothing here captures the wheel or touch.
+ */
+import { type Locale } from "../../lib/i18n";
+import { SHOWCASE } from "../../data/archive";
+export interface Props { locale: Locale; more?: { href: string; label: string }; }
+const { locale, more } = Astro.props;
+const ar = locale === "ar";
+const tabs = SHOWCASE.map((f, i) => ({ slug: f.slug, title: f.title[locale], n: String(i + 1).padStart(2, "0") }));
+---
+<nav class="wt" aria-label={ar ? "التنقل بين المشاريع" : "Jump between projects"} data-work-tabs>
+  <ul role="list">
+    {tabs.map((t) => (
+      <li><a href={`#file-item-${t.slug}`} data-tab={t.slug}><b dir="ltr">{t.n}</b>{t.title}</a></li>
+    ))}
+    {more && <li class="wt-more"><a href={more.href}>{more.label}</a></li>}
+  </ul>
+</nav>
+<style>
+  .wt { position: sticky; inset-block-start: calc(var(--header-h) + 6px); z-index: 20; margin-block: 0 var(--space-5); }
+  .wt ul { list-style: none; margin: 0; padding: 6px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    inline-size: fit-content; max-inline-size: 100%; border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--surface-default) 62%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid color-mix(in oklab, var(--text-primary) 14%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 12%, transparent), 0 12px 28px -20px rgb(14 18 28 / .7); }
+  .wt ul::-webkit-scrollbar { display: none; }
+  .wt a { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px; border-radius: var(--radius-pill);
+    color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: .95rem; white-space: nowrap;
+    transition: background var(--motion-fast) ease, color var(--motion-fast) ease; }
+  .wt a b { font-family: var(--font-latin); font-weight: 700; color: var(--text-accent); }
+  .wt a[aria-current="true"] { background: var(--action-default); color: var(--text-inverse); }
+  .wt a[aria-current="true"] b { color: inherit; }
+  .wt a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .wt-more a { color: var(--text-primary); border: 1px dashed var(--border-strong); }
+  @media (hover: hover) and (pointer: fine) { .wt a:not([aria-current="true"]):hover { background: color-mix(in oklab, var(--text-primary) 7%, transparent); color: var(--text-primary); } }
+  @media (max-width: 720px) { .wt ul { inline-size: 100%; } .wt a { padding-inline: 12px; font-size: .9rem; } }
+</style>
+<script>
+  // Smooth jump + scroll-spy. Re-bound on every page load (client router).
+  function init() {
+    const nav = document.querySelector<HTMLElement>("[data-work-tabs]");
+    if (!nav || nav.dataset.bound) return;
+    nav.dataset.bound = "1";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[data-tab]")];
+    const mark = (slug: string | null) => links.forEach((a) => {
+      if (a.dataset.tab === slug) {
+        a.setAttribute("aria-current", "true");
+        // Keep the current tab visible inside the tab strip only; never scroll the page from here.
+        const strip = a.closest("ul");
+        if (strip) {
+          const s0 = strip.getBoundingClientRect(), a0 = a.getBoundingClientRect();
+          if (a0.left < s0.left) strip.scrollLeft += a0.left - s0.left - 8;
+          else if (a0.right > s0.right) strip.scrollLeft += a0.right - s0.right + 8;
+        }
+      }
+      else a.removeAttribute("aria-current");
+    });
+    links.forEach((a) => a.addEventListener("click", (e) => {
+      const el = document.getElementById(`file-item-${a.dataset.tab}`);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", `#file-item-${a.dataset.tab}`);
+      mark(a.dataset.tab ?? null);
+    }));
+    // The files are rendered by a React island, so wait until they exist.
+    const watch = () => {
+      const items = links.map((a) => document.getElementById(`file-item-${a.dataset.tab}`)).filter(Boolean) as HTMLElement[];
+      if (items.length < links.length) return false;
+      const io = new IntersectionObserver((entries) => {
+        const seen = entries.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (seen) mark((seen.target.id || "").replace("file-item-", ""));
+      }, { rootMargin: "-30% 0px -55% 0px" });
+      items.forEach((el) => io.observe(el));
+      return true;
+    };
+    if (!watch()) { const t = setInterval(() => { if (watch()) clearInterval(t); }, 250); setTimeout(() => clearInterval(t), 8000); }
+  }
+  document.addEventListener("astro:page-load", init);
+  init();
+</script>

@@ -7,6 +7,9 @@
     position: sticky;
     inset-block-start: calc(var(--header-h) + 16px + var(--i) * var(--step));
   }
+  /* Flat (work page): plain document flow. Tabs above jump to a file, the page scrolls as usual. */
+  .arc-flat { gap: clamp(56px, 10vh, 112px); }
+  .arc-flat .arc-item { position: relative; inset-block-start: auto; scroll-margin-block-start: calc(var(--header-h) + 64px); }
   /* WCAG 2.2 SC 2.4.11 Focus Not Obscured: later files are sticky and paint over earlier ones,
      so a keyboard user tabbing into a file under the stack could not see the focused link.
      Lift the file that holds focus above the rest while it has focus. */
