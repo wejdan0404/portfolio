@@ -17,23 +17,27 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 
-type Shot = { file: string; cap: string; note: string; alt: string };
+type Shot = { file: string; cap: string; note: string; why: string; alt: string };
 const shots: Shot[] = [
   { file: "activities",
     cap: ar ? "منطقة اللعب" : "The play zone",
     note: ar ? "لعبتان بمدتهما وزر بدء، وشريط من خمسة أقسام." : "Two games with their durations and a Start button, above a five-tab bar.",
+    why: ar ? "المشاركات فضّلن أنشطة قصيرة بجهد قليل ونبرة دافئة، فجاء اللعب مدخلًا خفيفًا، وعبارة «خذ وقتك» تشيل ضغط الوقت." : "Participants preferred short, low-effort activities in a warm tone, so play is a light way in, and “take your time” removes time pressure.",
     alt: ar ? "شاشة «منطقة اللعب»: بطاقتا لعبتين، «الوجه المبتسم» و«بطاقات المشاعر»، لكل منهما مدتها وزر للبدء، وتحتها شريط تنقّل بخمسة أقسام." : "The “play zone” screen: two game cards, Smiling face and Feeling cards, each with its duration and a Start button, above a five-tab navigation bar." },
   { file: "mood-match-color",
     cap: ar ? "لعبة: طابق كل شعور بلونه" : "Game: match each feeling to a colour",
     note: ar ? "كل شعور له لون واسم مكتوب، فلا يعتمد الفهم على اللون وحده." : "Each feeling has a colour and a written name, so meaning never rests on colour alone.",
+    why: ar ? "فحص إمكانية الوصول اجتاز معيار «عدم الاعتماد على اللون وحده»، والمشاركات فضّلن الرموز والنص القصير." : "The accessibility check passed the “not colour alone” criterion, and participants preferred symbols and short text.",
     alt: ar ? "شاشة لعبة «طابق كل شعور بلونه»: ثلاث بطاقات لشخصيات ملوّنة، وأزرار مشاعر لكل منها لون، مثل سعيد وحزين وغاضب، وزر بدء اللعب." : "The “match each feeling to its colour” game: three coloured character cards, colour-coded feeling buttons such as happy, sad and angry, and a Start playing button." },
   { file: "mood-find-smile",
     cap: ar ? "لعبة: اعثر على الوجه المبتسم" : "Game: find the smiling face",
     note: ar ? "طريقة اللعب في ثلاث خطوات قبل البدء." : "The way to play is three short steps before the game starts.",
+    why: ar ? "لعبة قصيرة من غير حالة خسارة، وفق التقرير النهائي، فلا تضيف ضغط أداء." : "A short game with no losing state, per the final report, so it adds no performance pressure.",
     alt: ar ? "شاشة لعبة «اعثر على الوجه المبتسم»: شبكة من تسع شخصيات ملوّنة بينها وجه مبتسم واحد، وطريقة اللعب في ثلاث خطوات، وزر بدء اللعب." : "The “find the smiling face” game: a grid of nine coloured characters with one smiling face among them, three-step instructions, and a Start playing button." },
   { file: "breathe-inspire",
-    cap: ar ? "اليقظة الذهنية: تمرين التنفّس" : "Mindfulness: the breathing exercise",
-    note: ar ? "ثلاث خطوات مرقّمة وتمرين مدته دقيقة." : "Three numbered steps and a one-minute exercise.",
+    cap: ar ? "اليقظة الذهنية: تمرين الحواس" : "Mindfulness: the senses exercise",
+    note: ar ? "ثلاث خطوات مرقّمة: النظر والسمع وإحساس بسيط في الجسم، ومدة التمرين دقيقة." : "Three numbered steps: looking, listening and one simple body sensation, over one minute.",
+    why: ar ? "ما فيه إجابة صحيحة أو خاطئة، فالتمرين ما يحمّل الطالبة أداءً." : "There is no right or wrong answer, so the exercise puts no performance on the student.",
     alt: ar ? "شاشة «خطوات ترجّعك للحظة»: ثلاث خطوات مرقّمة في الأعلى، وتمرين مدته دقيقة، وزر بدء التمرين في الأسفل." : "The “steps that bring you back to the moment” screen: three numbered steps at the top, a one-minute exercise, and a Start exercise button at the bottom." },
 ];
 
@@ -55,12 +59,11 @@ const t = ar ? {
   researchSum: "البحث اللي بُنيت عليه الفكرة", researchLead: "مقابلات واستبانة قبل تصميم الواجهة:",
   researchRows: [["مقابلات مع طلبة موهوبين", "15"], ["استجابات استبانة معتمدة", "287"]],
   researchNote: "العينة في معظمها طالبات بين 15 و18 عامًا في منطقة مكة المكرمة.",
-  decisionsSum: "قرارات خرجت من البحث والاختبار",
-  decisions: [
-    "الخصوصية أهم عائق: رأى 225 من 287 أن حماية معلوماتهم الشخصية مهمة، ولم يستخدم تطبيقًا للصحة النفسية قبل ذلك سوى 74.",
-    "أُزيل كل ما يضيف ضغطًا: لا ترتيب بين المستخدمين، ولا مقارنة بين الحالات العاطفية، ولا عقوبة على الانقطاع.",
-    "المساعد الذكي محصور في أنشطة التطبيق: لا تشخيص ولا نصائح طبية، ويوجّه إلى شخص بالغ موثوق عند أي إشارة لخطر.",
-  ],
+  whySum: "كل قرار وبحثه", whyLead: "لكل قرار: ما في بيانات المشروع، وما في الأبحاث المنشورة إن وُجد، وحدّه. الأوراق تدعم الاتجاه العام ولا تثبت أن تصميم مشكاة يعمل.",
+  legend: ["مُختبَر: خرج من بيانات المشروع نفسه (استبانة أو مقابلات أو اختبار استخدام أو فحص إمكانية وصول).", "مبكر: يستند أساسًا إلى أبحاث منشورة، ولم يقس المشروع أثره.", "مُخطَّط: مواصفة مكتوبة لم يُوثَّق اختبارها."],
+  lab: { basis: "من مشروعي:", lit: "من الأبحاث المنشورة:", limit: "حدّه:" },
+  whyLabel: "الأساس:",
+  refsSum: "المراجع", refsNote: "اسم المؤلف الأول وسنة النشر وعنوان الورقة، للرجوع إليها.",
   c3: { n: "03", t: "الخلاصة", lead: "التطبيق مبني ومُختبَر مع طالبات، والاختبار قاس سهولة الاستخدام، مو أثر التطبيق على العافية." },
   testSum: "ما سجّله اختبار التطبيق المنفَّذ",
   testRows: [["طالبات في جلسات مُدارة", "6"], ["أنهين السيناريوهات الثلاثة دون مساعدة", "6 من 6"], ["لم يذكرن شيئًا صعبًا أو مربكًا", "5 من 6"], ["اختبارات وظيفية اجتازت بعد إصلاحين", "15 من 15"]],
@@ -70,6 +73,7 @@ const t = ar ? {
     "طُبّق مقياس SUS ولم يُنشر ناتجه، فلا أعرض له رقمًا.",
     "إمكانية الوصول جزئية: تباين لونين دون AA (3.19:1 و3.51:1)، واختبار قارئ الشاشة معلّق.",
     "التطبيق غير منشور في المتاجر، وله نسخة تجريبية على الويب.",
+    "التقرير يذكر تقنيات إقناعية (مثل تقليل الجهد والاقتراح في الوقت المناسب) كنيّة تصميمية. وتحليل تلوي لـ92 تجربة لم يجد ارتباطًا دالًا بين مبادئ التصميم الإقناعي وفاعلية التطبيقات أو التفاعل معها، فلا أنسب لها مكسبًا.",
   ],
   next: "المشروع التالي", nextName: "Arcadea",
   evTested: "مُختبَر", evPlanned: "غير مُختبَر",
@@ -91,12 +95,11 @@ const t = ar ? {
   researchSum: "The research the idea rests on", researchLead: "Interviews and a survey before the interface was designed:",
   researchRows: [["Interviews with gifted students", "15"], ["Validated survey responses", "287"]],
   researchNote: "The sample was mostly female students aged 15 to 18 in the Makkah region.",
-  decisionsSum: "Decisions that came from the research and testing",
-  decisions: [
-    "Privacy was the biggest barrier: 225 of 287 said protecting their personal information mattered, and only 74 had used a mental-health or meditation app before.",
-    "Anything that adds pressure was removed: no rankings between users, no comparing emotional states, no penalty for missing days.",
-    "The AI companion stays inside the app’s activities: no diagnosis or medical advice, and it points to a trusted adult when a message signals danger.",
-  ],
+  whySum: "Each decision and its research", whyLead: "For each decision: what my project’s own data shows, what published research says where it exists, and its limit. The papers support the general direction; they do not prove that Mishkat’s design works.",
+  legend: ["Tested: came out of the project’s own data (survey, interviews, a usability test or an accessibility check).", "Early: rests mainly on published research; the project did not measure its effect.", "Planned: a written specification whose testing is not documented."],
+  lab: { basis: "From my project:", lit: "From published research:", limit: "Its limit:" },
+  whyLabel: "Basis:",
+  refsSum: "References", refsNote: "First author, year and title, so each paper can be found.",
   c3: { n: "03", t: "The takeaway", lead: "The app is built and was tested with students; the test measured ease of use, not the app’s effect on well-being." },
   testSum: "What the test of the built app recorded",
   testRows: [["Students in moderated sessions", "6"], ["Finished all three scenarios unaided", "6 of 6"], ["Reported nothing difficult or confusing", "5 of 6"], ["Functional tests passed after two fixes", "15 of 15"]],
@@ -106,10 +109,83 @@ const t = ar ? {
     "A SUS questionnaire was administered but its score was not published, so I show no number for it.",
     "Accessibility is partial: two contrast failures below AA (3.19:1 and 3.51:1), and the screen-reader test is pending.",
     "The app is not on the app stores; there is a web demo.",
+    "The report lists persuasive techniques (such as reducing effort and suggesting at the right moment) as design intent. A meta-analysis of 92 trials found no significant link between persuasive design principles and app efficacy or engagement, so I credit them with no gain.",
   ],
   next: "Next project", nextName: "Arcadea",
   evTested: "Tested", evPlanned: "Not tested",
 };
+type Dec = { h: string; lvl: "tested" | "early" | "planned"; basis: string; lit?: string; limit: string };
+const decs: Dec[] = ar ? [
+  { h: "الخصوصية أولًا", lvl: "tested",
+    basis: "في الاستبانة رأى 225 من 287 أن حماية معلوماتهم الشخصية مهمة، و213 لم يسبق لهم استخدام تطبيق للصحة النفسية (و74 استخدموا). وتقرير المرحلة الأولى يرجع ضعف استخدام التطبيقات القائمة إلى الصلة والجهد والخصوصية والطابع السريري.",
+    limit: "الاستبانة تقيس أهمية الخصوصية، لا مدى حماية التطبيق لها." },
+  { h: "خطوة قصيرة واحدة بعد الشعور", lvl: "early",
+    basis: "في المقابلات فضّلت المشاركات أنشطة قصيرة بجهد قليل وأن يكون للاستجابة معنى. وفي الاستبانة كان النشاط المهدّئ أكثر ما يفضّلنه عند التوتر (87 اختيارًا).",
+    lit: "<bdi>Baumel</bdi> وزملاؤه (2020) يضعون إطارًا مفاهيميًا للتدخلات الرقمية الصغيرة. و<bdi>Albulescu</bdi> وزملاؤها (2022) وجدوا في تحليل تلوي للاستراحات القصيرة أثرًا صغيرًا على النشاط والإرهاق، وغير دال على الأداء.",
+    limit: "الأثر المنشور صغير ومن سياقات عمل لا من طلبة موهوبين، ولم يُقَس أثر أنشطة مشكاة." },
+  { h: "ألعاب قصيرة بدل قائمة تمارين", lvl: "early",
+    basis: "في الاستبانة قال 119 «نعم» و126 «ممكن» لتطبيق عافية تفاعلي وممتع، مقابل 42 «لا».",
+    lit: "<bdi>Kowal</bdi> وزملاؤه (2021) في مراجعة سردية يرون ألعاب الفيديو التجارية موردًا رخيصًا ومتاحًا وخاليًا من الوصمة لتخفيف بعض أعراض الاكتئاب والقلق. و<bdi>Pallavicini</bdi> وزملاؤها (2021) راجعوا 28 دراسة ووجدوا فائدة في خفض التوتر، وأغلب العينات من الشباب. و<bdi>Li</bdi> وزملاؤه (2022) درّبوا 56 شابًا وشابة بين 18 و26 على لعبة موسيقية خفيفة فخفّت أعراض اكتئاب دون عتبة التشخيص. ولعبة <bdi>Match Emoji</bdi> (<bdi>Pine</bdi> وزملاؤه 2021) طُوّرت مع الفئة المستهدفة من المراهقين الصغار.",
+    limit: "أغلب العينات بالغة، ولم يُختبر أثر ألعاب مشكاة على التوتر. والتقرير نفسه يذكر أن الطلبة الموهوبين مدروسون قليلًا في هذا المجال." },
+  { h: "اللون مع الاسم المكتوب", lvl: "tested",
+    basis: "فحص إمكانية الوصول في تقرير المرحلة الأولى اجتاز معيار «عدم الاعتماد على اللون وحده» (1.4.1) لأن الشعور يُعرض برمز واسم مكتوب. وفي المقابلات فضّلت المشاركات الرموز التعبيرية والنص القصير ومقاييس التقييم.",
+    limit: "الفحص كان على تصميم المرحلة الأولى، واختبار قارئ الشاشة ما زال معلّقًا." },
+  { h: "تمارين اليقظة الذهنية والتنفّس", lvl: "early",
+    basis: "في الجولة الثانية تعثّرت عدة مشاركات في فهم إرشاد الشهيق والزفير أثناء تمرين التنفّس.",
+    lit: "<bdi>Balban</bdi> وزملاؤه (2023): تجربة عن بُعد على بالغين، خمس دقائق يوميًا لشهر، وحسّن التنفّس بزفير طويل المزاج أكثر من تأمل اليقظة. و<bdi>Bentley</bdi> وزملاؤها (2022): تجربة جدوى على 43 طالب ثانوية لخمسة أسابيع، وجدوها مقبولة وسهلة، ولم تظهر تغيّرات دالة في مقياس القلق.",
+    limit: "أبحاث التنفّس هنا على بالغين أو تجربة جدوى صغيرة، ولم يقس المشروع أثر التمارين على التوتر. وتمرين الحواس المعروض أعلاه لا أنسبه لهذه الأبحاث." },
+  { h: "بلا ضغط: لا ترتيب ولا مقارنة ولا عقوبة", lvl: "tested",
+    basis: "في المقابلات: ضغط التوقعات (درجات فوق 95% تُعدّ «عادية») والكمالية وربط قيمة الذات بالأداء. ووثّق التقرير النهائي استبعاد الترتيب بين المستخدمين والمقارنة بين الحالات العاطفية وعقوبة الانقطاع.",
+    lit: "<bdi>Grugan</bdi> وزملاؤه (2025) على 342 طالبًا موهوبًا: توقّع الكمال من النفس أو من الآخرين ارتبط بضغط مدرسي أعلى، والضغط ارتبط بإرهاق أكبر ومشاركة أقل.",
+    limit: "الدراسة تقيس الضغط المدرسي لا ميزات التطبيقات. والتقرير النهائي يذكر أيضًا عدّاد أيام نشاط في «رحلتي»، فأقول «لا عقوبة على الانقطاع» لا «لا عدّ»." },
+  { h: "شاشة رئيسية هادئة", lvl: "tested",
+    basis: "في جولة الاختبار الأولى (6 مستخدمات، جلسات مُدارة عن بُعد) وُصفت الواجهة القديمة بأنها مزدحمة ومُتعبة ذهنيًا، والجديدة بأنها هادئة وواضحة ومشجّعة. وارتفع إتمام المهام من <bdi>68%</bdi> إلى <bdi>92%</bdi>، ونزل متوسط الزمن من <bdi>2.4</bdi> إلى <bdi>1.3</bdi> دقيقة. وفي الجولة الثانية وجد بعضهن أن ظهور رسوم المزاج أول الدخول ثقيل شعوريًا.",
+    limit: "ست مستخدمات ومقارنة بين تصميمين، لا تجربة مضبوطة." },
+  { h: "المساعد الذكي بحدود", lvl: "planned",
+    basis: "المواصفة تقصر المساعد على أنشطة التطبيق: لا تشخيص ولا نصائح طبية، ويوجّه إلى شخص بالغ موثوق أو مختص أو الطوارئ عند أي إشارة خطر.",
+    limit: "القواعد مكتوبة في المواصفات، ولم يُوثَّق اختبارها مع مستخدمات." },
+] : [
+  { h: "Privacy first", lvl: "tested",
+    basis: "In the survey, 225 of 287 said protecting their personal information mattered, and 213 had never used a mental-health app (74 had). The first-phase report names relevance, effort, privacy and clinical framing as reasons existing apps go unused.",
+    limit: "The survey measures how much privacy matters, not how well the app protects it." },
+  { h: "One short step after a feeling", lvl: "early",
+    basis: "In the interviews, participants preferred short, low-effort activities and a response that means something. In the survey, a calming activity was the most preferred response when stressed (87 picks).",
+    lit: "<bdi>Baumel</bdi> and colleagues (2020) set out a conceptual frame for digital micro-interventions. <bdi>Albulescu</bdi> and colleagues (2022) found, in a meta-analysis of micro-breaks, a small effect on vigour and fatigue and none that was significant on performance.",
+    limit: "The published effect is small and comes from work settings, not gifted students, and the effect of Mishkat’s activities was not measured." },
+  { h: "Short games instead of a list of exercises", lvl: "early",
+    basis: "In the survey, 119 said “yes” and 126 “maybe” to a fun, interactive well-being app, against 42 “no”.",
+    lit: "<bdi>Kowal</bdi> and colleagues (2021), in a narrative review, see commercial video games as a cheap, accessible, stigma-free resource for easing some symptoms of depression and anxiety. <bdi>Pallavicini</bdi> and colleagues (2021) reviewed 28 studies and found a benefit for reducing stress, with most samples young adults. <bdi>Li</bdi> and colleagues (2022) trained 56 people aged 18 to 26 on a light music game and sub-threshold depression symptoms eased. The casual game <bdi>Match Emoji</bdi> (<bdi>Pine</bdi> and colleagues, 2021) was developed with its target group of young adolescents.",
+    limit: "Most samples were adults, and the effect of Mishkat’s games on stress was not tested. The report itself notes that gifted students are little studied in this area." },
+  { h: "Colour always paired with a written name", lvl: "tested",
+    basis: "The accessibility check in the first-phase report passed the “not colour alone” criterion (1.4.1) because a feeling is shown with a symbol and a written name. In the interviews, participants preferred emoji, short text and rating scales.",
+    limit: "The check was on the first-phase design, and the screen-reader test is still pending." },
+  { h: "Mindfulness and breathing exercises", lvl: "early",
+    basis: "In the second round, several participants struggled to follow the inhale and exhale guidance during the breathing exercise.",
+    lit: "<bdi>Balban</bdi> and colleagues (2023): a remote trial in adults, five minutes a day for a month, where breathing with long exhales improved mood more than mindfulness meditation. <bdi>Bentley</bdi> and colleagues (2022): a feasibility pilot with 43 high-school students over five weeks, found acceptable and easy, with no significant change on the anxiety measure.",
+    limit: "The breathing research here is on adults or is a small feasibility pilot, and the project did not measure the exercises’ effect on stress. I do not attribute the senses exercise shown above to this research." },
+  { h: "No pressure: no ranking, comparison or penalty", lvl: "tested",
+    basis: "In the interviews: pressure from expectations (grades above 95% treated as “normal”), perfectionism, and tying self-worth to performance. The final report documents the exclusion of ranking between users, comparison of emotional states and a penalty for breaks.",
+    lit: "<bdi>Grugan</bdi> and colleagues (2025), 342 gifted students: expecting perfection of oneself or from others went with more school stress, and stress with more burnout and less engagement.",
+    limit: "That study measures school stress, not app features. The final report also mentions an active-day counter in My Journey, so I say “no penalty for breaks”, not “no counting”." },
+  { h: "A calm home screen", lvl: "tested",
+    basis: "In the first test round (6 users, moderated remote sessions) the old interface was described as crowded and mentally tiring, the new one as calm, clear and encouraging. Task completion rose from <bdi>68%</bdi> to <bdi>92%</bdi> and average time fell from <bdi>2.4</bdi> to <bdi>1.3</bdi> minutes. In the second round some found mood charts on entry emotionally heavy.",
+    limit: "Six users and a comparison of two designs, not a controlled trial." },
+  { h: "An AI companion with limits", lvl: "planned",
+    basis: "The specification limits the companion to the app’s activities: no diagnosis or medical advice, and it points to a trusted adult, a professional or emergency services when a message signals danger.",
+    limit: "The rules are written in the specification; their testing with users is not documented." },
+];
+const refs = [
+  "Kowal et al. (2021). Gaming your mental health: a narrative review on mitigating symptoms of depression and anxiety using commercial video games. JMIR Serious Games 9(2).",
+  "Pallavicini et al. (2021). Commercial off-the-shelf video games for reducing stress and anxiety: systematic review. JMIR Mental Health 8(8):e28150.",
+  "Li et al. (2022). Music-based casual video game training alleviates symptoms of subthreshold depression. Frontiers in Public Health 10:961425.",
+  "Pine et al. (2021). Development of a casual video game (Match Emoji) with psychological well-being concepts for young adolescents. Digital Health 7. doi:10.1177/20552076211047802",
+  "Baumel, Fleming and Schueller (2020). Digital micro interventions for behavioral and mental health gains: core components and conceptualization of digital micro intervention care. Journal of Medical Internet Research.",
+  "Albulescu et al. (2022). “Give me a break!” A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE.",
+  "Balban et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine.",
+  "Bentley et al. (2022). Slow-breathing curriculum for stress reduction in high school students: lessons learned from a feasibility pilot. Frontiers in Rehabilitation Sciences 3:864079.",
+  "Grugan et al. (2025). Perfectionism, school burnout, and school engagement in gifted students: the role of stress. Gifted Child Quarterly. doi:10.1177/00169862251328015",
+  "Valentine et al. (2025). A meta-analysis of persuasive design, engagement, and efficacy in 92 RCTs of mental health apps. npj Digital Medicine. doi:10.1038/s41746-025-01567-5",
+];
 const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "mishkat-takeaway" };
 ---
 <article class="mk container-wide" data-mishkat>
@@ -143,7 +219,7 @@ const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "m
         <li>
           <figure>
             <span class="mk-phone"><img src={withBase(`/img/projects/mishkat/${s.file}.webp`)} width="393" height="852" alt={s.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" /></span>
-            <figcaption><b>{s.cap}</b><span>{s.note}</span></figcaption>
+            <figcaption><b>{s.cap}</b><span>{s.note}</span><small class="mk-why"><b>{t.whyLabel}</b> {s.why}</small></figcaption>
           </figure>
         </li>
       ))}
@@ -175,8 +251,29 @@ const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "m
       </div>
     </details>
     <details class="mk-more">
-      <summary>{t.decisionsSum}</summary>
-      <div class="mk-more-body"><ul class="mk-list">{t.decisions.map((d) => <li>{d}</li>)}</ul></div>
+      <summary>{t.whySum}</summary>
+      <div class="mk-more-body">
+        <p class="mk-note">{t.whyLead}</p>
+        <ul class="mk-legend" role="list">{(["tested", "early", "planned"] as const).map((k, i) => <li><EvidenceDot status={k} locale={locale} small /><span>{t.legend[i]}</span></li>)}</ul>
+        <div class="mk-decs">
+          {decs.map((d) => (
+            <article class="mk-dec">
+              <header><h3>{d.h}</h3><EvidenceDot status={d.lvl} locale={locale} small /></header>
+              <p><b>{t.lab.basis}</b> <span set:html={d.basis} /></p>
+              {d.lit && <p><b>{t.lab.lit}</b> <span set:html={d.lit} /></p>}
+              <p class="mk-lim"><b>{t.lab.limit}</b> <span set:html={d.limit} /></p>
+            </article>
+          ))}
+        </div>
+        <ReviewFlag locale={locale} required={["breathing_exercise_parameters_basis", "senses_exercise_basis", "privacy_design_response", "home_charts_design_response", "iteration_attribution_gp1_gp2", "own_notes_games_characters_mindfulness"]} />
+      </div>
+    </details>
+    <details class="mk-more">
+      <summary>{t.refsSum}</summary>
+      <div class="mk-more-body">
+        <p class="mk-note">{t.refsNote}</p>
+        <ol class="mk-refs" dir="ltr" lang="en">{refs.map((r) => <li>{r}</li>)}</ol>
+      </div>
     </details>
   </section>
 
@@ -260,6 +357,20 @@ const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "m
   .mk-flow li b { display: grid; place-items: center; flex: none; inline-size: 36px; block-size: 36px; border-radius: 50%; background: var(--action-default); color: var(--text-inverse); font-family: var(--font-latin); }
   :global(:root[data-theme="light"]) .mk-flow li b { color: #fff; }
   .mk-note { margin: 0; color: var(--text-muted); font-size: .9rem; line-height: 1.7; }
+
+  .mk-shots figcaption .mk-why { display: block; margin-block-start: 4px; padding-inline-start: 10px; border-inline-start: 2px solid var(--brand-secondary); color: var(--text-muted); font-size: .85rem; line-height: 1.65; }
+  .mk-shots figcaption .mk-why b { color: var(--text-accent); font-weight: 650; }
+  .mk-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .mk-legend li { display: flex; align-items: baseline; gap: 10px; color: var(--text-secondary); line-height: 1.7; font-size: .95rem; }
+  .mk-legend li > :first-child { flex: none; }
+  .mk-decs { display: grid; gap: var(--space-3); }
+  .mk-dec { display: grid; gap: var(--space-2); padding: 16px 18px; border-radius: var(--radius-16); background: var(--surface-default); border: 1px solid var(--border-subtle); }
+  .mk-dec header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .mk-dec h3 { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; line-height: 1.4; }
+  .mk-dec p { margin: 0; color: var(--text-secondary); line-height: 1.8; }
+  .mk-dec p b { color: var(--text-primary); font-weight: 650; }
+  .mk-dec .mk-lim { color: var(--text-muted); font-size: .95rem; }
+  .mk-refs { margin: 0; padding-inline-start: 1.4em; display: grid; gap: 8px; color: var(--text-secondary); line-height: 1.65; font-size: .9rem; text-align: start; }
 
   /* Details: results live here, closed by default. */
   .mk-more { border-radius: var(--radius-20); border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
