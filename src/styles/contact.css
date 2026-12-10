@@ -70,3 +70,16 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 .cf-done-h { margin: 0; font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); }
 .cf-done-p { margin: 0; color: var(--text-secondary); line-height: 1.8; }
 .cf-ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong); }
+
+/* Request form additions */
+.cf-hint { margin: 0; color: var(--text-muted); font-size: .875rem; line-height: 1.6; }
+.cf-preview { margin: 0; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--status-warning); background: var(--status-surface-warning); color: var(--text-primary); outline: none; }
+.cf-preview b { color: var(--status-warning); }
+.cf-topics .cf-field { margin-block-start: var(--space-3); }
+.cf-topics[aria-invalid="true"] .cf-chip span { border-color: var(--status-error); }
+.cf input[type="tel"] { inline-size: 100%; min-block-size: 52px; padding: 12px 16px; border-radius: 14px; font: inherit; font-size: 1rem;
+  color: var(--text-primary); background: var(--surface-default); border: 1px solid var(--border-strong); }
+.cf input[type="tel"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.cf-submit[aria-disabled="true"] { pointer-events: none; }
+@media (max-width: 560px) { .cf-actions { flex-direction: column; align-items: stretch; } .cf-submit { inline-size: 100%; } }
+.ct-form { scroll-margin-block-start: calc(var(--header-h) + 16px); }

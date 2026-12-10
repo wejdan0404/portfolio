@@ -7,32 +7,35 @@ import Faq from "../../components/contact/Faq.astro";
 import Icon from "../../components/ui/Icon.astro";
 import "../../styles/contact.css";
 import { SITE_CONTACT } from "../../lib/site";
+import { SERVICE_TYPES } from "../../data/service-types";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const t = ar ? {
-  locale: "ar", name: "الاسم", namePh: "الاسم، واسم الجهة إن وُجدت", email: "البريد الإلكتروني",
-  topic: "وش الموضوع؟", topics: ["وظيفة", "مشروع", "سؤال", "شي ثاني"],
-  message: "الرسالة", messagePh: "تفاصيل الطلب، وأي موعد مهم",
-  required: "كل الحقول مطلوبة.",
-  send: "إرسال الرسالة", sending: "جارٍ الإرسال…",
-  noteDraft: "الإرسال يفتح تطبيق البريد والرسالة جاهزة فيه.", noteSend: "الرسالة توصل بريدي مباشرة.",
-  errName: "الاسم مطلوب.", errEmail: "البريد الإلكتروني غير مكتمل.", errMessage: "الرسالة قصيرة، والتفاصيل تساعدني أفهم الطلب.",
-  sentTitle: "وصلتني رسالتك", sentBody: "أرد عليك على البريد اللي في الرسالة.",
-  draftTitle: "الرسالة جاهزة في تطبيق البريد", draftBody: "تبقى خطوة الإرسال من هناك. ولو ما انفتح التطبيق، البريد المباشر تحت عنوان «أو مباشرة» في هذه الصفحة.",
-  another: "رسالة ثانية", serviceLabel: "الخدمة", failed: "تعذّر الإرسال الآن. البريد المباشر يوصلني:", subjectPrefix: "وجدان استديو",
+  locale: "ar", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.ar })),
+  serviceLabel: "نوع الخدمة", ideaLabel: "فكرة المشروع", ideaHint: "جملتان أو ثلاث تكفي: وش هو المشروع، وإيش المطلوب مني.",
+  ideaPh: "مثال: تطبيق حجز مواعيد، والمستخدمون يتعثرون عند خطوة الدفع.",
+  methodLabel: "طريقة التواصل", methodEmail: "البريد الإلكتروني", methodWhatsapp: "واتساب", email: "البريد الإلكتروني", phone: "رقم واتساب",
+  required: "كل الحقول مطلوبة.", send: "إرسال الطلب", sending: "جارٍ الإرسال…",
+  note: "الطلب يوصلني مباشرة وأرد عليه بنفسي. لا شي يُدفع من الموقع.",
+  errService: "نوع الخدمة مطلوب.", errIdea: "الفكرة قصيرة، وجملتان تساعدان في فهم المطلوب.",
+  errEmail: "البريد الإلكتروني غير مكتمل، مثل name@example.com.", errPhone: "رقم واتساب غير صالح، مثل +966 5X XXX XXXX.",
+  sentTitle: "وصل طلبك", sentBody: "أرد عليك على وسيلة التواصل اللي أدخلتها.", another: "طلب ثاني",
+  failed: "تعذّر إرسال الطلب، والبيانات باقية في النموذج للمحاولة مرة ثانية. البريد المباشر:", subjectPrefix: "طلب خدمة",
+  previewBadge: "معاينة فقط", previewText: "الإرسال غير مفعّل في هذه النسخة، ولن يُرسل شي.", previewSent: "لم يُرسل شي. الإرسال غير مفعّل بعد.",
 } : {
-  locale: "en", name: "Name", namePh: "Your name, and your organisation if any", email: "Email",
-  topic: "What is it about?", topics: ["A role", "A project", "A question", "Something else"],
-  message: "Message", messagePh: "What you need, and any important dates",
-  required: "All fields are required.",
-  send: "Send message", sending: "Sending…",
-  noteDraft: "Sending opens your email app with the message ready.", noteSend: "The message goes straight to my inbox.",
-  errName: "Please add your name.", errEmail: "That email address looks incomplete.", errMessage: "A little more detail helps me understand the request.",
-  sentTitle: "Message received", sentBody: "I’ll reply to the email address you gave.",
-  draftTitle: "Your message is ready in your email app", draftBody: "Send it from there. If the app didn’t open, the direct email is under “Or directly” on this page.",
-  another: "Send another", serviceLabel: "Service", failed: "The message couldn’t be sent right now. Direct email:", subjectPrefix: "Wejdan Studio",
+  locale: "en", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.en })),
+  serviceLabel: "Type of service", ideaLabel: "Project idea", ideaHint: "Two or three sentences are enough: what the project is, and what you need from me.",
+  ideaPh: "Example: a booking app where users get stuck at the payment step.",
+  methodLabel: "How to reach you", methodEmail: "Email", methodWhatsapp: "WhatsApp", email: "Email address", phone: "WhatsApp number",
+  required: "All fields are required.", send: "Send request", sending: "Sending…",
+  note: "The request reaches me directly and I reply myself. Nothing is paid on this site.",
+  errService: "Please pick a type of service.", errIdea: "That is a little short; two sentences help me understand the request.",
+  errEmail: "That email address looks incomplete, for example name@example.com.", errPhone: "That WhatsApp number looks invalid, for example +966 5X XXX XXXX.",
+  sentTitle: "Request received", sentBody: "I’ll reply using the contact method you gave.", another: "Send another",
+  failed: "The request couldn’t be sent, and your answers are still in the form so you can try again. Direct email:", subjectPrefix: "Service request",
+  previewBadge: "Preview only", previewText: "Sending is not switched on in this version, so nothing will be sent.", previewSent: "Nothing was sent. Sending is not switched on yet.",
 };
 const direct = [
   { i: "mail", k: ar ? "البريد" : "Email", v: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ext: false },
@@ -42,7 +45,7 @@ const direct = [
   { i: "github", k: "GitHub", v: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
 ];
 ---
-<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير يوصل بريدي مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
+<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير لطلب خدمة يوصلني مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
   <div class="container-wide ct">
     <header class="ct-head">
       <p class="sec-k"><span class="sec-num" dir="ltr">✦</span>{ar ? "تواصل" : "Contact"}</p>
@@ -52,7 +55,7 @@ const direct = [
     </header>
 
     <div class="ct-grid">
-      <section class="ct-form" aria-label={ar ? "نموذج التواصل" : "Contact form"}>
+      <section class="ct-form" id="request" aria-label={ar ? "نموذج التواصل" : "Contact form"}>
         <ContactForm client:visible t={t} email={SITE_CONTACT.email} formKey={SITE_CONTACT.formKey} />
       </section>
       <aside class="ct-direct" aria-labelledby="ct-direct-h">

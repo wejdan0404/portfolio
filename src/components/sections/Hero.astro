@@ -30,6 +30,7 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     </ul>
     <div class="hero-actions" data-hero-item>
       <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}<Icon name="arrow" size={18} dir /></a>
+      <a class="hero-secondary" href={localePath(locale, "contact") + "#request"}>{ar ? "طلب خدمة" : "Request a service"}<Icon name="send" size={18} dir /></a>
       <a class="hero-link" href={localePath(locale, "services")}><Icon name="star" size={14} />{H.cta2[locale]}</a>
       <a class="hero-link" href={localePath(locale, "cv")}><Icon name="file" size={18} />{ar ? "السيرة الذاتية" : "CV"}</a>
     </div>
@@ -63,6 +64,17 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out); }
   :global(:root[data-theme="light"]) .hero-cta { color: #fff; }
   .hero-cta:active { transform: scale(.97); }
+  /* Secondary action: outlined in the identity accent so it reads as a button but never outranks the filled primary. */
+  .hero-secondary { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding-inline: 26px; border-radius: var(--radius-pill);
+    border: 1.5px solid var(--text-accent); color: var(--text-primary); background: color-mix(in oklab, var(--surface-default) 55%, transparent); font-weight: 600; text-decoration: none;
+    transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out); }
+  .hero-secondary:active { transform: scale(.97); }
+  .hero-secondary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .hero-secondary:hover { background: color-mix(in oklab, var(--text-accent) 16%, transparent); } }
+  @media (max-width: 560px) {
+    .hero-actions { flex-direction: column; align-items: stretch; inline-size: min(100%, 22rem); }
+    .hero-cta, .hero-secondary { justify-content: center; }
+  }
   .hero-cta:focus-visible, .hero-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--action-hover); } .hero-link:hover { color: var(--text-primary); } }
   /* min-inline-size keeps short labels such as "CV" at a 44px touch target (WCAG 2.5.8 needs 24px). */

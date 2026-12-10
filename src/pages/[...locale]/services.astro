@@ -2,7 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import Faq from "../../components/contact/Faq.astro";
 import Icon from "../../components/ui/Icon.astro";
-const contactFor = (loc: Locale, service?: string) => localePath(loc, "contact") + (service ? "?service=" + encodeURIComponent(service) : "");
+// Opens the request form (#request); a service id preselects the type there. Only the id is in the URL.
+const contactFor = (loc: Locale, serviceId?: string) => localePath(loc, "contact") + (serviceId ? "?service=" + encodeURIComponent(serviceId) : "") + "#request";
 const OFFER_ICON: Record<string, string> = { "ux-audit": "search", "usability-testing": "users", "product-design": "layout", "figma-prototype": "cursor" };
 import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
@@ -87,7 +88,7 @@ const auditSample = ar ? {
             </section>
           )}
           <div class="offer-actions">
-            <a class="button offer-request" href={contactFor(locale, offer.title)}>{t.draft}<span class="sr-only">: {offer.title}</span><Icon name="arrow" size={18} dir /></a>
+            <a class="button offer-request" href={contactFor(locale, offer.id)}>{t.draft}<span class="sr-only">: {offer.title}</span><Icon name="arrow" size={18} dir /></a>
             <a class="link" href={localePath(locale, "work/" + offer.slug)}>{offer.proof}</a>
           </div>
         </article>
