@@ -3,6 +3,7 @@
 import { CASES, CONTRIBUTION_SLOT, type CaseData } from "../../data/cases";
 import { FEATURED } from "../../data/featured";
 import { type Locale, localePath, withBase } from "../../lib/i18n";
+import CaseJourney from "./CaseJourney.astro";
 
 export interface Props { locale: Locale; data: CaseData; demoTitle: { ar: string; en: string }; }
 const { locale, data, demoTitle } = Astro.props;
@@ -73,6 +74,8 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
       </ol>
     </div>
   </section>
+
+  {data.slug !== "rafiq" && <CaseJourney locale={locale} slug={data.slug} variant="band" />}
 
   {data.checked && (
     <section class="case-band" aria-labelledby="chk-h">

@@ -29,6 +29,9 @@
   "methods": [
     { "en": "Heuristic evaluation", "ar": "Heuristic Evaluation" },
     { "en": "Task analysis", "ar": "تحليل المهام" },
+    { "en": "Cognitive walkthrough", "ar": "جولة معرفية" },
+    { "en": "Think-aloud user testing with SUS", "ar": "اختبار مستخدمين بالتفكير بصوت عالٍ ومقياس SUS" },
+    { "en": "Eye tracking (3 participants)", "ar": "تتبّع النظر (3 مشاركين)" },
     { "en": "Severity rating", "ar": "تصنيف الشدة" },
     { "en": "Actionable recommendations", "ar": "توصيات قابلة للتنفيذ" }
   ],

@@ -261,12 +261,12 @@ export const CASES: Record<string, CaseData> = {
       ar: "تقييم مقارن لمسارات الحجز في ثلاث منصات: Labayh وTetamman وEstenarh. في خدمات الصحة النفسية لا يكون الحجز مهمة محايدة، فقد يصل المستخدم متوترًا أو قلقًا على خصوصيته.",
       en: "A comparative evaluation of the booking flows on three platforms: Labayh, Tetamman and Estenarh. In mental health services booking is not a neutral task: users may arrive stressed or worried about privacy.",
     },
-    chips: [{ ar: "تقييم قابلية الاستخدام", en: "Usability evaluation" }, { ar: "منصات ويب", en: "Web platforms" }, { ar: "2024", en: "2024" }],
-    status: { ar: "تقييم خبير بالاستدلال (Heuristic) · لا اختبار مع مستخدمين · وثيقة المصدر غير مرفقة هنا", en: "Expert heuristic evaluation · no user testing · source report not attached here" },
+    chips: [{ ar: "تقييم قابلية الاستخدام", en: "Usability evaluation" }, { ar: "موقع وتطبيقان", en: "A website and two apps" }, { ar: "2024", en: "2024" }],
+    status: { ar: "تقييم متعدد الطرق: خبراء ومستخدمون · مشروع جماعي · تقرير من 68 صفحة", en: "Multi-method evaluation: experts and users · shared project · 68-page report" },
     facts: [
       { k: { ar: "النطاق", en: "Scope" }, v: { ar: "حجز موعد والحجز الفوري", en: "Appointment booking and immediate booking" } },
       { k: { ar: "المنصات", en: "Platforms" }, v: { ar: "Labayh وTetamman وEstenarh", en: "Labayh, Tetamman and Estenarh" } },
-      { k: { ar: "الإطار", en: "Framework" }, v: { ar: "استدلالات Nielsen وتصنيف الشدة", en: "Nielsen heuristics and severity ratings" } },
+      { k: { ar: "الطرق", en: "Methods" }, v: { ar: "تقييم استدلالي، وجولة معرفية، وتقدير زمني KLM، واختبار مستخدمين بالتفكير بصوت عالٍ، وتتبّع نظر", en: "Heuristic evaluation, cognitive walkthrough, KLM time estimate, think-aloud user testing and eye tracking" } },
     ],
     artifactsTitle: { ar: "ما قدّمه التقييم", en: "What the evaluation produced" },
     artifacts: [
@@ -279,18 +279,20 @@ export const CASES: Record<string, CaseData> = {
     checked: [
       { t: { ar: "منصات قورنت", en: "Platforms compared" }, d: { ar: "3", en: "3" } },
       { t: { ar: "نطاق شدة أبرز مشكلات الحجز (كما في التقرير)", en: "Severity range of the major booking issues (as reported)" }, d: { ar: "3–4", en: "3–4" } },
+      { t: { ar: "مشاركون لكل منصة في اختبار المستخدمين", en: "Participants per platform in user testing" }, d: { ar: "5", en: "5" } },
+      { t: { ar: "درجة SUS: Labayh وEstenarh وTetamman", en: "SUS: Labayh, Estenarh and Tetamman" }, d: { ar: "83 · 72 · 87", en: "83 · 72 · 87" } },
     ],
     decisionsTitle: { ar: "ما كشفه التقييم", en: "What the evaluation found" },
     decisions: [
       { t: { ar: "أبرز مشكلات الحجز", en: "The major booking issues" }, d: { ar: "شملت وضوح تفاصيل الدفع، والتعافي من الخطأ، وغياب الرجوع الآمن.", en: "They included unclear payment details, weak error recovery and a missing safe back control." } },
       { t: { ar: "ارتباطها بالاستدلالات", en: "Link to the heuristics" }, d: { ar: "ارتبطت الملاحظات بوضوح حالة النظام، ومنع الأخطاء، وتحكم المستخدم، والمساعدة والتوثيق.", en: "Findings tied to visibility of system status, error prevention, user control and help and documentation." } },
-      { t: { ar: "حدود التقييم", en: "Limits of the evaluation" }, d: { ar: "هذا تقييم خبير لا اختبار مع مستخدمين، ولا يدّعي قياس ما يشعر به مستخدمو هذه الخدمات.", en: "This is an expert evaluation, not user testing, and it does not claim to measure how users of these services feel." } },
+      { t: { ar: "حدود التقييم", en: "Limits of the evaluation" }, d: { ar: "خمسة مشاركين لكل منصة، وبروتوكول غير متطابق (حضوري لمنصتين وعن بُعد لثالثة)، وتتبّع النظر على ثلاثة مشاركين بكاميرا ويب فقط. أبرز التوصيات لم تُطبَّق على المنصات.", en: "Five participants per platform, a protocol that was not identical (in person on two, remote on the third), and eye tracking with three participants on a webcam only. The main recommendations were not applied to the platforms." } },
     ],
     grid: {
       builtLabel: { ar: "ما تغطيه الدراسة", en: "What this case covers" },
       built: [{ ar: "تقييم مقارن لثلاث منصات", en: "A comparison of three platforms" }, { ar: "توصيات قابلة للتنفيذ", en: "Actionable recommendations" }],
       draftLabel: { ar: "ما لم يُوثَّق بعد", en: "Not yet documented" },
-      draft: [{ ar: "وثيقة التقرير الأصلية وجدول المشكلات", en: "The original report and the issue table" }, { ar: "دور وجدان بكلماتها", en: "Wejdan’s own role, in her words" }, { ar: "لقطات الشاشة", en: "Screenshots" }],
+      draft: [{ ar: "دوري الفردي في الاختبارات بكلماتي", en: "My own role in the tests, in my words" }, { ar: "لقطات الشاشة", en: "Screenshots" }, { ar: "نتائج الاختبار المنفصلة في Optimal Workshop", en: "Separate Optimal Workshop results" }],
       planned: [],
     },
   },

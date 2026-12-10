@@ -1,0 +1,70 @@
+---
+// «رحلة المشروع»: every documented step of a project, each with its evidence level, source and limit.
+// Same pattern as the decisions block on the Mishkat page. Data lives in src/data/journeys.ts.
+import { JOURNEYS } from "../../data/journeys";
+import EvidenceDot from "../work/EvidenceDot.astro";
+import ReviewFlag from "../work/ReviewFlag.astro";
+import type { Locale } from "../../lib/i18n";
+
+export interface Props { locale: Locale; slug: string; /** "band" = full-width band inside CaseLayout; "inline" = inside an article. */ variant?: "band" | "inline"; }
+const { locale, slug, variant = "inline" } = Astro.props;
+const j = JOURNEYS[slug];
+const ar = locale === "ar";
+const t = {
+  title: ar ? "رحلة المشروع، خطوة بخطوة" : "The project journey, step by step",
+  did: ar ? "ما تم" : "What was done",
+  src: ar ? "المصدر" : "Source",
+  limit: ar ? "الحدّ" : "Limit",
+  step: ar ? "خطوة" : "Step",
+  legend: ar
+    ? ["خطوة نُفّذت ونتيجتها مسجّلة في وثائق المشروع", "خطوة نُفّذت وتوثّقت دون اختبار أو تقييم", "مكتوبة ولم تُنفَّذ"]
+    : ["A step that was run, with its result recorded in the project’s documents", "A step done and documented, not tested or evaluated", "Written down and not carried out"],
+};
+const id = `cj-${slug}-h`;
+---
+{j && (
+  <section class={`cj cj-${variant}`} aria-labelledby={id}>
+    <div class={variant === "band" ? "container-wide cj-inner" : "cj-inner"}>
+      <h2 id={id} class="cj-h">{t.title}</h2>
+      <p class="cj-lead" set:html={j.lead[locale]} />
+      <ul class="cj-legend" role="list">
+        {(["tested", "early", "planned"] as const).map((k, i) => <li><EvidenceDot status={k} locale={locale} small /><span>{t.legend[i]}</span></li>)}
+      </ul>
+      <ol class="cj-steps" role="list">
+        {j.steps.map((s, i) => (
+          <li class="cj-step">
+            <header>
+              <span class="cj-n" dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3><span class="cj-sr">{t.step} {i + 1}: </span><span set:html={s.h[locale]} /></h3>
+              <EvidenceDot status={s.lvl} locale={locale} small />
+            </header>
+            <p><b>{t.did}:</b> <span set:html={s.did[locale]} /></p>
+            <p class="cj-meta"><b>{t.src}:</b> <span set:html={s.src[locale]} /></p>
+            <p class="cj-meta cj-lim"><b>{t.limit}:</b> <span set:html={s.limit[locale]} /></p>
+          </li>
+        ))}
+      </ol>
+      <ReviewFlag locale={locale} required={j.gaps} />
+    </div>
+  </section>
+)}
+
+<style>
+  .cj-inline { margin-block: var(--space-8); }
+  .cj-band { padding-block: var(--space-9); }
+  .cj-inner { display: flex; flex-direction: column; gap: var(--space-4); }
+  .cj-h { margin: 0; font-family: var(--font-heading); font-size: var(--fs-h2, 1.6rem); line-height: 1.35; }
+  .cj-lead { margin: 0; color: var(--text-secondary); line-height: 1.85; max-inline-size: 62ch; }
+  .cj-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .cj-legend li { display: flex; align-items: baseline; gap: 10px; color: var(--text-secondary); line-height: 1.7; font-size: .95rem; }
+  .cj-legend li > :first-child { flex: none; }
+  .cj-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .cj-step { display: grid; gap: var(--space-2); padding: 16px 18px; border-radius: var(--radius-16); background: var(--surface-default); border: 1px solid var(--border-subtle); min-inline-size: 0; }
+  .cj-step header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .cj-step h3 { margin: 0; flex: 1 1 14rem; min-inline-size: 0; font-family: var(--font-heading); font-size: 1.15rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .cj-n { display: grid; place-items: center; flex: none; inline-size: 34px; block-size: 34px; border-radius: 50%; border: 1px solid var(--border-subtle); color: var(--text-accent); font-family: var(--font-latin); font-size: .85rem; }
+  .cj-step p { margin: 0; color: var(--text-secondary); line-height: 1.8; overflow-wrap: anywhere; }
+  .cj-step p b { color: var(--text-primary); font-weight: 650; margin-inline-end: .4em; }
+  .cj-meta { color: var(--text-muted); font-size: .95rem; }
+  .cj-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

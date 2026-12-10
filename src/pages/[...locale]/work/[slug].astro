@@ -5,6 +5,7 @@ import WrafPortfolio from "../../../components/case/WrafPortfolio.astro";
 import FileEvidence from "../../../components/case/FileEvidence.astro";
 import PersonalCase from "../../../components/case/PersonalCase.astro";
 import CaseShots from "../../../components/case/CaseShots.astro";
+import CaseJourney from "../../../components/case/CaseJourney.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale, LOCALES, localePath, localeFrom, localeParam } from "../../../lib/i18n";
@@ -83,8 +84,8 @@ const SEO_DESC: Record<string, { ar: string; en: string }> = {
     en: "An accessibility audit of the Nusuk website with WAVE, Silktide and Accessibility Cloud Lite, turned into practical fixes for contrast and control labels.",
   },
   "mental-health-platforms": {
-    ar: "تقييم مقارن لمسارات الحجز في Labayh وTetamman وEstenarh: ربطت كل مشكلة بمبادئ Nielsen وقدّرت شدتها، في رحلة يدخلها المستخدم وهو قلق على خصوصيته.",
-    en: "A comparative evaluation of booking flows on Labayh, Tetamman and Estenarh: each issue mapped to Nielsen’s heuristics and rated for severity, in a journey where privacy worries run high.",
+    ar: "تقييم مقارن لمسارات الحجز في Labayh وTetamman وEstenarh: تقييم استدلالي ثم اختبار مع خمسة مستخدمين لكل منصة (SUS بين 72 و87) وتتبّع نظر، في رحلة يدخلها المستخدم وهو قلق على خصوصيته.",
+    en: "A comparative evaluation of booking flows on Labayh, Tetamman and Estenarh: a heuristic evaluation, then user testing with five people per platform (SUS 72 to 87) and eye tracking, in a journey where privacy worries run high.",
   },
   "fairmont-training": {
     ar: "تدريب تعاوني في Fairmont: خريطة رحلة الضيف، وتحليل مراجعات TrustYou، وتقييم الموقع بمبادئ Nielsen وWCAG، وتوصيات مرتّبة حسب الأولوية.",
@@ -106,6 +107,7 @@ const pageDescription = SEO_DESC[entry.data.slug]?.[locale] || plain(sub) || (lo
       <h1 transition:name={`title-${entry.data.slug}`}>{pageTitle}</h1>
       {(entry.data.slug === "mishkat" || entry.data.slug === "wraf") && <CaseShots locale={locale} slug={entry.data.slug} />}
       {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
+      {entry.data.slug !== "mishkat" && <CaseJourney locale={locale} slug={entry.data.slug} />}
     </article>
   ) : (
     <ProjectView entry={entry} prev={prev} next={next} locale={locale} />
