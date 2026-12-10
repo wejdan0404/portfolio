@@ -52,7 +52,7 @@ export const ARCHIVE: ArchiveFile[] = [
   { slug: "rafiq", tone: "white", img: "/img/projects/rafiq/v6/home-light.webp", w: 402, h: 874, kind: "phone", more: [{ img: "/img/projects/rafiq/v6/map-light.webp", w: 402, h: 874, alt: { ar: "سِراج: الخريطة حول الحاج", en: "Siraj: the map around the pilgrim" } }, { img: "/img/projects/rafiq/v6/sos-light.webp", w: 402, h: 874, alt: { ar: "سِراج: طلب المساعدة", en: "Siraj: asking for help" } }],
     cat: { ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" },
     title: { ar: "سِراج", en: "Siraj" },
-    role: { ar: "صمّمت سِراج للحج والعمرة على الجوال والساعة: تجربة الحاج وقائد المجموعة، ونحو 250 إطارًا فاتحًا وداكنًا.", en: "I designed Siraj for Hajj and Umrah on phone and watch: the pilgrim and group-leader journeys, about 250 frames in light and dark." },
+    role: { ar: "صمّمت سِراج للحج والعمرة على الجوال والساعة: تجربة الحاج وقائد المجموعة، في 393 شاشة موثّقة لتطبيقَي الجوال والساعة.", en: "I designed Siraj for Hajj and Umrah on phone and watch: the pilgrim and group-leader journeys, in 393 documented screens across the phone and watch apps." },
     proof: { ar: "دراسة تصميم في Figma", en: "Figma design study" },
     alt: { ar: "سِراج: الرئيسية للحاج", en: "Siraj: pilgrim home" } },
 ];

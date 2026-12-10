@@ -75,7 +75,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
     </div>
   </section>
 
-  {data.slug !== "rafiq" && <CaseJourney locale={locale} slug={data.slug} variant="band" />}
+  {<CaseJourney locale={locale} slug={data.slug} variant="band" />}
 
   {data.checked && (
     <section class="case-band" aria-labelledby="chk-h">

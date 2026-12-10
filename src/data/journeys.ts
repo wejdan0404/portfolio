@@ -10,6 +10,51 @@ export interface Journey { lead: L; steps: JourneyStep[]; gaps: string[] }
 const b = (s: string) => `<bdi>${s}</bdi>`;
 
 export const JOURNEYS: Record<string, Journey> = {
+  rafiq: {
+    lead: {
+      ar: "سِراج دراسة تصميم، لا منتج مبني ولا مختبر مع حجاج. هذه الخطوات من تقرير الميزات والشاشات المؤرخ 5 ديسمبر 2026.",
+      en: "Siraj is a design study: not a built product and not tested with pilgrims. These steps come from the features and screens report dated 5 December 2026.",
+    },
+    steps: [
+      {
+        h: { ar: "مقارنة اتجاهات التصميم", en: "Comparing design directions" },
+        lvl: "early",
+        did: { ar: "اختيار اتجاه «Contextual Journey» من مصفوفة مقارنة بين اتجاهات الإصدار السادس.", en: "The “Contextual Journey” direction was chosen from a comparison matrix of version-6 directions." },
+        src: { ar: "ملف Figma ومواصفات الميزات", en: "The Figma file and the feature specs" },
+        limit: { ar: "لا يوثّق الملف مشاركة مستخدمين في المقارنة.", en: "The file does not document any users taking part in the comparison." },
+      },
+      {
+        h: { ar: "توثيق كل الشاشات", en: "Documenting every screen" },
+        lvl: "early",
+        did: { ar: "تقرير من 393 شاشة: لكل شاشة صورتها واسمها ورمزها وشرح ما تعرضه وأزرارها وإلى أين يذهب كل زر ومن أين تُفتح، موزعة على تطبيقَي الجوال والساعة للحاج وللقائد، ووضع الضيف.", en: "A report of 393 screens: for each, its image, name and code, what it shows, its buttons and where each leads, and where it is opened from, across the phone and watch apps for the pilgrim and the leader, and guest mode." },
+        src: { ar: "تقرير الميزات والشاشات، 5 ديسمبر 2026", en: "The features and screens report, 5 December 2026" },
+        limit: { ar: "الأسماء والأرقام والأوقات في الشاشات أمثلة توضيحية، وكل شاشة لقطة مستقلة فقد يختلف الرقم نفسه بين شاشتين.", en: "Names, numbers and times on the screens are illustrative, and each screen is a separate snapshot, so the same figure may differ between two screens." },
+      },
+      {
+        h: { ar: "رحلات تعبر أكثر من جهاز", en: "Journeys that cross devices" },
+        lvl: "early",
+        did: { ar: "خمسة مسارات مشتركة بين الجوال والساعة: الاستغاثة، وتغيير موعد الانطلاق، ونداء الحضور، والجاهزية للانطلاق، وابتعاد الحاج عن مجموعته أو تعذّر الوصول إليه. في كل خطوة شاشة الحاج وشاشة القائد وشاشة الساعة المقابلة.", en: "Five journeys across phone and watch: distress, a change of departure time, roll call, readiness to leave, and a pilgrim drifting from the group or unreachable. Each step lists the pilgrim, leader and watch screen that matches it." },
+        src: { ar: "الرحلات المشتركة في التقرير", en: "The shared journeys in the report" },
+        limit: { ar: "مسارات على الورق والنموذج، ولم تُجرَّب مع حجاج ولا قادة.", en: "Paper and prototype journeys, not tried with pilgrims or leaders." },
+      },
+      {
+        h: { ar: "ما يحتاج قرارًا قبل التنفيذ", en: "What needs a decision before building" },
+        lvl: "planned",
+        did: { ar: "نصوص الشاشات مسودة تنتظر مراجعة متحدث عربي أصيل، وأرقام الطوارئ تُراجع مع الجهات الرسمية، ومدة صلاحية رمز تفعيل الساعة وارتباطه بجهاز بانتظار الاعتماد، وقياس دقة الإملاء الصوتي في الزحام والبطارية يحتاج أجهزة حقيقية واختبارًا ميدانيًا.", en: "Screen text is a draft awaiting a native Arabic review; emergency numbers are to be checked with the official bodies; the validity of the watch activation code and whether it binds to one device await approval; dictation accuracy in a crowd and battery need real devices and a field test." },
+        src: { ar: "قسم الحدود والقرارات المفتوحة في التقرير", en: "The limits and open decisions section of the report" },
+        limit: { ar: "لم يبدأ أيٌّ منها.", en: "None has started." },
+      },
+      {
+        h: { ar: "البحث الميداني", en: "Field research" },
+        lvl: "planned",
+        did: { ar: "مقابلات مع حجاج وقادة حملات واختبار ميداني، ومخرجات البحث العشرة.", en: "Interviews with pilgrims and campaign leaders, field testing, and the ten research deliverables." },
+        src: { ar: "حالة المشروع في ملف Figma", en: "Project status in the Figma file" },
+        limit: { ar: "لم تبدأ، فلا نتائج بحث ولا اختبار لعرضها.", en: "Not started, so there are no research or test results to show." },
+      },
+    ],
+    gaps: ["siraj_year_client_and_permission_to_show", "siraj_my_role_in_detail", "siraj_research_behind_the_directions", "siraj_duration", "siraj_reflection"],
+  },
+
   khuzama: {
     lead: {
       ar: "تطبيق ويب بنيته مع وكيل برمجة وفق قراراتي، وهذه الخطوات من وثائق المشروع وتقارير فحصه، لا من اختبار مع مستخدمين.",

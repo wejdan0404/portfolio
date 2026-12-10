@@ -475,12 +475,13 @@ export const CASES: Record<string, CaseData> = {
       ar: "سِراج للحج والعمرة: نظام يربط الحاج بقائد المجموعة على الجوال والساعة، والجهازان أساسيان ومستقلان. دراسة تصميم في Figma ببيانات تجريبية، ما زالت قيد التطوير.",
       en: "Siraj for Hajj and Umrah: a system that connects the pilgrim and the group leader on phone and watch, both devices primary and independent. A Figma design study with demo data, still in development.",
     },
-    chips: [{ ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" }, { ar: "[السنة]", en: "[year]" }, { ar: "[فردي أو فريق]", en: "[solo or team]" }],
+    chips: [{ ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" }, { ar: "2026", en: "2026" }],
     status: { ar: "دراسة تصميم قيد التطوير · بيانات تجريبية · لم يُختبر مع مستخدمين", en: "Design study in development · demo data · not tested with users" },
     facts: [
       { k: { ar: "الاسم", en: "Name" }, v: { ar: "كان اسمه «رفيق». اللقطات من نسخة التصميم السابقة قبل تغيير الاسم.", en: "Formerly “Rafiq”. The screenshots are from the earlier design, before the rename." } },
       { k: { ar: "السياق", en: "Context" }, v: { ar: "الحج والعمرة، مجموعات بقائد", en: "Hajj and Umrah, groups with a leader" } },
-      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "58 ميزة في الخطة، ونحو 250 إطارًا مصمَّمًا (حاج وقائد وساعة، فاتح وداكن)", en: "58 features in the plan, and about 250 designed frames (pilgrim, leader, watch; light and dark)" } },
+      { k: { ar: "النطاق", en: "Scope" }, v: { ar: "393 شاشة موثّقة في تقرير الميزات (5 ديسمبر 2026): تطبيق الحاج 116، تطبيق القائد 58، ساعة الحاج 144، ساعة القائد 62، وضع الضيف 13", en: "393 screens documented in the features report (5 December 2026): pilgrim app 116, leader app 58, pilgrim watch 144, leader watch 62, guest mode 13" } },
+      { k: { ar: "من يستخدمه", en: "Who uses it" }, v: { ar: "الحاج، وقائد المجموعة، والمشرف الميداني، ومكتب الخدمات، والضيف الذي لا يملك حسابًا", en: "The pilgrim, the group leader, the field supervisor, the services office, and a guest without an account" } },
       { k: { ar: "الهوية", en: "Identity" }, v: { ar: "«نور الحرم» — خمسة ألوان، والذهبي للتأكيد فقط", en: "“Noor Al-Haram” — five colours, gold for accent only" } },
       { k: { ar: "اللغة والخط", en: "Language and type" }, v: { ar: "واجهة عربية من اليمين لليسار · IBM Plex Sans Arabic", en: "Arabic right-to-left interface · IBM Plex Sans Arabic" } },
       { k: { ar: "المصدر", en: "Source" }, v: { ar: "ملف Figma لوجدان · مرحلة الصقل جارية", en: "Wejdan’s Figma file · polish stage in progress" } },
@@ -495,6 +496,10 @@ export const CASES: Record<string, CaseData> = {
       { t: { ar: "تطبيق واحد بدورين", en: "One app, two roles" }, d: { ar: "شريط تبويب للحاج وآخر للقائد داخل التطبيق نفسه.", en: "One tab bar for the pilgrim and another for the leader, inside the same app." } },
       { t: { ar: "لا وهم بوصول المساعدة", en: "No illusion that help arrived" }, d: { ar: "عند انقطاع الشبكة تبقى المعلومات الضرورية، ولا تُعرض حالة وصول لم تتأكد.", en: "When the network drops, the essential information stays, and no delivery state is shown that wasn’t confirmed." } },
       { t: { ar: "التغيير الحساس يُراجع قبل النشر", en: "Sensitive changes are reviewed before publishing" }, d: { ar: "تغيير نقطة التجمع يمرّ بشاشة اعتماد تمنع النشر الخاطئ.", en: "Changing a meeting point goes through an approval screen that blocks a wrong publish." } },
+      { t: { ar: "الاستغاثة لا تُغلق إلا بتأكيد الحاج", en: "A distress call closes only when the pilgrim confirms" }, d: { ar: "عند وصول القائد تسأل الشاشة «هل أنت بخير الآن؟»، وإن قال إنه ما زال يحتاج مساعدة تبقى مفتوحة وتعرض المسؤول الحالي. عند انقطاع الاتصال تُحفظ على الجهاز وتُرسل فور عودته، ويبقى زر الاتصال بالطوارئ.", en: "When the leader arrives, the screen asks “Are you OK now?”; if the pilgrim still needs help it stays open and shows who is responsible. Offline, it is saved on the device and sent once the connection returns, with the emergency-call button kept." } },
+      { t: { ar: "الجهازان يرسلان بطريقتين مختلفتين", en: "The two devices send in different ways" }, d: { ar: "على الجوال ضغطة واحدة، وعلى الساعة ضغط مطوّل ثلاث ثوانٍ مع إمكان الإلغاء بالإفلات، لأن لمسة عرضية على المعصم أسهل. ولا صوت في الاستغاثة.", en: "One press on the phone; on the watch a three-second hold that is cancelled by letting go, because an accidental touch on the wrist is easier. There is no voice input in distress." } },
+      { t: { ar: "تغيير الموعد يمرّ بالاعتماد ثم بالتأكيد", en: "A schedule change goes through approval, then confirmation" }, d: { ar: "القائد يقترح التغيير، والمشرف الميداني يعتمده، ثم يصل إلى الحجاج ويؤكدون الاطلاع، ويستطيع القائد تذكير من لم يطّلع.", en: "The leader proposes, the field supervisor approves, then pilgrims receive it and confirm they have seen it; the leader can remind those who haven’t." } },
+      { t: { ar: "الجاهزية لا تُحتسب قبل التأكيد", en: "Readiness is not counted until confirmed" }, d: { ar: "الشاشة تقول «لن تُحتسب جاهزًا حتى تؤكد»، والقائد يرى من لم يؤكد ويذكّره، ونداء الحضور له ردّان فقط: «أنا مع المجموعة» أو «أحتاج مساعدة».", en: "The screen says you won’t be counted as ready until you confirm; the leader sees who hasn’t and can remind them, and the roll call has two replies only: “I’m with the group” or “I need help”." } },
       { t: { ar: "ألوان بلا استثناءات", en: "Colours without exceptions" }, d: { ar: "خمسة ألوان «نور الحرم»؛ الذهبي للتأكيد فقط وليس للإجراء الأساسي.", en: "Five “Noor Al-Haram” colours; gold is for accent only, never the primary action." } },
     ],
     grid: {
@@ -508,6 +513,7 @@ export const CASES: Record<string, CaseData> = {
       ],
       draftLabel: { ar: "قيد الصقل", en: "In polish" },
       draft: [
+        { ar: "نصوص الشاشات مسودة، وكل الأسماء والأرقام والأوقات فيها أمثلة توضيحية لا بيانات حملة حقيقية", en: "Screen text is a draft, and every name, number and time in it is an illustrative example, not real campaign data" },
         { ar: "تنظيم الشاشات في أقسام", en: "Organising the screens into sections" },
         { ar: "ربط النموذج التفاعلي كاملًا", en: "Wiring the full interactive prototype" },
         { ar: "صفحة الغلاف وتدقيق النص العربي", en: "Cover page and a final Arabic copy audit" },
@@ -515,6 +521,8 @@ export const CASES: Record<string, CaseData> = {
       planned: [
         { ar: "مقابلات مع حجاج وقادة حملات واختبار ميداني (مخرجات البحث العشرة لم تبدأ)", en: "Interviews with pilgrims and campaign leaders and field testing (none of the ten research deliverables has started)" },
         { ar: "فيديو سينمائي للتجربة", en: "A cinematic walkthrough video" },
+        { ar: "مراجعة لغوية من متحدث عربي أصيل، ومراجعة أرقام الطوارئ مع الجهات الرسمية، قبل أي إطلاق", en: "A native-Arabic language review, and a check of the emergency numbers with the official bodies, before any launch" },
+        { ar: "قرارات تشغيلية بانتظار الاعتماد: مدة صلاحية رمز تفعيل الساعة وهل يرتبط بجهاز واحد، وقياس دقة الإملاء الصوتي والبطارية على أجهزة حقيقية", en: "Operational decisions awaiting approval: how long the watch activation code is valid and whether it binds to one device, and measuring dictation accuracy and battery on real devices" },
         { ar: "نموذج العمل B2B2C مرشّح، ولا يُعتمد قبل مقابلات مع حملات فعلية", en: "The B2B2C business model is a candidate and is not adopted before interviews with real campaigns" },
       ],
     },
