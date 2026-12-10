@@ -21,7 +21,7 @@ export const ABOUT = [
    ],
    [
     "مشروع التخرج",
-    "مِشكاة: تطبيق جوال للطلبة الموهوبين على مرحلتين (2025 و2026). قدت البحث، وصمّمت الرئيسية والألعاب واليقظة الذهنية، وبنيت الباكند."
+    "مِشكاة: تطبيق جوال للطلبة الموهوبين على مرحلتين (2025 و2026). قدت البحث وصمّمت أفكار التجربة، وزميلاتي صمّمن الواجهات."
    ]
   ],
   "me": [
@@ -35,7 +35,7 @@ export const ABOUT = [
    ],
    [
     "Graduation project",
-    "Mishkat: a mobile app for gifted students, built in two phases (2025 and 2026). I led the research, designed the home, games and mindfulness sections, and built the backend."
+    "Mishkat: a mobile app for gifted students, built in two phases (2025 and 2026). I led the research and designed the experience ideas; my teammates designed the interfaces."
    ]
   ],
   "link": [
