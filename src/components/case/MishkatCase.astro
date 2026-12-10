@@ -1,0 +1,319 @@
+---
+/**
+ * Mishkat: the three-chapter model for the other case studies.
+ *   1. The interface (leads: the screens come first)
+ *   2. The idea behind it (what the screens are for, and the research under them)
+ *   3. What was tested, and what is still open
+ * Results stay inside <details> and only state what the project documents.
+ * My role is the one already stated on the site; nothing here adds a claim about who did what.
+ * Evidence level on each block uses EvidenceDot; gaps use ReviewFlag (visible only in review mode).
+ */
+import type { Locale } from "../../lib/i18n";
+import { withBase, localePath } from "../../lib/i18n";
+import Icon from "../ui/Icon.astro";
+import EvidenceDot from "../work/EvidenceDot.astro";
+import ReviewFlag from "../work/ReviewFlag.astro";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+
+type Shot = { file: string; cap: string; note: string; alt: string };
+const shots: Shot[] = [
+  { file: "activities",
+    cap: ar ? "منطقة اللعب" : "The play zone",
+    note: ar ? "لعبتان بمدتهما وزر بدء، وشريط من خمسة أقسام." : "Two games with their durations and a Start button, above a five-tab bar.",
+    alt: ar ? "شاشة «منطقة اللعب»: بطاقتا لعبتين، «الوجه المبتسم» و«بطاقات المشاعر»، لكل منهما مدتها وزر للبدء، وتحتها شريط تنقّل بخمسة أقسام." : "The “play zone” screen: two game cards, Smiling face and Feeling cards, each with its duration and a Start button, above a five-tab navigation bar." },
+  { file: "mood-match-color",
+    cap: ar ? "لعبة: طابق كل شعور بلونه" : "Game: match each feeling to a colour",
+    note: ar ? "كل شعور له لون واسم مكتوب، فلا يعتمد الفهم على اللون وحده." : "Each feeling has a colour and a written name, so meaning never rests on colour alone.",
+    alt: ar ? "شاشة لعبة «طابق كل شعور بلونه»: ثلاث بطاقات لشخصيات ملوّنة، وأزرار مشاعر لكل منها لون، مثل سعيد وحزين وغاضب، وزر بدء اللعب." : "The “match each feeling to its colour” game: three coloured character cards, colour-coded feeling buttons such as happy, sad and angry, and a Start playing button." },
+  { file: "mood-find-smile",
+    cap: ar ? "لعبة: اعثر على الوجه المبتسم" : "Game: find the smiling face",
+    note: ar ? "طريقة اللعب في ثلاث خطوات قبل البدء." : "The way to play is three short steps before the game starts.",
+    alt: ar ? "شاشة لعبة «اعثر على الوجه المبتسم»: شبكة من تسع شخصيات ملوّنة بينها وجه مبتسم واحد، وطريقة اللعب في ثلاث خطوات، وزر بدء اللعب." : "The “find the smiling face” game: a grid of nine coloured characters with one smiling face among them, three-step instructions, and a Start playing button." },
+  { file: "breathe-inspire",
+    cap: ar ? "اليقظة الذهنية: تمرين التنفّس" : "Mindfulness: the breathing exercise",
+    note: ar ? "ثلاث خطوات مرقّمة وتمرين مدته دقيقة." : "Three numbered steps and a one-minute exercise.",
+    alt: ar ? "شاشة «خطوات ترجّعك للحظة»: ثلاث خطوات مرقّمة في الأعلى، وتمرين مدته دقيقة، وزر بدء التمرين في الأسفل." : "The “steps that bring you back to the moment” screen: three numbered steps at the top, a one-minute exercise, and a Start exercise button at the bottom." },
+];
+
+const t = ar ? {
+  back: "كل الأعمال", kicker: "مشروع تخرج · تطبيق ويب تقدمي", live: "تجربة المشروع", liveSr: " (يفتح في نافذة جديدة)",
+  lede: "تطبيق عربي يساعد الطلبة الموهوبين على تسمية شعورهم وأخذ خطوة صغيرة بعده، من غير طابع علاجي.",
+  role: "دوري", roleList: [
+    "قدت البحث اللي يقوم عليه التطبيق كله، من فهم احتياج الطلبة إلى اختيار الأنشطة.",
+    "صمّمت الشاشة الرئيسية، والألعاب من البحث إلى تصميم الشخصيات وبنائها، وقسم اليقظة الذهنية كاملًا.",
+    "بنيت الباكند، وشاركت في باقي الواجهات.",
+  ],
+  chapters: "فصول الملف",
+  c1: { n: "01", t: "الواجهة", lead: "هذي شاشات من التطبيق. كل شاشة تسمّي الخيار بالكلمة واللون، وتعطي خطوة واحدة بدل قائمة طويلة." },
+  shotsLabel: "شاشات من مشروعي",
+  c2: { n: "02", t: "الفكرة", lead: "بدل ما يبدأ الطالب بقائمة، تبدأ التجربة بلحظة واحدة: يسمّي شعوره، فيجيه اقتراح نشاط واحد." },
+  flowLabel: "الرحلة من الشعور إلى النشاط",
+  flow: [["١", "يختار شعورًا"], ["٢", "يشوف اقتراحًا واحدًا"], ["٣", "يفتح النشاط"]],
+  flowNote: "هذا تصوّر تصميمي للتجربة، مو أداة تشخيص ولا بديل عن الدعم المهني.",
+  researchSum: "البحث اللي بُنيت عليه الفكرة", researchLead: "مقابلات واستبانة قبل تصميم الواجهة:",
+  researchRows: [["مقابلات مع طلبة موهوبين", "15"], ["استجابات استبانة معتمدة", "287"]],
+  researchNote: "العينة في معظمها طالبات بين 15 و18 عامًا في منطقة مكة المكرمة.",
+  decisionsSum: "قرارات خرجت من البحث والاختبار",
+  decisions: [
+    "الخصوصية أهم عائق: رأى 225 من 287 أن حماية معلوماتهم الشخصية مهمة، ولم يستخدم تطبيقًا للصحة النفسية قبل ذلك سوى 74.",
+    "أُزيل كل ما يضيف ضغطًا: لا ترتيب بين المستخدمين، ولا مقارنة بين الحالات العاطفية، ولا عقوبة على الانقطاع.",
+    "المساعد الذكي محصور في أنشطة التطبيق: لا تشخيص ولا نصائح طبية، ويوجّه إلى شخص بالغ موثوق عند أي إشارة لخطر.",
+  ],
+  c3: { n: "03", t: "الخلاصة", lead: "التطبيق مبني ومُختبَر مع طالبات، والاختبار قاس سهولة الاستخدام، مو أثر التطبيق على العافية." },
+  testSum: "ما سجّله اختبار التطبيق المنفَّذ",
+  testRows: [["طالبات في جلسات مُدارة", "6"], ["أنهين السيناريوهات الثلاثة دون مساعدة", "6 من 6"], ["لم يذكرن شيئًا صعبًا أو مربكًا", "5 من 6"], ["اختبارات وظيفية اجتازت بعد إصلاحين", "15 من 15"]],
+  limitsSum: "حدود الاختبار",
+  limits: [
+    "اختُبرت سهولة الاستخدام مع ست طالبات، فلا يُعدّ دليلًا على فاعلية التطبيق.",
+    "طُبّق مقياس SUS ولم يُنشر ناتجه، فلا أعرض له رقمًا.",
+    "إمكانية الوصول جزئية: تباين لونين دون AA (3.19:1 و3.51:1)، واختبار قارئ الشاشة معلّق.",
+    "التطبيق غير منشور في المتاجر، وله نسخة تجريبية على الويب.",
+  ],
+  next: "المشروع التالي", nextName: "Arcadea",
+  evTested: "مُختبَر", evPlanned: "غير مُختبَر",
+} : {
+  back: "All work", kicker: "Graduation project · progressive web app", live: "Try it live", liveSr: " (opens in a new tab)",
+  lede: "An Arabic app that helps gifted students name how they feel and take one small step after it, without clinical framing.",
+  role: "My role", roleList: [
+    "I led the research the whole app rests on, from understanding students’ needs to choosing the activities.",
+    "I designed the home screen, the games (from research to character design and building) and the entire mindfulness section.",
+    "I built the backend and worked on the remaining interfaces.",
+  ],
+  chapters: "Chapters",
+  c1: { n: "01", t: "The interface", lead: "These are screens from the app. Each one names a choice in words and colour, and gives one step instead of a long list." },
+  shotsLabel: "Screens from my project",
+  c2: { n: "02", t: "The idea", lead: "Instead of opening with a list, the experience starts with one moment: the student names a feeling and gets one suggested activity." },
+  flowLabel: "From a feeling to an activity",
+  flow: [["1", "Choose a feeling"], ["2", "See one suggestion"], ["3", "Open the activity"]],
+  flowNote: "This is a design concept for the experience, not a diagnostic tool or a substitute for professional support.",
+  researchSum: "The research the idea rests on", researchLead: "Interviews and a survey before the interface was designed:",
+  researchRows: [["Interviews with gifted students", "15"], ["Validated survey responses", "287"]],
+  researchNote: "The sample was mostly female students aged 15 to 18 in the Makkah region.",
+  decisionsSum: "Decisions that came from the research and testing",
+  decisions: [
+    "Privacy was the biggest barrier: 225 of 287 said protecting their personal information mattered, and only 74 had used a mental-health or meditation app before.",
+    "Anything that adds pressure was removed: no rankings between users, no comparing emotional states, no penalty for missing days.",
+    "The AI companion stays inside the app’s activities: no diagnosis or medical advice, and it points to a trusted adult when a message signals danger.",
+  ],
+  c3: { n: "03", t: "The takeaway", lead: "The app is built and was tested with students; the test measured ease of use, not the app’s effect on well-being." },
+  testSum: "What the test of the built app recorded",
+  testRows: [["Students in moderated sessions", "6"], ["Finished all three scenarios unaided", "6 of 6"], ["Reported nothing difficult or confusing", "5 of 6"], ["Functional tests passed after two fixes", "15 of 15"]],
+  limitsSum: "Limits of the test",
+  limits: [
+    "Ease of use was tested with six students, so it is not evidence that the app works.",
+    "A SUS questionnaire was administered but its score was not published, so I show no number for it.",
+    "Accessibility is partial: two contrast failures below AA (3.19:1 and 3.51:1), and the screen-reader test is pending.",
+    "The app is not on the app stores; there is a web demo.",
+  ],
+  next: "Next project", nextName: "Arcadea",
+  evTested: "Tested", evPlanned: "Not tested",
+};
+const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "mishkat-takeaway" };
+---
+<article class="mk container-wide" data-mishkat>
+  <a class="mk-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{t.back}</a>
+
+  <header class="mk-head">
+    <p class="mk-kicker"><Icon name="star" size={12} />{t.kicker}</p>
+    <h1 transition:name="title-mishkat">{ar ? "مِشكاة" : "Mishkat"}</h1>
+    <p class="mk-lede">{t.lede}</p>
+    <div class="mk-actions">
+      <a class="mk-live" href="https://pwa.mishkat.us/" target="_blank" rel="noopener">{t.live}<span aria-hidden="true"> ↗</span><span class="sr-only">{t.liveSr}</span></a>
+    </div>
+  </header>
+
+  <nav class="mk-nav" aria-label={t.chapters} data-mk-nav>
+    <ul role="list">
+      <li><a href={`#${ids.interface}`} data-ch={ids.interface}><b dir="ltr">{t.c1.n}</b>{t.c1.t}</a></li>
+      <li><a href={`#${ids.idea}`} data-ch={ids.idea}><b dir="ltr">{t.c2.n}</b>{t.c2.t}</a></li>
+      <li><a href={`#${ids.takeaway}`} data-ch={ids.takeaway}><b dir="ltr">{t.c3.n}</b>{t.c3.t}</a></li>
+    </ul>
+  </nav>
+
+  <section class="mk-ch mk-ui" id={ids.interface} aria-labelledby="mk-c1">
+    <header class="mk-ch-head">
+      <p class="mk-num" dir="ltr">{t.c1.n}</p>
+      <h2 id="mk-c1">{t.c1.t}</h2>
+      <p>{t.c1.lead}</p>
+    </header>
+    <ul class="mk-shots" role="list" aria-label={t.shotsLabel}>
+      {shots.map((s, i) => (
+        <li>
+          <figure>
+            <span class="mk-phone"><img src={withBase(`/img/projects/mishkat/${s.file}.webp`)} width="393" height="852" alt={s.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" /></span>
+            <figcaption><b>{s.cap}</b><span>{s.note}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <aside class="mk-role">
+      <h3>{t.role}</h3>
+      <ul>{t.roleList.map((r) => <li>{r}</li>)}</ul>
+    </aside>
+    <ReviewFlag locale={locale} required={["home_screen_capture", "running_app_screens"]} />
+  </section>
+
+  <section class="mk-ch mk-idea" id={ids.idea} aria-labelledby="mk-c2">
+    <header class="mk-ch-head">
+      <p class="mk-num" dir="ltr">{t.c2.n}</p>
+      <h2 id="mk-c2">{t.c2.t}</h2>
+      <p>{t.c2.lead}</p>
+    </header>
+    <figure class="mk-flow">
+      <figcaption>{t.flowLabel}</figcaption>
+      <ol>{t.flow.map(([n, label]) => <li><b dir="ltr">{n}</b><span>{label}</span></li>)}</ol>
+      <p class="mk-note">{t.flowNote}</p>
+    </figure>
+    <details class="mk-more">
+      <summary>{t.researchSum}</summary>
+      <div class="mk-more-body">
+        <p class="mk-ev"><EvidenceDot status="tested" locale={locale} small />{t.researchLead}</p>
+        <dl class="mk-nums">{t.researchRows.map(([k, v]) => <div><dt>{k}</dt><dd dir="ltr">{v}</dd></div>)}</dl>
+        <p class="mk-note">{t.researchNote}</p>
+      </div>
+    </details>
+    <details class="mk-more">
+      <summary>{t.decisionsSum}</summary>
+      <div class="mk-more-body"><ul class="mk-list">{t.decisions.map((d) => <li>{d}</li>)}</ul></div>
+    </details>
+  </section>
+
+  <section class="mk-ch mk-take" id={ids.takeaway} aria-labelledby="mk-c3">
+    <header class="mk-ch-head">
+      <p class="mk-num" dir="ltr">{t.c3.n}</p>
+      <h2 id="mk-c3">{t.c3.t}</h2>
+      <p>{t.c3.lead}</p>
+    </header>
+    <details class="mk-more">
+      <summary>{t.testSum}</summary>
+      <div class="mk-more-body">
+        <p class="mk-ev"><EvidenceDot status="tested" locale={locale} small />{t.evTested}</p>
+        <dl class="mk-nums">{t.testRows.map(([k, v]) => <div><dt>{k}</dt><dd dir="ltr">{v}</dd></div>)}</dl>
+      </div>
+    </details>
+    <details class="mk-more">
+      <summary>{t.limitsSum}</summary>
+      <div class="mk-more-body"><ul class="mk-list">{t.limits.map((d) => <li>{d}</li>)}</ul></div>
+    </details>
+    <ReviewFlag locale={locale} required={["reflection", "contribution_gp1_gp2"]} />
+    <a class="mk-next" href={localePath(locale, "work/arcadea")}><span>{t.next}</span><strong>{t.nextName}</strong><Icon name="arrow" size={18} dir /></a>
+  </section>
+</article>
+
+<style>
+  .mk { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
+  .mk-back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); text-decoration: none; }
+  .mk-back:focus-visible, .mk-live:focus-visible, .mk-next:focus-visible, .mk summary:focus-visible, .mk-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .mk-head { display: grid; gap: var(--space-4); max-inline-size: 46rem; margin-block-start: calc(var(--space-5) * -1); }
+  .mk-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--text-accent); font-weight: 600; }
+  .mk-head h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1.1; }
+  .mk-lede { margin: 0; font-size: clamp(1.05rem, .95rem + .6vw, 1.35rem); color: var(--text-secondary); line-height: 1.75; }
+  .mk-live { display: inline-flex; align-items: center; min-block-size: 48px; padding-inline: 22px; border-radius: var(--radius-pill); background: var(--action-default);
+    color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+  :global(:root[data-theme="light"]) .mk-live { color: #fff; }
+  .mk-live:active { transform: scale(.97); }
+
+  .mk-nav { position: sticky; inset-block-start: calc(var(--header-h) + 6px); z-index: 20; margin-block: calc(var(--space-5) * -1) calc(var(--space-4) * -1); }
+  .mk-nav ul { list-style: none; margin: 0; padding: 6px; display: flex; gap: 4px; inline-size: fit-content; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none;
+    border-radius: var(--radius-pill); border: 1px solid color-mix(in oklab, var(--text-primary) 14%, transparent);
+    background: color-mix(in oklab, var(--surface-default) 62%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); }
+  .mk-nav a { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px; border-radius: var(--radius-pill); color: var(--text-secondary); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .mk-nav a b { font-family: var(--font-latin); color: var(--text-accent); }
+  .mk-nav a[aria-current="true"] { background: var(--action-default); color: var(--text-inverse); }
+  .mk-nav a[aria-current="true"] b { color: inherit; }
+  @media (max-width: 720px) { .mk-nav ul { inline-size: 100%; } .mk-nav a { padding-inline: 12px; } }
+
+  .mk-ch { display: grid; gap: var(--space-5); scroll-margin-block-start: calc(var(--header-h) + 76px); }
+  .mk-ch-head { display: grid; gap: var(--space-2); max-inline-size: 42rem; }
+  .mk-num { margin: 0; font-family: var(--font-latin); font-weight: 700; color: var(--text-accent); letter-spacing: .08em; }
+  .mk-ch-head h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); line-height: 1.2; }
+  .mk-ch-head p:last-child { margin: 0; color: var(--text-secondary); line-height: 1.8; font-size: 1.0625rem; }
+
+  /* Chapter 1: the screens lead, on a paper sheet. */
+  .mk-shots { list-style: none; margin: 0; padding: clamp(18px, 4vw, 40px); display: grid; gap: clamp(16px, 3vw, 32px); grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: var(--radius-32); border: 1px solid var(--border-subtle);
+    background: radial-gradient(60% 70% at 50% 100%, color-mix(in oklab, var(--brand-primary) 38%, transparent), transparent 72%), var(--surface-subtle);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 10%, transparent), 0 40px 80px -56px rgb(0 0 0 / .7); }
+  @media (min-width: 900px) { .mk-shots { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .mk-shots figure { margin: 0; display: grid; gap: var(--space-3); }
+  .mk-phone { display: block; padding: 5px; border-radius: 28px; background: var(--id-ink, #0e121c); box-shadow: 0 26px 50px -24px rgb(0 0 0 / .75); }
+  .mk-phone img { display: block; inline-size: 100%; block-size: auto; border-radius: 23px; }
+  .mk-shots figcaption { display: grid; gap: 4px; }
+  .mk-shots figcaption b { font-weight: 650; color: var(--text-primary); }
+  .mk-shots figcaption span { color: var(--text-secondary); font-size: .9rem; line-height: 1.65; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .mk-shots li { transition: transform var(--motion-fast) ease; }
+    .mk-shots li:hover { transform: translateY(-6px); }
+  }
+  .mk-role { display: grid; gap: var(--space-3); max-inline-size: 46rem; }
+  .mk-role h3 { margin: 0; font-family: var(--font-heading); font-size: 1.35rem; }
+  .mk-role ul, .mk-list { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-2); color: var(--text-secondary); line-height: 1.75; }
+  .mk-role li::marker, .mk-list li::marker { color: var(--brand-secondary); }
+
+  /* Chapter 2: the three-step path. */
+  .mk-flow { margin: 0; display: grid; gap: var(--space-3); padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-24); border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
+  .mk-flow figcaption { font-weight: 650; color: var(--text-accent); }
+  .mk-flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); counter-reset: none; }
+  .mk-flow li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--radius-16); background: var(--surface-elevated); border: 1px solid var(--border-subtle); }
+  .mk-flow li b { display: grid; place-items: center; flex: none; inline-size: 36px; block-size: 36px; border-radius: 50%; background: var(--action-default); color: var(--text-inverse); font-family: var(--font-latin); }
+  :global(:root[data-theme="light"]) .mk-flow li b { color: #fff; }
+  .mk-note { margin: 0; color: var(--text-muted); font-size: .9rem; line-height: 1.7; }
+
+  /* Details: results live here, closed by default. */
+  .mk-more { border-radius: var(--radius-20); border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
+  .mk-more summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 56px; padding: 12px 20px; font-weight: 650; color: var(--text-primary); border-radius: var(--radius-20); }
+  .mk-more summary::-webkit-details-marker { display: none; }
+  .mk-more summary::after { content: "+"; font-family: var(--font-latin); font-size: 1.4rem; color: var(--text-accent); transition: transform var(--motion-fast) ease; }
+  .mk-more[open] summary::after { content: "−"; }
+  .mk-more-body { display: grid; gap: var(--space-3); padding: 0 20px 20px; }
+  .mk-ev { margin: 0; display: flex; align-items: center; gap: 10px; color: var(--text-secondary); }
+  .mk-nums { margin: 0; display: grid; gap: 1px; border-radius: var(--radius-16); overflow: hidden; border: 1px solid var(--border-subtle); background: var(--border-subtle); }
+  .mk-nums div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 16px; background: var(--surface-default); }
+  .mk-nums dt { color: var(--text-secondary); }
+  .mk-nums dd { margin: 0; font-family: var(--font-latin); font-weight: 700; font-size: 1.15rem; color: var(--text-primary); white-space: nowrap; }
+
+  .mk-next { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-block-size: 56px; padding-inline: 24px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); color: var(--text-primary); text-decoration: none; }
+  .mk-next span { color: var(--text-secondary); }
+  .mk-next strong { font-family: var(--font-latin); }
+  @media (hover: hover) and (pointer: fine) { .mk-next:hover { background: var(--action-default); color: var(--text-inverse); border-color: transparent; } .mk-next:hover span { color: inherit; } }
+</style>
+<script>
+  // Chapter scroll-spy (aria-current on the chapter in view) + review mode (?review=1 or #review).
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-mishkat]");
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = "1";
+    if (/[?&]review=1/.test(location.search) || location.hash === "#review") document.body.setAttribute("data-review", "1");
+    const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-mk-nav] a[data-ch]")];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mark = (id: string) => links.forEach((a) => a.dataset.ch === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    links.forEach((a) => a.addEventListener("click", (e) => {
+      const el = document.getElementById(a.dataset.ch ?? "");
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", `#${a.dataset.ch}`);
+      mark(a.dataset.ch ?? "");
+    }));
+    const io = new IntersectionObserver((entries) => {
+      const seen = entries.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (seen) mark(seen.target.id);
+    }, { rootMargin: "-30% 0px -55% 0px" });
+    links.forEach((a) => { const el = document.getElementById(a.dataset.ch ?? ""); if (el) io.observe(el); });
+  }
+  // A chapter link opened with a query string can land at the top after Astro restores history; reveal it.
+  function revealChapter() {
+    const hash = location.hash;
+    if (!/^#mishkat-(?:idea|interface|takeaway)$/.test(hash)) return;
+    requestAnimationFrame(() => {
+      if (location.hash !== hash || scrollY !== 0) return;
+      document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  document.addEventListener("astro:page-load", () => { init(); revealChapter(); });
+  window.addEventListener("pageshow", revealChapter);
+  init();
+  revealChapter();
+</script>

@@ -1,0 +1,16 @@
+---
+// Mishkat: the three-chapter case-study model (interface, idea, takeaway).
+import Base from "../../../layouts/Base.astro";
+import MishkatCase from "../../../components/case/MishkatCase.astro";
+import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale: Locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+const title = ar ? "مِشكاة: تطبيق عافية للطلبة الموهوبين" : "Mishkat: a wellness app for gifted students";
+const description = ar
+  ? "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: صمّمت الرئيسية والألعاب وقسم اليقظة الذهنية، وبنيت الخلفية، واختُبر مع ست طالبات."
+  : "Mishkat, an Arabic wellness app for gifted students: I designed the home, games and mindfulness sections, built the backend, and it was tested with six students.";
+---
+<Base locale={locale} title={title} description={description} path="/work/mishkat">
+  <MishkatCase locale={locale} />
+</Base>
