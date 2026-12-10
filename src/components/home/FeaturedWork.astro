@@ -9,8 +9,8 @@ const ar = locale === "ar";
 ---
 <section id="work" class="fw" aria-labelledby="fw-title">
   <div class="container-wide">
-    <p class="sec-k" data-reveal><span class="sec-num" dir="ltr">01</span>{ar ? "أرشيف المشاريع" : "Project archive"}</p>
-    <h2 id="fw-title" class="fw-h" data-split>{ar ? "مشاريع اشتغلت عليها من البحث إلى الواجهة" : "Projects I took from research to interface"}</h2>
+    <p class="sec-k" data-reveal><span class="sec-num" dir="ltr">01</span>{ar ? "أعمال مختارة" : "Selected work"}</p>
+    <h2 id="fw-title" class="fw-h" data-split>{ar ? "من البحث إلى المنتج" : "From research to product"}</h2>
     <p class="fw-s sec-rule" data-reveal>{ar ? "لمحة عن كل مشروع ودوري فيه. القصة كاملة داخل الملف." : "A glimpse of each project and my part in it. The full story is inside the file."}</p>
     <ProjectGlimpse locale={locale} />
     <a class="fw-all" href={localePath(locale, "work")}>{ar ? "كل الأعمال" : "All work"}</a>

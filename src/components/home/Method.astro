@@ -1,42 +1,114 @@
 ---
-// Home: "My method" — five steps, each with the project where it was applied.
-// Copy is first person and every proof line matches the project's own page.
-import "../../styles/method.css";
-import MethodThread from "./MethodThread.jsx";
+// Home: «كيف أتّخذ قرارات التصميم؟» — four activities of human-centred design (ISO 9241-210).
+// This is my own way of working, built on that framework. It is not an ISO text, and I did not use every tool in every project.
+// Each phase shows one real screen from the project that evidences it, and every proof line matches that project's own page.
 import { type Locale, localePath } from "../../lib/i18n";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
-const S = [
-  { slug: "mishkat",
-    title: { ar: "أبدأ بالناس قبل الشاشة", en: "People first, screens second" },
-    desc: { ar: "قبل ما أرسم شي، أعرف مين بيستخدم المنتج، ووش يبي يسوي، ووين يتعب اليوم.", en: "Before any design, I learn who the users are, what they are trying to do, and where they get stuck today." },
-    proof: { ar: "مِشكاة: قابلت 15 طالب، وجاوب على الاستبيان 293 شخص", en: "Mishkat: interviews with 15 students and a survey with 293 responses" } },
-  { slug: "rafiq",
-    title: { ar: "أرتّب الطريق قبل الألوان", en: "The path before the paint" },
-    desc: { ar: "أحدد مين بيستخدم التطبيق ووش يحتاج كل واحد، عشان يوصل للي يبيه بأقل ضغطات.", en: "I map roles and paths first, so every user reaches their goal in the fewest steps." },
-    proof: { ar: "سِراج: تطبيق واحد يخدم الحاج وقائد المجموعة", en: "Siraj: one app for two roles, the pilgrim and the group leader" } },
-  { slug: "wraf",
-    title: { ar: "أجرّب مع الناس وأصدّق اللي أشوفه", en: "I test, and trust what I see" },
-    desc: { ar: "أقعد مع الناس وهم يستخدمون التصميم، وأعدّل على اللي صار قدامي، مو على رأيي.", en: "I watch people use the design and base my decisions on what actually happened, not on my opinion." },
-    proof: { ar: "ورف: 4 من 7 أشخاص ضاعوا وهم يتنقلون بين الصفحات", en: "WRAF: 4 of 7 people got lost moving between pages" } },
-  { slug: "arcadea",
-    title: { ar: "أصمّم شي يسهل على المبرمج", en: "Design that is easy to build" },
-    desc: { ar: "أبرمج بنفسي، فأعرف وش يحتاج المبرمج: ألوان وخطوط وأزرار موحّدة، وشاشات جاهزة يبنيها على طول.", en: "I code too, so I design with the developer in mind: a clear design system and screens ready to build." },
-    proof: { ar: "Arcadea: صمّمت الأساس، وبنيت شاشات بنفسي بـ Flutter", en: "Arcadea: I designed the foundations and built screens in Flutter" } },
-  { slug: "mental-health-platforms",
-    title: { ar: "ما أوقف بعد ما ينزل المنتج", en: "I measure after launch" },
-    desc: { ar: "بعد ما يوصل المنتج للناس، أراجعه وأشوف وين يتعبون، وأبدأ بالأهم.", en: "A live product shows what a prototype can't. I evaluate it and rank the fixes by their impact on users." },
-    proof: { ar: "منصات الصحة النفسية: راجعت طريقة الحجز في 3 منصات", en: "Mental health platforms: I evaluated booking on 3 platforms" } },
+type L = { ar: string; en: string };
+const P: { n: string; slug: string; img: string; w: number; h: number; title: L; sub: L; desc: L; tools: string[]; project: L; proof: L; alt: L }[] = [
+  { n: "01", slug: "mishkat", img: "/img/projects/mishkat/mood-match-color.webp", w: 393, h: 852,
+    title: { ar: "الفهم والاستكشاف", en: "Understand & Explore" }, sub: { ar: "Understand & Explore", en: "الفهم والاستكشاف" },
+    desc: { ar: "أفهم المستخدمين وأهدافهم وسياق الاستخدام، وأحدد الأسئلة التي يحتاج المشروع إلى الإجابة عنها.", en: "I learn who the users are, what they are trying to do and where, and name the questions the project has to answer." },
+    tools: ["User Interviews", "Surveys", "Contextual Research", "Desk Research", "Competitive Analysis", "User Needs"],
+    project: { ar: "مِشكاة", en: "Mishkat" }, proof: { ar: "استبيان بـ293 ردًا ومقابلات مع طلاب، وكل قرار في الواجهة مربوط بما وُثّق منها.", en: "A survey with 293 responses and interviews with students; each interface decision is tied to what they documented." },
+    alt: { ar: "مِشكاة: لعبة مطابقة الشعور باللون", en: "Mishkat: match a feeling to a colour" } },
+  { n: "02", slug: "rafiq", img: "/img/projects/rafiq/v6/home-light.webp", w: 402, h: 874,
+    title: { ar: "التحليل وتحديد المتطلبات", en: "Define Requirements" }, sub: { ar: "Define Requirements", en: "التحليل وتحديد المتطلبات" },
+    desc: { ar: "أحلل نتائج البحث، وأحدد المشكلات والاحتياجات والمتطلبات التي يجب أن يحققها التصميم.", en: "I analyse what the research showed and set the problems, needs and requirements the design must meet." },
+    tools: ["Affinity Mapping", "Problem Definition", "User Requirements", "Personas", "Journey Mapping", "Task Analysis"],
+    project: { ar: "سِراج", en: "Siraj" }, proof: { ar: "فصلت احتياجات الحاج عن احتياجات قائد المجموعة في تطبيق واحد. دراسة تصميم في Figma، بدون اختبار مع مستخدمين.", en: "I separated the pilgrim’s needs from the group leader’s in one app. A design study in Figma, with no testing with users." },
+    alt: { ar: "سِراج: الرئيسية للحاج", en: "Siraj: pilgrim home" } },
+  { n: "03", slug: "arcadea", img: "/img/projects/arcadea/library-all.webp", w: 402, h: 874,
+    title: { ar: "التصميم والنمذجة", en: "Design & Prototype" }, sub: { ar: "Design & Prototype", en: "التصميم والنمذجة" },
+    desc: { ar: "أحوّل المتطلبات إلى تدفقات استخدام وواجهات ونماذج تفاعلية قابلة للتجربة.", en: "I turn requirements into user flows, interfaces and interactive prototypes people can try." },
+    tools: ["Information Architecture", "User Flows", "Wireframes", "Interaction Design", "UI Design", "Prototyping", "Design Systems"],
+    project: { ar: "Arcadea", en: "Arcadea" }, proof: { ar: "بدأت بنظام التصميم، ثم 23 شاشة في ثلاثة مسارات، وبنيت جزءًا منها بـ Flutter.", en: "I started with the design system, then 23 screens in three flows, and built part of them in Flutter." },
+    alt: { ar: "Arcadea: مكتبة الألعاب", en: "Arcadea: the game library" } },
+  { n: "04", slug: "wraf", img: "/img/projects/wraf/recipes-grid.webp", w: 428, h: 958,
+    title: { ar: "التقييم والتحسين", en: "Evaluate & Iterate" }, sub: { ar: "Evaluate & Iterate", en: "التقييم والتحسين" },
+    desc: { ar: "أقيّم الحلول باستخدام أساليب مناسبة، وأحدد مواضع التعثر وأولويات التحسين، وأعود إلى المراحل السابقة عند الحاجة.", en: "I evaluate solutions with suitable methods, find where people get stuck, rank what to improve, and go back to earlier phases when needed." },
+    tools: ["Usability Testing", "Heuristic Evaluation", "Accessibility Evaluation", "SUS", "Iteration"],
+    project: { ar: "ورف", en: "WRAF" }, proof: { ar: "اختبار مع 7 مشاركين: في 4 من 7 سجلات ظهرت مشكلة في التنقل.", en: "A test with 7 participants: in 4 of 7 records a navigation problem appeared." },
+    alt: { ar: "ورف: شاشة الوصفات", en: "WRAF: the recipes screen" } },
 ];
-const steps = S.map((s) => ({ title: s.title[locale], desc: s.desc[locale], proof: s.proof[locale], href: localePath(locale, `work/${s.slug}`) }));
-const labels = { applied: ar ? "طبّقتها في" : "Applied in", arrow: ar ? "←" : "→" };
+const t = ar ? {
+  k: "طريقة عملي", h: "كيف أتّخذ قرارات التصميم؟",
+  s: "أبدأ بفهم المستخدم وسياق استخدامه، وأحوّل النتائج إلى متطلبات وقرارات تصميم، ثم أختبر الحلول وأطوّرها بحسب ما أتعلمه.",
+  tools: "أدوات أستخدمها بحسب المشروع", ev: "الدليل", open: "استكشف دراسة الحالة",
+  loop: "المراحل ليست خطًا مستقيمًا: نتائج التقييم ترجعني إلى التحليل أو التصميم.",
+  a11y: "إمكانية الوصول اعتبار مستمر في المراحل الأربع.",
+  note: "هذه طريقة عمل مبنية على التصميم المرتكز على الإنسان (ISO 9241-210)، وليست نصًّا من المعيار، ولم أطبّق كل أداة في كل مشروع. والبرمجة قدرة تدعم الطريقة حين يحتاجها المشروع.",
+} : {
+  k: "How I work", h: "How do I make design decisions?",
+  s: "I start by understanding users and their context, turn findings into requirements and design decisions, then test solutions and develop them from what I learn.",
+  tools: "Tools I use, depending on the project", ev: "Evidence", open: "Explore the case study",
+  loop: "The phases are not a straight line: evaluation results send me back to analysis or design.",
+  a11y: "Accessibility is a constant consideration across all four phases.",
+  note: "This is my own way of working, built on human-centred design (ISO 9241-210). It is not text from the standard, and I did not apply every tool in every project. Coding is a capability that supports it when a project needs it.",
+};
 ---
-<section class="method" aria-labelledby="method-title">
+<section class="meth" aria-labelledby="method-title">
   <div class="container-wide">
-    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{ar ? "منهجيتي" : "My method"}</p>
-    <h2 id="method-title" class="method-h">{ar ? "خمس خطوات أمشي عليها، وكل وحدة عليها دليل" : "Five steps, each with proof"}</h2>
-    <p class="method-s sec-rule">{ar ? "النجمة في هويتي تعني دليل، وكل نجمة هنا توديك للمشروع اللي سويت فيه الخطوة." : "In my identity a star marks evidence. Each star here takes you to the project where I applied the step."}</p>
-    <MethodThread client:visible steps={steps} labels={labels} />
+    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{t.k}</p>
+    <h2 id="method-title" class="meth-h">{t.h}</h2>
+    <p class="meth-s sec-rule">{t.s}</p>
+    <ol class="meth-grid" role="list">
+      {P.map((p) => (
+        <li class="meth-card">
+          <div class="meth-top">
+            <span class="meth-n" dir="ltr">{p.n}</span>
+            <div class="meth-ttl">
+              <h3>{p.title[locale]}</h3>
+              <span class="meth-sub" dir={ar ? "ltr" : "rtl"} lang={ar ? "en" : "ar"}>{p.sub[locale]}</span>
+            </div>
+          </div>
+          <p class="meth-d">{p.desc[locale]}</p>
+          <div class="meth-tools"><span class="meth-lab">{t.tools}</span>
+            <ul role="list" dir="ltr">{p.tools.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="meth-ev">
+            <img src={p.img} width={p.w} height={p.h} alt={p.alt[locale]} loading="lazy" decoding="async" />
+            <div class="meth-ev-t"><span class="meth-lab">{t.ev}</span>
+              <p><b>{p.project[locale]}</b>: {p.proof[locale]}</p>
+              <a class="meth-go" href={localePath(locale, "work/" + p.slug)}>{t.open}<span class="sr-only"> — {p.project[locale]}</span></a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="meth-loop"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="meth-loop-i"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.loop}</p>
+    <p class="meth-a11y">{t.a11y}</p>
+    <p class="meth-note">{t.note}</p>
   </div>
 </section>
+<style>
+  .meth { padding-block: var(--space-8); }
+  .meth-h { margin: var(--space-3) 0 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem); line-height: 1.25; text-wrap: balance; }
+  html[lang="ar"] .meth-h { line-height: 1.45; }
+  .meth-s { margin: var(--space-3) 0 var(--space-7); max-inline-size: 44em; color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; }
+  .meth-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .meth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .meth-card { display: grid; gap: var(--space-3); align-content: start; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-20, 20px); background: var(--surface-subtle); border: 1px solid var(--border-subtle); min-inline-size: 0; }
+  .meth-top { display: flex; align-items: center; gap: 14px; }
+  .meth-n { display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--text-accent); font-family: var(--font-latin); font-weight: 600; }
+  .meth-ttl { display: grid; gap: 2px; min-inline-size: 0; }
+  .meth h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); line-height: 1.4; }
+  .meth-sub { color: var(--text-muted); font-size: .9rem; text-align: start; }
+  .meth-d { margin: 0; color: var(--text-secondary); line-height: 1.85; }
+  .meth-lab { display: block; color: var(--text-muted); font-size: .85rem; font-weight: 600; margin-block-end: 6px; }
+  .meth-tools ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .meth-tools li { padding: 4px 10px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--brand-primary) 16%, transparent); font-size: .8rem; color: var(--text-primary); }
+  .meth-ev { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: start; padding-block-start: var(--space-3); border-block-start: 1px solid var(--border-subtle); }
+  .meth-ev img { inline-size: 84px; block-size: auto; border-radius: 12px; border: 1px solid var(--border-subtle); }
+  .meth-ev-t p { margin: 0 0 8px; color: var(--text-secondary); line-height: 1.75; font-size: .95rem; }
+  .meth-ev-t p b { color: var(--text-primary); }
+  .meth-go { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--text-accent); font-weight: 600; text-underline-offset: 4px; }
+  .meth-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+  .meth-loop { display: flex; align-items: center; gap: 10px; margin: var(--space-6) 0 0; color: var(--text-primary); font-weight: 600; line-height: 1.7; }
+  .meth-loop-i { flex: none; color: var(--text-accent); }
+  .meth-a11y { margin: var(--space-2) 0 0; color: var(--text-secondary); }
+  .meth-note { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: .9rem; line-height: 1.75; max-inline-size: 60em; }
+  @media (hover: hover) and (pointer: fine) { .meth-go:hover { text-decoration: underline; } }
+</style>

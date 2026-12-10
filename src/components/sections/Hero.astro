@@ -20,7 +20,7 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     ))}
   </div>
   <div class="container-wide hero-c">
-    <p class="hero-status" data-hero-item><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
+    <p class="hero-label" data-hero-item>{H.kicker[locale]}</p>
     <h1 id="hero-title" class="hero-title">
       {H.h1[locale].map((l) => <span class="hero-line">{l}</span>)}
     </h1>
@@ -30,10 +30,10 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     </ul>
     <div class="hero-actions" data-hero-item>
       <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}<Icon name="arrow" size={18} dir /></a>
-      <a class="hero-secondary" href={localePath(locale, "contact") + "#request"}>{ar ? "طلب خدمة" : "Request a service"}<Icon name="send" size={18} dir /></a>
-      <a class="hero-link" href={localePath(locale, "services")}><Icon name="star" size={14} />{H.cta2[locale]}</a>
+      <a class="hero-secondary" href={localePath(locale, "contact") + "#request"}>{ar ? "ابدأ مشروعك معي" : "Start your project with me"}<Icon name="send" size={18} dir /></a>
       <a class="hero-link" href={localePath(locale, "cv")}><Icon name="file" size={18} />{ar ? "السيرة الذاتية" : "CV"}</a>
     </div>
+    <p class="hero-status" data-hero-item><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
   </div>
 </section>
 <style>
@@ -46,6 +46,8 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   .hero-status { margin: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding-inline: 14px;
     border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-secondary); font-size: .9375rem; font-weight: 500;
     background: color-mix(in oklab, var(--surface-default) 60%, transparent); }
+  .hero-label { margin: 0; color: var(--text-accent); font-weight: 600; font-size: .95rem; text-wrap: balance; }
+  html[lang="en"] .hero-label { text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
   .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--status-success); box-shadow: 0 0 0 4px color-mix(in oklab, var(--status-success) 25%, transparent); }
   .hero-title { margin: 0; max-inline-size: 20em; font-family: var(--font-heading); font-weight: 700; color: var(--text-primary);
     font-size: clamp(2.2rem, 1rem + 3.6vw, 4rem); line-height: 1.2; text-wrap: balance; }

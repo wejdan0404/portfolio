@@ -13,10 +13,14 @@ RULES = {
     # gendered / second-person imperatives the brand rule bans (whole Arabic words only)
     "gendered-imperative": rf"(?<![{AR}])(اختر|اختاري|اكتب|اكتبي|جرّب|جرب|جرّبي|جربي|اختصر|تبي|تشوف|تشوفين|اقرأ|اقرئي|تواصلي|اضغط|اضغطي|انقر|شوف|شوفي|حمّلي|ارسلي|أعد|أعيدي|أرجع|أرجِع|أرجعي|ابدأ|ابدئي|اعرض|اعرضي|حمّل|حمل|انسخ|انسخي|أرسل|أرسلي|ارسل|اطلب|اطلبي|تصفّح|تصفح|استكشف|ادخل|سجّل|اكتشف|خذ|خذي|تعال|تعالي|راسل|راسلي|راسلني|اتصل|اتصلي)(?![{AR}])",
 }
+# Labels the owner approved verbatim (master brief, Dec 2026): masculine imperatives allowed only in these exact phrases.
+APPROVED = ["استكشف أعمالي", "ابدأ مشروعك معي", "جرّب المشروع", "استكشف دراسة الحالة"]
 def text_of(raw):
     raw = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", raw, flags=re.S | re.I)
     attrs = " ".join(re.findall(r'(?:alt|aria-label|title|content|placeholder|data-[a-z-]+)="([^"]*)"', raw))
-    return html.unescape(re.sub(r"<[^>]+>", " ", raw) + " " + attrs)
+    out = html.unescape(re.sub(r"<[^>]+>", " ", raw) + " " + attrs)
+    for ph in APPROVED: out = out.replace(ph, " ")
+    return out
 fail = 0
 for name, pat in RULES.items():
     hits = []

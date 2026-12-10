@@ -1,22 +1,22 @@
 // Generated from /home/claude/gen/home_v2_content.py (Figma 00K PORTFOLIO V2).
 export const HOME = {
  "kicker": {
-  "ar": "تفاعل الإنسان والحاسب  /  تصميم  /  تطوير",
-  "en": "RESEARCH  /  DESIGN  /  DEVELOPMENT"
+  "ar": "تفاعل الإنسان مع الحاسب · تصميم المنتجات الرقمية",
+  "en": "Human-computer interaction · Digital product design"
  },
  "h1": {
   "ar": [
    "أهلًا، أنا وجدان",
-   "أبحث مع المستخدمين، وأصمّم على اللي أتعلّمه منهم."
+   "أصمّم تجارب رقمية تبدأ بفهم الإنسان."
   ],
   "en": [
    "Welcome, I’m Wejdan",
-   "I research with users, then design from what I learn."
+   "I design digital experiences that begin with understanding people."
   ]
  },
  "lede": {
-  "ar": "مصممة تجربة مستخدم وواجهات. أخطط للبحث وأختبر التصاميم مع مستخدمين حقيقيين، وأصمّم الواجهات وأنظمة التصميم، وأبنيها بالكود لما يحتاج المشروع.",
-  "en": "A UX and interface designer. I plan research and test designs with real users, design interfaces and design systems, and build them in code when a project needs it."
+  "ar": "مصممة منتجات رقمية وباحثة تجربة مستخدم، بخلفية أكاديمية في تفاعل الإنسان مع الحاسب. أجمع بين البحث والتصميم والتطوير لبناء تجارب واضحة وقابلة للاستخدام.",
+  "en": "A digital product designer and UX researcher with an academic background in human-computer interaction. I combine research, design and development to build clear, usable experiences."
  },
  "railTitle": {
   "ar": "كيف أعمل",
@@ -41,8 +41,8 @@ export const HOME = {
   "en": "DISCOVER  →  DESIGN  →  BUILD"
  },
  "cta1": {
-  "ar": "أعمالي",
-  "en": "See my work"
+  "ar": "استكشف أعمالي",
+  "en": "Explore my work"
  },
  "cta2": {
   "ar": "الخدمات",
