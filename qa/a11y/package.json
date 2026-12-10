@@ -1,0 +1,20 @@
+{
+  "name": "wejdan-a11y-checks",
+  "private": true,
+  "type": "module",
+  "description": "Automated accessibility checks of the built site: axe on every page, and what a real NVDA reads.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test:axe": "playwright test -c playwright.axe.config.mjs",
+    "test:nvda": "playwright test -c playwright.nvda.config.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@guidepup/guidepup": "0.41.0",
+    "@guidepup/playwright": "0.21.0",
+    "@guidepup/setup": "0.30.0",
+    "@playwright/test": "1.65.2"
+  }
+}
