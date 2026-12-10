@@ -36,6 +36,7 @@ const t = ar ? {
 };
 const direct = [
   { i: "mail", k: ar ? "البريد" : "Email", v: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}`, ext: false },
+  { i: "chat", k: ar ? "واتساب" : "WhatsApp", v: SITE_CONTACT.whatsapp.display, href: SITE_CONTACT.whatsapp.url, ext: true },
   { i: "linkedin", k: ar ? "لينكدإن" : "LinkedIn", v: SITE_CONTACT.linkedin.handle, href: SITE_CONTACT.linkedin.url, ext: true },
   { i: "x", k: "X", v: SITE_CONTACT.x.handle, href: SITE_CONTACT.x.url, ext: true },
   { i: "github", k: "GitHub", v: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
