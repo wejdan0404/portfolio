@@ -9,25 +9,25 @@ const { locale } = Astro.props;
 const ar = locale === "ar";
 const S = [
   { slug: "mishkat",
-    title: { ar: "أبدأ بالناس، مو بالشاشة", en: "People first, screens second" },
-    desc: { ar: "قبل أي تصميم أعرف مين المستخدم، ووش يحاول يسوي، ووين يتعثر اليوم.", en: "Before any design, I learn who the users are, what they are trying to do, and where they get stuck today." },
-    proof: { ar: "مِشكاة: مقابلات مع 15 طالبًا واستبانة بـ 287 استجابة", en: "Mishkat: interviews with 15 students and a survey with 287 responses" } },
+    title: { ar: "أبدأ بالناس قبل الشاشة", en: "People first, screens second" },
+    desc: { ar: "قبل ما أرسم شي، أعرف مين بيستخدم المنتج، ووش يبي يسوي، ووين يتعب اليوم.", en: "Before any design, I learn who the users are, what they are trying to do, and where they get stuck today." },
+    proof: { ar: "مِشكاة: قابلت 15 طالب، وجاوب على الاستبيان 287 شخص", en: "Mishkat: interviews with 15 students and a survey with 287 responses" } },
   { slug: "rafiq",
     title: { ar: "أرتّب الطريق قبل الألوان", en: "The path before the paint" },
-    desc: { ar: "أرسم الأدوار والمسارات أولًا، عشان كل مستخدم يوصل لهدفه بأقل خطوات.", en: "I map roles and paths first, so every user reaches their goal in the fewest steps." },
-    proof: { ar: "سِراج: تطبيق واحد لدورين، الحاج وقائد المجموعة", en: "Siraj: one app for two roles, the pilgrim and the group leader" } },
+    desc: { ar: "أحدد مين بيستخدم التطبيق ووش يحتاج كل واحد، عشان يوصل للي يبيه بأقل ضغطات.", en: "I map roles and paths first, so every user reaches their goal in the fewest steps." },
+    proof: { ar: "سِراج: تطبيق واحد يخدم الحاج وقائد المجموعة", en: "Siraj: one app for two roles, the pilgrim and the group leader" } },
   { slug: "wraf",
-    title: { ar: "أختبر، وأصدّق اللي أشوفه", en: "I test, and trust what I see" },
-    desc: { ar: "أراقب الناس وهم يستخدمون التصميم، وأبني قراري على اللي صار فعلًا، مو على رأيي.", en: "I watch people use the design and base my decisions on what actually happened, not on my opinion." },
-    proof: { ar: "ورف: 4 من 7 مشاركين تعثروا في التنقل", en: "WRAF: 4 of 7 participants struggled with navigation" } },
+    title: { ar: "أجرّب مع الناس وأصدّق اللي أشوفه", en: "I test, and trust what I see" },
+    desc: { ar: "أقعد مع الناس وهم يستخدمون التصميم، وأعدّل على اللي صار قدامي، مو على رأيي.", en: "I watch people use the design and base my decisions on what actually happened, not on my opinion." },
+    proof: { ar: "ورف: 4 من 7 أشخاص ضاعوا وهم يتنقلون بين الصفحات", en: "WRAF: 4 of 7 people got lost moving between pages" } },
   { slug: "arcadea",
-    title: { ar: "أسلّم تصميمًا يسهل بناؤه", en: "Design that is easy to build" },
-    desc: { ar: "أبرمج بنفسي، فأصمّم وأنا أفكر بالمطوّر: نظام تصميم واضح، وشاشات جاهزة للتنفيذ.", en: "I code too, so I design with the developer in mind: a clear design system and screens ready to build." },
-    proof: { ar: "Arcadea: نظام التصميم، وشاشات بنيتها بـ Flutter", en: "Arcadea: the design system, and screens I built in Flutter" } },
+    title: { ar: "أصمّم شي يسهل على المبرمج", en: "Design that is easy to build" },
+    desc: { ar: "أبرمج بنفسي، فأعرف وش يحتاج المبرمج: ألوان وخطوط وأزرار موحّدة، وشاشات جاهزة يبنيها على طول.", en: "I code too, so I design with the developer in mind: a clear design system and screens ready to build." },
+    proof: { ar: "Arcadea: صمّمت الأساس، وبنيت شاشات بنفسي بـ Flutter", en: "Arcadea: I designed the foundations and built screens in Flutter" } },
   { slug: "mental-health-platforms",
-    title: { ar: "أقيس بعد الإطلاق", en: "I measure after launch" },
-    desc: { ar: "المنتج المنشور يكشف أشياء ما يكشفها النموذج. أقيّمه، وأرتّب الإصلاحات حسب أثرها على المستخدم.", en: "A live product shows what a prototype can't. I evaluate it and rank the fixes by their impact on users." },
-    proof: { ar: "منصات الصحة النفسية: قيّمت الحجز في 3 منصات", en: "Mental health platforms: I evaluated booking on 3 platforms" } },
+    title: { ar: "ما أوقف بعد ما ينزل المنتج", en: "I measure after launch" },
+    desc: { ar: "بعد ما يوصل المنتج للناس، أراجعه وأشوف وين يتعبون، وأبدأ بالأهم.", en: "A live product shows what a prototype can't. I evaluate it and rank the fixes by their impact on users." },
+    proof: { ar: "منصات الصحة النفسية: راجعت طريقة الحجز في 3 منصات", en: "Mental health platforms: I evaluated booking on 3 platforms" } },
 ];
 const steps = S.map((s) => ({ title: s.title[locale], desc: s.desc[locale], proof: s.proof[locale], href: localePath(locale, `work/${s.slug}`) }));
 const labels = { applied: ar ? "طبّقتها في" : "Applied in", arrow: ar ? "←" : "→" };
@@ -35,8 +35,8 @@ const labels = { applied: ar ? "طبّقتها في" : "Applied in", arrow: ar ?
 <section class="method" aria-labelledby="method-title">
   <div class="container-wide">
     <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{ar ? "منهجيتي" : "My method"}</p>
-    <h2 id="method-title" class="method-h">{ar ? "خمس خطوات، وكل خطوة عليها دليل" : "Five steps, each with proof"}</h2>
-    <p class="method-s sec-rule">{ar ? "النجمة في هويتي علامة دليل. كل نجمة هنا توديك للمشروع اللي طبّقت فيه الخطوة." : "In my identity a star marks evidence. Each star here takes you to the project where I applied the step."}</p>
+    <h2 id="method-title" class="method-h">{ar ? "خمس خطوات أمشي عليها، وكل وحدة عليها دليل" : "Five steps, each with proof"}</h2>
+    <p class="method-s sec-rule">{ar ? "النجمة في هويتي تعني دليل، وكل نجمة هنا توديك للمشروع اللي سويت فيه الخطوة." : "In my identity a star marks evidence. Each star here takes you to the project where I applied the step."}</p>
     <MethodThread client:visible steps={steps} labels={labels} />
   </div>
 </section>
