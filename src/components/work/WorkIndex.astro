@@ -1,0 +1,61 @@
+---
+/**
+ * Project index for the work page: every project grouped by the kind of work it shows.
+ * Real links to real case pages; no counts, no claims beyond the project's own card.
+ */
+import { type Locale, localePath } from "../../lib/i18n";
+import { SHOWCASE } from "../../data/archive";
+import { CASES } from "../../data/cases";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const GROUPS: { id: string; title: { ar: string; en: string }; sub: string; slugs: string[] }[] = [
+  { id: "pdd", title: { ar: "تصميم المنتجات وتطويرها", en: "Product design and development" }, sub: "Product Design & Development", slugs: ["khuzama", "arcadea"] },
+  { id: "uxr", title: { ar: "بحث وتصميم تجربة المستخدم", en: "UX research and design" }, sub: "UX Research & Design", slugs: ["mishkat", "wraf"] },
+  { id: "ixd", title: { ar: "تصميم التفاعل", en: "Interaction design" }, sub: "Interaction Design", slugs: ["rafiq"] },
+  { id: "eval", title: { ar: "تقييم التجربة وإمكانية الوصول", en: "UX evaluation and accessibility" }, sub: "UX Evaluation & Accessibility", slugs: ["nusuk-accessibility", "mental-health-platforms"] },
+  { id: "tools", title: { ar: "أدوات رقمية", en: "Digital tools" }, sub: "Digital Tools", slugs: ["wejdan-studio"] },
+];
+const name = (slug: string) => {
+  const a = SHOWCASE.find((f) => f.slug === slug);
+  if (a) return { title: a.title[locale], kind: a.cat[locale] };
+  const c = CASES[slug];
+  return c ? { title: c.title[locale], kind: "" } : null;
+};
+const KIND: Record<string, { ar: string; en: string }> = {
+  "nusuk-accessibility": { ar: "تدقيق إمكانية الوصول", en: "Accessibility audit" },
+  "mental-health-platforms": { ar: "تقييم تجربة · 3 منصات", en: "UX evaluation · 3 platforms" },
+};
+const groups = GROUPS.map((g) => ({
+  ...g,
+  items: g.slugs.flatMap((s) => { const n = name(s); return n ? [{ slug: s, title: n.title, kind: n.kind || KIND[s]?.[locale] || "" }] : []; }),
+})).filter((g) => g.items.length);
+---
+<nav class="wi" aria-label={ar ? "فهرس المشاريع حسب النوع" : "Project index by type"}>
+  <ul class="wi-grid" role="list">
+    {groups.map((g) => (
+      <li class="wi-group">
+        <h2 class="wi-h">{g.title[locale]}</h2>
+        <span class="wi-sub" dir="ltr" lang="en">{g.sub}</span>
+        <ul role="list" class="wi-items">
+          {g.items.map((i) => (
+            <li><a href={localePath(locale, "work/" + i.slug)}><b>{i.title}</b>{i.kind && <span>{i.kind}</span>}</a></li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .wi { margin-block: clamp(1.5rem, 4vw, 2.5rem) 0; }
+  .wi-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .wi-group { padding: 18px 20px 20px; border-radius: 18px; border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
+  .wi-h { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; line-height: 1.5; }
+  .wi-sub { display: block; color: var(--text-muted); font-size: .8rem; margin-block: 2px 10px; text-align: start; }
+  .wi-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .wi-items a { display: grid; gap: 0; min-block-size: 44px; align-content: center; padding-inline: 10px; margin-inline: -10px; border-radius: 10px; text-decoration: none; color: var(--text-primary); }
+  .wi-items b { font-weight: 600; }
+  .wi-items span { color: var(--text-muted); font-size: .88rem; }
+  .wi-items a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .wi-items a:hover { background: color-mix(in oklab, var(--text-primary) 7%, transparent); } }
+</style>

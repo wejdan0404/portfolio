@@ -65,8 +65,7 @@ const FEATURED_DRAFTS: Featured[] = [
   },
 ];
 
-// Siraj stays in source while the portfolio feature is paused.
-export const FEATURED = FEATURED_DRAFTS.filter(({ slug }) => slug !== "rafiq");
+export const FEATURED = FEATURED_DRAFTS;
 
 // Every tool here is evidenced in at least one SOURCE file (cycle 0010 check). No "user research":
 // Siraj (slug rafiq) has a feature-research page but no study with users.

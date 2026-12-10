@@ -24,7 +24,7 @@ export const CASES: Record<string, CaseData> = {
       ar: "وَرْف تجربة لاكتشاف وصفات الشاي ومشاركتها مع مجتمع المهتمين. الفكرة واحدة، لكن كل تسليم ركّز على جانب مختلف من التصميم.",
       en: "WRAF is a concept for discovering and sharing tea recipes. Different course deliverables explored different parts of the same experience.",
     },
-    chips: [{ ar: "تطبيق وموقع", en: "App and website" }, { ar: "2024", en: "2024" }, { ar: "فريق من 4", en: "Team of 4" }],
+    chips: [{ ar: "تطبيق وموقع", en: "App and website" }, { ar: "2024", en: "2024" }],
     status: { ar: "تصوّر أكاديمي · اختبار مكتمل مع 7 مشاركين · لا إعادة تصميم موثّقة", en: "Academic concept · test completed with 7 participants · no redesign documented" },
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "قسم التفاعل بين الإنسان والحاسب، جامعة أم القرى · مشروع دراسي", en: "Department of Human-Computer Interaction, Umm Al-Qura University · coursework" } },
@@ -84,7 +84,7 @@ export const CASES: Record<string, CaseData> = {
       ar: "تصوّر أكاديمي لمساعد صوتي في خدمة السيارات: متى يؤكد الطلب، وكيف يصلح سوء الفهم، ومتى يترك للسائق مقاطعته. مواصفة تصميم في 22 صفحة وخطة اختبار لم تُنفَّذ.",
       en: "An academic concept for a drive-thru voice assistant: when it confirms an order, how it repairs a misunderstanding, and when it lets the driver cut in. A 22-page design specification and a test plan that was not run.",
     },
-    chips: [{ ar: "مساعد صوتي", en: "Voice assistant" }, { ar: "فريق من 3", en: "Team of 3" }],
+    chips: [{ ar: "مساعد صوتي", en: "Voice assistant" }],
     status: { ar: "تصوّر أكاديمي · خطة اختبار فقط · لا نتائج", en: "Academic concept · test plan only · no results" },
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "مقرر واجهات المستخدم الصوتية، قسم التفاعل بين الإنسان والحاسب، جامعة أم القرى · مشروع دراسي", en: "Voice User Interfaces course, Department of Human-Computer Interaction, Umm Al-Qura University · coursework" } },
@@ -121,10 +121,10 @@ export const CASES: Record<string, CaseData> = {
     slug: "mishkat", index: "08", next: "",
     title: { ar: "مِشكاة", en: "Mishkat" },
     lede: {
-      ar: "تطبيق جوال عربي أولًا يساعد الطلبة الموهوبين على ملاحظة شعورهم وأخذ خطوة صغيرة تالية دون طابع علاجي. مشروع تخرج لفريق من ستة، من البحث حتى تطبيق منفَّذ مُختبَر مع ست طالبات.",
-      en: "An Arabic-first mobile app that helps gifted students notice how they feel and take one small next step, without clinical framing. A graduation project by a team of six, from research to an implemented app tested with six students.",
+      ar: "تطبيق جوال عربي أولًا يساعد الطلبة الموهوبين على ملاحظة شعورهم وأخذ خطوة صغيرة تالية دون طابع علاجي. مشروع تخرج، من البحث حتى تطبيق منفَّذ مُختبَر مع ست طالبات.",
+      en: "An Arabic-first mobile app that helps gifted students notice how they feel and take one small next step, without clinical framing. A graduation project, from research to an implemented app tested with six students.",
     },
-    chips: [{ ar: "مشروع تخرج", en: "Graduation project" }, { ar: "2025 و2026", en: "2025 and 2026" }, { ar: "فريق من 6", en: "Team of 6" }],
+    chips: [{ ar: "مشروع تخرج", en: "Graduation project" }, { ar: "2025 و2026", en: "2025 and 2026" }],
     status: { ar: "منفَّذ ومُختبَر أكاديميًا · غير منشور في المتاجر · إمكانية الوصول جزئية", en: "Implemented and tested academically · not on app stores · accessibility partly verified" },
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "مشروع تخرج في التفاعل بين الإنسان والحاسب بمرحلتيه GP1 وGP2 · جامعة أم القرى", en: "HCI graduation project in two phases, GP1 and GP2 · Umm Al-Qura University" } },
@@ -338,10 +338,10 @@ export const CASES: Record<string, CaseData> = {
     slug: "petcare", index: "06", next: "",
     title: { ar: "Pet Care", en: "Pet Care" },
     lede: {
-      ar: "مفهوم تطبيق لأصحاب الحيوانات الأليفة: حجز موعد عند الطبيب البيطري وشراء المستلزمات. المرحلة الأولى من مشروع فريق من أربعة في مقرر التصميم الشامل 2024.",
+      ar: "مفهوم تطبيق لأصحاب الحيوانات الأليفة: حجز موعد عند الطبيب البيطري وشراء المستلزمات. المرحلة الأولى من مشروع في مقرر التصميم الشامل 2024.",
       en: "An app concept for pet owners: booking a vet appointment and buying supplies. Phase 1 of a team-of-four project in the 2024 Inclusive Design course.",
     },
-    chips: [{ ar: "مفهوم تطبيق", en: "App concept" }, { ar: "2024", en: "2024" }, { ar: "فريق من 4", en: "Team of 4" }],
+    chips: [{ ar: "مفهوم تطبيق", en: "App concept" }, { ar: "2024", en: "2024" }],
     status: { ar: "استكشاف مبكر · المرحلة الأولى فقط · لا اختبار مسجّل", en: "Early exploration · Phase 1 only · no testing recorded" },
     facts: [
       { k: { ar: "المقرر", en: "Course" }, v: { ar: "التصميم الشامل 2024 · قسم التفاعل بين الإنسان والحاسب", en: "Inclusive Design 2024 · Department of Human-Computer Interaction" } },
@@ -516,6 +516,57 @@ export const CASES: Record<string, CaseData> = {
         { ar: "مقابلات مع حجاج وقادة حملات واختبار ميداني (مخرجات البحث العشرة لم تبدأ)", en: "Interviews with pilgrims and campaign leaders and field testing (none of the ten research deliverables has started)" },
         { ar: "فيديو سينمائي للتجربة", en: "A cinematic walkthrough video" },
         { ar: "نموذج العمل B2B2C مرشّح، ولا يُعتمد قبل مقابلات مع حملات فعلية", en: "The B2B2C business model is a candidate and is not adopted before interviews with real campaigns" },
+      ],
+    },
+  },
+  khuzama: {
+    live: "https://wejdan0404.github.io/Khuzama/",
+    slug: "khuzama", index: "14", next: "masar",
+    title: { ar: "خُزامى", en: "Khuzama" },
+    lede: {
+      ar: "خُزامى تطبيق عناية شخصية بالعربية. تجيب المستخدمة عن أسئلة قصيرة عن الوجه أو الشعر أو الجسم، فتحصل على خطوات روتين مع سبب كل خطوة ومستوى التأكد منها. وإذا لم تعرف إجابة تختار «ما أدري» ولا تُجبَر على تخمين.",
+      en: "Khuzama is an Arabic self-care app. The user answers short questions about her face, hair or body and gets routine steps with the reason for each and how sure the app is. If she does not know an answer she picks “I don’t know” instead of guessing.",
+    },
+    chips: [{ ar: "تطبيق ويب", en: "Web app" }, { ar: "2026", en: "2026" }, { ar: "هاكاثون نمكّن", en: "Nmakkin hackathon" }],
+    status: { ar: "منفّذ ومنشور بوضع الضيفة · منتجات الكتالوج تجريبية", en: "Built and live in guest mode · catalogue products are demo data" },
+    facts: [
+      { k: { ar: "التقنية", en: "Stack" }, v: { ar: "Vite وReact، ويُحفظ تقدّم المستخدمة على جهازها", en: "Vite and React; the user’s progress is kept on her device" } },
+      { k: { ar: "الاستخدام", en: "Use" }, v: { ar: "كضيفة. الحسابات مبنية لكنها مخفية لأنها ليست ضرورية الآن", en: "As a guest. Accounts are built but hidden because they are not needed yet" } },
+      { k: { ar: "الكتالوج", en: "Catalogue" }, v: { ar: "15 غسولًا موثّقًا بمصادره، وما عداها منتجات تجريبية", en: "15 documented cleansers with their sources; everything else is demo data" } },
+      { k: { ar: "الحدّ", en: "Limit" }, v: { ar: "لا اختبار استخدام مع مستخدمين موثّق بعد", en: "No documented usability test with users yet" } },
+    ],
+    decisions: [
+      { t: { ar: "سؤال واحد في الشاشة", en: "One question per screen" }, d: { ar: "الأسئلة تُعرض سؤالًا سؤالًا مع مؤشر «السؤال n من N»، وتُحفظ إجابة «ما أدري» عند الرجوع، وشاشة «راجع إجاباتك» قبل النتيجة.", en: "Questions come one at a time with an “n of N” indicator, an “I don’t know” answer is kept when going back, and a review-answers screen comes before the result." } },
+      { t: { ar: "لكل خطوة سبب ومستوى تأكد", en: "A reason and a confidence level for every step" }, d: { ar: "تفاصيل كل خطوة تشرح «لماذا ظهرت هذه الخطوة؟» وتعرض الإجابات التي أدّت إليها، وحين تكون بعض الإجابات «غير متأكدة» تقول النتيجة إن الخطوات أعمّ.", en: "Each step explains “why did this step appear?” and shows the answers behind it; when some answers are “not sure”, the result says the steps are more general." } },
+      { t: { ar: "تقييم المنتج بلا رقم", en: "Product ratings without a number" }, d: { ar: "أُزيلت درجة «92 · ممتاز» والحلقة من 100 من كل الشاشات. صار التقييم ملخص مكوّنات مثل «مكوّن واحد يحتاج انتباه» مع لون الشدة والسبب، وتشرح صفحة «كيف نقيّم؟» أنه لا مرجع علميًا متفقًا عليه لأوزان الدرجة.", en: "The “92 · excellent” score and the ring out of 100 were removed everywhere. A rating is now an ingredient summary such as “one ingredient needs attention”, with a severity colour and the reason, and the “How do we rate?” page says there is no agreed scientific reference for score weights." } },
+      { t: { ar: "المصدر ونقص البيانات يظهران", en: "Source and missing data are visible" }, d: { ar: "الكتالوج يبدأ بالبحث ويعرض مصدر كل معلومة ونقصها، ولا يُربط منتج غير موثّق أو من نوع مختلف بالروتين.", en: "The catalogue starts with search and shows each item’s source and what is missing; a product that is undocumented or of a different type is not linked into the routine." } },
+      { t: { ar: "لغة غير تشخيصية", en: "Non-diagnostic language" }, d: { ar: "صياغة التنبيه «قد يزيد التهيّج» مع المصدر ومستوى اليقين. ولا كلمة «آمن» أبدًا، ومنتج بلا مكوّنات مسجّلة يقول إننا لا نملك مكوّناته لفحص التعارض.", en: "Alerts say “may increase irritation” with a source and a confidence level. The word “safe” is never used, and a product with no recorded ingredients says we do not have them to check for conflicts." } },
+      { t: { ar: "الإعدادات تبقى بعد تحديث الصفحة", en: "Settings survive a reload" }, d: { ar: "كان حجم الخط والتباين العالي وتقليل الحركة يرجعان للافتراضي عند التحديث، فصارت تُحفظ.", en: "Text size, high contrast and reduced motion used to reset on reload; they are now saved." } },
+    ],
+    checked: [
+      { t: { ar: "مقاسات فُحصت للتمرير الأفقي", en: "Widths checked for horizontal scroll" }, d: { ar: "320 · 390 · 768", en: "320 · 390 · 768" } },
+      { t: { ar: "حدّ الاستهداف باللمس", en: "Touch target size" }, d: { ar: "44px أو أكثر", en: "44px or more" } },
+      { t: { ar: "سياسات الوصول للبيانات", en: "Data access policies" }, d: { ar: "اختُبرت بحسابين باسم test، فلا وصول متبادل ولا قراءة للمجهول", en: "Tested with two accounts named test: no cross-access and no anonymous reads" } },
+    ],
+    checkedTitle: { ar: "ما فُحص فعلًا", en: "What was checked" },
+    decisionsTitle: { ar: "قرارات التصميم", en: "Design decisions" },
+    grid: {
+      builtLabel: { ar: "منفّذ", en: "Built" },
+      built: [
+        { ar: "مسار الوجه كاملًا حتى النتيجة وزر إضافة الخطوات للروتين", en: "The face path through to the result and an add-to-routine button" },
+        { ar: "«اليوم» للتنفيذ و«روتيني» للإدارة", en: "“Today” to do the routine and “My routine” to manage it" },
+        { ar: "كتالوج بحث يعرض المصدر ونقص البيانات", en: "A search catalogue that shows source and missing data" },
+        { ar: "طباعة نسخة من النتيجة على صفحة A4", en: "A printable A4 copy of the result" },
+      ],
+      draftLabel: { ar: "مرسوم ولم يكتمل", en: "Designed, not complete" },
+      draft: [
+        { ar: "مساري الشعر والجسم مرسومان في لوحة التصميم", en: "The hair and body paths are drawn in the design board" },
+        { ar: "تنبيهات التعارض: 17 قاعدة بانتظار مراجعة مختص، ولا تُعرض للمستخدمة قبلها", en: "Conflict alerts: 17 rules awaiting a specialist’s review, not shown to users before that" },
+      ],
+      planned: [
+        { ar: "كتالوج حقيقي وصور المنتجات", en: "A real catalogue and product images" },
+        { ar: "مراجعة قانونية لسياسة الخصوصية (PDPL) قبل الإطلاق العام", en: "A legal review of the privacy policy (PDPL) before a public launch" },
+        { ar: "اختبار استخدام مع مستخدمات", en: "A usability test with users" },
       ],
     },
   },

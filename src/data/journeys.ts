@@ -10,6 +10,58 @@ export interface Journey { lead: L; steps: JourneyStep[]; gaps: string[] }
 const b = (s: string) => `<bdi>${s}</bdi>`;
 
 export const JOURNEYS: Record<string, Journey> = {
+  khuzama: {
+    lead: {
+      ar: "تطبيق ويب بنيته مع وكيل برمجة وفق قراراتي، وهذه الخطوات من وثائق المشروع وتقارير فحصه، لا من اختبار مع مستخدمين.",
+      en: "A web app I built with a coding agent to my decisions. These steps come from the project’s documents and its check reports, not from testing with users.",
+    },
+    steps: [
+      {
+        h: { ar: "جرد ميزات المنافسين وتحديد النطاق", en: "Reviewing competitor features and setting the scope" },
+        lvl: "early",
+        did: { ar: "مراجعة 65 ميزة عند منافسين، ثم تعريف نسخة أولى: أسئلة قصيرة، ونتيجة منفصلة للوجه والشعر والجسم، وسبب لكل توصية، ومستوى ثقة ومصدر، وحالة عدم يقين، وخطوات قابلة للطباعة.", en: "A review of 65 features at competitors, then a first version: short questions, separate results for face, hair and body, a reason for every recommendation, confidence and source, an uncertainty state and printable steps." },
+        src: { ar: "وثيقة قرار الميزات المستلهمة من المنافسين", en: "The competitor-inspired features decision document" },
+        limit: { ar: "المراجعة وأرقامها من ملف المشروع ولم أتحقق من مزايا التطبيقات فيها.", en: "The review and its figures come from the project file; I did not verify the apps’ features." },
+      },
+      {
+        h: { ar: "التصميم قبل الكود", en: "Design before code" },
+        lvl: "early",
+        did: { ar: "لوحة تصميم بشاشات المسار والنتيجة والروتين والكتالوج وحالاتها، ثم نقل الشاشات إلى React مع مراجعة التعارض بين اللوحة والكود وتسجيله.", en: "A design board with the path, result, routine and catalogue screens and their states, then the screens were ported to React with any board-versus-code differences reviewed and recorded." },
+        src: { ar: "تقارير التصميم والنقل إلى الكود", en: "The design and port-to-code reports" },
+        limit: { ar: "اللوحة تحوي شاشات للشعر والجسم لم تُبنَ بعد.", en: "The board has hair and body screens that are not built yet." },
+      },
+      {
+        h: { ar: "قرار التقييم بلا رقم", en: "Deciding on ratings without a number" },
+        lvl: "tested",
+        did: { ar: "حذف درجة المنتج ورقمها من كل الشاشات واستبدالها بملخص مكوّنات مع السبب، عُدّل في التصميم أولًا ثم في الكود.", en: "Removed the product score and number from every screen and replaced it with an ingredient summary and its reason, changed in the design first and then in the code." },
+        src: { ar: "تقرير الإنهاء، 6 ديسمبر 2026", en: "The finish report, 6 December 2026" },
+        limit: { ar: "قرار تصميمي مبني على غياب مرجع متفق عليه، ولم يُختبر مع مستخدمات.", en: "A design decision grounded in the lack of an agreed reference, not tested with users." },
+      },
+      {
+        h: { ar: "قواعد تعارض المنتجات", en: "Product-conflict rules" },
+        lvl: "planned",
+        did: { ar: "17 قاعدة موثّقة المصادر (قاعدتان بين منتجين والباقي سلوكيات)، طُبّقت على قاعدة البيانات بحالة «بانتظار مراجعة مختص» ولا تُعرض للمستخدمة.", en: "17 sourced rules (two between products, the rest behaviours), applied to the database as “pending specialist review” and not shown to users." },
+        src: { ar: "تقرير تطبيق قواعد التعارض، 5 ديسمبر 2026", en: "The conflict-rules report, 5 December 2026" },
+        limit: { ar: "لا قاعدة معتمدة بعد، فلا تنبيه تعارض يصل للمستخدمة قبل مراجعة مختص.", en: "No rule is approved yet, so no conflict alert reaches a user before a specialist reviews them." },
+      },
+      {
+        h: { ar: "فحص الإنهاء", en: "Finish checks" },
+        lvl: "tested",
+        did: { ar: "الصفحات الخمس عند 320 و390 و768 بأكبر خط وتباين عالٍ وتقليل حركة بلا تمرير أفقي ولا أخطاء، ومسار الوجه كاملًا والطباعة، وسياسات الوصول للبيانات بحسابين باسم test، وإصلاح خلل ضياع إعدادات الوصول عند التحديث.", en: "The five pages at 320, 390 and 768 with the largest text, high contrast and reduced motion, with no horizontal scroll or errors; the full face path and printing; data-access policies with two accounts named test; and a fix for accessibility settings being lost on reload." },
+        src: { ar: "تقرير الإنهاء، 6 ديسمبر 2026", en: "The finish report, 6 December 2026" },
+        limit: { ar: "لم يكتمل زحف آلي على كل الأزرار، ولم تُفحص بيئات Windows وقارئ شاشة حقيقي وSafari/iOS.", en: "An automated crawl of every button did not finish, and Windows, a real screen reader and Safari/iOS were not tested." },
+      },
+      {
+        h: { ar: "ما قبل الإطلاق العام", en: "Before a public launch" },
+        lvl: "planned",
+        did: { ar: "كتالوج حقيقي وصور منتجات، ومراجعة قانونية لمسودة سياسة الخصوصية (PDPL)، ومراجعة مختص للقواعد، واختبار استخدام مع مستخدمات.", en: "A real catalogue and product images, a legal review of the draft privacy policy (PDPL), a specialist’s review of the rules, and a usability test with users." },
+        src: { ar: "تقرير الإنهاء", en: "The finish report" },
+        limit: { ar: "لم يبدأ أيٌّ منها.", en: "None has started." },
+      },
+    ],
+    gaps: ["khuzama_year_and_solo_or_team", "khuzama_my_role_in_detail", "khuzama_hackathon_outcome", "khuzama_research_i_did_myself", "khuzama_any_user_feedback", "khuzama_reflection"],
+  },
+
   wraf: {
     lead: {
       ar: "من الملخص الأول حتى اختبار الاستخدام، كما تسجّلها وثائق المقررات الأربعة. المشروع جماعي، فأذكر حصتي المسجّلة حيث تظهر.",
