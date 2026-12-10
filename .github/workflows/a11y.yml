@@ -1,0 +1,99 @@
+name: Accessibility checks
+
+# axe on every page, and a real NVDA reading every page. See qa/a11y/ and docs/ACCESSIBILITY_RULES.md.
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "qa/**"
+      - "package.json"
+      - "package-lock.json"
+      - "astro.config.mjs"
+      - "tailwind.config.mjs"
+      - ".github/workflows/a11y.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 20 (as the deploy builds)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Build the site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Node 24 for the checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install the checks
+        working-directory: qa/a11y
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: axe on every page
+        working-directory: qa/a11y
+        run: npm run test:axe
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axe-results
+          path: qa/a11y/results
+
+  nvda:
+    runs-on: windows-latest
+    # Trial period: reports what NVDA reads but does not block the merge. Remove this line once it is stable.
+    continue-on-error: true
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 20 (as the deploy builds)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Build the site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Setup Node 24 for the checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install the checks, Chromium and NVDA
+        working-directory: qa/a11y
+        run: |
+          npm ci
+          npx playwright install chromium
+          npx @guidepup/setup install nvda
+
+      - name: NVDA reads every page
+        working-directory: qa/a11y
+        run: npm run test:nvda
+
+      - name: Keep what NVDA said
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nvda-speech
+          path: qa/a11y/results
