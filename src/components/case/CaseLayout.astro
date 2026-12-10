@@ -38,7 +38,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
         {data.chips.filter((chip) => publicText(L(chip))).map((c) => <span class="chip">{L(c)}</span>)}
         <span class="chip chip-status">{L(data.status)}</span>
       </div>
-      {data.live && <a class="case-live" href={data.live} target="_blank" rel="noopener">{locale === "ar" ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{locale === "ar" ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
+      {data.live && <a class="case-live" href={data.live} target="_blank" rel="noopener">{locale === "ar" ? "تجربة المشروع" : "Try it live"}<span aria-hidden="true"> ↗</span><span class="sr-only">{locale === "ar" ? "، يفتح في نافذة جديدة" : ", opens in a new tab"}</span></a>}
     </div>
     {data.slug === "mishkat" && <figure class="mishkat-cover">
       <div class="mishkat-device"><img src={withBase("/img/projects/mishkat/activities.webp")} alt={locale === "ar" ? "واجهة الأنشطة في تطبيق مشكاة" : "Mishkat activity screen"} fetchpriority="high" decoding="async" /></div>
@@ -105,7 +105,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
 
   {next && (
     <a class="case-next" href={nextHref}>
-      <span class="container-wide case-next-inner"><span>{t.next}</span><strong>{next.title[locale]}</strong></span>
+      <span class="container-wide case-next-inner"><span>{t.next}</span><span class="sr-only">&nbsp;</span><strong>{next.title[locale]}</strong></span>
     </a>
   )}
 </article>

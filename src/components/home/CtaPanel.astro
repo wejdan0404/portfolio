@@ -11,13 +11,13 @@ const H = HOME;
 <section class="cta container-wide" aria-labelledby="cta-title">
   <div class="cta-panel" data-reveal>
     <div class="cta-copy">
-      <h2 id="cta-title" class="cta-h">{H.ctaH[locale].map((l) => <span>{l}</span>)}</h2>
+      <h2 id="cta-title" class="cta-h">{H.ctaH[locale].map((l, n) => <Fragment>{n > 0 && <span class="sr-only">&nbsp;</span>}<span>{l}</span></Fragment>)}</h2>
       <div class="cta-actions">
         <a class="cta-btn" href={`mailto:${SITE_CONTACT.email}`}><Icon name="mail" size={18} />{H.ctaBtn[locale]}</a>
         <a class="cta-link" href={localePath(locale, "contact")}>{locale === "ar" ? "للتوظيف أو لمشروع" : "For a role or a project"}</a>
       </div>
     </div>
-    <Logo locale={locale} size={64} />
+    <Logo locale={locale} size={64} decorative />
   </div>
 </section>
 <style>

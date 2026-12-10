@@ -64,7 +64,7 @@ function draft(service: string) {
 <Base locale={locale} path="/services" title={t.title} description={t.intro}>
   <div class="svc-page container-wide">
     <header class="svc-hero">
-      <p class="eyebrow">{ar ? "وجدان / خدمات مستقلة" : "Wejdan / Independent services"}</p>
+      <p class="eyebrow">{ar ? "وجدان" : "Wejdan"} <span aria-hidden="true">/</span> {ar ? "خدمات مستقلة" : "Independent services"}</p>
       <h1>{t.title}</h1>
       <p class="intro">{t.intro}</p>
       <div class="actions">
@@ -116,13 +116,13 @@ function draft(service: string) {
         {[...offers, { id: "unsure", title: t.general }].map((option) => (
           <li>
             <a class="draft-option" id={"quote-" + option.id} href={draft(option.title)} aria-describedby="draft-guide">
-              <span>{option.title}</span>
+              <span>{option.title}</span><span class="sr-only">&nbsp;</span>
               <span class="draft-action">{t.draft} <span aria-hidden="true">{ar ? "↖" : "↗"}</span></span>
             </a>
           </li>
         ))}
       </ul>
-      <p>{t.fallback}: <a class="link email" dir="ltr" href={"mailto:" + SITE_CONTACT.email}>{SITE_CONTACT.email}</a></p>
+      <p>{t.fallback}: <a class="link email" dir="ltr" lang="en" href={"mailto:" + SITE_CONTACT.email}>{SITE_CONTACT.email}</a></p>
     </section>
   </div>
 </Base>

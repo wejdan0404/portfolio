@@ -14,6 +14,7 @@ export default function ContactForm({ t, email, formKey }) {
   const [state, setState] = useState("idle"); // idle | sending | sent | drafted | failed
   const formRef = useRef(null);
   const statusRef = useRef(null);
+  const liveRef = useRef(null);
 
   const validate = (fd) => {
     const e = {};
@@ -30,8 +31,19 @@ export default function ContactForm({ t, email, formKey }) {
     if (fd.get("botcheck")) return; // honeypot filled: silently drop
     const e = validate(fd);
     setErrors(e);
-    const first = Object.keys(e)[0];
-    if (first) { form.elements[first]?.focus(); return; }
+    const keys = Object.keys(e);
+    const first = keys[0];
+    if (first) {
+      form.elements[first]?.focus();
+      // Focusing the first field reads only its own error. When there is more than one,
+      // a polite live region lists every field to fix, queued after the focus announcement.
+      const live = liveRef.current;
+      if (live) {
+        live.textContent = "";
+        if (keys.length > 1) setTimeout(() => { live.textContent = t.errSummary + keys.map((k) => t[k]).join(t.listSep) + "."; }, 250);
+      }
+      return;
+    }
 
     const name = fd.get("name").trim();
     const subject = `${t.subjectPrefix}: ${topic} · ${name}`;
@@ -90,6 +102,7 @@ export default function ContactForm({ t, email, formKey }) {
       {/* WCAG 3.3.2: say up front that every field is required; `required` below exposes it to screen readers.
           noValidate stays so the custom inline errors replace the browser's bubbles. */}
       <p className="cf-note" id="cf-req">{t.required}</p>
+      <p className="sr-only" aria-live="polite" ref={liveRef}></p>
       <div className="cf-row">
         <div className="cf-field">
           <label htmlFor="cf-name">{t.name}</label>
@@ -134,7 +147,7 @@ export default function ContactForm({ t, email, formKey }) {
 
       {state === "failed" && (
         <p className="cf-fail" role="alert" tabIndex={-1} ref={statusRef}>
-          {t.failed} <a href={`mailto:${email}`} dir="ltr">{email}</a>
+          {t.failed} <a href={`mailto:${email}`} dir="ltr" lang="en">{email}</a>
         </p>
       )}
     </form>

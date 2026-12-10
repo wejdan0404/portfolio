@@ -15,7 +15,7 @@ const shots = [
       {shots.map((shot) => (
         <figure>
           <div class="device"><img src={withBase("/img/projects/arcadea/" + shot.file)} width="402" height="874" alt={shot[locale]} loading="lazy" decoding="async" /></div>
-          <figcaption><strong>{shot[locale]}</strong><span>{ar ? shot.detailAr : shot.detailEn}</span></figcaption>
+          <figcaption><strong>{shot[locale]}</strong><span class="sr-only">&nbsp;</span><span>{ar ? shot.detailAr : shot.detailEn}</span></figcaption>
         </figure>
       ))}
     </div>
