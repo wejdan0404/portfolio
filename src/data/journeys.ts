@@ -52,7 +52,7 @@ export const JOURNEYS: Record<string, Journey> = {
         limit: { ar: "لم تبدأ، فلا نتائج بحث ولا اختبار لعرضها.", en: "Not started, so there are no research or test results to show." },
       },
     ],
-    gaps: ["siraj_year_client_and_permission_to_show", "siraj_my_role_in_detail", "siraj_research_behind_the_directions", "siraj_duration", "siraj_reflection"],
+    gaps: ["siraj_client_name_if_it_may_be_shown", "siraj_my_role_in_detail", "siraj_what_the_research_phase_covered", "siraj_reflection"],
   },
 
   khuzama: {
