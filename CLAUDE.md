@@ -6,6 +6,12 @@
 
 ---
 
+## Accessibility rules: read before adding or changing any page or component
+
+Read [`docs/ACCESSIBILITY_RULES.md`](docs/ACCESSIBILITY_RULES.md) first and follow it. It records what real screen-reader runs (NVDA, 2026-12) showed on this site: words fused between block elements, decorative symbols read aloud, Latin names inside Arabic text, the new-tab notice on links, and form error summaries. Part of it is enforced by `scripts/qa-guards.py`, which runs on every deploy.
+
+---
+
 ## 1. Mission & who this is for
 
 Wejdan (وجدان) holds a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University, College of Computing, Software Engineering Department (2026). Her GPA is 3.59/4.00, with an Excellent rating and Second Honors. Her professional areas are HCI, UI/UX Design, UX Research, Product Design, Human–AI Interaction, and Customer Experience (CX). Do not state her residence, birthplace, or geographic location unless she confirms it. This portfolio is the single most important asset in her professional search. It will be read by hiring managers and recruiters who see hundreds of portfolios; it has to read as **professional, honest, and systems-minded**, not as a student project showcase.
