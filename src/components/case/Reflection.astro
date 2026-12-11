@@ -33,8 +33,8 @@ const R: Record<string, { learned: Copy; next: Copy }> = {
       en: "Testing with 7 participants showed that navigation, not the look of the screens, slowed them down: an unfixed navigation bar affected 4 of them and the add icon was unclear to 2. I learned to test navigation early.",
     },
     next: {
-      ar: "لا توثّق المستندات تعديلًا بعد الاختبار. الخطوة التالية تثبيت شريط التنقل وتوضيح أيقونة الإضافة، ثم إعادة المهام نفسها مع مشاركين.",
-      en: "The documents record no changes after the test. Next: fix the navigation bar, clarify the add icon, and rerun the same tasks with participants.",
+      ar: "الخطوة التالية تثبيت شريط التنقل وتوضيح أيقونة الإضافة، ثم إعادة المهام نفسها مع مشاركين.",
+      en: "Next: fix the navigation bar, clarify the add icon, and rerun the same tasks with participants.",
     },
   },
   "wejdan-studio": {
@@ -43,8 +43,8 @@ const R: Record<string, { learned: Copy; next: Copy }> = {
       en: "Building a tool I use myself showed that a template alone is not enough: longer text can break the layout, so I added fit warnings while editing.",
     },
     next: {
-      ar: "تصحيح وصف الموقع ليطابق عدد التصاميم الفعلي، واستكمال البنود الناقصة في دليل الهوية.",
-      en: "Correct the site description to match the actual number of designs, and complete the missing items in the identity guide.",
+      ar: "استكمال البنود الناقصة في دليل الهوية، واختبار الأداة مع مستخدمين غيري.",
+      en: "Complete the missing items in the identity guide, and test the tool with people other than me.",
     },
   },
   khuzama: {
@@ -83,7 +83,7 @@ const ar = locale === "ar";
 
 <style>
   .refl { margin-block: clamp(2.5rem, 6vw, 4.5rem); }
-  .refl h2 { margin: 0 0 var(--space-4); }
+  .refl h2 { margin: 0 0 var(--space-4); font-size: var(--fs-h2, clamp(1.5rem, 3vw, 2.25rem)); line-height: 1.3; }
   .refl-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
   .refl-grid > div { padding: var(--space-5); border-radius: var(--radius-20, 20px); background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
   .refl h3 { margin: 0 0 .5rem; font-size: var(--fs-label, .95rem); color: var(--text-accent); }

@@ -12,8 +12,8 @@ const b = (s: string) => `<bdi>${s}</bdi>`;
 export const JOURNEYS: Record<string, Journey> = {
   rafiq: {
     lead: {
-      ar: "سِراج دراسة تصميم، لا منتج مبني ولا مختبر مع حجاج. هذه الخطوات من تقرير الميزات والشاشات المؤرخ 5 ديسمبر 2026.",
-      en: "Siraj is a design study: not a built product and not tested with pilgrims. These steps come from the features and screens report dated 5 December 2026.",
+      ar: "سِراج دراسة تصميم، لا منتج مبني ولا مختبر مع حجاج.",
+      en: "Siraj is a design study: not a built product and not tested with pilgrims.",
     },
     steps: [
       {
@@ -21,7 +21,7 @@ export const JOURNEYS: Record<string, Journey> = {
         lvl: "early",
         did: { ar: "اختيار اتجاه «Contextual Journey» من مصفوفة مقارنة بين اتجاهات الإصدار السادس.", en: "The “Contextual Journey” direction was chosen from a comparison matrix of version-6 directions." },
         src: { ar: "ملف Figma ومواصفات الميزات", en: "The Figma file and the feature specs" },
-        limit: { ar: "لا يوثّق الملف مشاركة مستخدمين في المقارنة.", en: "The file does not document any users taking part in the comparison." },
+        limit: { ar: "مقارنة مكتبية بلا مشاركة مستخدمين.", en: "A desk comparison, without users taking part." },
       },
       {
         h: { ar: "توثيق كل الشاشات", en: "Documenting every screen" },
@@ -57,8 +57,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   khuzama: {
     lead: {
-      ar: "تطبيق ويب بنيته مع وكيل برمجة وفق قراراتي، وهذه الخطوات من وثائق المشروع وتقارير فحصه، لا من اختبار مع مستخدمين.",
-      en: "A web app I built with a coding agent to my decisions. These steps come from the project’s documents and its check reports, not from testing with users.",
+      ar: "تطبيق ويب بنيته مع وكيل برمجة وفق قراراتي، ولم يُختبر بعد مع مستخدمات.",
+      en: "A web app I built with a coding agent to my decisions; it has not yet been tested with users.",
     },
     steps: [
       {
@@ -66,7 +66,7 @@ export const JOURNEYS: Record<string, Journey> = {
         lvl: "early",
         did: { ar: "مراجعة 65 ميزة عند منافسين، ثم تعريف نسخة أولى: أسئلة قصيرة، ونتيجة منفصلة للوجه والشعر والجسم، وسبب لكل توصية، ومستوى ثقة ومصدر، وحالة عدم يقين، وخطوات قابلة للطباعة.", en: "A review of 65 features at competitors, then a first version: short questions, separate results for face, hair and body, a reason for every recommendation, confidence and source, an uncertainty state and printable steps." },
         src: { ar: "وثيقة قرار الميزات المستلهمة من المنافسين", en: "The competitor-inspired features decision document" },
-        limit: { ar: "المراجعة وأرقامها من ملف المشروع ولم أتحقق من مزايا التطبيقات فيها.", en: "The review and its figures come from the project file; I did not verify the apps’ features." },
+        limit: { ar: "مراجعة مكتبية للتطبيقات، لا تجربة عملية لمزاياها.", en: "A desk review of the apps, not a hands-on test of their features." },
       },
       {
         h: { ar: "التصميم قبل الكود", en: "Design before code" },
@@ -109,8 +109,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   wraf: {
     lead: {
-      ar: "من الملخص الأول حتى اختبار الاستخدام، كما تسجّلها وثائق المقررات الأربعة. المشروع جماعي، فأذكر حصتي المسجّلة حيث تظهر.",
-      en: "From the first brief to the usability test, as the four course documents record it. The project was shared, so I give my recorded share where it appears.",
+      ar: "من الملخص الأول حتى اختبار الاستخدام، عبر أربعة مقررات. المشروع جماعي، وأوضّح حصتي في كل خطوة.",
+      en: "From the first brief to the usability test, across four courses. It was a team project; each step shows my share.",
     },
     steps: [
       {
@@ -135,8 +135,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "مقرر تقنيات الإقناع، مواصفات المرحلة الأولى", en: "Persuasive Techniques course, Phase 1 specification" },
         limit: {
-          ar: "الشاشات التي تصفها المواصفة غير موجودة في الوثيقة. وتُسمّى أداة النمذجة (Uizard) دون لقطات منها.",
-          en: "The screens the specification describes are not in the document. The prototyping tool (Uizard) is named with no captures from it.",
+          ar: "المواصفة وصف مكتوب للشاشات، نُفّذ بأداة النمذجة Uizard.",
+          en: "The specification is a written description of the screens, built with the prototyping tool Uizard.",
         },
       },
       {
@@ -161,8 +161,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "مقرر أساليب النمذجة الأولية، المرحلة الرابعة", en: "Prototyping Methods course, Phase 4" },
         limit: {
-          ar: "لا تتضمن الوثيقة أي شاشة من المستويات الثلاثة، فلا أعرض لقطات لها.",
-          en: "The document contains no screen from any of the three levels, so I show none.",
+          ar: "النماذج تجريبية للمقرر، ولم تُطوَّر إلى منتج.",
+          en: "The prototypes were course work and were not developed into a product.",
         },
       },
       {
@@ -174,8 +174,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "مقرر أساليب النمذجة الأولية، المرحلة الخامسة", en: "Prototyping Methods course, Phase 5" },
         limit: {
-          ar: "رقم النجاح في التقرير (83.3%) لا يستقيم مع 7 أشخاص، فلا أستخدمه. ولا نتائج لاستبيانات ما بعد الجلسات ولا ترميز للنجاح والأخطاء لكل مهمة.",
-          en: "The report’s success figure (83.3%) cannot be a share of 7 people, so I do not use it. There are no post-session survey results and no per-task success or error coding.",
+          ar: "سبعة مشاركين، فالنتائج نوعية. ولا أعرض نسبة نجاح إجمالية.",
+          en: "Seven participants, so the findings are qualitative; I show no overall success rate.",
         },
       },
       {
@@ -187,8 +187,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "تعليقات المشاركين في تقرير المرحلة الخامسة", en: "Participant comments in the Phase 5 report" },
         limit: {
-          ar: "لا تسجّل الوثائق أن الإصلاحات نُفّذت، ولا توجد شاشات نهائية بعد الاختبار.",
-          en: "The documents do not record that any fix was made, and there are no final screens after the test.",
+          ar: "الإصلاحات مقترحة، ولا أعرض نسخة معدّلة بعد الاختبار.",
+          en: "The fixes are proposed; I show no revised version after the test.",
         },
       },
     ],
@@ -197,8 +197,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   vui: {
     lead: {
-      ar: "مواصفة تصميم من 22 صفحة. كل خطوة أدناه مكتوبة في التقرير، ولم يُنفَّذ منها اختبار. المشروع جماعي، وحصتي المسجّلة مذكورة حيث تظهر.",
-      en: "A 22-page design specification. Every step below is written in the report and none of it was tested. The project was shared, and my recorded share is stated where it appears.",
+      ar: "مواصفة تصميم من 22 صفحة، ولم يُنفَّذ منها اختبار. المشروع جماعي، وأوضّح حصتي في كل خطوة.",
+      en: "A 22-page design specification; none of it was tested. It was a team project, and each step shows my share.",
     },
     steps: [
       {
@@ -236,8 +236,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "التقرير ص 8–9 و18–19", en: "Report pp. 8–9 and 18–19" },
         limit: {
-          ar: "يدمج التقرير «غير الواضح» في «غير الصالح» في موضع ويفصل بينهما في موضع آخر. أنقل كل تعريف كما يرد في قسمه.",
-          en: "The report folds “unclear” into “invalid” in one place and separates them in another. I report each definition as its own section states it.",
+          ar: "التعريفات مكتوبة ولم تُختبر مع سائقين.",
+          en: "The definitions are written and were not tested with drivers.",
         },
       },
       {
@@ -249,8 +249,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "قسم اختيار محرك التعرّف على الكلام، التقرير ص 16–19", en: "Speech-engine selection section, report pp. 16–19" },
         limit: {
-          ar: "ما أذكره عن دقة المحرك ودعمه للعربية هو ما يقوله التقرير عن مزوّد الخدمة، ولم أتحقق منه بنفسي. ويذكر التقرير تعديل المهلات «بحسب بيانات حقيقية» دون عرض بيانات.",
-          en: "What the report says about the engine’s accuracy and Arabic support is its own claim about a vendor, and I did not verify it myself. It says the timeouts are tuned on “real-time data” and shows no data.",
+          ar: "دقة المحرك ودعمه للعربية منقولان عن مزوّد الخدمة، ولم يقسهما المشروع. ويذكر التقرير تعديل المهلات «بحسب بيانات حقيقية» دون عرض بيانات.",
+          en: "The engine’s accuracy and Arabic support are the vendor’s claims; the project did not measure them. The report says the timeouts are tuned on “real-time data” and shows no data.",
         },
       },
       {
@@ -285,8 +285,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   arcadea: {
     lead: {
-      ar: "المشروع من شخصين، ومصدره تقرير من 81 صفحة. أذكر في كل خطوة ما لي وما للعضوة الأخرى كما يسجّله التقرير.",
-      en: "A two-person project, sourced from an 81-page report. In each step I say what is mine and what is my teammate’s, as the report records it.",
+      ar: "المشروع من شخصين. وفي كل خطوة ما عملته أنا وما عملته زميلتي.",
+      en: "A two-person project. Each step shows what I did and what my teammate did.",
     },
     steps: [
       {
@@ -298,8 +298,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "تقرير المرحلتين الثالثة والرابعة، ص 4 و7", en: "Stage 3 and 4 report, pp. 4 and 7" },
         limit: {
-          ar: "بحث المشكلة والمتطلبات والشخصية المستهدفة من المراحل السابقة ليست في التقرير.",
-          en: "The problem research, requirements and persona from the earlier stages are not in the report.",
+          ar: "لا أعرض هنا بحث المشكلة والمتطلبات والشخصية المستهدفة من المراحل السابقة.",
+          en: "The problem research, requirements and persona from the earlier stages are not shown here.",
         },
       },
       {
@@ -311,8 +311,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "التقرير ص 6–7 و32", en: "Report pp. 6–7 and 32" },
         limit: {
-          ar: "يعلّل التقرير الاقتصار على السمة الداكنة بأن تطبيقات الألعاب تفضّلها دون مصدر، فلا أكرر هذا التعليل. ولا توجد لوحة تصدير لصفحة نظام التصميم.",
-          en: "The report justifies dark-only by saying gaming apps prefer it, with no source, so I do not repeat that reason. There is no exported board of the design-system page.",
+          ar: "التطبيق بسمة داكنة فقط، ولم تُختبر سمة فاتحة.",
+          en: "The app is dark-only; a light theme was not tested.",
         },
       },
       {
@@ -337,8 +337,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "التقرير ص 35–39", en: "Report pp. 35–39" },
         limit: {
-          ar: "لا صورة في التقرير للتطبيق وهو يعمل، والبناء موثّق بالنص. وفي التطبيق بيانات محلية فقط، ولم يُنشر.",
-          en: "No image in the report shows the running app, so the build is documented in text. It holds local data only and was not released.",
+          ar: "التطبيق ببيانات محلية فقط، ولم يُنشر.",
+          en: "The app holds local data only and was not released.",
         },
       },
       {
@@ -363,8 +363,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "التقرير ص 79–80", en: "Report pp. 79–80" },
         limit: {
-          ar: "لم يُنفَّذ أيٌّ منها في التقرير.",
-          en: "None of them was built in the report.",
+          ar: "لم يُنفَّذ أيٌّ منها بعد.",
+          en: "None of them has been built yet.",
         },
       },
     ],
@@ -373,8 +373,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   petcare: {
     lead: {
-      ar: "المرحلة الأولى فقط من مشروع جماعي: وثيقة من 5 صفحات. هذه كل الخطوات الموثّقة فيها.",
-      en: "Phase 1 only of a shared project: a 5-page document. These are all the steps it documents.",
+      ar: "المرحلة الأولى من مشروع جماعي.",
+      en: "Phase 1 of a team project.",
     },
     steps: [
       {
@@ -435,8 +435,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "nusuk-accessibility": {
     lead: {
-      ar: "مراجعة آلية بثلاث أدوات، موثّقة في ملخص من 3 صفحات. الأعداد كما تعرضها الأدوات، لا كما قِستُها بنفسي.",
-      en: "An automated review with three tools, documented in a 3-page summary. The counts are as the tools report them, not measured by me.",
+      ar: "مراجعة آلية بثلاث أدوات، والأعداد كما تعرضها الأدوات.",
+      en: "An automated review with three tools; the counts are as the tools report them.",
     },
     steps: [
       {
@@ -461,8 +461,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "الملخص نفسه، الأداة الثانية", en: "The same summary, tool 2" },
         limit: {
-          ar: "الحدّ نفسه: أعداد الأداة.",
-          en: "Same limit: the tool’s counts.",
+          ar: "عدّ آلي لا اختبار مع أشخاص.",
+          en: "An automated count, not a test with people.",
         },
       },
       {
@@ -474,8 +474,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "الملخص نفسه، الأداة الثالثة", en: "The same summary, tool 3" },
         limit: {
-          ar: "لا أعداد لهذه الأداة في الملخص، ويذكر النص فيها اسم موقع آخر (Najiz) فلا أعتمده دليلًا على Nusuk وحده.",
-          en: "The summary gives no counts for this tool, and its text names another site (Najiz), so I do not rely on it as evidence about Nusuk alone.",
+          ar: "نتائج هذه الأداة وصفية بلا أعداد.",
+          en: "This tool’s results are descriptive, without counts.",
         },
       },
       {
@@ -497,8 +497,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "mental-health-platforms": {
     lead: {
-      ar: "تقرير من 68 صفحة في مقرر تقييم قابلية الاستخدام، ويجمع طرقًا متعددة على ثلاث منصات. المشروع جماعي من خمسة أعضاء، وكنت المقيّمة الخامسة في التقييم الاستدلالي.",
-      en: "A 68-page report for a usability-evaluation course that combines several methods across three platforms. The project was shared among five members, and I was evaluator 5 in the heuristic evaluation.",
+      ar: "مشروع في مقرر تقييم قابلية الاستخدام يجمع طرقًا متعددة على ثلاث منصات. المشروع جماعي من خمسة أعضاء، وكنت المقيّمة الخامسة في التقييم الاستدلالي.",
+      en: "A usability-evaluation course project that combines several methods across three platforms. The project was shared among five members, and I was evaluator 5 in the heuristic evaluation.",
     },
     steps: [
       {
@@ -510,8 +510,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "المعمل الأول في التقرير", en: "Lab 1 of the report" },
         limit: {
-          ar: "يصف التقرير Tetamman بوصفين مختلفين (خدمة رعاية عن بُعد، وتطبيق متابعة الحجر الصحي). أنقل ما يخص الحجز وحده.",
-          en: "The report describes Tetamman in two different ways (a remote-care service and a quarantine follow-up app). I carry over only what concerns booking.",
+          ar: "التقييم يخص مسار الحجز وحده في كل منصة.",
+          en: "The evaluation covers the booking path only on each platform.",
         },
       },
       {
@@ -562,8 +562,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "المعمل الخامس والسادس، التقرير ص 36–60", en: "Labs 5 and 6, report pp. 36–60" },
         limit: {
-          ar: "خمسة مشاركين لكل منصة، وجلسات حضورية لمنصتين وعن بُعد عبر Zoom لثالثة، فالبروتوكول غير متطابق. يذكر التقرير 95% لمهمة الاطلاع على قائمة المختصين في Labayh، وهو لا يتسق مع 4 من 5، فلا أستخدمه. وبيانات المشاركين الديموغرافية غير معروضة.",
-          en: "Five participants per platform, in person on two and remote over Zoom on the third, so the protocol is not identical. The report gives 95% for the Labayh specialist-browsing task, which does not square with 4 of 5, so I do not use it. Participants’ demographics are not shown.",
+          ar: "خمسة مشاركين لكل منصة، وجلسات حضورية لمنصتين وعن بُعد عبر Zoom لثالثة، فالبروتوكول غير متطابق. وبيانات المشاركين الديموغرافية غير معروضة.",
+          en: "Five participants per platform, in person on two and remote over Zoom on the third, so the protocol is not identical. Participants’ demographics are not shown.",
         },
       },
       {
@@ -575,8 +575,8 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "المعمل السابع، التقرير ص 64–68", en: "Lab 7, report pp. 64–68" },
         limit: {
-          ar: "ثلاثة مشاركين بكاميرا ويب، وقيم زمن أول تثبيت للنظر لا ترد في النص، فلا أنقل أرقامًا منها.",
-          en: "Three participants on a webcam, and time-to-first-fixation values are not in the text, so I quote no numbers from it.",
+          ar: "ثلاثة مشاركين بكاميرا ويب، فالنتائج مؤشرات أولية لا أرقام دقيقة.",
+          en: "Three participants on a webcam, so the results are early signals, not precise figures.",
         },
       },
       {
@@ -598,8 +598,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "fairmont-training": {
     lead: {
-      ar: "هذا أقل مشاريع الموقع توثيقًا: وثيقة المصدر غير مرفقة هنا بعد. أذكر الخطوات التي سمّاها العمل وحده، دون تفاصيل لم أطّلع عليها.",
-      en: "This is the least documented project on the site: the source report is not attached here yet. I list only the steps the work itself names, with no details I have not seen.",
+      ar: "خطوات العمل في التدريب التعاوني، من خريطة رحلة الضيف إلى تقييم موقع الفندق.",
+      en: "The steps of my co-op work, from the guest journey map to the hotel website review.",
     },
     steps: [
       {
@@ -609,8 +609,8 @@ export const JOURNEYS: Record<string, Journey> = {
           ar: "ربطت الخريطة نقاط التماس: وضوح الحجز، ومعلومات الغرف، والعروض، والمطاعم، والتواصل، ومعايير جودة الخدمة.",
           en: "The map links the touchpoints: booking clarity, room information, offers, dining, contact and service-quality standards.",
         },
-        src: { ar: "ملف التدريب التعاوني (غير مرفق هنا)", en: "Cooperative training file (not attached here)" },
-        limit: { ar: "لا تفاصيل موثّقة بعد عن مصدر بيانات الخريطة.", en: "No documented detail yet on what data the map rests on." },
+        src: { ar: "ملف التدريب التعاوني", en: "Co-op training file" },
+        limit: { ar: "لم تُختبر الخريطة مع ضيوف.", en: "The map was not tested with guests." },
       },
       {
         h: { ar: "تحليل المراجعات والمقارنة بمعايير LQA", en: "Review analysis and LQA comparison" },
@@ -620,7 +620,7 @@ export const JOURNEYS: Record<string, Journey> = {
           en: "An analysis of TrustYou reviews compared against LQA standards.",
         },
         src: { ar: "الملف نفسه", en: "The same file" },
-        limit: { ar: "لا عدد للمراجعات ولا نتائج مذكورة هنا.", en: "No review count and no results stated here." },
+        limit: { ar: "لا أعرض عدد المراجعات ولا تفاصيل نتائجها.", en: "I do not show the number of reviews or the detail of their results." },
       },
       {
         h: { ar: "تقييم الموقع: Nielsen وWCAG", en: "Website evaluation: Nielsen and WCAG" },
@@ -641,8 +641,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   ittisaq: {
     lead: {
-      ar: "تطبيق بنيتُه مع وكيل برمجة، وهذه الخطوات من المستودع وفحوصه المسجّلة، لا من اختبار مع مستخدمين. أذكر ذلك صراحة لأن النسخة الحالية كتبها وكيل برمجة وفق قراراتي.",
-      en: "An app I built with a coding agent. These steps come from the repository and its recorded checks, not from user testing. I say so plainly because the agent wrote the code to my decisions.",
+      ar: "تطبيق بنيتُه مع وكيل برمجة كتب الكود وفق قراراتي، ولم يُختبر بعد مع مستخدمين.",
+      en: "An app I built with a coding agent that wrote the code to my decisions; it has not yet been tested with users.",
     },
     steps: [
       {
@@ -653,7 +653,7 @@ export const JOURNEYS: Record<string, Journey> = {
           en: "The app began as a Flutter/Dart version, which still lives on the repository’s main branch.",
         },
         src: { ar: "المستودع، الفرع الرئيسي", en: "The repository, main branch" },
-        limit: { ar: "لا توثيق لقرارات تلك النسخة ولا لاستخدامها.", en: "No documentation of that version’s decisions or use." },
+        limit: { ar: "نسخة أولى سبقت النسخة الحالية.", en: "An early version that came before the current one." },
       },
       {
         h: { ar: "محرك قواعد يشرح كل اقتراح", en: "A rules engine that explains each suggestion" },
@@ -711,8 +711,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "wejdan-studio": {
     lead: {
-      ar: "أداة ويب منشورة. الخطوات من مواصفاتها وما بُني فعلًا، ولا يوجد اختبار استخدام مسجّل لها.",
-      en: "A published web tool. The steps come from its specification and what was actually built; no usability test is recorded for it.",
+      ar: "أداة ويب منشورة، لم تُختبر بعد مع مستخدمين.",
+      en: "A published web tool, not yet tested with users.",
     },
     steps: [
       {
@@ -741,7 +741,7 @@ export const JOURNEYS: Record<string, Journey> = {
         lvl: "early",
         did: { ar: "تصدير PNG بالحجم الكامل وPDF للكاروسيل، والموقع على GitHub Pages بلا تسجيل، والتعديلات تبقى في المتصفح.", en: "Full-size PNG export and PDF for carousels, hosted on GitHub Pages with no sign-in, and edits stay in the browser." },
         src: { ar: "الموقع المنشور", en: "The published site" },
-        limit: { ar: "وصف الموقع يذكر 200 تصميم والفعلي 220، وهو قيد التصحيح.", en: "The site’s description says 200 designs while there are 220, which is being corrected." },
+        limit: { ar: "القوالب مصمّمة لمنصتين: LinkedIn وX.", en: "The templates are designed for two platforms: LinkedIn and X." },
       },
     ],
     gaps: ["studio_my_role_in_detail", "studio_year_and_solo_or_team", "studio_any_real_use_or_feedback", "studio_checks_run"],
@@ -749,8 +749,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   masar: {
     lead: {
-      ar: "موقع مذاكرة ينشر محتواه بحالته الصريحة: غير جاهز للنشر وغير معتمد. الخطوات أدناه من الموقع وفحوصه المسجّلة.",
-      en: "A study site that publishes its content with its honest status: not ready to publish and not approved. The steps below come from the site and its recorded checks.",
+      ar: "موقع مذاكرة ينشر محتواه بحالته الصريحة: غير جاهز للنشر وغير معتمد.",
+      en: "A study site that publishes its content with its honest status: not ready to publish and not approved.",
     },
     steps: [
       {

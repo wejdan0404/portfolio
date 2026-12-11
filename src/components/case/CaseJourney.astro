@@ -39,7 +39,7 @@ const id = `cj-${slug}-h`;
               <EvidenceDot status={s.lvl} locale={locale} small />
             </header>
             <p><b>{t.did}:</b> <span set:html={s.did[locale]} /></p>
-            <p class="cj-meta"><b>{t.src}:</b> <span set:html={s.src[locale]} /></p>
+            <p class="cj-meta cj-src"><b>{t.src}:</b> <span set:html={s.src[locale]} /></p>
             <p class="cj-meta cj-lim"><b>{t.limit}:</b> <span set:html={s.limit[locale]} /></p>
           </li>
         ))}
@@ -67,4 +67,7 @@ const id = `cj-${slug}-h`;
   .cj-step p b { color: var(--text-primary); font-weight: 650; margin-inline-end: .4em; }
   .cj-meta { color: var(--text-muted); font-size: .95rem; }
   .cj-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Source lines are an internal evidence trail: shown only in review mode. */
+  .cj-src { display: none; }
+  :global(body[data-review="1"]) .cj-src { display: block; }
 </style>

@@ -22,7 +22,7 @@ const roles = [
     shots: [{ f: "watch-safe-light", w: 310, h: 390, alt: { ar: "سِراج — الساعة: أنت بخير", en: "Siraj — watch: you’re safe" } }] },
 ];
 const lbl = locale === "ar" ? "الأدوار" : "Choose a role";
-const demo = locale === "ar" ? "النصوص هنا من إصدار V6. الشاشات الأصلية في ملف Figma تحمل «بيانات تجريبية»، ولقطات النسخة الحالية تُضاف بعد اكتمال التطوير." : "The text here is from version V6. The original screens in the Figma file carry demo data, and screenshots of the current version are added once development is complete.";
+const demo = locale === "ar" ? "الشاشات الأصلية في ملف Figma تحمل «بيانات تجريبية»." : "The original screens in the Figma file carry demo data.";
 const phText = locale === "ar" ? "صورة تُضاف بعد اكتمال التطوير" : "Image added once development is complete";
 ---
 <div class="rr" data-rafiq-roles>
@@ -38,13 +38,6 @@ const phText = locale === "ar" ? "صورة تُضاف بعد اكتمال الت
         <h3 class="rr-title">{r.title[locale]}</h3>
         <p class="rr-body">{r.body[locale]}</p>
         <p class="rr-note">{r.note[locale]}</p>
-      </div>
-      <div class="rr-shots">
-        {r.shots.map((s) => (
-          <div role="img" aria-label={s.alt[locale] + " — " + phText} class={"rr-ph" + (s.f.startsWith("watch") ? " is-watch" : "")} style={`aspect-ratio: ${s.w} / ${s.h};`}>
-            <span>{phText}</span>
-          </div>
-        ))}
       </div>
     </section>
   ))}

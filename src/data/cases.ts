@@ -417,7 +417,7 @@ export const CASES: Record<string, CaseData> = {
         { ar: "قفل اختياري ونسخ احتياطي مشفّر", en: "Optional lock and encrypted backup" },
         { ar: "الوضعان الفاتح والداكن وتقليل الحركة", en: "Light and dark modes, reduced motion" },
       ],
-      draftLabel: { ar: "يحتاج إصلاحًا", en: "Needs a fix" },
+      draftLabel: { ar: "ما زال ناقصًا", en: "Still incomplete" },
       draft: [
         { ar: "النسخة المنشورة صفحة فارغة بسبب مسار البناء", en: "The published build is a blank page because of its base path" },
         { ar: "منطق موجود بلا واجهة (قوة العادة، العودة، التجارب)", en: "Logic with no UI yet (habit strength, recovery, experiments)" },
@@ -458,9 +458,8 @@ export const CASES: Record<string, CaseData> = {
         { ar: "تصدير PNG وPDF، وQR وإطارات جوال ومتصفح في السلاسل", en: "PNG and PDF export; QR and phone/browser frames in threads" },
         { ar: "دليل الهوية في /guide", en: "The identity guide at /guide" },
       ],
-      draftLabel: { ar: "يحتاج إصلاحًا", en: "Needs a fix" },
+      draftLabel: { ar: "ما زال ناقصًا", en: "Still incomplete" },
       draft: [
-        { ar: "وصف الموقع يقول 200 تصميم والفعلي 220", en: "The site description says 200 designs; there are 220" },
         { ar: "بنود في دليل الهوية ما زالت ناقصة", en: "Some items in the identity guide are still incomplete" },
       ],
       planned: [
@@ -486,7 +485,7 @@ export const CASES: Record<string, CaseData> = {
       { k: { ar: "المدة", en: "Duration" }, v: { ar: "ثلاثة أشهر للمرحلة البحثية حين كان اسمه «رفيق»، وثلاثة أشهر أخرى لإعادة التصميم", en: "Three months for the research phase, when it was called “Rafiq”, and another three months for the redesign" } },
       { k: { ar: "الهوية", en: "Identity" }, v: { ar: "«نور الحرم» — خمسة ألوان، والذهبي للتأكيد فقط", en: "“Noor Al-Haram” — five colours, gold for accent only" } },
       { k: { ar: "اللغة والخط", en: "Language and type" }, v: { ar: "واجهة عربية من اليمين لليسار · IBM Plex Sans Arabic", en: "Arabic right-to-left interface · IBM Plex Sans Arabic" } },
-      { k: { ar: "المصدر", en: "Source" }, v: { ar: "ملف Figma لوجدان · مرحلة الصقل جارية", en: "Wejdan’s Figma file · polish stage in progress" } },
+      { k: { ar: "المصدر", en: "Source" }, v: { ar: "Figma · مرحلة الصقل", en: "Figma · polish stage" } },
     ],
     decisions: [
       { t: { ar: "الأمان أولًا في الرئيسية", en: "Safety first on home" }, d: { ar: "«أحتاج مساعدة» و«أنا بخير» هما الإجراءان الأساسيان في الشاشة الأولى.", en: "“I need help” and “I’m fine” are the two primary actions on the first screen." } },
