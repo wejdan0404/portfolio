@@ -38,16 +38,16 @@ const others = order.flatMap((slug) => {
 const iso = (x: string) => x.replace(/[A-Za-z][A-Za-z0-9 .+#-]*[A-Za-z0-9+#]/g, (m) => `<bdi>${m}</bdi>`);
 const mains = SHOWCASE.map((f) => ({ slug: f.slug, title: f.title, sub: { ar: iso(f.role.ar), en: f.role.en }, kind: f.cat, href: f.page === false ? f.live : null }));
 const groups = [
-  { id: "selected-work", title: null as Copy | null, items: mains, start: 1 },
-  { id: "more-work", title: { ar: "أعمال أخرى", en: "More work" }, intro: { ar: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.", en: "Smaller evaluations and experiments; each file opens its own page." }, items: others.map((o) => ({ ...o, href: null })), start: mains.length + 1 },
+  // One list for every project, no split (owner's call, 2026-12-11).
+  { id: "all-work", title: null as Copy | null, intro: null as Copy | null, items: [...mains, ...others.map((o) => ({ ...o, href: null }))], start: 1 },
 ];
 const t = ar ? {
   title: "الأعمال", kicker: "ملف الأعمال", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",
-  selected: "المشاريع الرئيسية", more: "أعمال أخرى", moreIntro: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.",
+  selected: "كل الأعمال", more: "أعمال أخرى", moreIntro: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.",
   cta: "عندك مشروع مشابه؟", request: "طلب عرض سعر",
 } : {
   title: "Work", kicker: "Portfolio", intro: "A look at each project and my part in it. The project page has the screens, decisions and testing.",
-  selected: "Main projects", more: "More work", moreIntro: "Smaller evaluations and experiments; each file opens its own page.",
+  selected: "All work", more: "More work", moreIntro: "Smaller evaluations and experiments; each file opens its own page.",
   cta: "Working on a similar project?", request: "Request a quote",
 };
 ---
