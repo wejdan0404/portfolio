@@ -150,6 +150,7 @@ const auditSample = ar ? {
   .link { display: inline-flex; align-items: center; color: var(--text-accent); text-decoration: underline; text-underline-offset: .25em; font-weight: 600; flex-wrap: wrap; column-gap: .35rem; }
   .button:focus-visible, .link:focus-visible, .draft-option:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 3px; }
   .offers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  @media (min-width: 900px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .offer, .quote { border: 1px solid var(--hairline); border-radius: var(--radius-l); padding: clamp(1.1rem, 3vw, 2rem); background: var(--surface-subtle); }
   .offer { display: flex; flex-direction: column; gap: .7rem; min-inline-size: 0; }
   .offer:first-child { border-block-start: 3px solid var(--brand-primary); }

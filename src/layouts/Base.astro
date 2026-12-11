@@ -50,7 +50,16 @@ const pageTitle = path === "" && !noindex
   : title
     ? `${title} | ${pick(strings.siteTitle, locale)}`
     : pick(strings.siteTitle, locale);
-const pageDescription = description ?? pick(strings.siteDescription, locale);
+// Search snippets cut near 160 characters: keep whole sentences up to that length.
+const fitDesc = (d: string) => {
+  if (d.length <= 160) return d;
+  const parts = d.match(/[^.!؟?]+[.!؟?]+/g) ?? [d];
+  let out = "";
+  for (const s of parts) { if ((out + s).trim().length > 160) break; out += s; }
+  out = out.trim();
+  return out.length >= 100 ? out : d.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+};
+const pageDescription = fitDesc(description ?? pick(strings.siteDescription, locale));
 const SITE_URL = Astro.site ?? new URL("https://wejdan.info");
 const urlFor = (l: Locale) => new URL(localePath(l, path), SITE_URL).toString();
 const canonical = urlFor(locale);

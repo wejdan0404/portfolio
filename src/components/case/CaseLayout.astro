@@ -121,7 +121,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-title { margin: 0; font-family: var(--font-serif); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 700; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
   .case-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
   .case-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .case-live { display: inline-flex; align-items: center; gap: .35em; margin-block-start: var(--space-4); min-height: 44px; padding-inline: 1.25rem; border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
+  .case-live { align-self: flex-start; display: inline-flex; align-items: center; gap: .35em; margin-block-start: var(--space-4); min-height: 44px; padding-inline: 1.25rem; border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
   @media (hover: hover) and (pointer: fine) { .case-live:hover { background: var(--action-hover); } }
   .case-live:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .chip { padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: 500; background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-secondary); }

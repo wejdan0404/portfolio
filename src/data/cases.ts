@@ -18,7 +18,7 @@ export const CONTRIBUTION_SLOT = OWNER;
 
 export const CASES: Record<string, CaseData> = {
   wraf: {
-    slug: "wraf", index: "05", next: "",
+    slug: "wraf", index: "03", next: "",
     title: { ar: "ورف", en: "WRAF" },
     lede: {
       ar: "وَرْف تجربة لاكتشاف وصفات الشاي ومشاركتها مع مجتمع المهتمين. الفكرة واحدة، لكن كل تسليم ركّز على جانب مختلف من التصميم.",
@@ -78,7 +78,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   vui: {
-    slug: "vui", index: "07", next: "",
+    slug: "vui", index: "11", next: "",
     title: { ar: "مساعد صوتي لخدمة السيارات", en: "Drive-thru voice assistant" },
     lede: {
       ar: "تصوّر أكاديمي لمساعد صوتي في خدمة السيارات: متى يؤكد الطلب، وكيف يصلح سوء الفهم، ومتى يترك للسائق مقاطعته. مواصفة تصميم في 22 صفحة وخطة اختبار لم تُنفَّذ.",
@@ -118,7 +118,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   mishkat: {
-    slug: "mishkat", index: "08", next: "",
+    slug: "mishkat", index: "01", next: "",
     title: { ar: "مِشكاة", en: "Mishkat" },
     lede: {
       ar: "تطبيق جوال عربي أولًا يساعد الطلبة الموهوبين على ملاحظة شعورهم وأخذ خطوة صغيرة تالية دون طابع علاجي. مشروع تخرج، من البحث حتى تطبيق منفَّذ مُختبَر مع ست طالبات.",
@@ -215,7 +215,7 @@ export const CASES: Record<string, CaseData> = {
     }
   },
   "nusuk-accessibility": {
-    slug: "nusuk-accessibility", index: "10", next: "",
+    slug: "nusuk-accessibility", index: "08", next: "",
     title: { ar: "تدقيق إمكانية الوصول لموقع Nusuk", en: "Nusuk accessibility audit" },
     lede: {
       ar: "مراجعة إمكانية وصول لموقع خدمي يستخدمه جمهور واسع. قارنت المراجعة مخرجات ثلاث أدوات، ثم حوّلتها إلى تحسينات واضحة للتباين والتسميات والعناوين والتنقل بلوحة المفاتيح.",
@@ -255,7 +255,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   "mental-health-platforms": {
-    slug: "mental-health-platforms", index: "12", next: "",
+    slug: "mental-health-platforms", index: "09", next: "",
     title: { ar: "تقييم منصات الصحة النفسية", en: "Mental health platforms evaluation" },
     lede: {
       ar: "تقييم مقارن لمسارات الحجز في ثلاث منصات: Labayh وTetamman وEstenarh. في خدمات الصحة النفسية لا يكون الحجز مهمة محايدة، فقد يصل المستخدم متوترًا أو قلقًا على خصوصيته.",
@@ -297,7 +297,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   "fairmont-training": {
-    slug: "fairmont-training", index: "13", next: "",
+    slug: "fairmont-training", index: "10", next: "",
     title: { ar: "التدريب التعاوني في Fairmont", en: "Fairmont cooperative training" },
     lede: {
       ar: "عمل تطبيقي في تجربة العميل داخل سياق ضيافة. تتشكل تجربة الضيافة من نقاط كثيرة، وربط العمل بينها في خريطة رحلة واحدة وتقييم لموقع الفندق.",
@@ -384,7 +384,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   ittisaq: {
-    slug: "ittisaq", index: "03", next: "masar",
+    slug: "ittisaq", index: "07", next: "masar",
     title: { ar: "اتّساق", en: "Ittisaq" },
     lede: {
       ar: "تطبيق ويب شخصي يرتّب اليوم والعادات والمشاريع بلا ضغط ولا لوم: الخطة تقترح وصاحبته تقرّر، والبيانات تبقى على الجهاز.",
@@ -430,7 +430,7 @@ export const CASES: Record<string, CaseData> = {
   },
   "wejdan-studio": {
     live: "https://wejdan0404.github.io/wejdan-studio/",
-    slug: "wejdan-studio", index: "01", next: "ittisaq",
+    slug: "wejdan-studio", index: "04", next: "ittisaq",
     title: { ar: "Wejdan Studio", en: "Wejdan Studio" },
     lede: {
       ar: "استوديو محتوى لمنشورات <bdi>LinkedIn</bdi> و<bdi>X</bdi> بهوية وجدان: 220 تصميمًا بالعربي والإنجليزي، فاتح وداكن. يُفتح التصميم، ويُعدَّل النص بالضغط عليه مباشرة، ثم يُحمَّل.",
@@ -461,7 +461,7 @@ export const CASES: Record<string, CaseData> = {
       draftLabel: { ar: "يحتاج إصلاحًا", en: "Needs a fix" },
       draft: [
         { ar: "وصف الموقع يقول 200 تصميم والفعلي 220", en: "The site description says 200 designs; there are 220" },
-        { ar: "بنود في الدليل ما زالت [CONTENT REQUIRED]", en: "Guide items still marked [CONTENT REQUIRED]" },
+        { ar: "بنود في دليل الهوية ما زالت ناقصة", en: "Some items in the identity guide are still incomplete" },
       ],
       planned: [
         { ar: "[تُؤكّد من وجدان]", en: "[To confirm with Wejdan]" },
@@ -469,7 +469,7 @@ export const CASES: Record<string, CaseData> = {
     },
   },
   rafiq: {
-    slug: "rafiq", index: "02", next: "ittisaq",
+    slug: "rafiq", index: "06", next: "ittisaq",
     title: { ar: "سِراج", en: "Siraj" },
     lede: {
       ar: "سِراج للحج والعمرة: نظام يربط الحاج بقائد المجموعة على الجوال والساعة، والجهازان أساسيان ومستقلان. دراسة تصميم في Figma ببيانات تجريبية، ما زالت قيد التطوير.",
@@ -531,7 +531,7 @@ export const CASES: Record<string, CaseData> = {
   },
   khuzama: {
     live: "https://wejdan0404.github.io/Khuzama/",
-    slug: "khuzama", index: "14", next: "masar",
+    slug: "khuzama", index: "05", next: "masar",
     title: { ar: "خُزامى", en: "Khuzama" },
     lede: {
       ar: "خُزامى تطبيق عناية شخصية بالعربية. تجيب المستخدمة عن أسئلة قصيرة عن الوجه أو الشعر أو الجسم، فتحصل على خطوات روتين مع سبب كل خطوة ومستوى التأكد منها. وإذا لم تعرف إجابة تختار «ما أدري» ولا تُجبَر على تخمين.",
@@ -582,7 +582,7 @@ export const CASES: Record<string, CaseData> = {
   },
   masar: {
     live: "https://wejdan0404.github.io/masar-bmw/",
-    slug: "masar", index: "04", next: "wejdan-studio",
+    slug: "masar", index: "12", next: "wejdan-studio",
     title: { ar: "مِسار", en: "Masar" },
     lede: {
       ar: "موقع عربي شخصي لمذاكرة القيادة النظرية في السعودية: مسار من 16 أسبوعًا، 48 درسًا، وأسئلة تقييم ومراجعة، والتقدّم محفوظ على الجهاز.",
