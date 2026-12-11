@@ -8,8 +8,8 @@ const locale: Locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const title = ar ? "مِشكاة: تطبيق عافية للطلبة الموهوبين" : "Mishkat: a wellness app for gifted students";
 const description = ar
-  ? "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، واختُبر مع ست طالبات."
-  : "Mishkat, an Arabic wellness app for gifted students: I led the research, designed the home screen, the characters, the games and the mindfulness experience, and matched each feeling to its colour from my research, and it was tested with six students.";
+  ? "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الباك إند لواجهاتي، واختُبر مع ست طالبات."
+  : "Mishkat, an Arabic wellness app for gifted students: I led the research, designed the home screen, the characters, the games and the mindfulness experience, matched each feeling to its colour from my research, and built the backend for my screens, and it was tested with six students.";
 ---
 <Base locale={locale} title={title} description={description} path="/work/mishkat">
   <MishkatCase locale={locale} />

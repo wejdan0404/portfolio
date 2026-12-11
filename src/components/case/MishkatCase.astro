@@ -50,6 +50,7 @@ const t = ar ? {
     "صمّمت الشاشة الرئيسية، والشخصيات.",
     "صمّمت الألعاب: فكرة كل لعبة ومعناها.",
     "صمّمت تجربة اليقظة الذهنية، وحدود المساعد الذكي.",
+    "بنيت الواجهة الخلفية (الباك إند) لواجهاتي وربطتها بها.",
     "شاركت زميلةً في إعداد القصص المصوّرة وهندسة المعلومات، وصمّمت زميلاتي باقي الواجهات.",
   ],
   chapters: "فصول الملف",
@@ -89,6 +90,7 @@ const t = ar ? {
     "I designed the home screen and the characters.",
     "I designed the games: the idea behind each game and what it means.",
     "I designed the mindfulness experience and the AI companion’s limits.",
+    "I built the backend for my screens and connected them to it.",
     "With a teammate I prepared the storyboards and the information architecture; my teammates designed the other interfaces.",
   ],
   chapters: "Chapters",
@@ -310,7 +312,7 @@ import Reflection from "./Reflection.astro";
       <summary>{t.limitsSum}</summary>
       <div class="mk-more-body"><ul class="mk-list">{t.limits.map((d) => <li>{d}</li>)}</ul></div>
     </details>
-    <ReviewFlag locale={locale} required={["contribution_gp1_gp2", "backend_my_part_confirm"]} />
+    <ReviewFlag locale={locale} required={["contribution_gp1_gp2"]} />
   </section>
   <Reflection locale={locale} slug="mishkat" />
   <section class="mk-ch">
