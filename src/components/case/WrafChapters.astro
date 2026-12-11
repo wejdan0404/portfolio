@@ -3,7 +3,7 @@ import { type Locale, withBase } from "../../lib/i18n";
 const { locale } = Astro.props as { locale: Locale };
 const ar = locale === "ar";
 const chapters = ar ? [
-  { id: "wraf-behaviour", title: "تجربة اكتشاف الشاي", tag: "التصميم الإقناعي", text: "بدأنا من موقف بسيط: شخص يبحث عن وصفة شاي، لكنه ما يعرف من وين يبدأ. جمعنا الوصفات في واجهة واحدة بفلاتر واضحة، وخلّينا دخول الضيف خيارًا من البداية.", source: "تقرير التصميم الإقناعي، ص ٩–١٤." },
+  { id: "wraf-behaviour", title: "تجربة اكتشاف الشاي", tag: "التصميم الإقناعي", text: "بدأنا من موقف بسيط: شخص يبحث عن وصفة شاي، لكنه لا يعرف من أين يبدأ. جمعنا الوصفات في واجهة واحدة بفلاتر واضحة، وخلّينا دخول الضيف خيارًا من البداية.", source: "تقرير التصميم الإقناعي، ص ٩–١٤." },
   { id: "wraf-system", title: "مكوّنات تتكرر بنفس الشكل", tag: "نظام التصميم", text: "ساهمت في مواصفات التجربة ونظام تصميمها. وحّد الفريق شكل الأزرار وحقول الإدخال والبطاقات، واختصر الخطوط إلى عائلتين حتى تبقى الشاشات متسقة.", source: "تقرير نظام التصميم، ص ٥–٩." },
   { id: "wraf-testing", title: "من رسم أولي إلى نموذج للاختبار", tag: "طرق النمذجة", text: "أنجز الفريق ثلاث درجات من النماذج واختبر المهمة مع سبعة مشاركين. من الملاحظات: صعوبة الوصول للتنقّل في بعض الشاشات وعدم وضوح زر إضافة منشور. اقترح الفريق تعديلات بعد الجلسات، وما قاس أثرها مرة ثانية.", source: "تقرير طرق النمذجة، ص ٢٧–٣٣." },
 ] : [
@@ -24,7 +24,7 @@ const screens = [
     <div class="wraf-mockups">
       {screens.map((screen, index) => <div class="wraf-device"><img src={withBase("/img/projects/wraf/" + screen.file)} alt={screen[locale]} width="428" height={screen.height} loading={index === 0 ? "eager" : "lazy"} decoding="async" /></div>)}
     </div>
-    <figcaption>{ar ? "لقطتان من واجهات المشروع: تختار الوصفة، ثم تشوف تفاصيلها." : "Two original screens: browse recipes, then open one to see the details."}</figcaption>
+    <figcaption>{ar ? "لقطتان من واجهات المشروع: تختار الوصفة، ثم تظهر تفاصيلها." : "Two original screens: browse recipes, then open one to see the details."}</figcaption>
   </figure>
   <ol class="wraf-chapters" role="list">
     {chapters.map((chapter, i) => (

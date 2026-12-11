@@ -72,12 +72,12 @@ const SEO_TITLE: Record<string, { ar: string; en: string }> = {
 // Search descriptions for cases whose card subtitle is too short for a result snippet.
 const SEO_DESC: Record<string, { ar: string; en: string }> = {
   mishkat: {
-    ar: "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: قدت البحث وصمّمت أفكار التجربة، وزميلاتي صمّمن الواجهات، واختُبر مع ست طالبات.",
-    en: "Mishkat, an Arabic wellness app for gifted students: I led the research and designed the experience ideas, my teammates designed the interfaces, and it was tested with six students.",
+    ar: "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: قدت البحث وصمّمت فكرة التجربة وقراراتها، وزميلاتي صمّمن الواجهات، واختُبر مع ست طالبات.",
+    en: "Mishkat, an Arabic wellness app for gifted students: I led the research and designed the experience concept and its decisions, my teammates designed the interfaces, and it was tested with six students.",
   },
   wraf: {
-    ar: "ورف تطبيق لمجتمع الشاي: صمّمت واجهات متجر الشاي والوصفات وكل ما فيها، واختُبر التطبيق مع سبعة مشاركين.",
-    en: "WRAF, a tea-community app: I designed the tea store and recipe interfaces end to end, and the app was tested with seven participants.",
+    ar: "ورف تطبيق لمجتمع الشاي: صمّمت واجهات المتجر والوصفات ونماذجها، وحلّلت ملاحظات الاختبار مع سبعة مشاركين.",
+    en: "WRAF, a tea-community app: I designed the store and recipe interfaces and their prototypes, and analysed the test observations with seven participants.",
   },
   "nusuk-accessibility": {
     ar: "تدقيق إمكانية الوصول لموقع Nusuk بأدوات WAVE وSilktide وAccessibility Cloud Lite، وتحويل النتائج إلى إصلاحات عملية في التباين وتسميات العناصر.",
@@ -93,6 +93,7 @@ const SEO_DESC: Record<string, { ar: string; en: string }> = {
   },
 };
 const pageDescription = SEO_DESC[entry.data.slug]?.[locale] || plain(sub) || (locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.");
+import Reflection from "../../../components/case/Reflection.astro";
 ---
 
 <Base
@@ -108,6 +109,7 @@ const pageDescription = SEO_DESC[entry.data.slug]?.[locale] || plain(sub) || (lo
       {(entry.data.slug === "mishkat" || entry.data.slug === "wraf") && <CaseShots locale={locale} slug={entry.data.slug} />}
       {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
       {entry.data.slug !== "mishkat" && <CaseJourney locale={locale} slug={entry.data.slug} />}
+      <Reflection locale={locale} slug={entry.data.slug} />
     </article>
   ) : (
     <ProjectView entry={entry} prev={prev} next={next} locale={locale} />

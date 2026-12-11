@@ -57,7 +57,7 @@ export const HOME = {
   "en": "Selected projects"
  },
  "workSub": {
-  "ar": "تقدر تشوف الواجهات أولًا، وتفتح أي مشروع لمعرفة وش تغيّر فيه وليه.",
+  "ar": "يمكنك رؤية الواجهات أولًا، ثم فتح أي مشروع لمعرفة ما تغيّر فيه ولماذا.",
   "en": "See the interfaces first, then open a project to learn how it was designed."
  },
  "cards": [

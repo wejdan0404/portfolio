@@ -52,7 +52,7 @@ export const JOURNEYS: Record<string, Journey> = {
         limit: { ar: "لم تبدأ، فلا نتائج بحث ولا اختبار لعرضها.", en: "Not started, so there are no research or test results to show." },
       },
     ],
-    gaps: ["siraj_client_name_if_it_may_be_shown", "siraj_what_the_research_phase_covered", "siraj_reflection"],
+    gaps: ["siraj_client_name_if_it_may_be_shown", "siraj_what_the_research_phase_covered"],
   },
 
   khuzama: {
@@ -104,7 +104,7 @@ export const JOURNEYS: Record<string, Journey> = {
         limit: { ar: "لم يبدأ أيٌّ منها.", en: "None has started." },
       },
     ],
-    gaps: ["khuzama_year_and_solo_or_team", "khuzama_my_role_in_detail", "khuzama_hackathon_outcome", "khuzama_research_i_did_myself", "khuzama_any_user_feedback", "khuzama_reflection"],
+    gaps: ["khuzama_year_and_solo_or_team", "khuzama_my_role_in_detail", "khuzama_hackathon_outcome", "khuzama_research_i_did_myself", "khuzama_any_user_feedback"],
   },
 
   wraf: {
@@ -192,7 +192,7 @@ export const JOURNEYS: Record<string, Journey> = {
         },
       },
     ],
-    gaps: ["wraf_duration_and_semester", "wraf_reflection", "wraf_uizard_screens", "wraf_fidelity_screens", "wraf_post_test_iteration", "wraf_survey_and_interview_results"],
+    gaps: ["wraf_duration_and_semester", "wraf_uizard_screens", "wraf_fidelity_screens", "wraf_post_test_iteration", "wraf_survey_and_interview_results"],
   },
 
   vui: {
@@ -368,7 +368,7 @@ export const JOURNEYS: Record<string, Journey> = {
         },
       },
     ],
-    gaps: ["arcadea_supervisor_name", "arcadea_semester_and_duration", "arcadea_problem_evidence_requirements_persona", "arcadea_running_app_captures", "arcadea_figma_exports", "arcadea_reflection", "arcadea_were_fixes_built"],
+    gaps: ["arcadea_supervisor_name", "arcadea_semester_and_duration", "arcadea_problem_evidence_requirements_persona", "arcadea_running_app_captures", "arcadea_figma_exports", "arcadea_were_fixes_built"],
   },
 
   petcare: {

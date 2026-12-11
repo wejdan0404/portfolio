@@ -537,7 +537,7 @@ export const CASES: Record<string, CaseData> = {
       ar: "خُزامى تطبيق عناية شخصية بالعربية. تجيب المستخدمة عن أسئلة قصيرة عن الوجه أو الشعر أو الجسم، فتحصل على خطوات روتين مع سبب كل خطوة ومستوى التأكد منها. وإذا لم تعرف إجابة تختار «ما أدري» ولا تُجبَر على تخمين.",
       en: "Khuzama is an Arabic self-care app. The user answers short questions about her face, hair or body and gets routine steps with the reason for each and how sure the app is. If she does not know an answer she picks “I don’t know” instead of guessing.",
     },
-    chips: [{ ar: "تطبيق ويب", en: "Web app" }, { ar: "2026", en: "2026" }, { ar: "هاكاثون نمكّن", en: "Nmakkin hackathon" }],
+    chips: [{ ar: "تطبيق ويب", en: "Web app" }, { ar: "2026", en: "2026" }, { ar: "مشروع ضمن هاكاثون نمكّن", en: "Built for the Nmakkin hackathon" }],
     status: { ar: "منفّذ ومنشور بوضع الضيفة · منتجات الكتالوج تجريبية", en: "Built and live in guest mode · catalogue products are demo data" },
     facts: [
       { k: { ar: "التقنية", en: "Stack" }, v: { ar: "Vite وReact، ويُحفظ تقدّم المستخدمة على جهازها", en: "Vite and React; the user’s progress is kept on her device" } },

@@ -20,15 +20,15 @@ const i = ar ? 0 : 1;
 const contact = SITE_CONTACT;
 const principles = ar
   ? [{ k: "01", t: "البحث يوجّه التصميم", d: "أربط القرارات بنتائج البحث، وأوضح إذا ما توفر دليل." },
-     { k: "02", t: "العربي بنفس الدقة", d: "أراعي اتجاه الكتابة من البداية، مو كخطوة أضيفها في النهاية." },
-     { k: "03", t: "الأنظمة قبل الشاشات", d: "أرتّب الألوان والخطوط والمكوّنات أول، عشان تكون الشاشات متناسقة وسهلة التطوير." },
+     { k: "02", t: "العربي بنفس الدقة", d: "أراعي اتجاه الكتابة من البداية، لا كخطوة أضيفها في النهاية." },
+     { k: "03", t: "الأنظمة قبل الشاشات", d: "أرتّب الألوان والخطوط والمكوّنات أولًا، لتكون الشاشات متناسقة وسهلة التطوير." },
      { k: "04", t: "الزينة لخدمة الوضوح", d: "كل عنصر في الواجهة لازم يساعد على وضوح الفكرة." }]
   : [{ k: "01", t: "Research guides design", d: "I tie decisions to research findings, and say so when there is no evidence." },
      { k: "02", t: "Arabic held to standard", d: "RTL is load-bearing from the first component — not a theme switch, not a translation." },
      { k: "03", t: "Systems before screens", d: "Tokens, components, and type scales come first. Screens come out of them." },
      { k: "04", t: "Decoration serves clarity", d: "When in doubt, cut the ornament before cutting the signal." }];
 const next = [
-  { k: "→", t: ar ? "وش أقدمه" : "What I offer", d: ar ? "مراجعة تجربة المستخدم، وتصميم الواجهات، ونماذج تفاعلية." : "UX reviews, interface design and interactive prototypes.", href: localePath(locale, "services") },
+  { k: "→", t: ar ? "ما أقدّمه" : "What I offer", d: ar ? "مراجعة تجربة المستخدم، وتصميم الواجهات، ونماذج تفاعلية." : "UX reviews, interface design and interactive prototypes.", href: localePath(locale, "services") },
   { k: "→", t: ar ? "الأعمال" : "Work", d: ar ? "مشاريع في البحث والتصميم والبناء، ودوري في كل مشروع." : "Projects in research, design and build, with my part in each.", href: localePath(locale, "work") },
   { k: "→", t: ar ? "السيرة الذاتية" : "CV", d: ar ? "التعليم والتدريب والمهارات في صفحة وحدة." : "Education, training and skills on one page.", href: localePath(locale, "cv") },
 ];
@@ -36,10 +36,10 @@ const lede = ar
   ? "أنا وجدان، حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب (<bdi>HCI</bdi>) من جامعة أم القرى، كلية الحاسبات، قسم هندسة البرمجيات. أهتم بتصميم واجهات وتجارب المستخدم، وأبحاث تجربة المستخدم، وتصميم المنتجات، والتفاعل بين الإنسان والذكاء الاصطناعي، وتجربة العميل (<bdi>CX</bdi>). وأحب أن تبدأ التجربة بفهم الإنسان قبل تصميم الواجهة."
   : "I’m Wejdan. I earned a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University’s College of Computing, Software Engineering Department. My interests include UI/UX design, UX research, product design, human–AI interaction, and customer experience (CX) — digital experiences that start with understanding people before designing the interface.";
 const how = ar
-  ? ["أستخدم البحث والاختبار لتوجيه قرارات التصميم، ومع مستخدمين حقيقيين متى ما أمكن. أختار الأسلوب المناسب للسؤال، وأوثّق القرارات عشان الفريق يقدر يكمل عليها.", "أصمم بالعربي والإنجليزي من البداية، وأراعي اتجاه الكتابة في كل مكوّن."]
+  ? ["أستخدم البحث والاختبار لتوجيه قرارات التصميم، ومع مستخدمين حقيقيين متى ما أمكن. أختار الأسلوب المناسب للسؤال، وأوثّق القرارات ليتمكّن الفريق من البناء عليها.", "أصمم بالعربي والإنجليزي من البداية، وأراعي اتجاه الكتابة في كل مكوّن."]
   : ["I use research and testing to guide design decisions with real users whenever I can. I choose methods to fit the question and document decisions so the team can build on them.", "I design in Arabic and English with equal rigor. I account for right-to-left layouts from the first component."];
 ---
-<Base locale={locale} path="/about" title={ar ? "عنّي" : "About"} description={ar ? "عن وجدان: خريجة تفاعل الإنسان مع الحاسب، أبحث مع المستخدمين وأصمّم الواجهات وأقيّمها. هنا طريقتي في العمل والأدوات اللي أستخدمها." : "About Wejdan: an HCI graduate who researches with users, then designs and evaluates interfaces. How I work and the tools I use."}>
+<Base locale={locale} path="/about" title={ar ? "عنّي" : "About"} description={ar ? "عن وجدان: خريجة تفاعل الإنسان مع الحاسب، أبحث مع المستخدمين وأصمّم الواجهات وأقيّمها. هنا طريقتي في العمل والأدوات التي أستخدمها." : "About Wejdan: an HCI graduate who researches with users, then designs and evaluates interfaces. How I work and the tools I use."}>
   <PageHero kicker={ar ? "عنّي" : "About"} title={ar ? "عن وجدان." : "About Wejdan."} lede={lede}>
     <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   </PageHero>

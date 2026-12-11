@@ -14,14 +14,14 @@ const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const t = ar ? {
   locale: "ar", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.ar })),
-  serviceLabel: "نوع الخدمة", ideaLabel: "فكرة المشروع", ideaHint: "جملتان أو ثلاث تكفي: وش هو المشروع، وإيش المطلوب مني.",
+  serviceLabel: "نوع الخدمة", ideaLabel: "فكرة المشروع", ideaHint: "جملتان أو ثلاث تكفي: ما المشروع، وما المطلوب مني.",
   ideaPh: "مثال: تطبيق حجز مواعيد، والمستخدمون يتعثرون عند خطوة الدفع.",
   methodLabel: "طريقة التواصل", methodEmail: "البريد الإلكتروني", methodWhatsapp: "واتساب", email: "البريد الإلكتروني", phone: "رقم واتساب",
   required: "كل الحقول مطلوبة.", send: "إرسال الطلب", sending: "جارٍ الإرسال…",
   note: "الطلب يوصلني مباشرة وأرد عليه بنفسي. لا شي يُدفع من الموقع.",
   errService: "نوع الخدمة مطلوب.", errIdea: "الفكرة قصيرة، وجملتان تساعدان في فهم المطلوب.",
   errEmail: "البريد الإلكتروني غير مكتمل، مثل name@example.com.", errPhone: "رقم واتساب غير صالح، مثل +966 5X XXX XXXX.",
-  sentTitle: "وصل طلبك", sentBody: "أرد عليك على وسيلة التواصل اللي أدخلتها.", another: "طلب ثاني",
+  sentTitle: "وصل طلبك", sentBody: "أرد عليك عبر وسيلة التواصل التي أدخلتها.", another: "طلب آخر",
   failed: "تعذّر إرسال الطلب، والبيانات باقية في النموذج للمحاولة مرة ثانية. البريد المباشر:", subjectPrefix: "طلب خدمة",
   previewBadge: "معاينة فقط", previewText: "الإرسال غير مفعّل في هذه النسخة، ولن يُرسل شي.", previewSent: "لم يُرسل شي. الإرسال غير مفعّل بعد.",
 } : {

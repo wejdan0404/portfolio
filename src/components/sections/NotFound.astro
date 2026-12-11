@@ -6,7 +6,7 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 const t = ar
-  ? { h: "الصفحة هذي مو موجودة", p: "يمكن الرابط تغيّر أو انكتب غلط. هذي طرق ترجعك:", home: "الرئيسية", work: "الأعمال" }
+  ? { h: "هذه الصفحة غير موجودة", p: "ربما تغيّر الرابط أو كُتب خطأً. هذه روابط تعيدك:", home: "الرئيسية", work: "الأعمال" }
   : { h: "This page doesn’t exist", p: "The link may have changed or been mistyped. These will get you back:", home: "Home", work: "Work" };
 ---
 <section class="nf container-wide">

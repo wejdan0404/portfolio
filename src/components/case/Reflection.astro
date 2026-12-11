@@ -1,0 +1,91 @@
+---
+// Short reflection for the six main projects (owner's decision, 2026-12-11).
+// Each line is tied to what the project's own record shows; no new facts or numbers.
+import type { Locale } from "../../lib/i18n";
+
+export interface Props { locale: Locale; slug: string; }
+const { locale, slug } = Astro.props;
+type Copy = { ar: string; en: string };
+const R: Record<string, { learned: Copy; next: Copy }> = {
+  mishkat: {
+    learned: {
+      ar: "تعلّمت أن البحث يحدّد ما نحذفه بقدر ما يحدّد ما نضيفه. ربط الطلبة قيمتهم بنتائجهم في المقابلات، فاستبعدنا الترتيب بين المستخدمين وعقوبات انقطاع الأيام، بدل أن نضيف مكافآت أكثر.",
+      en: "I learned that research decides what to remove as much as what to add. In the interviews students tied their worth to their results, so we left out rankings and streak penalties instead of adding more rewards.",
+    },
+    next: {
+      ar: "الاختبار قاس سهولة الاستخدام فقط. أريد أن أتحقق من أثر التطبيق على العافية نفسها، وأن أختبر قواعد سلامة المساعد الذكي، وأصلح تباين اللونين اللذين بقيا دون AA.",
+      en: "The test measured ease of use only. Next I want to check the app’s effect on well-being itself, test the AI companion’s safety rules, and fix the two colours that stayed below AA contrast.",
+    },
+  },
+  arcadea: {
+    learned: {
+      ar: "بدأت بنظام التصميم قبل الشاشات، ومع ذلك كانت ثلاث من المشكلات الست التي كشفها الاختبار في شاشاتي. تعلّمت أن نظام التصميم لا يغني عن اختبار المهام.",
+      en: "I started with the design system before the screens, and still three of the six issues the test found were on my screens. I learned that a design system does not replace testing the tasks.",
+    },
+    next: {
+      ar: "أصلح المشكلات الست، وأوثّق لقطات من التطبيق المبني نفسه لا من إطارات Figma، ثم أعيد الاختبار.",
+      en: "Fix the six issues, document screens from the running build rather than Figma frames, then test again.",
+    },
+  },
+  wraf: {
+    learned: {
+      ar: "أظهر الاختبار مع 7 مشاركين أن التنقل هو ما أبطأهم، لا شكل الشاشات: شريط التنقل غير المثبّت أثّر على 4 منهم، وأيقونة الإضافة لم تكن واضحة لاثنين. تعلّمت أن أختبر التنقل مبكرًا.",
+      en: "Testing with 7 participants showed that navigation, not the look of the screens, slowed them down: an unfixed navigation bar affected 4 of them and the add icon was unclear to 2. I learned to test navigation early.",
+    },
+    next: {
+      ar: "لا توثّق المستندات تعديلًا بعد الاختبار. الخطوة التالية تثبيت شريط التنقل وتوضيح أيقونة الإضافة، ثم إعادة المهام نفسها مع مشاركين.",
+      en: "The documents record no changes after the test. Next: fix the navigation bar, clarify the add icon, and rerun the same tasks with participants.",
+    },
+  },
+  "wejdan-studio": {
+    learned: {
+      ar: "بناء أداة أستخدمها بنفسي كشف أن القالب وحده لا يكفي؛ النص الأطول قد يكسر التصميم، فأضفت تنبيهات الملاءمة أثناء التحرير.",
+      en: "Building a tool I use myself showed that a template alone is not enough: longer text can break the layout, so I added fit warnings while editing.",
+    },
+    next: {
+      ar: "تصحيح وصف الموقع ليطابق عدد التصاميم الفعلي، واستكمال البنود الناقصة في دليل الهوية.",
+      en: "Correct the site description to match the actual number of designs, and complete the missing items in the identity guide.",
+    },
+  },
+  khuzama: {
+    learned: {
+      ar: "تعلّمت أن يقول المنتج «لا أعرف» حين لا يعرف: خيار «ما أدري» لا يُحتسب تخمينًا، وكل معلومة في الكتالوج تُظهر مصدرها ونقصها بدل نتيجة واثقة.",
+      en: "I learned to let the product say “I don’t know” when it does not: a “not sure” answer is never scored as a guess, and every catalogue entry shows its source and its gaps instead of a confident result.",
+    },
+    next: {
+      ar: "قبل الإطلاق العام: مراجعة مختص لقواعد التعارض السبع عشرة، واختبار مع مستخدمات، وكتالوج منتجات حقيقي بدل التجريبي.",
+      en: "Before a public launch: a specialist review of the 17 conflict rules, testing with users, and a real product catalogue instead of the demo one.",
+    },
+  },
+  rafiq: {
+    learned: {
+      ar: "التصميم للجوال والساعة معًا فرض عليّ أن أحدد ما يحتاجه الحاج في لحظة واحدة على الساعة، وما يمكن أن ينتظر حتى يفتح الجوال.",
+      en: "Designing for phone and watch together made me decide what a pilgrim needs in a single glance on the watch, and what can wait until they open the phone.",
+    },
+    next: {
+      ar: "لم يُختبر التصميم بعد مع حجاج أو قادة مجموعات، وهذا أول ما أريد التحقق منه.",
+      en: "The design has not yet been tested with pilgrims or group leaders; that is the first thing I want to check.",
+    },
+  },
+};
+const r = R[slug];
+const ar = locale === "ar";
+---
+{r && (
+  <section class="refl container-wide" aria-labelledby={`refl-${slug}`}>
+    <h2 id={`refl-${slug}`}>{ar ? "تأمّل" : "Reflection"}</h2>
+    <div class="refl-grid">
+      <div><h3>{ar ? "ما تعلّمته" : "What I learned"}</h3><p>{r.learned[locale]}</p></div>
+      <div><h3>{ar ? "ما سأتحقق منه أو أطوّره" : "What I would check or develop next"}</h3><p>{r.next[locale]}</p></div>
+    </div>
+  </section>
+)}
+
+<style>
+  .refl { margin-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .refl h2 { margin: 0 0 var(--space-4); }
+  .refl-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .refl-grid > div { padding: var(--space-5); border-radius: var(--radius-20, 20px); background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
+  .refl h3 { margin: 0 0 .5rem; font-size: var(--fs-label, .95rem); color: var(--text-accent); }
+  .refl p { margin: 0; color: var(--text-secondary); max-inline-size: 60ch; }
+</style>

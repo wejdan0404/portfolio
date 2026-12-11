@@ -62,7 +62,7 @@ export const strings = {
     eyebrow: t("HCI · UI/UX · UX Research", "تفاعل الإنسان مع الحاسب · تصميم UI/UX · أبحاث تجربة المستخدم"),
     heroLineA: t("UI & UX designer.", "مصممة واجهات وتجربة مستخدم."),
     heroLineB: t("I study the user", "أفهم المستخدم"),
-    heroLineC: t("before I design for them.", "قبل ما أصمم له."),
+    heroLineC: t("before I design for them.", "قبل أن أصمم له."),
     heroLede: t(
       "HCI graduate from Umm Al-Qura University. I combine understanding users, evaluating experience and designing digital products.",
       "خريجة تفاعل الإنسان مع الحاسب من جامعة أم القرى. أجمع بين فهم المستخدم وتقييم التجربة وتصميم المنتجات الرقمية.",
@@ -109,15 +109,15 @@ export const strings = {
     ),
     heroSub: t(
       "Three lanes, one standard: nothing ships without evidence it will hold up.",
-      "ثلاث مسارات، معيار واحد — ما يطلع شي بلا دليل يثبت صلاحيته.",
+      "ثلاث مسارات، معيار واحد — لا يخرج شيء بلا دليل يثبت صلاحيته.",
     ),
-    whatIWontTitle: t("What I won't claim", "اللي ما أدّعيه"),
+    whatIWontTitle: t("What I won't claim", "ما لا أدّعيه"),
     processTitle: t("How a project moves", "كيف يمشي المشروع"),
-    whyTitle: t("Why work with me", "ليش تشتغل معي"),
+    whyTitle: t("Why work with me", "لماذا تعمل معي"),
     ctaTitle: t("Start a conversation.", "خلّينا نبدأ محادثة."),
     ctaBody: t(
       "No form, no quick promises. Email me what you're trying to figure out.",
-      "ما فيه نموذج، ولا وعود متعجّلة. راسلني بالشي اللي تحاول تحلّه.",
+      "لا نموذج ولا وعود متعجّلة. راسلني بالمشكلة التي تحاول حلّها.",
     ),
   },
   contact: {

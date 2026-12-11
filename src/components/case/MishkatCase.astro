@@ -37,7 +37,7 @@ const shots: Shot[] = [
   { file: "breathe-inspire",
     cap: ar ? "اليقظة الذهنية: تمرين الحواس" : "Mindfulness: the senses exercise",
     note: ar ? "ثلاث خطوات مرقّمة: النظر والسمع وإحساس بسيط في الجسم، ومدة التمرين دقيقة." : "Three numbered steps: looking, listening and one simple body sensation, over one minute.",
-    why: ar ? "ما فيه إجابة صحيحة أو خاطئة، فالتمرين ما يحمّل الطالبة أداءً." : "There is no right or wrong answer, so the exercise puts no performance on the student.",
+    why: ar ? "لا توجد إجابة صحيحة أو خاطئة، فالتمرين لا يحمّل الطالبة أداءً." : "There is no right or wrong answer, so the exercise puts no performance on the student.",
     alt: ar ? "شاشة «خطوات ترجّعك للحظة»: ثلاث خطوات مرقّمة في الأعلى، وتمرين مدته دقيقة، وزر بدء التمرين في الأسفل." : "The “steps that bring you back to the moment” screen: three numbered steps at the top, a one-minute exercise, and a Start exercise button at the bottom." },
 ];
 
@@ -45,19 +45,19 @@ const t = ar ? {
   back: "كل الأعمال", kicker: "مشروع تخرج · تطبيق ويب تقدمي", live: "جرّب المشروع", liveSr: " (يفتح في نافذة جديدة)",
   lede: "تطبيق عربي يساعد الطلبة الموهوبين على تسمية شعورهم وأخذ خطوة صغيرة بعده، من غير طابع علاجي.",
   role: "دوري", roleList: [
-    "قدت البحث اللي يقوم عليه التطبيق كله، من فهم احتياج الطلبة إلى اختيار الأنشطة.",
-    "صمّمت أفكار التجربة وقراراتها: ربط كل شعور بنشاط واحد، وتجربة اليقظة الذهنية والتأريض الحسي، وحدود المساعد الذكي.",
-    "في مقترح الأسبوع السابع أعددت مع زميلة القصص المصوّرة (نسختها الأولى والنهائية) ومخطط التنقل في هندسة المعلومات.",
+    "قدت البحث، من فهم احتياج الطلبة إلى اختيار الأنشطة.",
+    "صمّمت فكرة التجربة وقراراتها: ربط كل شعور بنشاط واحد، وتجربة اليقظة الذهنية والتأريض الحسي، وحدود المساعد الذكي.",
+    "شاركت زميلةً في إعداد القصص المصوّرة وهندسة المعلومات.",
     "زميلاتي صمّمن الواجهات.",
   ],
   chapters: "فصول الملف",
-  c1: { n: "01", t: "الواجهة", lead: "هذي شاشات من التطبيق. كل شاشة تسمّي الخيار بالكلمة واللون، وتعطي خطوة واحدة بدل قائمة طويلة." },
+  c1: { n: "01", t: "الواجهة", lead: "هذه شاشات من التطبيق. كل شاشة تسمّي الخيار بالكلمة واللون، وتعطي خطوة واحدة بدل قائمة طويلة." },
   shotsLabel: "شاشات من مشروعي",
-  c2: { n: "02", t: "الفكرة", lead: "بدل ما يبدأ الطالب بقائمة، تبدأ التجربة بلحظة واحدة: يسمّي شعوره، فيجيه اقتراح نشاط واحد." },
+  c2: { n: "02", t: "الفكرة", lead: "بدل أن يبدأ الطالب بقائمة، تبدأ التجربة بلحظة واحدة: يسمّي شعوره، فيصله اقتراح نشاط واحد." },
   flowLabel: "الرحلة من الشعور إلى النشاط",
-  flow: [["١", "يختار شعورًا"], ["٢", "يشوف اقتراحًا واحدًا"], ["٣", "يفتح النشاط"]],
-  flowNote: "هذا تصوّر تصميمي للتجربة، مو أداة تشخيص ولا بديل عن الدعم المهني.",
-  researchSum: "البحث اللي بُنيت عليه الفكرة", researchLead: "مقابلات واستبانة قبل تصميم الواجهة:",
+  flow: [["١", "يختار شعورًا"], ["٢", "يرى اقتراحًا واحدًا"], ["٣", "يفتح النشاط"]],
+  flowNote: "هذا تصوّر تصميمي للتجربة، وليس أداة تشخيص ولا بديل عن الدعم المهني.",
+  researchSum: "البحث الذي بُنيت عليه الفكرة", researchLead: "مقابلات واستبانة قبل تصميم الواجهة:",
   researchRows: [["مقابلات مع طلبة موهوبين", "15"], ["ردود على الاستبانة", "293"], ["معتمدة بعد استبعاد 6 ردود ناقصة", "287"]],
   researchNote: "العينة في معظمها طالبات بين 15 و18 عامًا في منطقة مكة المكرمة.",
   whySum: "كل قرار وبحثه", whyLead: "لكل قرار: ما في بيانات المشروع، وما في الأبحاث المنشورة إن وُجد، وحدّه. الأوراق تدعم الاتجاه العام ولا تثبت أن تصميم مشكاة يعمل. بعضها ذكره تقرير المشروع النهائي، وبعضها مرجع إضافي أضفته لشرح القرار؛ والفصل بينها في قائمة المراجع.",
@@ -65,7 +65,7 @@ const t = ar ? {
   lab: { basis: "من مشروعي:", lit: "من الأبحاث المنشورة:", limit: "حدّه:" },
   whyLabel: "الأساس:",
   refsSum: "المراجع", refsNote: "اسم المؤلف الأول وسنة النشر وعنوان الورقة، للرجوع إليها. وأفصل بين ما ذكره التقرير النهائي وما أضفته أنا لاحقًا لشرح القرارات.", refsGp2Label: "مراجع ذكرها تقرير GP2", refsExtraLabel: "مراجع إضافية أضفتها لشرح القرارات، ولم ترد في المراجع التي سجّلتها من التقرير",
-  c3: { n: "03", t: "الخلاصة", lead: "التطبيق مبني ومُختبَر مع طالبات، والاختبار قاس سهولة الاستخدام، مو أثر التطبيق على العافية." },
+  c3: { n: "03", t: "الخلاصة", lead: "التطبيق مبني ومُختبَر مع طالبات، والاختبار قاس سهولة الاستخدام، لا أثر التطبيق على العافية." },
   testSum: "ما سجّله اختبار التطبيق المنفَّذ",
   testRows: [["طالبات في جلسات مُدارة", "6"], ["أنهين السيناريوهات الثلاثة دون مساعدة", "6 من 6"], ["لم يذكرن شيئًا صعبًا أو مربكًا", "5 من 6"], ["اختبارات وظيفية اجتازت بعد إصلاحين", "15 من 15"]],
   limitsSum: "حدود الاختبار",
@@ -82,9 +82,9 @@ const t = ar ? {
   back: "All work", kicker: "Graduation project · progressive web app", live: "Try the project", liveSr: " (opens in a new tab)",
   lede: "An Arabic app that helps gifted students name how they feel and take one small step after it, without clinical framing.",
   role: "My role", roleList: [
-    "I led the research the whole app rests on, from understanding students’ needs to choosing the activities.",
-    "I designed the experience ideas and their decisions: linking each feeling to one activity, the mindfulness and sensory-grounding experience, and the limits of the AI companion.",
-    "In the Week 7 proposal I prepared, with a teammate, the storyboards (first and final versions) and the information-architecture navigation flow.",
+    "I led the research, from understanding students’ needs to choosing the activities.",
+    "I designed the experience concept and its decisions: linking each feeling to one activity, the mindfulness and sensory-grounding experience, and the limits of the AI companion.",
+    "With a teammate, I prepared the storyboards and the information architecture.",
     "My teammates designed the interfaces.",
   ],
   chapters: "Chapters",
@@ -195,6 +195,7 @@ const refsExtra = [
   "University of Rochester Medical Center, Behavioral Health Partners blog (April 2018). 5-4-3-2-1 coping technique for anxiety.",
 ];
 const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "mishkat-takeaway" };
+import Reflection from "./Reflection.astro";
 ---
 <article class="mk container-wide" data-mishkat>
   <a class="mk-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{t.back}</a>
@@ -305,7 +306,10 @@ const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "m
       <summary>{t.limitsSum}</summary>
       <div class="mk-more-body"><ul class="mk-list">{t.limits.map((d) => <li>{d}</li>)}</ul></div>
     </details>
-    <ReviewFlag locale={locale} required={["reflection", "contribution_gp1_gp2", "home_games_characters_backend_my_part_confirm"]} />
+    <ReviewFlag locale={locale} required={["contribution_gp1_gp2", "home_games_characters_backend_my_part_confirm"]} />
+  </section>
+  <Reflection locale={locale} slug="mishkat" />
+  <section class="mk-ch">
     <a class="mk-next" href={localePath(locale, "work/arcadea")}><span>{t.next}</span><strong>{t.nextName}</strong><Icon name="arrow" size={18} dir /></a>
   </section>
 </article>

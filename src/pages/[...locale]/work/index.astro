@@ -22,9 +22,10 @@ const KIND: Record<string, Copy> = {
   "mental-health-platforms": { ar: "تقييم تجربة · 3 منصات", en: "UX evaluation · 3 platforms" },
   "fairmont-training": { ar: "تدريب تعاوني · تجربة الضيف", en: "Co-op training · guest experience" },
   "vui": { ar: "مفهوم مساعد صوتي · خطة اختبار", en: "Voice assistant concept · test plan" },
+  "masar": { ar: "موقع تعليمي · منفّذ", en: "Learning site · built" },
 };
 const TONES = ["sky", "violet", "white", "ink"];
-const order = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
+const order = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui", "masar"];
 const others = order.flatMap((slug) => {
   const featured = FEATURED.find((p) => p.slug === slug);
   const project = projects.get(slug);

@@ -19,7 +19,7 @@ export const SERVICES: Service[] = [
    "en": "Owners and teams starting a digital product who don’t yet have a clear picture of its experience."
   },
   "problem": {
-   "ar": "فكرة جاهزة لكن بلا ترتيب: وش يشوفه المستخدم أول، وكيف يكمل مهمته بدون ما يضيع.",
+   "ar": "فكرة جاهزة لكن بلا ترتيب: ما يراه المستخدم أولًا، وكيف يكمل مهمته دون أن يضيع.",
    "en": "The idea is there but not the order: what the user sees first and how they finish a task without getting lost."
   },
   "how": [
@@ -89,11 +89,11 @@ export const SERVICES: Service[] = [
    "en": "I start by reviewing what exists, then clear priorities, then I design what we agree on."
   },
   "who": {
-   "ar": "منتج شغّال والمستخدمون يتعثرون فيه أو يتركون الخطوات في منتصفها.",
+   "ar": "منتج يعمل والمستخدمون يتعثرون فيه أو يتركون الخطوات في منتصفها.",
    "en": "A live product where users stumble or drop out halfway through."
   },
   "problem": {
-   "ar": "الواجهة تعمل لكنها غير واضحة، والفريق ما يعرف من وين يبدأ التعديل.",
+   "ar": "الواجهة تعمل لكنها غير واضحة، والفريق لا يعرف من أين يبدأ التعديل.",
    "en": "The interface works but isn’t clear, and the team doesn’t know where to start fixing."
   },
   "how": [
@@ -203,7 +203,7 @@ export const SERVICES: Service[] = [
    "en": "Defined questions and tasks, with results shown alongside sample size and limits."
   },
   "who": {
-   "ar": "فريق عنده نموذج أو منتج ويريد يشوف وين يتعثر المستخدم فعليًا.",
+   "ar": "فريق لديه نموذج أو منتج ويريد أن يعرف أين يتعثر المستخدم فعليًا.",
    "en": "A team with a prototype or product that wants to see where users actually struggle."
   },
   "problem": {
@@ -261,7 +261,7 @@ export const SERVICES: Service[] = [
    "en": "Show your idea or try a flow before building."
   },
   "who": {
-   "ar": "من يريد عرض فكرة لشريك أو مستثمر أو مطوّر، أو تجربة تدفق قبل ما يصرف على البناء.",
+   "ar": "من يريد عرض فكرة لشريك أو مستثمر أو مطوّر، أو تجربة تدفق قبل الإنفاق على البناء.",
    "en": "Anyone who wants to show an idea to a partner, investor or developer, or try a flow before paying to build."
   },
   "problem": {

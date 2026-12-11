@@ -11,11 +11,11 @@ type Shot = { file: string; w: number; h: number; cap: string; alt: string };
 const data = {
   mishkat: {
     role: ar
-      ? ["قدت البحث اللي يقوم عليه التطبيق كله، من فهم احتياج الطلبة إلى اختيار الأنشطة.", "صمّمت أفكار التجربة وقراراتها: ربط كل شعور بنشاط واحد، وتجربة اليقظة الذهنية والتأريض الحسي، وحدود المساعد الذكي.", "في مقترح الأسبوع السابع أعددت مع زميلة القصص المصوّرة (نسختها الأولى والنهائية) ومخطط التنقل في هندسة المعلومات.", "زميلاتي صمّمن الواجهات."]
-      : ["I led the research the whole app rests on, from understanding students’ needs to choosing the activities.", "I designed the experience ideas and their decisions: linking each feeling to one activity, the mindfulness and sensory-grounding experience, and the limits of the AI companion.", "In the Week 7 proposal I prepared, with a teammate, the storyboards (first and final versions) and the information-architecture navigation flow.", "My teammates designed the interfaces."],
+      ? ["قدت البحث، من فهم احتياج الطلبة إلى اختيار الأنشطة.", "صمّمت فكرة التجربة وقراراتها: ربط كل شعور بنشاط واحد، وتجربة اليقظة الذهنية والتأريض الحسي، وحدود المساعد الذكي.", "شاركت زميلةً في إعداد القصص المصوّرة وهندسة المعلومات.", "زميلاتي صمّمن الواجهات."]
+      : ["I led the research, from understanding students’ needs to choosing the activities.", "I designed the experience concept and its decisions: linking each feeling to one activity, the mindfulness and sensory-grounding experience, and the limits of the AI companion.", "With a teammate, I prepared the storyboards and the information architecture.", "My teammates designed the interfaces."],
     facts: ar
-      ? [["المجال", "تطبيق جوال عربي للطلبة الموهوبين"], ["دوري", "البحث وأفكار التجربة"], ["الاختبار", "اختبار قابلية استخدام مع 6 طالبات"], ["المنصة", "تطبيق ويب تقدمي (PWA)"]]
-      : [["Domain", "An Arabic mobile app for gifted students"], ["My role", "Research and experience ideas"], ["Testing", "Usability test with 6 students"], ["Platform", "Progressive web app (PWA)"]],
+      ? [["المجال", "تطبيق جوال عربي للطلبة الموهوبين"], ["دوري", "البحث وفكرة التجربة"], ["الاختبار", "اختبار قابلية استخدام مع 6 طالبات"], ["المنصة", "تطبيق ويب تقدمي (PWA)"]]
+      : [["Domain", "An Arabic mobile app for gifted students"], ["My role", "Research and experience concept"], ["Testing", "Usability test with 6 students"], ["Platform", "Progressive web app (PWA)"]],
     live: "https://pwa.mishkat.us/",
     dir: "mishkat",
     shots: [
@@ -31,8 +31,8 @@ const data = {
   },
   wraf: {
     role: ar
-      ? ["صمّمت واجهات متجر الشاي وواجهات الوصفات بكل ما فيها.", "صمّمت النماذج بثلاث درجات من الدقة.", "حلّلت ملاحظات اختبار قابلية الاستخدام، وكتبت مقدمة تقرير الاختبار."]
-      : ["I designed the tea-store and recipe interfaces and everything inside them.", "I prototyped them at three levels of fidelity.", "I analysed the usability-test observations and wrote the introduction of the test report."],
+      ? ["صمّمت واجهات المتجر والوصفات.", "صمّمت نماذجها بثلاث درجات من الدقة.", "حلّلت ملاحظات اختبار الاستخدام مع 7 مشاركين، وكتبت مقدمة تقرير الاختبار."]
+      : ["I designed the store and recipe interfaces.", "I prototyped them at three levels of fidelity.", "I analysed the usability-test observations with 7 participants and wrote the introduction of the test report."],
     facts: ar
       ? [["المجال", "مجتمع وتطبيق لعشّاق الشاي"], ["دوري", "تصميم الواجهات، النمذجة، تحليل الاختبار"], ["الاختبار", "اختبار موجَّه مع 7 مشاركين"], ["الشاشات", "صور ثابتة من التصميم"]]
       : [["Domain", "A community app for tea lovers"], ["My role", "Interface design, prototyping, test analysis"], ["Testing", "Moderated test with 7 participants"], ["Screens", "Static design frames"]],
@@ -54,7 +54,7 @@ const data = {
 <section class="cs" aria-label={ar ? "دوري والشاشات" : "My role and screens"}>
   <div class="cs-top">
     <div class="cs-role">
-      <h2>{ar ? "وش سويت في المشروع" : "What I did"}</h2>
+      <h2>{ar ? "ما عملت عليه في المشروع" : "What I did"}</h2>
       <ul>{data.role.map((r) => <li>{r}</li>)}</ul>
       {data.live && <a class="cs-live" href={data.live} target="_blank" rel="noopener">{ar ? "جرّب المشروع" : "Try the project"}<span aria-hidden="true"> ↗</span><span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>}
     </div>
