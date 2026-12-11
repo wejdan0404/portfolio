@@ -5,7 +5,6 @@ import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
 import ProjectArchive from "../../../components/work/ProjectArchive.astro";
-import WorkIndex from "../../../components/work/WorkIndex.astro";
 import WorkTabs from "../../../components/work/WorkTabs.astro";
 import Icon from "../../../components/ui/Icon.astro";
 import { type Locale, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
@@ -51,7 +50,6 @@ const t = ar ? {
       <p class="intro">{t.intro}</p>
     </header>
 
-    <WorkIndex locale={locale} />
 
     <section class="work-archive" aria-labelledby="selected-title">
       <h2 id="selected-title" class="sr-only">{t.selected}</h2>

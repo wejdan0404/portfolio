@@ -2,7 +2,7 @@
 // Home: the project archive. Each file is a brief (my part + evidence);
 // the project page holds the details. Data: src/data/archive.ts.
 import { type Locale, localePath } from "../../lib/i18n";
-import ProjectGlimpse from "../work/ProjectGlimpse.astro";
+import ProjectArchive from "../work/ProjectArchive.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
@@ -12,7 +12,7 @@ const ar = locale === "ar";
     <p class="sec-k" data-reveal><span class="sec-num" dir="ltr">01</span>{ar ? "أعمال مختارة" : "Selected work"}</p>
     <h2 id="fw-title" class="fw-h" data-split>{ar ? "من البحث إلى المنتج" : "From research to product"}</h2>
     <p class="fw-s sec-rule" data-reveal>{ar ? "لمحة عن كل مشروع ودوري فيه. القصة كاملة داخل الملف." : "A glimpse of each project and my part in it. The full story is inside the file."}</p>
-    <ProjectGlimpse locale={locale} />
+    <ProjectArchive locale={locale} />
     <a class="fw-all" href={localePath(locale, "work")}>{ar ? "كل الأعمال" : "All work"}</a>
   </div>
 </section>
