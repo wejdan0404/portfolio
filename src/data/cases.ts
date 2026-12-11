@@ -304,7 +304,7 @@ export const CASES: Record<string, CaseData> = {
       en: "Applied customer-experience work in a hospitality setting. Hospitality experience is shaped by many touchpoints, and this work joins them in one journey map and an evaluation of the hotel website.",
     },
     chips: [{ ar: "تجربة العميل", en: "Customer experience" }, { ar: "ضيافة", en: "Hospitality" }, { ar: "2025", en: "2025" }],
-    status: { ar: "تقييم موقع وخريطة رحلة · لا اختبار مع مستخدمين · وثيقة المصدر غير مرفقة هنا", en: "Website evaluation and journey map · no user testing · source report not attached here" },
+    status: { ar: "تحليل بيانات وخريطة رحلة وتقييم واجهة · لا اختبار مع مستخدمين", en: "Data analysis, journey map and interface review · no user testing" },
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "تدريب تعاوني في بيئة ضيافة", en: "Cooperative training in a hospitality setting" } },
       { k: { ar: "نطاق الموقع", en: "Website scope" }, v: { ar: "Home وRooms وOffers وDine وLocation & Contact", en: "Home, Rooms, Offers, Dine and Location & Contact" } },

@@ -53,8 +53,8 @@ export const ABOUT = [
    "Experience and training"
   ],
   "s": [
-   "تدريب تعاوني في Fairmont Makkah Clock Royal Tower، تجربة الضيف والجودة، من مارس إلى أغسطس 2025.",
-   "Co-op training at Fairmont Makkah Clock Royal Tower, guest experience and quality, March to August 2025."
+   "تدريب تعاوني في Fairmont Makkah Clock Royal Tower، تجربة الضيف والجودة، من مارس إلى يوليو 2025.",
+   "Co-op training at Fairmont Makkah Clock Royal Tower, guest experience and quality, March to July 2025."
   ],
   "m": [
    [

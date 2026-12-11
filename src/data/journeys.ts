@@ -598,46 +598,84 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "fairmont-training": {
     lead: {
-      ar: "خطوات العمل في التدريب التعاوني، من خريطة رحلة الضيف إلى تقييم موقع الفندق.",
-      en: "The steps of my co-op work, from the guest journey map to the hotel website review.",
+      ar: "خمسة أشهر، من مارس إلى يوليو 2025، في قسم تجربة الضيوف والجودة. العمل تقني: تحليل بيانات الملاحظات، ورسم رحلة المستخدم، وتقييم الواجهة الرقمية بمعايير قابلية الاستخدام وإمكانية الوصول. بيانات الأنظمة الداخلية ونتائجها سرّية، فأعرض المنهجية لا البيانات.",
+      en: "Five months, March to July 2025, in the Guest Experience and Quality department. The work was technical: analysing feedback data, mapping the user journey, and evaluating the digital interface for usability and accessibility. Internal system data and results are confidential, so I show the method, not the data.",
     },
     steps: [
       {
-        h: { ar: "خريطة رحلة الضيف", en: "Guest journey map" },
+        h: { ar: "فهم الأنظمة ومسار البيانات", en: "Understanding the systems and data flow" },
         lvl: "early",
         did: {
-          ar: "ربطت الخريطة نقاط التماس: وضوح الحجز، ومعلومات الغرف، والعروض، والمطاعم، والتواصل، ومعايير جودة الخدمة.",
-          en: "The map links the touchpoints: booking clarity, room information, offers, dining, contact and service-quality standards.",
+          ar: "جلسات على نظام الطلبات الداخلية (Message Box) وكيف تُستقبل البلاغات وتُتابع، وعلى نظام إدارة الحجوزات (PMS) وعلاقته بمراحل الرحلة، ومراجعة تقارير الجودة السابقة.",
+          en: "Sessions on the internal request system (Message Box) and how reports are received and followed up, on the property management system (PMS) and how it maps to journey stages, and a review of past quality reports.",
         },
-        src: { ar: "ملف التدريب التعاوني", en: "Co-op training file" },
+        src: { ar: "التقرير الشهري، مارس", en: "Monthly report, March" },
+        limit: { ar: "نظام الحجوزات حيّ ومربوط بالخادم مباشرة، فاقتصر العمل عليه على الفهم النظري.", en: "The booking system is live and wired straight to the server, so work on it stayed theoretical." },
+      },
+      {
+        h: { ar: "تحليل بيانات الملاحظات", en: "Analysing feedback data" },
+        lvl: "early",
+        did: {
+          ar: "منصة TrustYou تجمع مراجعات الضيوف من مواقع الحجز المختلفة. حلّلت عيّنة منها، واستخرجت مؤشرات أداء مثل سرعة الاستجابة وجودة الخدمة، وربطت كل مؤشر بأثره على التجربة.",
+          en: "TrustYou gathers guest reviews from the different booking sites. I analysed a sample and extracted performance indicators such as response speed and service quality, linking each to its effect on the experience.",
+        },
+        src: { ar: "التقرير الشهري، أبريل", en: "Monthly report, April" },
+        limit: { ar: "البيانات وأرقامها داخلية، فلا أعرضها.", en: "The data and its figures are internal, so I do not show them." },
+      },
+      {
+        h: { ar: "ربط معايير الجودة بمبادئ تجربة المستخدم", en: "Linking quality standards to UX principles" },
+        lvl: "early",
+        did: {
+          ar: "راجعت معايير الجودة المعتمدة وربطتها بمراحل الرحلة، ووجدت كثيرًا منها يتقاطع مع مبادئ تجربة المستخدم، مثل الاتساق ومنع الأخطاء.",
+          en: "I reviewed the quality standards in use and linked them to the journey stages; many overlap with UX principles such as consistency and error prevention.",
+        },
+        src: { ar: "التقرير الشهري، أبريل", en: "Monthly report, April" },
+        limit: { ar: "المعايير وثيقة داخلية لا تُنشر.", en: "The standards are an internal document and are not published." },
+      },
+      {
+        h: { ar: "خريطة رحلة المستخدم", en: "User journey map" },
+        lvl: "early",
+        did: {
+          ar: "حدّدت خمس مراحل رئيسية للرحلة، وربطت الملاحظات المتكررة ونقاط التماس بكل مرحلة، مع نقاط القوة ومواضع التعثّر فيها. اعتمدها المشرف أساسًا لمرحلة التقييم.",
+          en: "I defined five main journey stages and linked recurring feedback and touchpoints to each, with its strengths and friction points. The supervisor approved it as the basis for the evaluation phase.",
+        },
+        src: { ar: "التقريران الشهريان، أبريل ومايو", en: "Monthly reports, April and May" },
         limit: { ar: "لم تُختبر الخريطة مع ضيوف.", en: "The map was not tested with guests." },
       },
       {
-        h: { ar: "تحليل المراجعات والمقارنة بمعايير LQA", en: "Review analysis and LQA comparison" },
+        h: { ar: "اختيار منهج التقييم", en: "Choosing the evaluation method" },
         lvl: "early",
         did: {
-          ar: "تحليل مراجعات TrustYou ومقارنتها بمعايير LQA.",
-          en: "An analysis of TrustYou reviews compared against LQA standards.",
+          ar: "قارنت أدوات التقييم الآلية (<bdi>WAVE</bdi> و<bdi>Lighthouse</bdi>) بالطرق اليدوية (مراجعة WCAG والتقييم الاستدلالي)، وعرضت مزايا كل منها وحدوده. اختير منهجان: تقييم Nielsen الاستدلالي ومراجعة WCAG، بأربعة أهداف: قابلية الاستخدام، وإمكانية الوصول، والاتساق والجودة، والرضا.",
+          en: "I compared automated tools (WAVE and Lighthouse) with manual methods (WCAG review and heuristic evaluation) and presented the strengths and limits of each. Two methods were chosen, Nielsen’s heuristics and a WCAG review, with four goals: usability, accessibility, consistency and quality, and satisfaction.",
         },
-        src: { ar: "الملف نفسه", en: "The same file" },
-        limit: { ar: "لا أعرض عدد المراجعات ولا تفاصيل نتائجها.", en: "I do not show the number of reviews or the detail of their results." },
+        src: { ar: "التقرير الشهري، مايو", en: "Monthly report, May" },
+        limit: { ar: "اختيار المنهج قرار مشترك مع المشرف.", en: "The choice of method was made together with the supervisor." },
       },
       {
-        h: { ar: "تقييم الموقع: Nielsen وWCAG", en: "Website evaluation: Nielsen and WCAG" },
+        h: { ar: "تقييم الواجهة وتقرير التوصيات", en: "Interface evaluation and recommendations" },
+        lvl: "tested",
+        did: {
+          ar: "طبّقت التقييم على الصفحات الرئيسية للموقع، وسجّلت لكل ملاحظة: الصفحة، والمشكلة، والهدف المرتبط بها، والإصلاح المقترح وأولويته، وقارنت النتائج بمعايير الجودة. أكّد المشرف أن التوصيات قابلة للتنفيذ من الفريق التقني.",
+          en: "I applied the evaluation to the site’s main pages and recorded, for each finding, the page, the issue, its goal and the proposed fix with its priority, then compared the results with the quality standards. The supervisor confirmed the recommendations were actionable by the technical team.",
+        },
+        src: { ar: "التقرير الشهري، يونيو", en: "Monthly report, June" },
+        limit: { ar: "لا أعرض الملاحظات نفسها، ولم يُقس الأثر بعد التطبيق.", en: "I do not show the findings themselves, and no effect was measured after implementation." },
+      },
+      {
+        h: { ar: "التقرير النهائي والعرض", en: "Final report and presentation" },
         lvl: "early",
         did: {
-          ar: "تقييم استدلالي ومراجعة WCAG لخمس مجموعات صفحات (الرئيسية والغرف والعروض والمطاعم والموقع والتواصل)، وتوصيات مرتبة حسب الأولوية.",
-          en: "A heuristic evaluation and a WCAG review across five page groups (Home, Rooms, Offers, Dine, Location and Contact), with recommendations ranked by priority.",
+          ar: "جمعت الخريطة والتقييم والمقارنة بالمعايير في تقرير واحد مع توصيات مستقبلية، وعرضته، وعدّلته بعد ملاحظات المشرف، ثم سلّمته رسميًا.",
+          en: "I combined the map, the evaluation and the standards comparison into one report with future recommendations, presented it, revised it after the supervisor’s feedback, and submitted it.",
         },
-        src: { ar: "الملف نفسه", en: "The same file" },
-        limit: {
-          ar: "لا اختبار مع مستخدمين، ولا قياس بعد تطبيق التوصيات.",
-          en: "No user testing, and no measurement after the recommendations.",
-        },
+        src: { ar: "التقرير الشهري، يوليو", en: "Monthly report, July" },
+        limit: { ar: "التقرير وثيقة داخلية لا تُنشر.", en: "The report is an internal document and is not published." },
       },
     ],
-    gaps: ["fairmont_source_report", "fairmont_my_role_and_duration", "fairmont_review_count_and_findings", "fairmont_screenshots", "fairmont_reflection"],
+    gaps: ["fairmont_reflection"],
   },
+
 
   ittisaq: {
     lead: {
