@@ -1,9 +1,9 @@
 ---
 // CV on the page, ready to read or save as PDF from the browser (print styles below).
-// No public PDF file: the downloadable copy would carry details the site does not publish.
+// The download button serves Wejdan's own ATS CV (public/cv/Wejdan_CV.pdf), at her request (2026-12-11).
 import { SITE_CONTACT } from "../../lib/site";
 import Base from "../../layouts/Base.astro";
-import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
+import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths, withBase } from "../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
@@ -11,11 +11,11 @@ const C = SITE_CONTACT;
 const T = ar ? {
   title: "السيرة الذاتية", name: "وجدان", role: "مصممة تجربة مستخدم وواجهات، وباحثة UX",
   summary: "خريجة تفاعل الإنسان مع الحاسب. أخطط للبحث وأختبر التصاميم مع مستخدمين، وأقيّم التجارب بمعايير قابلية الاستخدام وإمكانية الوصول، وأصمّم الواجهات وأنظمة التصميم بالعربي والإنجليزي، وأبنيها بالكود لما يحتاج المشروع.",
-  print: "حفظ كـ PDF أو طباعة", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", courses: "البرامج والدورات", langs: "اللغات",
+  print: "تحميل السيرة الذاتية (PDF بالإنجليزية)", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", courses: "البرامج والدورات", langs: "اللغات",
 } : {
   title: "CV", name: "Wejdan", role: "UX and interface designer, UX researcher",
   summary: "An HCI graduate. I plan research and test designs with users, evaluate experiences for usability and accessibility, design interfaces and design systems in Arabic and English, and build them in code when a project needs it.",
-  print: "Save as PDF or print", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", courses: "Programmes and courses", langs: "Languages",
+  print: "Download CV (PDF)", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", courses: "Programmes and courses", langs: "Languages",
 };
 const edu = ar
   ? { t: "بكالوريوس تفاعل الإنسان مع الحاسب", p: "جامعة أم القرى · كلية الحاسبات، قسم هندسة البرمجيات", d: "يونيو 2026", n: "المعدل 3.59 من 4.00، بتقدير ممتاز مع مرتبة الشرف الثانية." }
@@ -75,7 +75,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
       </ul>
     </header>
     <p class="cv-sum">{T.summary}</p>
-    <button type="button" class="cv-print" data-print>{T.print}</button>
+    <a class="cv-print" href={withBase("/cv/Wejdan_CV.pdf")} download="Wejdan_CV.pdf" type="application/pdf">{T.print}</a>
 
     <section aria-labelledby="cv-edu"><h2 id="cv-edu">{T.edu}</h2>
       <div class="row"><div><h3>{edu.t}</h3><p class="meta">{edu.p}</p><p>{edu.n}</p></div><p class="date">{edu.d}</p></div>
@@ -115,7 +115,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
   .cv-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .cv-links a { display: inline-flex; min-height: 32px; align-items: center; color: var(--text-secondary); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .cv-sum { margin: 0; color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; max-width: 46em; }
-  .cv-print { justify-self: start; min-height: 48px; padding-inline: 24px; border-radius: var(--radius-pill); border: 0; cursor: pointer;
+  .cv-print { justify-self: start; display: inline-flex; align-items: center; text-decoration: none; min-height: 48px; padding-inline: 24px; border-radius: var(--radius-pill); border: 0; cursor: pointer;
     background: var(--action-default); color: var(--text-inverse); font: inherit; font-weight: 600; }
   :global(:root[data-theme="light"]) .cv-print { color: #fff; }
   .cv-print:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
