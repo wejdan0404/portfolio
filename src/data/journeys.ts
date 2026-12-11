@@ -636,8 +636,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "خريطة رحلة المستخدم", en: "User journey map" },
         lvl: "early",
         did: {
-          ar: "حدّدت خمس مراحل رئيسية للرحلة، وربطت الملاحظات المتكررة ونقاط التماس بكل مرحلة، مع نقاط القوة ومواضع التعثّر فيها. اعتمدها المشرف أساسًا لمرحلة التقييم.",
-          en: "I defined five main journey stages and linked recurring feedback and touchpoints to each, with its strengths and friction points. The supervisor approved it as the basis for the evaluation phase.",
+          ar: "رسمت رحلة المستخدم مع الموقع الرسمي للفندق على منصة <bdi>Beamra</bdi> لخرائط الرحلات: خمس مراحل رئيسية، ولكل مرحلة نقاط التماس والملاحظات المتكررة ونقاط القوة ومواضع التعثّر. اعتمدها المشرف أساسًا لمرحلة التقييم.",
+          en: "I mapped the user journey through the hotel’s official website in Beamra, a journey-mapping platform: five main stages, each with its touchpoints, recurring feedback, strengths and friction points. The supervisor approved it as the basis for the evaluation phase.",
         },
         src: { ar: "التقريران الشهريان، أبريل ومايو", en: "Monthly reports, April and May" },
         limit: { ar: "لم تُختبر الخريطة مع ضيوف.", en: "The map was not tested with guests." },
