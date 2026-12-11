@@ -19,7 +19,7 @@ export const ARCHIVE: ArchiveFile[] = [
   { slug: "mishkat", tone: "sky", img: "/img/projects/mishkat/mood-match-color.webp", w: 393, h: 852, kind: "phone", more: [{ img: "/img/projects/mishkat/mood-find-smile.webp", w: 393, h: 852, alt: { ar: "مِشكاة: لعبة «اعثر على الوجه المبتسم»", en: "Mishkat: the find-the-smiling-face game" } }, { img: "/img/projects/mishkat/breathe-inspire.webp", w: 393, h: 852, alt: { ar: "مِشكاة: تمرين «قفل حواسك» للتأمل", en: "Mishkat: the senses mindfulness exercise" } }],
     cat: { ar: "بحث وتصميم تطبيق جوال", en: "Research · mobile app" },
     title: { ar: "مِشكاة", en: "Mishkat" },
-    role: { ar: "قدت البحث وصمّمت فكرة التجربة وقراراتها، وزميلاتي صمّمن الواجهات.", en: "I led the research and designed the experience concept and its decisions; my teammates designed the interfaces." },
+    role: { ar: "قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي.", en: "I led the research, designed the home screen, the characters, the games and the mindfulness experience, and matched each feeling to its colour from my research." },
     proof: { ar: "اختبار مع 6 طالبات", en: "Tested with 6 students" },
     live: "https://pwa.mishkat.us/",
     alt: { ar: "مِشكاة: لعبة مطابقة الشعور باللون", en: "Mishkat: match a feeling to a colour" } },
