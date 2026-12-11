@@ -4,8 +4,8 @@
 import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
-import ProjectArchive from "../../../components/work/ProjectArchive.astro";
-import WorkTabs from "../../../components/work/WorkTabs.astro";
+import "../../../styles/archive.css";
+import { SHOWCASE } from "../../../data/archive";
 import Icon from "../../../components/ui/Icon.astro";
 import { type Locale, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
@@ -23,7 +23,7 @@ const KIND: Record<string, Copy> = {
   "fairmont-training": { ar: "تدريب تعاوني · تجربة الضيف", en: "Co-op training · guest experience" },
   "vui": { ar: "مفهوم مساعد صوتي · خطة اختبار", en: "Voice assistant concept · test plan" },
 };
-const TONES = ["sky", "violet", "white", "ink", "sky"];
+const TONES = ["sky", "violet", "white", "ink"];
 const order = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui"];
 const others = order.flatMap((slug) => {
   const featured = FEATURED.find((p) => p.slug === slug);
@@ -32,6 +32,14 @@ const others = order.flatMap((slug) => {
   const sub = featured?.sub ?? project?.sub;
   return title && sub ? [{ slug, title, sub, kind: KIND[slug] }] : [];
 });
+// Main projects as small files too (owner's call, 2026-12-11): category line, title, my part.
+// Latin runs inside Arabic text are isolated so a trailing period does not jump to the line start.
+const iso = (x: string) => x.replace(/[A-Za-z][A-Za-z0-9 .+#-]*[A-Za-z0-9+#]/g, (m) => `<bdi>${m}</bdi>`);
+const mains = SHOWCASE.map((f) => ({ slug: f.slug, title: f.title, sub: { ar: iso(f.role.ar), en: f.role.en }, kind: f.cat, href: f.page === false ? f.live : null }));
+const groups = [
+  { id: "selected-work", title: null as Copy | null, items: mains, start: 1 },
+  { id: "more-work", title: { ar: "أعمال أخرى", en: "More work" }, intro: { ar: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.", en: "Smaller evaluations and experiments; each file opens its own page." }, items: others.map((o) => ({ ...o, href: null })), start: mains.length + 1 },
+];
 const t = ar ? {
   title: "الأعمال", kicker: "ملف الأعمال", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",
   selected: "المشاريع الرئيسية", more: "أعمال أخرى", moreIntro: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.",
@@ -51,32 +59,28 @@ const t = ar ? {
     </header>
 
 
-    <section class="work-archive" aria-labelledby="selected-title">
-      <h2 id="selected-title" class="sr-only">{t.selected}</h2>
-      <WorkTabs locale={locale} more={{ href: "#more-work", label: t.more }} />
-      <ProjectArchive locale={locale} flat />
-    </section>
-
-    <section class="minis" id="more-work" aria-labelledby="more-title">
-      <h2 id="more-title">{t.more}</h2>
-      <p class="minis-intro">{t.moreIntro}</p>
-      <ul class="mini-list" role="list">
-        {others.map((p, i) => (
-          <li class="mini" data-tone={TONES[i % TONES.length]}>
-            <a class="mini-file" href={localePath(locale, "work/" + p.slug)}>
-              <span class="mini-tab" aria-hidden="true"><b dir="ltr">{String(i + 7).padStart(2, "0")}</b></span>
-              <span class="mini-sheet" aria-hidden="true"></span>
-              <span class="mini-body">
-                <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span>
-                <h3 class="mini-title">{p.title[locale]}</h3>
-                <span class="mini-sub" set:html={p.sub[locale]} />
-                <span class="mini-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    {groups.map((g, gi) => (
+      <section class="minis" id={g.id} aria-labelledby={g.id + "-title"}>
+        <h2 id={g.id + "-title"} class:list={{ "sr-only": !g.title }}>{g.title ? g.title[locale] : t.selected}</h2>
+        {g.intro && <p class="minis-intro">{g.intro[locale]}</p>}
+        <ul class="mini-list" role="list">
+          {g.items.map((p, i) => (
+            <li class="mini" data-tone={TONES[(g.start - 1 + i) % TONES.length]}>
+              <a class="mini-file" href={p.href ?? localePath(locale, "work/" + p.slug)}>
+                <span class="mini-tab" aria-hidden="true"><b dir="ltr">{String(g.start + i).padStart(2, "0")}</b></span>
+                <span class="mini-sheet" aria-hidden="true"></span>
+                <span class="mini-body">
+                  <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span>
+                  <h3 class="mini-title">{p.title[locale]}</h3>
+                  <span class="mini-sub" set:html={p.sub[locale]} />
+                  <span class="mini-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
 
     <aside class="work-cta">
       <h2>{t.cta}</h2>
@@ -97,6 +101,8 @@ const t = ar ? {
 
   /* Small closed folders: a tab, a sheet that peeks out on hover, and the brief on the cover. */
   .minis-intro { margin-block: .5rem var(--space-6); }
+  #more-work { margin-block-start: clamp(3rem, 8vw, 6rem); }
+  #more-work h2 { margin-block-end: .25rem; }
   .mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
   .mini-file { position: relative; display: grid; grid-template-rows: 30px auto; color: var(--on); text-decoration: none; block-size: 100%;
