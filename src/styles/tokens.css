@@ -92,6 +92,12 @@
   --id-ink: #0e121c;
   --id-sky: #bedaf7;
   --id-violet: #6172b5;
+  /* Violet derivatives for files that must hold in both themes: each keeps >= 3:1 against
+     the white page and the ink page, and its text keeps >= 4.5:1 on it. No pure white or black. */
+  --id-iris: #7587cf;      /* 3.4:1 on white, 5.5:1 on ink */
+  --id-iris-on: #141a33;   /* 5.0:1 on iris */
+  --id-indigo: #505f9c;    /* 6.1:1 on white, 3.1:1 on ink */
+  --id-indigo-on: #f4f6ff; /* 5.6:1 on indigo */
 }
 
 :root,

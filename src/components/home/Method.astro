@@ -37,17 +37,18 @@ const t = ar ? {
   k: "طريقة عملي", h: "كيف أتّخذ قرارات التصميم؟",
   s: "أبدأ بفهم المستخدم وسياق استخدامه، وأحوّل النتائج إلى متطلبات وقرارات تصميم، ثم أختبر الحلول وأطوّرها بحسب ما أتعلمه.",
   tools: "أدوات أستخدمها بحسب المشروع", ev: "الدليل", open: "استكشف دراسة الحالة",
-  loop: "المراحل ليست خطًا مستقيمًا: نتائج التقييم ترجعني إلى التحليل أو التصميم.",
+  loop: "أعمل بدورات متكررة: نتائج التقييم تعيدني إلى التحليل أو التصميم.",
   a11y: "إمكانية الوصول اعتبار مستمر في المراحل الأربع.",
-  note: "هذه طريقة عمل مبنية على التصميم المرتكز على الإنسان (ISO 9241-210)، وليست نصًّا من المعيار، ولم أطبّق كل أداة في كل مشروع. والبرمجة قدرة تدعم الطريقة حين يحتاجها المشروع.",
+  note: "المرجع: أنشطة التصميم المرتكز على الإنسان في المعيار ISO 9241-210. وأستعين بالبرمجة حين يحتاجها المشروع.",
 } : {
   k: "How I work", h: "How do I make design decisions?",
   s: "I start by understanding users and their context, turn findings into requirements and design decisions, then test solutions and develop them from what I learn.",
   tools: "Tools I use, depending on the project", ev: "Evidence", open: "Explore the case study",
-  loop: "The phases are not a straight line: evaluation results send me back to analysis or design.",
+  loop: "I work in cycles: evaluation results send me back to analysis or design.",
   a11y: "Accessibility is a constant consideration across all four phases.",
-  note: "This is my own way of working, built on human-centred design (ISO 9241-210). It is not text from the standard, and I did not apply every tool in every project. Coding is a capability that supports it when a project needs it.",
+  note: "Reference: the human-centred design activities in ISO 9241-210. I use code when a project needs it.",
 };
+const [noteA, noteB] = t.note.split("ISO 9241-210");
 ---
 <section class="meth" aria-labelledby="method-title">
   <div class="container-wide">
@@ -80,7 +81,7 @@ const t = ar ? {
     </ol>
     <p class="meth-loop"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="meth-loop-i"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.loop}</p>
     <p class="meth-a11y">{t.a11y}</p>
-    <p class="meth-note">{t.note}</p>
+    <p class="meth-note">{noteA}<bdi dir="ltr" class="meth-iso">ISO 9241-210</bdi>{noteB}</p>
   </div>
 </section>
 <style>
@@ -109,6 +110,7 @@ const t = ar ? {
   .meth-loop { display: flex; align-items: center; gap: 10px; margin: var(--space-6) 0 0; color: var(--text-primary); font-weight: 600; line-height: 1.7; }
   .meth-loop-i { flex: none; color: var(--text-accent); }
   .meth-a11y { margin: var(--space-2) 0 0; color: var(--text-secondary); }
+  .meth-iso { white-space: nowrap; }
   .meth-note { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: .9rem; line-height: 1.75; max-inline-size: 60em; }
   @media (hover: hover) and (pointer: fine) { .meth-go:hover { text-decoration: underline; } }
 </style>

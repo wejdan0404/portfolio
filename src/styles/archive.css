@@ -22,6 +22,8 @@
   [data-tone="violet"] { --tone: var(--id-violet); --on: var(--id-white); }
   [data-tone="white"]  { --tone: var(--id-white);  --on: var(--id-ink); }
   [data-tone="ink"]    { --tone: var(--id-ink);    --on: var(--id-white); }
+  [data-tone="iris"]   { --tone: var(--id-iris);   --on: var(--id-iris-on); }
+  [data-tone="indigo"] { --tone: var(--id-indigo); --on: var(--id-indigo-on); }
 
   .file { position: relative; display: grid; grid-template-rows: var(--tab-h) clamp(190px, 27vh, 260px) auto; color: var(--on); transform-origin: 50% 100%;
     transform-style: preserve-3d; --back: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); }
@@ -93,8 +95,14 @@
 
   @media (max-width: 720px) {
     .arc-item { --step: 12px; --tab-h: 40px; }
-    .file { grid-template-rows: var(--tab-h) 150px auto; }
-    .file-tab { inline-size: min(200px, 62%); inset-inline-start: calc(var(--i) * (100% - min(200px, 62%)) / max(1, var(--n) - 1)); font-size: .9rem; }
+    /* Files at the back shrink toward their top edge here, not their bottom: shrinking toward the
+       bottom sank their tabs under the next file, so 01 to 04 vanished. */
+    .file { grid-template-rows: var(--tab-h) 150px auto; transform-origin: 50% 0; }
+    /* Each tab keeps a 40px strip uncovered by the next one, so its number (01 to 06) always reads. */
+    .file-tab { --tab-w: max(96px, calc(100% - (var(--n) - 1) * 40px)); inline-size: var(--tab-w); padding-inline: 8px; gap: 6px;
+      inset-inline-start: calc(var(--i) * (100% - var(--tab-w)) / max(1, var(--n) - 1)); font-size: .9rem; }
+    /* Stacked on a phone, a tab shows only its number: the next tab covers the rest and left cut-off letters. */
+    .arc:not(.arc-flat) .file-tab span { display: none; }
     .file-papers { --pw: 29%; gap: 3%; inset-inline: 3%; padding-block-start: 18px; }
     .file-papers-browser { --pw: 30%; gap: 2.5%; }
     .paper { padding: 5px; border-radius: 10px; }
