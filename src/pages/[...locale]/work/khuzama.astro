@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import CaseLayout from "../../../components/case/CaseLayout.astro";
+import KhuzamaCase from "../../../components/case/khuzama/KhuzamaCase.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale, localeFrom, localeStaticPaths, withBase } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
@@ -13,13 +14,13 @@ const shots = [
   { src: "/img/projects/khuzama/onboarding.webp", w: 786, h: 1704, alt: { ar: "خُزامى: بداية الأسئلة", en: "Khuzama: the first questions" } },
 ];
 ---
-<Base locale={locale} title={`${data.title[locale]}: ${ar ? "تطبيق عناية شخصية بالعربية" : "an Arabic self-care app"}`} description={data.lede[locale]} path="/work/khuzama">
-  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "من التطبيق", en: "From the app" }}>
+<Base locale={locale} title={`${data.title[locale]}: ${ar ? "تطبيق عناية شخصية بالعربية" : "an Arabic self-care app"}`} description={ar ? "خُزامى تطبيق عناية شخصية بالعربية للوجه والشعر والجسم، بنيته في 15 يومًا: يرتّب روتينًا يشرح سبب كل خطوة، وينبّه قبل خلط منتجين قد يزيدان التهيّج. دراسة حالة تفاعلية بلعبة رف ورسوم بيانات." : data.lede[locale]} path="/work/khuzama">
+  {ar ? <KhuzamaCase /> : (<CaseLayout locale={locale} data={data} demoTitle={{ ar: "من التطبيق", en: "From the app" }}>
     <ul class="kz-shots" role="list">
       {shots.map((s) => <li><img src={withBase(s.src)} width={s.w} height={s.h} alt={s.alt[locale]} loading="lazy" decoding="async" /></li>)}
     </ul>
     <p class="kz-note">{ar ? "هذه لقطات من التطبيق المنشور. منتجات الكتالوج فيه تجريبية." : "These are captures of the live app. Its catalogue products are demo data."}</p>
-  </CaseLayout>
+  </CaseLayout>)}
 </Base>
 <style>
   .kz-shots { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; }

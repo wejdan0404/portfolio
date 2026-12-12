@@ -1,0 +1,189 @@
+<section class="intro" id="play" aria-labelledby="ih">
+<div class="w">
+<div class="gbar">
+<a class="gskip" href="#hero">تخطّي التجربة إلى دراسة الحالة ↓</a>
+<div><button class="tgl" id="gcalm" aria-pressed="false">حركة أقل</button><button class="tgl" id="gtxt" aria-pressed="false">عرض نصّي</button></div>
+</div>
+<div class="rain" id="rain" hidden><canvas id="rcv" aria-hidden="true"></canvas><p class="rcap" id="rcap">كل هذي الأسماء…<br>على رفّك</p></div>
+<div class="gmain" id="gmain">
+<div class="ihead"><p class="prog" id="gprog"></p><h2 id="ih" tabindex="-1">التجربة</h2><p id="ip"></p></div>
+<div class="gst" id="gst"><div class="shelves" id="shelves"></div><svg class="lines" id="glines" aria-hidden="true"></svg><div class="scan" id="gscanbar" aria-hidden="true"></div></div>
+<div class="inci" id="inci" aria-live="polite"><span>مكوّنات أي منتج تظهر هنا عند الضغط عليه.</span></div>
+<p class="gnote">المنتجات والأسعار في هذه التجربة توضيحية. والتعارضات من قواعد خُزامى نفسها.</p>
+<div id="gctl"></div>
+</div>
+<p class="sr" id="gsr" role="status"></p>
+</div>
+</section>
+<div class="kz kz-layer" id="kzlayer" dir="rtl" lang="ar"><div class="kscrim" id="kscrim"></div>
+<div class="ksheet" id="ksheet" role="dialog" aria-modal="true" aria-labelledby="ksh" aria-describedby="kbo" hidden>
+<div class="grab" aria-hidden="true"></div>
+<p class="ty" id="kty"></p>
+<h3 id="ksh"></h3>
+<p id="kbo"></p>
+<div class="minis" id="kmini"></div>
+<div class="src" id="ksrc"></div>
+<div class="kb" id="kbtn"></div>
+</div>
+<div class="bloom" id="bloom" aria-hidden="true"><div class="disc"><img src="%IMG%/khuzama-logo.svg" alt=""></div><p>خُزامى: روتين بسبب لكل خطوة، وتنبيه قبل أي خلطة.</p></div></div>
+<div class="top"><div class="w"><b>خُزامى</b><nav class="chap" id="chap" aria-label="أقسام الصفحة">
+<a href="#play">التجربة</a><a href="#goal">الغرض</a><a href="#time">المدة يومًا بيوم</a><a href="#research">البحث</a><a href="#tour">الميزات</a><a href="#skin">تحليل بشرتي</a><a href="#a11y">إمكانية الوصول</a><a href="#ds">نظام التصميم</a><a href="#build">البناء والأرقام</a>
+</nav></div><span class="bar" id="bar"></span></div>
+
+
+
+<section class="hero" id="hero"><div class="w">
+<div class="hg">
+<div>
+<div class="chips"><span class="chip">تطبيق ويب يُثبَّت على الجوال</span><span class="chip">2026</span><span class="chip">مشروع ضمن هاكاثون نمكّن</span></div>
+<h1 tabindex="-1">خُزامى</h1>
+<p class="hook">رفٌّ مليء بمنتجات لا تعرفين ما فيها،<br>وروتين لا تعرفين <em>لماذا</em> كل خطوة فيه.</p>
+<p class="ld">تطبيق عناية شخصية بالعربية للوجه والشعر والجسم. يسألك أسئلة قصيرة، ثم يرتّب لك روتينًا يشرح سبب كل خطوة ومدى التأكد منها، وينبّهك قبل أن تجمعي منتجين قد يزيدان التهيّج.</p>
+<div class="cta"><a class="btn p" href="https://wejdan0404.github.io/Khuzama/">جرّب التطبيق <span aria-hidden="true">↗</span></a><a class="btn" href="#time">كيف بنيته في 15 يومًا ↓</a></div>
+</div>
+<div class="stage" aria-hidden="true"><div class="ph b"><img src="%IMG%/h-result.webp" alt=""></div><div class="ph c"><img src="%IMG%/h-conflict.webp" alt=""></div><div class="ph a"><img src="%IMG%/h-home.webp" alt=""></div></div>
+</div>
+<dl class="facts">
+<div><dt>المدة</dt><dd>15 يومًا: 28 نوفمبر – 12 ديسمبر 2026</dd></div>
+<div><dt>دوري</dt><dd>البحث، والتصميم، والبناء، والتوثيق</dd></div>
+<div><dt>الأدوات</dt><dd><span class="lat">Claude Design · React · Supabase</span></dd></div>
+<div><dt>الحالة</dt><dd>منشور، ويُستخدم دون حساب</dd></div>
+</dl>
+</div></section>
+
+
+
+<section id="goal"><div class="w">
+<p class="k">الغرض</p>
+<h2 class="h2 rv">أن تعرف المستخدمة ماذا تضع على بشرتها، ولماذا</h2>
+<div class="gl">
+<div class="card rv"><h3>لمن؟</h3><p>لكل من تريد ترتيب العناية بوجهها أو شعرها أو جسمها، بلغتها، وبلا خبرة سابقة في المكوّنات. تبدأ ضيفةً دون حساب، وبياناتها تبقى على جهازها.</p></div>
+<div class="card rv"><h3>ماذا يقدّم؟</h3><p>روتين مبني على إجاباتها، وسبب لكل خطوة، وصفحة لكل منتج تشرح مكوّناته بلا «درجة أمان»، وتنبيه قبل خلطة قد تزيد التهيّج، ومتابعة يومية هادئة لا تلوم.</p></div>
+</div>
+<div class="prob">
+<article class="card rv"><div class="v"><p class="inci">Aqua, <b>Butylene Glycol</b>, Glycerin, <b>Niacinamide</b>, Phenoxyethanol, <b>Sodium Hyaluronate</b>…</p></div><h3>أسماء لا تُقرأ</h3><p>المكوّنات مكتوبة بأسمائها العلمية الإنجليزية، ولا يفهمها أغلب الناس.</p></article>
+<article class="card rv"><div class="v"><div class="one"><i></i>درجة واحدة</div></div><h3>رقم يختصر كل شيء</h3><p>تطبيقات معروفة تعطي المنتج «درجة أمان» واحدة، وينتقدها الخبراء لأنها لا تعرف التركيز ولا تقيس الفعالية.</p></article>
+<article class="card rv"><div class="v"><div class="mix"><span>ريتينويد</span><i>+</i><span>مقشّر</span></div></div><h3>خلطات بلا تنبيه</h3><p>بعض المكوّنات قد تزيد التهيّج إذا اجتمعت في روتين واحد، والمستخدمة غالبًا لا تعرف.</p></article>
+</div>
+</div></section>
+
+
+
+<section id="time" style="background:var(--s1);border-block:1px solid var(--ln)"><div class="w">
+<p class="k">المدة يومًا بيوم</p>
+<h2 class="h2 rv">15 يومًا، من فكرة إلى تطبيق منشور</h2>
+<p class="ld rv">مع كل يوم يتغيّر التطبيق في الجوال، وتضيء أنواع العمل التي جرت فيه.</p>
+<div class="tl2">
+<div class="tstk"><p class="tcnt" aria-live="polite"><b id="tdn">1</b><span id="tdl">من 15 يومًا</span></p>
+<div class="trail" id="trail" aria-hidden="true"></div>
+<div class="tph"><span class="tchip" id="tchip"></span><div id="timgs"></div></div>
+<ul class="tlights" id="tlights" aria-label="أنواع العمل في هذا اليوم"></ul></div>
+<ol class="tdays" id="tdays" aria-label="أيام المشروع"></ol>
+</div>
+</div></section>
+
+
+
+<section id="research"><div class="w rs">
+<div>
+<p class="k">البحث</p>
+<h2 class="h2 rv">قبل أن أرسم شاشة</h2>
+<p class="ld rv">درست ما يقدّمه المنافسون وكيف يقيّمون المنتجات، ثم رتّبت كل ميزة حسب أهميتها، وقررت ما لن أبنيه.</p>
+<div style="margin-top:28px">
+<div class="st rv"><b>65</b><span>ميزة حلّلتها من 8 تطبيقات: <span class="lat">SkinSort, SkinCarisma, Skin Bliss, OnSkin, Pure Decode, Skori, INCI Beauty, EWG</span>.</span></div>
+<div class="st rv"><b>3</b><span>طرق تقييم درستها مع نقد الخبراء لها: <span class="lat">Yuka</span> و<span class="lat">INCI Beauty</span> و<span class="lat">EWG</span>.</span></div>
+<div class="st rv"><b>17</b><span>قاعدة تعارض جمعتها من مصادر علمية، منها الأكاديمية الأمريكية للأمراض الجلدية.</span></div>
+<div class="st rv"><b>102</b><span>مصدر بيانات للمنتجات، كل معلومة تُعرض مع مصدرها وتاريخها.</span></div>
+</div>
+</div>
+<div class="card pr rv">
+<h3 style="font-size:24px">رتّبت الميزات بأربع درجات</h3>
+<p style="color:var(--ink2);font-size:15.5px">وجود ميزة عند منافس لا يعني أن خُزامى تحتاجها. الترتيب يحمي النسخة الأولى من التضخّم. اختيار أي درجة يعرض ميزاتها:</p>
+<div class="pt" role="tablist" aria-label="درجات الأولوية" id="pt"></div>
+<div id="pl" role="tabpanel" aria-live="polite"></div>
+</div>
+</div></section>
+
+
+
+<section id="tour" style="background:var(--s1);border-block:1px solid var(--ln)"><div class="w">
+<p class="k">ميزات التطبيق</p>
+<h2 class="h2 rv">كل ميزة، وشاشتها، وسبب تصميمها</h2>
+<p class="ld rv">اختيار أي ميزة يعرض شاشتها من التطبيق، وما تفعله، ولماذا صمّمتها بهذا الشكل.</p>
+<div class="fx2">
+<div><div class="fl2" role="tablist" aria-label="ميزات التطبيق" id="ftabs"></div><div class="fdesc" id="fdesc" role="tabpanel" aria-live="polite"></div></div>
+<div class="fstage"><div class="fphone" id="fphone"></div></div>
+</div>
+</div></section>
+
+
+
+<section id="skin"><div class="w">
+<p class="k">ميزة تحليل بشرتي</p>
+<h2 class="h2 rv">صورة للوجه، وخريطة تشرح ما فيها</h2>
+<p class="ld rv">الفكرة: صورة للوجه، فيعرض التطبيق تقريرًا بمناطق الوجه: المسام والاحمرار واللمعان في كل منطقة، مع ما يحتاجه كل جزء من عناية. وتُحفظ التحليلات وتُقارن مع الوقت، وتُحذف وتُصدَّر.</p>
+<div class="skf">
+<div class="rv"><b>11</b><span>لوحة للميزة في ملف التصميم</span></div>
+<div class="rv"><b>47</b><span>شاشة وحالة في الكود</span></div>
+<div class="rv"><b>0</b><span>صورة تُرفع أو تُرسل من الجهاز</span></div>
+</div>
+<div class="skg">
+<div class="skv"><video id="skvid" src="%IMG%/skin-path.mp4" poster="%IMG%/skin-path.jpg" muted playsinline loop preload="metadata" aria-label="فيديو مسار تحليل بشرتي كاملًا في 28 ثانية، بلا صوت"></video><button class="skpl" id="skpl" aria-pressed="false">تشغيل الفيديو</button></div>
+<div><ol class="sks" role="tablist" aria-label="خطوات تحليل بشرتي" id="sks"><i aria-hidden="true"></i></ol><div class="skp" id="skp" role="tabpanel" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+
+
+<section id="a11y" class="a11"><div class="w">
+<p class="k">إمكانية الوصول</p>
+<h2 class="h2 rv">تخصصي، وقِسته في التطبيق نفسه</h2>
+<p class="ld rv">لم أكتفِ بالمعايير على الورق. كل بند هنا فُحص بقياس، والمعيار المتّبع <span class="lat">WCAG 2.2 AA</span>.</p>
+<div class="live" role="group" aria-label="إعدادات تعمل على هذه الصفحة"><p>ثلاثة إعدادات صمّمتها في خُزامى، هنا على هذه الصفحة:</p><button data-c="big" aria-pressed="false">تكبير الخط</button><button data-c="hc" aria-pressed="false">تباين عالٍ</button><button data-c="calm" aria-pressed="false">تقليل الحركة</button></div>
+<div class="ag">
+<div class="card rv"><p class="v">44<small> بكسل أو أكثر</small></p><h3>أهداف اللمس</h3><p>كل زر في التطبيق، بلا استثناء.</p></div>
+<div class="card rv"><p class="v">80<small> ضغطة تقريبًا</small></p><h3>المسار كامل بلوحة المفاتيح</h3><p>من البداية حتى تأكيد خطوة، ولا يختفي التركيز تحت الأشرطة.</p></div>
+<div class="card rv"><p class="v" style="font-size:22px;font-family:inherit">«يتبقى: العمر»</p><h3>سبب تعطّل الزر</h3><p>يُكتب تحت الزر المعطّل، ويقرؤه قارئ الشاشة.</p></div>
+<div class="card rv"><p class="v" style="font-size:22px;font-family:inherit">«حسنًا»</p><h3>رسائل لا تختفي فجأة</h3><p>رسائل الرفض المهمة تبقى حتى تضغطي «حسنًا»، بدل أن تختفي بعد ثوانٍ.</p></div>
+<div class="card rv"><p class="v">320 · 390 · 768</p><h3>بلا تمرير أفقي</h3><p>والأسماء اللاتينية معزولة داخل السطر العربي، والأسهم تشير في الاتجاه الصحيح.</p></div>
+</div>
+</div></section>
+
+
+
+<section id="ds"><div class="w">
+<p class="k">نظام التصميم والهوية</p>
+<h2 class="h2 rv">كل شيء مرسوم قبل أن يُبنى</h2>
+<p class="ld rv">صمّمت هوية خُزامى ونظام تصميمها كاملًا في Claude Design، ثم بنيت التطبيق مطابقًا له.</p>
+<div class="dsg">
+<div class="card rv"><h3>الشعار</h3><div class="logo"><img src="%IMG%/khuzama-logo.svg" alt="شعار خُزامى: الاسم بالخط العربي بجانب غصن خزامى بنفسجي وأخضر"></div><p style="color:var(--ink2);font-size:15px;margin-top:14px">غصن الخزامى مع الاسم بخط ثمانية. ألوان الشعار ثابتة ولا تتحوّل للون واحد على الخلفيات الملوّنة.</p></div>
+<div class="card rv"><h3>الألوان (الضغط ينسخ اللون)</h3><div class="sw" id="sw"></div><p class="copied" id="copied" role="status"></p><p style="color:var(--ink2);font-size:15px">الخلفية بيضاء في كل الشاشات لأنها أوضح وأهدأ، والكريمي بقي في الهوية فقط.</p></div>
+<div class="card rv"><h3>سلّم الخط: 9 أحجام بدل 16</h3><div class="ts" id="ts"></div></div>
+<div class="card rv"><h3>النظام بالأرقام</h3><div class="cnt"><div><b data-n="64">64</b><span>توكن لون</span></div><div><b data-n="22">22</b><span>عائلة مكوّنات</span></div><div><b data-n="57">57</b><span>أيقونة</span></div></div>
+</div>
+</div>
+<div class="card fcard rv"><div class="gch"><div><h3>ملف التصميم: 253 لوحة في 23 صفحة</h3><p>اختيار أي منصة يعرض صفحاتها وعدد لوحات كل صفحة.</p></div></div>
+<div class="fgrp" id="fgrp" role="group" aria-label="لوحات ملف التصميم حسب المنصة"></div>
+<h4 class="fsub" id="fsub"></h4>
+<div class="pages" id="pages" aria-live="polite"></div></div>
+<figure class="wall rv" style="margin-inline:0"><img src="%IMG%/wall.webp" alt="كل لوحات ملف تصميم خُزامى مصغّرة في شبكة واحدة" loading="lazy"><p>اللوحات الـ253 كلها، مصغّرة: جوال وتابلت وويب.</p></figure>
+</div></section>
+
+
+
+<section id="build" style="background:var(--s1);border-block:1px solid var(--ln)"><div class="w">
+<p class="k">البناء والأرقام</p>
+<h2 class="h2 rv">من لوحة التصميم إلى تطبيق منشور</h2>
+<div class="nums" id="nums"></div>
+<div class="card ccard rv"><h3>تنظيف بيانات المنتجات</h3><p>قبل النشر نظّفت قاعدة البيانات. المرور على أي شريط يعرض تفاصيله.</p>
+<div class="cl" id="cl"><button data-i="0"><span>في قاعدة البيانات</span><span class="tr2"><i data-w="100"></i></span><b>31,132</b><em role="tooltip">4 ديسمبر: من 102 مصدر للبيانات</em></button>
+<button data-i="1"><span>منشورة بعد التنظيف</span><span class="tr2"><i data-w="84.8"></i></span><b>26,403</b><em role="tooltip">6 إلى 8 ديسمبر: المنشورة في التطبيق</em></button></div>
+<p class="cdiff"><b>4,729</b> منتجًا خرجت في التنظيف، أي <b>15%</b> تقريبًا.</p></div>
+<div class="stack">
+<div class="card rv"><h3>الواجهة</h3><p><span class="lat">React</span> و<span class="lat">Vite</span>، ومنشور على <span class="lat">GitHub Pages</span>. يُثبَّت على الشاشة الرئيسية للجوال، ويعمل للضيفة دون حساب.</p></div>
+<div class="card rv"><h3>البيانات</h3><p>قاعدة <span class="lat">Supabase</span> بحماية على مستوى الصف، اختُبرت بحسابين حتى لا يرى أحد بيانات غيره. الحسابات مبنية واختيارية.</p></div>
+<div class="card rv"><h3>القرار التقني</h3><p>قارنت بين تطبيق ويب يُثبَّت وتطبيق iPhone أصلي وFlutter. اخترت الويب الآن لأنه أسرع ويعيد استخدام التصميم كما هو، والمتجر هدف لاحق.</p></div>
+</div>
+<div class="card ai rv"><span aria-hidden="true" style="color:var(--sky)">◆</span><p>بنيت التطبيق بالتعاون مع وكلاء ذكاء اصطناعي. <b>أنا أحدد القرار والمعيار، وأراجع كل نتيجة قبل اعتمادها.</b></p></div>
+</div></section>
