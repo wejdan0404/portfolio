@@ -37,6 +37,8 @@ export async function getStaticPaths() {
 
   for (const l of LOCALES) {
     for (let i = 0; i < all.length; i++) {
+      // The Arabic mental-health page has its own interactive route.
+      if (l === "ar" && all[i].data.slug === "mental-health-platforms") continue;
       paths.push({
         params: { locale: localeParam(l), slug: all[i].data.slug },
         props: {
