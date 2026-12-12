@@ -27,7 +27,7 @@
 </div>
 <div class="bloom" id="bloom" aria-hidden="true"><div class="disc"><img src="%IMG%/khuzama-logo.svg" alt=""></div><p>خُزامى: روتين بسبب لكل خطوة، وتنبيه قبل أي خلطة.</p></div></div>
 <div class="top"><div class="w"><b>خُزامى</b><nav class="chap" id="chap" aria-label="أقسام الصفحة">
-<a href="#play">التجربة</a><a href="#goal">الغرض</a><a href="#time">المدة يومًا بيوم</a><a href="#research">البحث</a><a href="#tour">الميزات</a><a href="#skin">تحليل بشرتي</a><a href="#principle">المبدأ</a><a href="#fix">قبل وبعد</a><a href="#a11y">إمكانية الوصول</a><a href="#ds">نظام التصميم</a><a href="#build">البناء والأرقام</a><a href="#next">ما بقي</a>
+<a href="#play">التجربة</a><a href="#goal">الغرض</a><a href="#time">المدة يومًا بيوم</a><a href="#research">البحث</a><a href="#tour">الميزات</a><a href="#skin">تحليل بشرتي</a><a href="#a11y">إمكانية الوصول</a><a href="#ds">نظام التصميم</a><a href="#build">البناء والأرقام</a>
 </nav></div><span class="bar" id="bar"></span></div>
 
 
@@ -71,13 +71,15 @@
 
 <section id="time" style="background:var(--s1);border-block:1px solid var(--ln)"><div class="w">
 <p class="k">المدة يومًا بيوم</p>
-<h2 class="h2 rv">من فكرة إلى تطبيق منشور في 15 يومًا</h2>
-<p class="ld rv">الرسم هو خط المشروع الزمني: كل يوم فيه ما أنجزته. وكل ما في هذه الصفحة موثّق في تقارير المشروع بتواريخها.</p>
-<div class="card gcard rv"><div class="gch"><div><h3>كيف كبر ملف التصميم</h3><p>عدد اللوحات في ملف التصميم في نهاية كل يوم سُجّل فيه. المرور على أي يوم يعرض تفاصيله، والضغط يفتح ما أنجزته فيه.</p></div><p class="gbig"><b id="gnow">253</b><span>لوحة في 23 صفحة</span></p></div>
-<div class="gc" id="gc"></div>
-<table class="sr"><caption>عدد لوحات ملف التصميم حسب التاريخ</caption><thead><tr><th>التاريخ</th><th>عدد اللوحات</th><th>الصفحات</th></tr></thead><tbody id="gtb"></tbody></table></div>
-<div class="days" role="tablist" aria-label="أيام المشروع" id="days"></div>
-<div class="card dpanel" role="tabpanel" id="dpanel" aria-live="polite"></div>
+<h2 class="h2 rv">15 يومًا، من فكرة إلى تطبيق منشور</h2>
+<p class="ld rv">مع كل يوم يتغيّر التطبيق في الجوال، وتضيء أنواع العمل التي جرت فيه.</p>
+<div class="tl2">
+<div class="tstk"><p class="tcnt" aria-live="polite"><b id="tdn">1</b><span id="tdl">من 15 يومًا</span></p>
+<div class="trail" id="trail" aria-hidden="true"></div>
+<div class="tph"><span class="tchip" id="tchip"></span><div id="timgs"></div></div>
+<ul class="tlights" id="tlights" aria-label="أنواع العمل في هذا اليوم"></ul></div>
+<ol class="tdays" id="tdays" aria-label="أيام المشروع"></ol>
+</div>
 </div></section>
 
 
@@ -126,46 +128,10 @@
 <div class="rv"><b>0</b><span>صورة تُرفع أو تُرسل من الجهاز</span></div>
 </div>
 <div class="skg">
-<div class="fstage"><div class="fphone" id="skphone"></div></div>
+<div class="skv"><video id="skvid" src="%IMG%/skin-path.mp4" poster="%IMG%/skin-path.jpg" muted playsinline loop preload="metadata" aria-label="فيديو مسار تحليل بشرتي كاملًا في 28 ثانية، بلا صوت"></video><button class="skpl" id="skpl" aria-pressed="false">تشغيل الفيديو</button></div>
 <div><ol class="sks" role="tablist" aria-label="خطوات تحليل بشرتي" id="sks"><i aria-hidden="true"></i></ol><div class="skp" id="skp" role="tabpanel" aria-live="polite"></div>
-<p class="sknote">تحليل صور البشرة الحقيقية كان في درجة «ممنوع» للنسخة الأولى، لأنه يحتاج مزوّدًا موثوقًا ومراجعة مختص. لذلك صمّمت الميزة كاملة، وتعمل اليوم على صورة نموذج لتوضيح الفكرة: بلا كاميرا، وبلا رفع صور، والأرقام فيها افتراضية.</p></div>
-</div>
-</div></section>
-
-
-
-<section id="principle"><div class="w pc">
-<div>
-<p class="k">المبدأ</p>
-<h2 class="h2 rv">الصدق قبل الرقم</h2>
-<p class="ld rv">في النسخة الأولى من التصميم كان لكل منتج درجة من 100. حذفتها من كل الشاشات، لأنه لا يوجد مرجع علمي متفق عليه لأوزان الدرجة. صار التقييم ملخّصًا للمكوّنات مع السبب.</p>
-<div class="rules">
-<div class="rule rv"><b>1</b><p><strong>لا «آمن» ولا «ممنوع» ولا «خطر».</strong> التقييم يقول مثلًا «مكوّن واحد يحتاج انتباهًا» ويشرح لماذا.</p></div>
-<div class="rule rv"><b>2</b><p><strong>نقص البيانات يمنع الرقم ولا يخفّضه.</strong> إذا كانت معرفتنا بمكوّنات المنتج ناقصة، لا يظهر أي مؤشر، ويُكتب السبب.</p></div>
-<div class="rule rv"><b>3</b><p><strong>لكل خطوة سبب ومستوى تأكد.</strong> ومن تجيب «ما أدري» تحصل على خطوات أعمّ بدل أن تُجبَر على تخمين.</p></div>
 </div>
 </div>
-<div style="text-align:center">
-<div class="seg" role="group" aria-label="قارني"><button id="bOld" aria-pressed="false">قبل</button><button id="bNew" aria-pressed="true">بعد</button></div>
-<div class="ba"><div class="old" id="old" hidden><div class="ring"><div>92</div></div><p style="font-weight:600;font-size:18px">ممتاز</p></div><div class="ph" id="new"><img src="%IMG%/h-product.webp" alt="صفحة منتج: التقييم ملخّص مكوّنات «مكوّنات تحتاج انتباهًا أعلى» مع نقاط القوة"></div></div>
-<p class="bcap" id="bcap">بعد: ملخّص مكوّنات مع السبب، بلا رقم</p>
-</div>
-</div></section>
-
-
-
-<section id="fix"><div class="w">
-<p class="k">الفحص</p>
-<h2 class="h2 rv">ثلاث نتائج، ولا واحدة تدّعي</h2>
-<p class="ld rv">فحص الروتين لا يعرض علامة صح إلا إذا عرف كل المكوّنات.</p>
-<div class="sts">
-<article class="card rv"><div class="ic" style="background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)">!</div><h3>فيه تعارض</h3><p>يذكر المنتجين والمكوّن والمصدر، ويترك لك القرار.</p></article>
-<article class="card rv"><div class="ic" style="background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)">✓</div><h3>ما لقينا تعارض</h3><p>نتيجة مطمئنة، لكنها مشروطة.</p><p class="cond">تظهر فقط حين تكون كل المكوّنات معروفة.</p></article>
-<article class="card rv"><div class="ic" style="border:1px dashed var(--ln);color:var(--mut)">؟</div><h3>ما نعرف المكوّنات</h3><p>يقول بصراحة إنه لا يستطيع الحكم.</p><p class="cond">بلا علامة صح، حتى لا تُفهم كأمان.</p></article>
-</div>
-<h2 class="h2 rv" style="margin-top:90px">سبعة أخطاء وجدتها وصحّحتها</h2>
-<p class="ld rv">في أكثر من 20 جولة تحسين، كل جولة بتقرير وقياس قبل وبعد. اختيار أي مثال يعرض قبل وبعد:</p>
-<div class="bal"><div class="tabs" role="tablist" aria-label="الأمثلة" id="fx"></div><div class="card pan" role="tabpanel" id="fxp" aria-live="polite"></div></div>
 </div></section>
 
 
@@ -177,7 +143,6 @@
 <div class="live" role="group" aria-label="إعدادات تعمل على هذه الصفحة"><p>ثلاثة إعدادات صمّمتها في خُزامى، هنا على هذه الصفحة:</p><button data-c="big" aria-pressed="false">تكبير الخط</button><button data-c="hc" aria-pressed="false">تباين عالٍ</button><button data-c="calm" aria-pressed="false">تقليل الحركة</button></div>
 <div class="ag">
 <div class="card rv"><p class="v">44<small> بكسل أو أكثر</small></p><h3>أهداف اللمس</h3><p>كل زر في التطبيق، بلا استثناء.</p></div>
-<div class="card rv"><p class="v">4.05<small> من 4.5</small></p><h3>تدقيق التباين المحسوب</h3><p>كشف أن لون الخطأ ينجح على الأبيض ويفشل على الخلفيات الرمادية.</p></div>
 <div class="card rv"><p class="v">80<small> ضغطة تقريبًا</small></p><h3>المسار كامل بلوحة المفاتيح</h3><p>من البداية حتى تأكيد خطوة، ولا يختفي التركيز تحت الأشرطة.</p></div>
 <div class="card rv"><p class="v" style="font-size:22px;font-family:inherit">«يتبقى: العمر»</p><h3>سبب تعطّل الزر</h3><p>يُكتب تحت الزر المعطّل، ويقرؤه قارئ الشاشة.</p></div>
 <div class="card rv"><p class="v" style="font-size:22px;font-family:inherit">«حسنًا»</p><h3>رسائل لا تختفي فجأة</h3><p>رسائل الرفض المهمة تبقى حتى تضغطي «حسنًا»، بدل أن تختفي بعد ثوانٍ.</p></div>
@@ -221,18 +186,4 @@
 <div class="card rv"><h3>القرار التقني</h3><p>قارنت بين تطبيق ويب يُثبَّت وتطبيق iPhone أصلي وFlutter. اخترت الويب الآن لأنه أسرع ويعيد استخدام التصميم كما هو، والمتجر هدف لاحق.</p></div>
 </div>
 <div class="card ai rv"><span aria-hidden="true" style="color:var(--sky)">◆</span><p>بنيت التطبيق بالتعاون مع وكلاء ذكاء اصطناعي. <b>أنا أحدد القرار والمعيار، وأراجع كل نتيجة قبل اعتمادها.</b></p></div>
-</div></section>
-
-
-
-<section id="next"><div class="w">
-<div class="end">
-<div class="card rv"><h3>ما بقي قبل الإطلاق العام</h3><ul>
-<li>اختبار استخدام مع مستخدمات حقيقيات، وخطته جاهزة بسبع مهام.</li>
-<li>مراجعة مختص لقواعد التعارض الـ17.</li>
-<li>مراجعة قانونية لسياسة الخصوصية وفق نظام حماية البيانات الشخصية.</li>
-<li>كتالوج منتجات حقيقي بصوره، ورفع التطبيق للمتجر.</li></ul></div>
-<div class="card rv"><h3>ما تعلّمته</h3><p class="q">أن يقول المنتج <em>«لا أعرف»</em> حين لا يعرف، أصدق من رقم يبدو واثقًا.</p></div>
-</div>
-<a class="card nx" href="#"><div><p style="color:var(--mut);font-size:14px">المشروع التالي</p><h3>مِسار</h3></div><span class="btn" aria-hidden="true">←</span></a>
 </div></section>

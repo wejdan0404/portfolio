@@ -34,43 +34,38 @@ const D=[
 ['7–8 ديسمبر','نظام التصميم الرسمي','نظام تصميم كامل، و«تحليل بشرتي» في الكود.',['64 توكن لون، و22 عائلة مكوّنات، و57 أيقونة.','ملف التصميم: 253 لوحة في 23 صفحة.']],
 ['8–12 ديسمبر','العرض والتوثيق','تجهيز المشروع للعرض وتوثيقه كاملًا.',['نموذج تقديم المشروع.','توثيق شامل لكل ما حدث، يومًا بيوم.','خطة اختبار استخدام مع مستخدمات حقيقيات.']]
 ];
-/* board growth chart: the timeline itself */
-const DAYS=['28','29','30','1','2','3','4','5','6','7','8','9','10','11','12'];
-const DAYTAB=[0,0,1,2,3,4,5,6,7,8,8,9,9,9,9];
-const GP2=[{d:1,v:77,seq:'47 ثم 56 ثم 75 ثم 77',pg:7,n:'أول نسخة من الملف، ثم ثلاث جولات قرارات'},{d:5,v:205,seq:'188 عند التدقيق، ثم 195 ثم 205',pg:13,n:'تدقيق الملف ثم إعادة ترتيبه'},{d:7,v:224,seq:'224',pg:14,n:'اليوم الأكبر: 22 تقريرًا'},{d:10,v:253,seq:'253',pg:23,n:'نظام التصميم الرسمي'}];
-const dateAr=d=>d<3?`${DAYS[d]} نوفمبر`:`${DAYS[d]} ديسمبر`;
-$('#gtb').innerHTML=GP2.map(p=>`<tr><td>${dateAr(p.d)}</td><td>${p.seq}</td><td>${p.pg}</td></tr>`).join('');
-let gsel=0,gW=0;
-const gc=$('#gc');
-function gdraw(anim){
-  const W=gc.clientWidth;if(!W)return;gW=W;const H=W<560?220:260,pl=40,pr=18,pt=24,pb=52,iw=W-pl-pr,ih=H-pt-pb,max=300;
-  const X=d=>W-pr-(d+.5)*iw/15,Y=v=>pt+ih-v/max*ih;
-  const valAt=d=>{let v=null;GP2.forEach(p=>{if(p.d<=d)v=p.v});return v};
-  let path='';GP2.forEach((p,i)=>{const x=X(p.d),y=Y(p.v);if(!i)path=`M${x} ${y}`;else path+=` H${x} V${y}`});path+=` H${X(14)}`;
-  const area=path+` V${Y(0)} H${X(GP2[0].d)} Z`;
-  const sw=iw/15,small=W<560;
-  gc.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" aria-hidden="true">
-  <rect class="band" id="gband" y="${pt-8}" height="${ih+8}" rx="8"></rect>
-  ${[0,100,200,300].map(v=>`<line class="grid" x1="${pl-6}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${pl-12}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')}
-  <path class="area" d="${area}"/><path class="ln${anim?' draw':''}" d="${path}"/>
-  ${GP2.map(p=>`<circle class="pt" cx="${X(p.d)}" cy="${Y(p.v)}" r="5"/>`).join('')}
-  <text class="end" x="${X(10)}" y="${Y(253)-14}" text-anchor="middle">253</text>
-  ${DAYS.map((t,d)=>(!small||d%2===1)?`<text class="day" data-d="${d}" x="${X(d)}" y="${H-pb+22}">${t}</text>`:'').join('')}
-  <text class="mon" x="${(X(0)+X(2))/2}" y="${H-6}">نوفمبر</text><text class="mon" x="${(X(3)+X(14))/2}" y="${H-6}">ديسمبر</text>
-  <line class="xh" id="gxh" y1="${pt-8}" y2="${pt+ih}"/></svg><div class="gtip" id="gtip"></div>`;
-  const ln=gc.querySelector('.ln');if(anim&&!calm())ln.style.setProperty('--len',Math.ceil(ln.getTotalLength()));else ln.classList.remove('draw');
-  gc._X=X;gc._sw=sw;gc._val=valAt;gband(gsel);
-}
-function gband(tab){const d=DAYTAB.map((t,i)=>t===tab?i:-1).filter(i=>i>=0),b=$('#gband');if(!b)return;const X=gc._X,sw=gc._sw;b.setAttribute('x',X(d[d.length-1])-sw/2);b.setAttribute('width',sw*d.length);gc.querySelectorAll('.day').forEach(t=>t.classList.toggle('on',d.includes(+t.dataset.d)))}
-function gday(e){const r=gc.getBoundingClientRect(),x=e.clientX-r.left,W=gW,iw=W-58;let d=Math.floor((W-18-x)/(iw/15));return Math.max(0,Math.min(14,d))}
-gc.addEventListener('pointermove',e=>{if(!gc._X)return;const d=gday(e),X=gc._X,v=gc._val(d),p=GP2.find(q=>q.d===d);gc.classList.add('hov');
-  const xh=$('#gxh');xh.setAttribute('x1',X(d));xh.setAttribute('x2',X(d));
-  const tip=$('#gtip');tip.textContent='';const sm=document.createElement('small');sm.textContent=dateAr(d);const b=document.createElement('b');b.textContent=v==null?'—':v+' لوحة';const t=document.createElement('span');
-  t.textContent=p?`${p.n}. خلال اليوم: ${p.seq}. ${p.pg} صفحة.`:(v==null?'قبل أول عدّ مسجّل.':'لا عدّ مسجّل في هذا اليوم، وهذا آخر رقم.');tip.append(sm,b,t);
-  const tx=Math.min(Math.max(X(d)-tip.offsetWidth/2,0),gc.clientWidth-tip.offsetWidth);tip.style.left=tx+'px';});
-gc.addEventListener('pointerleave',()=>gc.classList.remove('hov'));
-gc.addEventListener('click',e=>{const d=gday(e);$('#days').children[DAYTAB[d]].click()});
-tabs($('#days'),D,d=>`<small>${esc(d[0])}</small><b>${esc(d[1])}</b>`,(d,i)=>{gsel=i;gband(i);$('#dpanel').innerHTML=`<p class="k" style="margin:0">${esc(d[0])}</p><h3>${esc(d[1])}</h3><p style="color:var(--ink2)">${esc(d[2])}</p><ul>${d[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`});
+/* timeline: phone grows with the days */
+const TM=[
+{a:1,b:2,img:'f-question',st:'الفكرة',tr:[0,1,2]},
+{a:3,b:3,img:'f-result',st:'التصميم',tr:[0,1]},
+{a:4,b:4,img:'f-product',st:'التصميم',tr:[0,1]},
+{a:5,b:5,img:'s-report',st:'التصميم',tr:[1]},
+{a:6,b:6,img:'f-products',st:'التصميم',tr:[1,2]},
+{a:7,b:7,img:'f-routine',st:'البناء',tr:[2]},
+{a:8,b:8,img:'f-conflict',st:'البناء',tr:[0,1,2,3]},
+{a:9,b:9,img:'h-home',st:'النشر',tr:[2]},
+{a:10,b:11,img:'f-today',st:'نظام التصميم',tr:[1]},
+{a:11,b:15,img:'f-track',st:'التوثيق',tr:[3]}];
+const TR=['بحث','تصميم','كود','توثيق'];
+$('#trail').innerHTML='<i></i>'.repeat(15);
+$('#tlights').innerHTML=TR.map(t=>`<li><i aria-hidden="true"></i>${t}</li>`).join('');
+const uniq=[...new Set(TM.map(m=>m.img))];
+$('#timgs').innerHTML=uniq.map(n=>`<img src="${IMG}/${n}.webp" alt="" loading="lazy" decoding="async" data-n="${n}">`).join('');
+$('#tdays').innerHTML=D.map((d,i)=>`<li class="td"><button aria-current="${i===0}" data-i="${i}"><small>اليوم ${TM[i].a===TM[i].b?TM[i].a:TM[i].a+'–'+TM[i].b} · ${esc(d[0])}</small><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p><ul>${d[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ttags">${TM[i].tr.map(t=>`<span>${TR[t]}</span>`).join('')}</div></button></li>`).join('');
+let tcur=-1;
+function tset(i){if(i===tcur)return;tcur=i;const m=TM[i];
+  $('#tdn').textContent=m.a===m.b?m.a:`${m.a}–${m.b}`;$('#tdl').textContent=`من 15 يومًا · ${D[i][0]}`;
+  [...$('#trail').children].forEach((e,k)=>{e.className=k+1<m.a?'on':k+1<=m.b?'now':''});
+  $('#tchip').textContent='مرحلة '+m.st;
+  $$('#timgs img').forEach(im=>im.classList.toggle('on',im.dataset.n===m.img));
+  [...$('#tlights').children].forEach((li,k)=>li.classList.toggle('on',m.tr.includes(k)));
+  $$('#tdays button').forEach((b,k)=>b.setAttribute('aria-current',k===i))}
+tset(0);
+const tdesk=()=>innerWidth>860;
+const tio=new IntersectionObserver(es=>{if(!tdesk())return;es.forEach(e=>{if(e.isIntersecting)tset(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+const tioM=new IntersectionObserver(es=>{if(tdesk())return;es.forEach(e=>{if(e.isIntersecting)tset(+e.target.dataset.i)})},{root:$('#tdays'),threshold:.6});
+$$('#tdays button').forEach(b=>{tio.observe(b);tioM.observe(b);
+  b.onclick=()=>{tset(+b.dataset.i);if(tdesk())b.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});else{const c=$('#tdays'),br=b.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:calm()?'auto':'smooth'})}}});
 
 /* priorities */
 const P=[
@@ -100,40 +95,34 @@ tabs($('#ftabs'),FE,f=>`<b>${esc(f[0])}</b><span>${esc(f[1])}</span>`,(f,i)=>{
 
 /* skin analysis steps */
 const SK=[
-['التعريف','ما الذي تقدّمه الميزة','s-intro','صفحة تعرّف بالميزة قبل أي خطوة: خريطة تفاعلية للبشرة، وفهم احتياجات العناية، ومتابعة التغيّرات، والتحكم في الصور والخصوصية. وتقول بوضوح إن التحليل ليس تشخيصًا طبيًا.'],
-['الخصوصية','قبل أي صورة','s-privacy','قبل البدء تجيب الشاشة عن خمسة أسئلة: لماذا نحتاج الصورة، وأين تُعالج، وهل تُحفظ، وهل تُشارك، وكيف تُحذف البيانات. وما يُحفظ على الجهاز أرقام التقرير فقط.'],
-['الإرشادات','لصورة أوضح','s-prep','نصائح مصوّرة قبل التصوير، وأسئلة اختيارية قصيرة عن البشرة تساعد على فهم النتيجة.'],
-['الكاميرا','إطار يوجّه الوجه','s-camera','إطار يوجّه الوجه داخل الصورة، ورسالة لكل حالة: إذن مرفوض، وإضاءة ضعيفة، ووجه غير ظاهر، مع طريق للمتابعة في كل حالة.'],
-['التقرير','خريطة للوجه','s-report','الصورة وعليها علامات كل منطقة، وطبقات تُفعّل وتُطفأ: المسام والاحمرار واللمعان وغيرها، مع عدد العلامات في كل طبقة.'],
-['المناطق','منطقة منطقة','s-zones','اختيار منطقة من الوجه يعرض علاماتها وحدها، وما تعنيه كل علامة.'],
-['احتياجات العناية','من التقرير إلى الروتين','s-care','يربط التقرير ما ظهر في الصورة بخطوات العناية المناسبة، ويقترح مراجعة الروتين بدل أن يصف علاجًا.'],
-['المقارنة','مع الوقت','s-compare','سجل للتحليلات، ومقارنة صورتين بشريط يُسحب بينهما لرؤية الفرق في كل منطقة.'],
-['التصدير والحذف','البيانات لصاحبتها','s-export','تصدير التقرير واختيار ما يدخل فيه، وحذف أي تحليل أو كلها، وتقارير أسبوعية وشهرية في «تقدّمي».']];
-const skph=$('#skphone'),sks=$('#sks');
-skph.innerHTML=SK.map((k,i)=>`<img src="${IMG}/${k[2]}.webp" alt="شاشة ${esc(k[0])} في ميزة تحليل بشرتي" loading="lazy" decoding="async" data-i="${i}">`).join('');
+['التعريف','ما الذي تقدّمه الميزة','صفحة تعرّف بالميزة: خريطة تفاعلية للبشرة، وفهم احتياجات العناية، ومتابعة التغيّرات، والتحكم في الصور. وتوضّح أن التحليل ليس تشخيصًا طبيًا.'],
+['الخصوصية','قبل أي صورة','خمسة أسئلة تُجاب قبل البدء: لماذا الصورة، وأين تُعالج، وهل تُحفظ، وهل تُشارك، وكيف تُحذف البيانات.'],
+['أسئلة قصيرة','عن البشرة','أسئلة اختيارية عن البشرة وما يهمّ في العناية بها، تساعد على فهم النتيجة.'],
+['الكاميرا','إطار يوجّه الوجه','إطار يوجّه الوجه، ويتأكد من الإضاءة والزاوية والمسافة قبل الالتقاط.'],
+['مراجعة الصورة','قبل التحليل','مراجعة الصورة وجودتها، مع إعادة التصوير أو تغيير الصورة.'],
+['التحليل','خطوة بخطوة','فحص وضوح الصورة، ثم تحديد مناطق الوجه، ثم رصد الطبقات.'],
+['التقرير','خريطة للوجه','الصورة وعليها علامات كل منطقة، مع عدد العلامات في كل طبقة.'],
+['الطبقات','واحدة في كل مرة','تفعيل طبقة واحدة: المسام أو الاحمرار أو البقع أو الملمس أو غيرها.'],
+['المنطقة','منطقة منطقة','اختيار منطقة يعرض علاماتها وحدها، وما تعنيه كل علامة.'],
+['احتياجات العناية','من التقرير إلى الروتين','يربط ما ظهر في الصورة بخطوات العناية، ويقترح مراجعة الروتين.'],
+['المقارنة','مع الوقت','صورتان من تاريخين، وشريط يُسحب بينهما لرؤية الفرق.'],
+['التصدير والحذف','البيانات لصاحبتها','تصدير التقرير واختيار ما يدخل فيه، وحذف أي تحليل أو كلها.']];
+const vid=$('#skvid'),vpl=$('#skpl'),sks=$('#sks');
+const T0=i=>0.4+i*2.3;
 const skbar=sks.querySelector('i');
 SK.forEach((k,i)=>{const li=document.createElement('li');li.setAttribute('role','presentation');li.innerHTML=`<button role="tab" aria-selected="false" tabindex="-1"><em>${i+1}</em><span><b>${esc(k[0])}</b><small>${esc(k[1])}</small></span></button>`;sks.appendChild(li)});
-const skb=[...sks.querySelectorAll('button')];
-const sksel=i=>{skb.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;b.classList.toggle('done',j<i)});
-  skbar.style.setProperty('--p',(i/(SK.length-1))*(sks.offsetHeight-44)+'px');
-  $('#skp').textContent=SK[i][3];skph.querySelectorAll('img').forEach(im=>{const on=+im.dataset.i===i;im.classList.toggle('on',on);im.setAttribute('aria-hidden',!on)})};
-skb.forEach((b,i)=>{b.onclick=()=>{sksel(i);b.scrollIntoView({block:'nearest',inline:'nearest'})};b.onkeydown=e=>{const d=e.key==='ArrowDown'||e.key==='ArrowLeft'?1:e.key==='ArrowUp'||e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();const n=(i+d+skb.length)%skb.length;skb[n].focus();sksel(n)}});
-sksel(0);on(window,'resize',()=>{const i=skb.findIndex(b=>b.getAttribute('aria-selected')==='true');sksel(i)});
-
-/* principle toggle */
-const setBA=n=>{$('#bNew').setAttribute('aria-pressed',n);$('#bOld').setAttribute('aria-pressed',!n);$('#new').hidden=!n;$('#old').hidden=n;$('#bcap').textContent=n?'بعد: ملخّص مكوّنات مع السبب، بلا رقم':'قبل: درجة من 100 (رسم توضيحي للنسخة الأولى)'};
-$('#bNew').onclick=()=>setBA(true);$('#bOld').onclick=()=>setBA(false);
-
-/* fixes */
-const F=[
-['مؤشر الملاءمة لضيفة لم تُدخل شيئًا','«16 من 20»','لا رقم، ويظهر السبب','كان المؤشر يعطي رقمًا لمستخدمة لم تجب عن شيء. صار لا يظهر حتى تتوفر إجابات تكفي للحكم.'],
-['شارة «بيانات مكتملة» على منتج ناقص','«بيانات مكتملة» رغم نقص 7 حقول','«قائمة المكوّنات مكتملة» + كم من التعليمات موثّق','الشارة القديمة توحي بأن كل شيء معروف. الجديدة تقول بالضبط ما المكتمل وما الناقص.'],
-['تقرير مستخدمة التزمت 10 أيام','33%','100%','صار حساب الالتزام يبدأ من أول استخدام للخطوة.'],
-['مسح البحث','النتائج القديمة تبقى','تختفي ويظهر التلميح فقط','بعد المسح يجب أن تعود الشاشة لحالتها الأولى، لا أن تُبقي نتائج لا تطابق شيئًا.'],
-['الخطوة بعد إضافة الروتين','«رتّب روتينك»','«جدولي خطواتك» أو «لاحقًا»، مع العدد الصحيح','الزر صار يقول ما سيحدث بالضبط، ويسمح بالتأجيل.'],
-['أحجام الخط','16 حجمًا متقاربًا','سلّم من 9 أحجام','الأحجام الكثيرة المتقاربة تجعل الشاشة تبدو عشوائية. السلّم الواضح يجعل الترتيب مفهومًا.'],
-['التركيز بلوحة المفاتيح','يختفي تحت الشريط العلوي','ظاهر دائمًا','من تتنقل بلوحة المفاتيح يجب أن ترى أين هي في كل لحظة.']];
-tabs($('#fx'),F,(f,i)=>`<b>${String(i+1).padStart(2,'0')}</b>${esc(f[0])}`,f=>{$('#fxp').innerHTML=`<h3>${esc(f[0])}</h3><div class="cmp"><div class="s o"><small>قبل</small><p class="t">${esc(f[1])}</p></div><div class="ar" aria-hidden="true">←</div><div class="s n"><small>بعد</small><p class="t">${esc(f[2])}</p></div></div><p class="why">${esc(f[3])}</p>`},2);
+const skb=[...sks.querySelectorAll('button')];let skc=-1;
+const sksel=i=>{if(i===skc)return;skc=i;skb.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;b.classList.toggle('done',j<i)});
+  skbar.style.setProperty('--p',(i/(SK.length-1))*(sks.offsetHeight-44)+'px');$('#skp').textContent=SK[i][2];
+  if(innerWidth<=860){const br=skb[i].getBoundingClientRect(),sr=sks.getBoundingClientRect();sks.scrollBy({left:(br.left+br.width/2)-(sr.left+sr.width/2),behavior:calm()?'auto':'smooth'})}};
+const vplay=on=>{if(on){vid.play().catch(()=>{})}else vid.pause()};
+vid.addEventListener('play',()=>{vpl.textContent='إيقاف الفيديو';vpl.setAttribute('aria-pressed','true')});
+vid.addEventListener('pause',()=>{vpl.textContent='تشغيل الفيديو';vpl.setAttribute('aria-pressed','false')});
+vid.addEventListener('timeupdate',()=>{let k=0;SK.forEach((_,i)=>{if(vid.currentTime>=T0(i)-0.15)k=i});sksel(k)});
+vpl.onclick=()=>vplay(vid.paused);
+skb.forEach((b,i)=>{b.onclick=()=>{vid.currentTime=T0(i)+0.05;sksel(i)};b.onkeydown=e=>{const d=e.key==='ArrowDown'||e.key==='ArrowLeft'?1:e.key==='ArrowUp'||e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();const n=(i+d+skb.length)%skb.length;skb[n].focus();vid.currentTime=T0(n)+0.05;sksel(n)}});
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!calm())vplay(true);else if(!e.isIntersecting)vplay(false)})},{threshold:.5}).observe(vid);
+sksel(0);
 
 /* a11y live toggles */
 $$('.live button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';if(b.dataset.c==='calm')return setCalm(on);b.setAttribute('aria-pressed',on);KZ.classList.toggle(b.dataset.c,on)});
@@ -407,8 +396,6 @@ applyTxt();go(1,false);
 if(!calm()&&(!location.hash||location.hash==='#play')&&scrollY<80)rain();
 ac.signal.addEventListener('abort',()=>{if(endRain)endRain()});
 
-gdraw(false);let gseen=false;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!gseen){gseen=true;gdraw(true);o.disconnect()}},{threshold:.3}).observe(gc);
-let grt;on(window,'resize',()=>{clearTimeout(grt);grt=setTimeout(()=>{if(gc.clientWidth!==gW)gdraw(false)},120)});
 /* scroll: reveal, counters, bars, chapters */
 const count=el=>{const t=+el.dataset.n;if(calm()){el.textContent=t.toLocaleString('en-US');return}let s=null;const step=ts=>{s=s||ts;const p=Math.min(1,(ts-s)/1100);el.textContent=Math.round(t*(1-(1-p)**3)).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);t.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(t)}),{threshold:.15});
