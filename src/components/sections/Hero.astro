@@ -14,7 +14,7 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   <div class="hero-sky" aria-hidden="true">
     <span class="hero-halo"></span>
     {stars.map(([x, y, s], i) => (
-      <svg class="wj-star hero-star" viewBox="0 0 24 24" style={`inset-inline-start:${x}%;inset-block-start:${y}%;inline-size:${s}px;animation-delay:${i * 0.7}s`}>
+      <svg class="wj-star hero-star" viewBox="0 0 24 24" style={`inset-inline-start:${x}%;inset-block-start:${y}%;inline-size:${s}px;animation-delay:${i * 0.7}s;--depth:${s * 3 - 6}`}>
         <path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" />
       </svg>
     ))}

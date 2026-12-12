@@ -14,6 +14,7 @@ import "@fontsource/noto-naskh-arabic/arabic-700.css";
 import plexLatin400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import plexArabic400 from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
 import "../styles/globals.css";
+import "../styles/delight.css";
 
 import Header from "../components/sections/Header.astro";
 import Footer from "../components/sections/Footer.astro";
@@ -162,6 +163,8 @@ const canonical = urlFor(locale);
     <ClientRouter />
   </head>
   <body>
+    <div class="dl-progress" data-dl-progress aria-hidden="true"></div>
+    <div class="dl-amb" aria-hidden="true"><span class="dl-orb" data-dl-orb></span><div class="dl-sky" data-dl-sky></div></div>
     <a href="#main" class="skip-link">
       {locale === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
     </a>
@@ -172,8 +175,10 @@ const canonical = urlFor(locale);
     </main>
     <Footer locale={locale} />
     <div class="wj-cursor" aria-hidden="true" transition:persist="wj-cursor"><svg class="wj-cursor-star" viewBox="-3 -3 30 30"><path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" /></svg></div>
+    <div class="dl-fx" data-dl-fx aria-hidden="true" transition:persist="dl-fx"></div>
     <script>
       import "../scripts/reveal.ts";
+      import "../scripts/delight.ts";
       import "../scripts/cursor.ts";
     </script>
   </body>

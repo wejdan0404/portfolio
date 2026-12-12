@@ -13,6 +13,7 @@
 import { MOTION_HOOKS, D, S } from "./tokens";
 import { dirSign } from "./dir";
 import type { Cond } from "./effects/types";
+import { autoTag } from "./auto";
 
 type GsapMod = typeof import("./gsap");
 type MM = ReturnType<GsapMod["gsap"]["matchMedia"]>;
@@ -24,6 +25,7 @@ let generation = 0; // guards async init racing a navigation
 async function init() {
   const gen = ++generation;
   const root = document;
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) autoTag(root);
   if (!root.querySelector(MOTION_HOOKS)) return;
 
   const mod = await import("./gsap");
