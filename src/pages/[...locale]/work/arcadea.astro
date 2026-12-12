@@ -1,0 +1,19 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ArcadeaGame from "../../../components/case/arcadea/ArcadeaGame.astro";
+import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+---
+<Base locale={locale} title={ar ? "Arcadea: تطبيق لمتابعة قائمة الألعاب" : "Arcadea: a game backlog tracker app"} description={ar ? "تطبيق Flutter يرتّب ألعابك في ثلاث حالات ويذكّرك وين وقفت. صمّمته وبنيته واختبرته مع خمسة مستخدمين." : "A Flutter app that sorts your games into three statuses and reminds you where you stopped. Designed, built and tested with five users."} path="/work/arcadea">
+  <div class="ag-page">
+    <h1 class="ag-h1"><span lang="en" dir="ltr">Arcadea</span><span class="ag-h1-sub">{ar ? "تطبيق لمتابعة قائمة الألعاب" : "A game backlog tracker"}</span></h1>
+    <ArcadeaGame locale={locale} />
+  </div>
+</Base>
+<style>
+  .ag-page { max-inline-size: 1280px; margin-inline: auto; padding: var(--space-6) clamp(12px, 3vw, 32px) var(--space-9); }
+  .ag-h1 { display: grid; gap: 6px; margin: 0 0 var(--space-5); font-family: var(--font-heading); font-size: clamp(2.6rem, 7vw, 4.75rem); line-height: 1.1; color: var(--text-primary); }
+  .ag-h1-sub { font-family: var(--font-body); font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 500; color: var(--text-muted); }
+</style>

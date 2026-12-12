@@ -1,0 +1,705 @@
+---
+/* Arcadea case study as a small game: the visitor sorts the library, picks powers,
+   tries the filter, opens code cards and fixes the six usability bugs.
+   Every number on this page comes from the Arcadea report (portfolio/arcadea-case-extraction).
+   The phone screens are Figma design frames, labelled as such. */
+import "@fontsource/press-start-2p/latin-400.css";
+import { type Locale, withBase, localePath } from "../../../lib/i18n";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const t = (a: string, e: string) => (ar ? a : e);
+const img = (n: string) => withBase(`/img/projects/arcadea/play/${n}.webp`);
+const cover = (n: string) => withBase(`/img/projects/arcadea/play/covers/${n}.webp`);
+
+const games = [
+  { id: "ff7", name: "FFVII Remake", st: "prog" },
+  { id: "ff16", name: "Final Fantasy XVI", st: "want" },
+  { id: "fatalfury", name: "Fatal Fury", st: "want" },
+  { id: "fatalframe", name: "Fatal Frame", st: "want" },
+  { id: "sh2", name: "Silent Hill 2", st: "want" },
+  { id: "re4", name: "Resident Evil 4", st: "done" },
+  { id: "re8", name: "RE Village", st: "done" },
+  { id: "p5r", name: "Persona 5 Royal", st: "done" },
+  { id: "nier", name: "NieR:Automata", st: "done" },
+];
+// A fixed shuffle, so the pool never starts in the answer order.
+const pool = ["p5r", "ff16", "re8", "ff7", "sh2", "nier", "fatalfury", "re4", "fatalframe"].map((id) => games.find((g) => g.id === id)!);
+const cols = [
+  { st: "want", label: t("أبي ألعبها", "Want to play") },
+  { st: "prog", label: t("ألعبها الحين", "In progress") },
+  { st: "done", label: t("خلّصتها", "Completed") },
+];
+const pains = [
+  { q: t("«وش كنت ألعب؟»", "“What was I playing?”"), d: t("يبدأ لعبة ويوقفها، وينسى وين وصل.", "You start a game, pause it, and forget where you were.") },
+  { q: t("«وش ألعب بعدها؟»", "“What do I play next?”"), d: t("القائمة في راسه أو موزّعة بين المتاجر.", "The list lives in your head or across stores.") },
+  { q: t("«كم خلّصت فعلًا؟»", "“How many have I finished?”"), d: t("ما عنده صورة واضحة عن مكتبته.", "There is no clear picture of the library.") },
+];
+const feats = [
+  { n: "01", t: t("يكمل من حيث وقف", "Pick up where you left off"), d: t("اللعبة الجارية أول ما يفتح التطبيق.", "The current game is the first thing you see."), s: "library", solves: pains[0].q },
+  { n: "02", t: t("يفلتر بضغطة", "Filter in one tap"), d: t("كل لعبة حسب حالتها، مع العدد.", "Every game by its status, with a count."), s: "filter-want", solves: pains[1].q },
+  { n: "03", t: t("يشوف أرقام مكتبته", "See the numbers"), d: t("الإجمالي ونسبة كل حالة.", "The total and each status as a share."), s: "stats", solves: pains[2].q },
+  { n: "04", t: t("يبحث في مكتبته", "Search the library"), d: t("النتائج تظهر وهو يكتب.", "Results appear as you type."), s: "search", solves: "" },
+  { n: "05", t: t("يكتب ملاحظاته", "Keep notes"), d: t("وسوم وملاحظة وتواريخ لكل لعبة.", "Tags, a note and dates for every game."), s: "details", solves: "" },
+  { n: "06", t: t("يضيف ويحذف بأمان", "Add and delete safely"), d: t("الحذف يطلب تأكيدًا ثانيًا.", "Deleting asks for a second confirmation."), s: "add-game", solves: "" },
+  { n: "07", t: t("يبدأ بدون حساب", "Start without an account"), d: t("يدخل كضيف ويجرّب فورًا.", "Continue as a guest and try it at once."), s: "welcome", solves: "" },
+];
+const filters = [
+  { k: "library", l: "All", n: 9, c: "var(--ag-sky)" },
+  { k: "filter-want", l: "Want to play", n: 4, c: "var(--ag-want)" },
+  { k: "filter-progress", l: "In progress", n: 1, c: "var(--ag-prog)" },
+  { k: "filter-completed", l: "Completed", n: 4, c: "var(--ag-done)" },
+];
+const swatches = [["Background", "#0A0A0A"], ["Surface", "#1A1A1A"], ["Elevated", "#242424"], ["Brand", "#6366F1"], ["Brand dark", "#4F46E5"], ["Want", "#3B82F6"], ["Progress", "#F59E0B"], ["Done", "#10B981"]];
+const codes = [
+  { t: t("مصدر حقيقة واحد", "One source of truth"), d: t("كل العمليات تمر عبر GameProvider، والشاشات تتحدّث وحدها.", "Every action goes through GameProvider, and the screens update themselves."), c: "void setFilter(GameStatus? status) {\n  _filter = status;\n  notifyListeners();\n}" },
+  { t: t("التنقل يتبع الحالة", "Navigation follows state"), d: t("الدخول أو الخروج يبدّل الشاشة تلقائيًا.", "Signing in or out swaps the screen on its own."), c: "return auth.isLoggedIn\n  ? const MainShell()\n  : const WelcomeScreen();" },
+  { t: t("شاشة تفاصيل واحدة", "One details screen"), d: t("تسع ألعاب، وشاشة واحدة تأخذ المعرّف.", "Nine games, one screen that takes an id."), c: "final game = provider.findById(gameId);" },
+  { t: t("ما فيه صورة مكسورة", "No broken images"), d: t("الغلاف الناقص يصير تدرّجًا بحرفين.", "A missing cover becomes a gradient with two letters."), c: "Image.asset(game.coverImage,\n  errorBuilder: (_, __, ___) => fallback)" },
+];
+const bugs = [
+  { id: "I2", t: t("ما فيه تأكيد بعد حفظ التعديل", "No confirmation after saving an edit"), sev: 2, f: t("3 من 5", "3 of 5"), fix: t("رسالة «تم حفظ التغييرات».", "A “Changes saved” message.") },
+  { id: "I1", t: t("الوسوم تتطلب فواصل بدون توضيح", "Tags need commas, with no hint"), sev: 2, f: t("2 من 5", "2 of 5"), fix: t("تلميح تحت الحقل، وتحويل المسافات لفواصل.", "A hint under the field, and spaces turned into commas.") },
+  { id: "I6", t: t("تسجيل الخروج صعب الوصول", "Log out is hard to find"), sev: 2, f: t("2 من 5", "2 of 5"), fix: t("أيقونة إعدادات أو تلميح في الملف الشخصي.", "A settings icon or a hint on the profile.") },
+  { id: "I4", t: t("الحالة الفارغة فُهمت كفشل تحميل", "An empty state read as a loading failure"), sev: 2, f: t("1 من 5", "1 of 5"), fix: t("صياغة أوضح للحالة الفارغة.", "Clearer copy for the empty state.") },
+  { id: "I5", t: t("أيقونة إظهار كلمة المرور صغيرة", "The show-password icon is too small"), sev: 1, f: t("2 من 5", "2 of 5"), fix: t("منطقة لمس 44×44 على الأقل.", "A touch target of at least 44×44.") },
+  { id: "I3", t: t("أيقونتان متشابهتان في رأس الشاشة", "Two look-alike icons in the header"), sev: 1, f: t("1 من 5", "1 of 5"), fix: t("إزالة أيقونة الفلترة الثانية أو إعادة تسميتها.", "Remove or rename the second filter icon.") },
+];
+const sus = [85, 80, 82.5, 72.5, 77.5];
+const achievements = [
+  { k: "sort", t: t("مرتّب المكتبة", "Librarian") },
+  { k: "powers", t: t("جامع القوى", "Power collector") },
+  { k: "filters", t: t("جرّبت كل الفلاتر", "Every filter tried") },
+  { k: "code", t: t("قارئ الكود", "Code reader") },
+  { k: "boss", t: t("قاهر الزعيم", "Boss slayer") },
+];
+const next = [
+  t("تقييم لكل لعبة", "A rating for each game"),
+  t("خيارات ترتيب", "Sort options"),
+  t("مشاركة قائمة «أبي ألعبها»", "Share your “want to play” list"),
+  t("مزامنة سحابية", "Cloud sync"),
+];
+const marquee = ["welcome", "signup", "login", "library", "filter-want", "filter-progress", "filter-completed", "filter-sheet", "search", "details", "add-game", "edit-game", "delete", "stats", "profile"];
+const lvl = (n: string) => (ar ? `المرحلة ${n}` : `LEVEL ${n}`);
+const S = {
+  xp: t("نقاط", "XP"),
+  lv: t("المستوى", "LV"),
+};
+---
+<div class="ag" data-ag data-locale={locale}>
+  <div class="ag-xp" aria-label={t("تقدّمك في الصفحة", "Your progress on this page")}>
+    <span class="ag-px ag-xp-n" data-xp-label>0</span>
+    <span class="ag-xp-unit">{S.xp}</span>
+    <span class="ag-xp-bar" aria-hidden="true"><i data-xp-bar></i></span>
+    <span class="ag-xp-unit">{S.lv} <b class="ag-px" data-lv>1</b></span>
+  </div>
+  <div class="ag-toasts" aria-live="polite" data-toasts></div>
+
+  <!-- HERO -->
+  <header class="ag-hero">
+    <div class="ag-hero-copy">
+      <span class="ag-tag">{t("تطبيق جوال · Flutter", "Mobile app · Flutter")}</span>
+      <p class="ag-hero-line">{t("يرتّب ألعابك في ثلاث حالات، ويذكّرك وين وقفت. صمّمته في Figma، وبنيته بـFlutter، واختبرته مع خمسة مستخدمين.", "It sorts your games into three statuses and reminds you where you stopped. I designed it in Figma, built it in Flutter and tested it with five users.")}</p>
+      <ul class="ag-status" role="list">
+        <li style="--c:var(--ag-want)">{cols[0].label}</li>
+        <li style="--c:var(--ag-prog)">{cols[1].label}</li>
+        <li style="--c:var(--ag-done)">{cols[2].label}</li>
+      </ul>
+      <a class="ag-start" href="#ag-l1"><span class="ag-blink" aria-hidden="true">▶</span> <span class={ar ? "" : "ag-px"}>{t("ابدأ اللعبة", "PRESS START")}</span></a>
+    </div>
+    <div class="ag-orbit" aria-hidden="true">
+      <span class="ag-ring"></span>
+      {games.slice(0, 6).map((g, i) => <img class="ag-orb" src={cover(g.id)} alt="" width="68" height="68" style={`--d:${-i * 4.3}s;--a:${i * 60}deg`} />)}
+      <span class="ag-spark" style="--x:12%;--y:8%">✦</span><span class="ag-spark ag-spark-s" style="--x:88%;--y:78%">✦</span>
+      <img class="ag-phone ag-bob" src={img("library")} alt="" width="402" height="874" />
+    </div>
+  </header>
+
+  <!-- LEVEL 1 -->
+  <section class="ag-sec" id="ag-l1" aria-labelledby="ag-l1-h">
+    <span class="ag-lv">{lvl("01")}</span>
+    <h2 id="ag-l1-h">{t("المشكلة: ألعاب كثيرة، وذاكرة ما تلحق", "The problem: too many games, too little memory")}</h2>
+    <p class="ag-lead">{t("يشتري، ويبدأ، ويوقف، ويرجع بعد أسابيع. وما فيه مكان واحد يرتّب مكتبته.", "Buy, start, pause, come back weeks later. Nothing keeps the library in order.")}</p>
+    <ul class="ag-pains" role="list">
+      {pains.map((p, i) => <li class="ag-card ag-lift"><span class="ag-q ag-bob" style={`--d:${-i * 1.3}s`} aria-hidden="true">?</span><h3>{p.q}</h3><p>{p.d}</p></li>)}
+    </ul>
+
+    <div class="ag-panel ag-sort" data-sort>
+      <div class="ag-sort-top">
+        <div>
+          <h3 class="ag-mini">{t("رتّب المكتبة بنفسك", "Sort the library yourself")}</h3>
+          <p class="ag-hint" id="ag-sort-hint">{t("اسحب كل لعبة لعمود حالتها، أو اختر اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
+        </div>
+        <div class="ag-score"><span class="ag-px" data-sort-count>0/9</span><span>{t("رتّبت", "sorted")}</span></div>
+      </div>
+      <ul class="ag-pool" role="list" data-pool>
+        {pool.map((g) => (
+          <li><button type="button" class="ag-chip" draggable="true" data-game={g.id} data-st={g.st} aria-pressed="false" aria-describedby="ag-sort-hint"><img src={cover(g.id)} alt="" width="30" height="30" /><span lang="en">{g.name}</span></button></li>
+        ))}
+      </ul>
+      <div class="ag-cols">
+        {cols.map((c) => (
+          <div class="ag-col" style={`--c:var(--ag-${c.st})`} data-col={c.st}>
+            <button type="button" class="ag-col-btn" data-drop={c.st}>{c.label} <span class="ag-px" data-col-count={c.st}>0</span></button>
+            <ul class="ag-col-list" role="list" data-list={c.st}></ul>
+          </div>
+        ))}
+      </div>
+      <div class="ag-clear" data-clear hidden>
+        <div class="ag-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+        <p class="ag-clear-h"><span class={ar ? "" : "ag-px"}>{t("خلصت المرحلة!", "LEVEL CLEAR!")}</span></p>
+        <p>{t("هذا بالضبط اللي يسويه Arcadea، بس تلقائيًا.", "That is exactly what Arcadea does, only automatically.")}</p>
+        <div class="ag-row">
+          <a class="ag-btn" href="#ag-l2">{t("المرحلة الجاية", "Next level")}</a>
+          <button type="button" class="ag-btn ag-btn-ghost" data-sort-reset>{t("العب مرة ثانية", "Play again")}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEVEL 2 -->
+  <section class="ag-sec" id="ag-l2" aria-labelledby="ag-l2-h">
+    <span class="ag-lv">{lvl("02")}</span>
+    <h2 id="ag-l2-h">{t("اختر قوّة، وشوفها تشتغل", "Pick a power and watch it work")}</h2>
+    <p class="ag-lead">{t("سبع قدرات في التطبيق. كل بطاقة تفتح شاشتها.", "Seven things the app can do. Each card opens its screen.")}</p>
+    <div class="ag-split">
+      <div class="ag-feats" role="group" aria-label={t("قدرات التطبيق", "App powers")}>
+        {feats.map((f, i) => (
+          <button type="button" class="ag-feat ag-lift" aria-pressed={i === 0 ? "true" : "false"} data-feat={i} data-screen={f.s} data-solves={f.solves}>
+            <span class="ag-feat-n ag-px">{f.n}</span>
+            <span><b>{f.t}</b><small>{f.d}</small></span>
+          </button>
+        ))}
+      </div>
+      <figure class="ag-device">
+        <img data-feat-img src={img("library")} alt={feats[0].t} width="402" height="874" />
+        <figcaption><span class="ag-solves" data-solves-out>{t("يحل: ", "Solves: ")}{feats[0].solves}</span><small>{t("تصميم الشاشات في Figma", "Screens are Figma design frames")}</small></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LEVEL 3 -->
+  <section class="ag-sec" id="ag-l3" aria-labelledby="ag-l3-h">
+    <span class="ag-lv">{lvl("03")}</span>
+    <h2 id="ag-l3-h">{t("العب بالفلتر", "Play with the filter")}</h2>
+    <p class="ag-lead">{t("اضغط شريحة، وشوف الرئيسية تتحوّل لنتيجتها.", "Tap a chip and the home screen turns into its result.")}</p>
+    <div class="ag-filter">
+      <div class="ag-fchips" role="group" aria-label={t("فلترة المكتبة", "Filter the library")} lang="en" dir="ltr">
+        {filters.map((f, i) => <button type="button" class="ag-fchip" style={`--c:${f.c}`} aria-pressed={i === 0 ? "true" : "false"} data-filter={f.k}>{f.l} <span>· {f.n}</span></button>)}
+      </div>
+      <img class="ag-device-img" data-filter-img src={img("library")} alt={t("الرئيسية: كل الألعاب", "Home: all games")} width="402" height="874" />
+    </div>
+  </section>
+
+  <!-- LEVEL 4 -->
+  <section class="ag-sec" id="ag-l4" aria-labelledby="ag-l4-h">
+    <span class="ag-lv">{lvl("04")}</span>
+    <h2 id="ag-l4-h">{t("الصنعة: من Figma إلى Flutter", "The craft: from Figma to Flutter")}</h2>
+    <p class="ag-lead">{t("صندوق الأدوات: كل لون وكل مكوّن له نسخة مطابقة في الكود.", "The toolbox: every colour and component has a twin in the code.")}</p>
+    <ul class="ag-slots" role="list" lang="en" dir="ltr">
+      {swatches.map(([n, h]) => <li class="ag-lift"><i style={`background:${h}`}></i><span>{n}</span><code>{h}</code></li>)}
+    </ul>
+    <div class="ag-codes">
+      {codes.map((c) => (
+        <details class="ag-code" data-code>
+          <summary><b>{c.t}</b><span class="ag-open">{t("افتح", "Open")}</span></summary>
+          <pre dir="ltr" lang="en" tabindex="0"><code>{c.c}</code></pre>
+          <p>{c.d}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- BOSS -->
+  <section class="ag-sec" id="ag-boss" aria-labelledby="ag-boss-h">
+    <span class="ag-lv ag-lv-boss">{t("مرحلة الزعيم", "BOSS LEVEL")}</span>
+    <h2 id="ag-boss-h">{t("اهزم زعيم الأخطاء", "Defeat the bug boss")}</h2>
+    <p class="ag-lead">{t("اختبرت التطبيق مع خمسة مستخدمين في عشر مهام، وطلعت ست مشاكل. اضغط على كل خطأ عشان تشوف حلّه.", "I tested the app with five users across ten tasks, and six problems came up. Press each bug to see its fix.")}</p>
+    <div class="ag-panel ag-bossbar">
+      <span class="ag-bossicon" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a4 4 0 0 1 8 0"/><rect x="6" y="7" width="12" height="12" rx="6"/><path d="M12 9v10M3 11h3M18 11h3M3 17h3M18 17h3M5 5l2 2M19 5l-2 2"/></svg>
+      </span>
+      <div class="ag-boss-meta">
+        <div class="ag-row-sb"><b>{t("زعيم الأخطاء", "The bug boss")}</b><span class="ag-px ag-hp-n"><span data-hp>6</span>/6</span></div>
+        <span class="ag-hp" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="6" aria-label={t("صحة الزعيم", "Boss health")} data-hp-bar><i></i></span>
+      </div>
+    </div>
+    <ul class="ag-bugs" role="list">
+      {bugs.map((b) => (
+        <li>
+          <button type="button" class="ag-bug" aria-expanded="false" data-bug={b.id}>
+            <span class="ag-px ag-bug-id">{b.id}</span>
+            <span class="ag-bug-t">{b.t}</span>
+            <span class="ag-hearts" aria-label={t(`الخطورة ${b.sev} من 4`, `Severity ${b.sev} of 4`)}>{"♥".repeat(b.sev)}{"♡".repeat(4 - b.sev)}</span>
+            <span class="ag-bug-f">{b.f}</span>
+            <span class="ag-bug-fix" hidden>✓ {b.fix}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <div class="ag-panel ag-victory" data-victory hidden>
+      <p class="ag-victory-h"><span class={ar ? "" : "ag-px"}>{t("سقط الزعيم!", "BOSS DEFEATED!")}</span></p>
+      <p>{t("مكافأتك: نتائج الاختبار", "Your reward: the test results")}</p>
+      <ul class="ag-rewards" role="list">
+        <li><span aria-hidden="true">★</span><b lang="en">79.5</b><small>{t("متوسط SUS", "Mean SUS")}</small></li>
+        <li><span aria-hidden="true">★</span><b lang="en">100%</b><small>{t("نجاح في المهام", "Task success")}</small></li>
+        <li><span aria-hidden="true">★</span><b lang="en">5</b><small>{t("أخطاء فقط في كل الجلسات", "Errors across all sessions")}</small></li>
+      </ul>
+      <ul class="ag-players" role="list">
+        {sus.map((s, i) => <li><span class="ag-px ag-pl">P{i + 1}</span><span class="ag-plbar" role="img" aria-label={t(`المشارك ${i + 1}: ${s}`, `Participant ${i + 1}: ${s}`)}><i style={`--w:${s}%`}></i></span><b lang="en">{s}</b></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT + END -->
+  <section class="ag-sec" aria-labelledby="ag-next-h">
+    <span class="ag-lv ag-blink-soft">{t("تكمل؟", "CONTINUE?")}</span>
+    <h2 id="ag-next-h">{t("المراحل الجاية", "Next levels")}</h2>
+    <ul class="ag-locked" role="list">
+      {next.map((n) => <li class="ag-lift"><span class="ag-lock">{t("مقفلة", "LOCKED")}</span>{n}</li>)}
+    </ul>
+  </section>
+
+  <section class="ag-end" aria-labelledby="ag-end-h">
+    <span class="ag-lv">{t("خلصت اللعبة", "GAME COMPLETE")}</span>
+    <h2 id="ag-end-h">{t("خلّصت Arcadea ✦", "You finished Arcadea ✦")}</h2>
+    <p class="ag-lead" data-end-line>{t("افتح الإنجازات وأنت تتصفح الصفحة.", "Unlock achievements as you go through the page.")}</p>
+    <ul class="ag-ach" role="list">
+      {achievements.map((a) => <li data-ach={a.k}><span class="ag-ach-star" aria-hidden="true">★</span><b>{a.t}</b><small data-ach-state>{t("مقفل", "Locked")}</small></li>)}
+    </ul>
+    <div class="ag-row ag-row-c">
+      <a class="ag-btn" href={localePath(locale, "work")}>{t("كل الأعمال", "All work")}</a>
+      <button type="button" class="ag-btn ag-btn-ghost" data-replay>{t("العب مرة ثانية", "Play again")}</button>
+    </div>
+    <div class="ag-marquee" aria-hidden="true"><div class="ag-track">
+      {[...marquee, ...marquee].map((m) => <img src={img(m)} alt="" width="170" height="370" loading="lazy" decoding="async" />)}
+    </div></div>
+  </section>
+</div>
+
+<script>
+  type Ach = "sort" | "powers" | "filters" | "code" | "boss";
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-ag]");
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    const ar = root.dataset.locale === "ar";
+    const tt = (a: string, e: string) => (ar ? a : e);
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const $$ = <T extends Element = HTMLElement>(s: string) => Array.from(root.querySelectorAll<T>(s));
+    const base = (root.querySelector<HTMLImageElement>("[data-feat-img]")!.getAttribute("src") || "").replace(/library\.webp$/, "");
+
+    // ---------- XP and achievements ----------
+    let xp = 0;
+    const MAX = 500;
+    const unlocked = new Set<Ach>();
+    const names: Record<Ach, string> = {
+      sort: tt("مرتّب المكتبة", "Librarian"), powers: tt("جامع القوى", "Power collector"),
+      filters: tt("جرّبت كل الفلاتر", "Every filter tried"), code: tt("قارئ الكود", "Code reader"), boss: tt("قاهر الزعيم", "Boss slayer"),
+    };
+    const toasts = $("[data-toasts]");
+    function addXp(n: number) {
+      xp = Math.min(MAX, xp + n);
+      $("[data-xp-label]").textContent = String(xp);
+      $<HTMLElement>("[data-xp-bar]").style.width = (xp / MAX) * 100 + "%";
+      $("[data-lv]").textContent = String(1 + Math.min(4, Math.floor(xp / 100)));
+    }
+    function toast(title: string, sub: string) {
+      const el = document.createElement("div");
+      el.className = "ag-toast";
+      el.innerHTML = `<span class="ag-toast-ic" aria-hidden="true">★</span><span><small>${tt("إنجاز جديد", "Achievement unlocked")}</small><b></b><em></em></span>`;
+      el.querySelector("b")!.textContent = title;
+      el.querySelector("em")!.textContent = sub;
+      toasts.appendChild(el);
+      while (toasts.children.length > 2) toasts.firstElementChild!.remove();
+      setTimeout(() => el.classList.add("out"), 3200);
+      setTimeout(() => el.remove(), 3800);
+    }
+    function unlock(k: Ach, bonus: number) {
+      if (unlocked.has(k)) return;
+      unlocked.add(k);
+      addXp(bonus);
+      toast(names[k], `+${bonus} ${tt("نقطة", "XP")}`);
+      const li = root!.querySelector(`[data-ach="${k}"]`);
+      if (li) { li.classList.add("on"); li.querySelector("[data-ach-state]")!.textContent = tt("مفتوح", "Unlocked"); }
+      $("[data-end-line]").textContent = tt(`فتحت ${unlocked.size} من 5 إنجازات.`, `You unlocked ${unlocked.size} of 5 achievements.`);
+    }
+    function pop(target: Element, text: string) {
+      const r = target.getBoundingClientRect();
+      const p = document.createElement("span");
+      p.className = "ag-pop"; p.textContent = text; p.setAttribute("aria-hidden", "true");
+      p.style.left = r.left + r.width / 2 + "px"; p.style.top = r.top + "px";
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 900);
+    }
+
+    // ---------- Level 1: sort game ----------
+    const pool = $("[data-pool]");
+    let picked: HTMLButtonElement | null = null;
+    let sorted = 0;
+    const hint = $("#ag-sort-hint");
+    const hintBase = hint.textContent || "";
+    function pick(b: HTMLButtonElement | null) {
+      $$<HTMLButtonElement>(".ag-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+      picked = b;
+    }
+    function place(chip: HTMLButtonElement, st: string) {
+      if (chip.dataset.placed) return;
+      if (chip.dataset.st !== st) {
+        chip.classList.remove("shake"); void chip.offsetWidth; chip.classList.add("shake");
+        hint.textContent = tt("مو هنا! جرّب عمود ثاني.", "Not this one. Try another column.");
+        return;
+      }
+      chip.dataset.placed = "1";
+      chip.setAttribute("aria-pressed", "false");
+      chip.setAttribute("draggable", "false");
+      chip.disabled = true;
+      chip.classList.add("placed");
+      $(`[data-list="${st}"]`).appendChild(chip.parentElement!);
+      const cnt = $(`[data-col-count="${st}"]`);
+      cnt.textContent = String(Number(cnt.textContent) + 1);
+      sorted++;
+      $("[data-sort-count]").textContent = `${sorted}/9`;
+      hint.textContent = hintBase;
+      addXp(10); pop(chip, "+10");
+      picked = null;
+      if (sorted === 9) { $("[data-clear]").hidden = false; unlock("sort", 50); }
+    }
+    pool.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>(".ag-chip");
+      if (b && !b.dataset.placed) pick(picked === b ? null : b);
+    });
+    $$<HTMLButtonElement>("[data-drop]").forEach((btn) => {
+      btn.addEventListener("click", () => { if (picked) place(picked, btn.dataset.drop!); else hint.textContent = tt("اختر لعبة أول.", "Pick a game first."); });
+    });
+    root.addEventListener("dragstart", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>(".ag-chip");
+      if (!b || b.dataset.placed) return;
+      e.dataTransfer?.setData("text/plain", b.dataset.game!);
+      b.classList.add("dragging");
+    });
+    root.addEventListener("dragend", (e) => (e.target as Element).closest(".ag-chip")?.classList.remove("dragging"));
+    $$("[data-col]").forEach((col) => {
+      col.addEventListener("dragover", (e) => { e.preventDefault(); col.classList.add("over"); });
+      col.addEventListener("dragleave", () => col.classList.remove("over"));
+      col.addEventListener("drop", (e) => {
+        e.preventDefault(); col.classList.remove("over");
+        const id = e.dataTransfer?.getData("text/plain");
+        const chip = id ? root!.querySelector<HTMLButtonElement>(`.ag-chip[data-game="${id}"]`) : null;
+        if (chip) place(chip, col.dataset.col!);
+      });
+    });
+    function resetSort() {
+      $$<HTMLButtonElement>(".ag-chip").forEach((c) => {
+        delete c.dataset.placed; c.disabled = false; c.setAttribute("draggable", "true"); c.classList.remove("placed");
+        pool.appendChild(c.parentElement!);
+      });
+      // restore the original shuffle
+      const order = ["p5r", "ff16", "re8", "ff7", "sh2", "nier", "fatalfury", "re4", "fatalframe"];
+      order.forEach((id) => pool.appendChild(root!.querySelector(`.ag-chip[data-game="${id}"]`)!.parentElement!));
+      $$("[data-col-count]").forEach((c) => (c.textContent = "0"));
+      sorted = 0; $("[data-sort-count]").textContent = "0/9"; $("[data-clear]").hidden = true; pick(null);
+    }
+    $("[data-sort-reset]").addEventListener("click", () => { resetSort(); (pool.querySelector(".ag-chip") as HTMLElement)?.focus(); });
+
+    // ---------- Level 2: powers ----------
+    const seenFeat = new Set<number>([0]);
+    const featImg = $<HTMLImageElement>("[data-feat-img]");
+    const solvesOut = $("[data-solves-out]");
+    $$<HTMLButtonElement>("[data-feat]").forEach((b) => b.addEventListener("click", () => {
+      $$("[data-feat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      featImg.src = base + b.dataset.screen + ".webp";
+      featImg.alt = b.querySelector("b")!.textContent || "";
+      featImg.classList.remove("swap"); void featImg.offsetWidth; featImg.classList.add("swap");
+      const s = b.dataset.solves;
+      solvesOut.hidden = !s;
+      if (s) solvesOut.textContent = tt("يحل: ", "Solves: ") + s;
+      const i = Number(b.dataset.feat);
+      if (!seenFeat.has(i)) { seenFeat.add(i); addXp(5); }
+      if (seenFeat.size === 7) unlock("powers", 40);
+    }));
+
+    // ---------- Level 3: filter ----------
+    const seenFilter = new Set<string>(["library"]);
+    const fImg = $<HTMLImageElement>("[data-filter-img]");
+    $$<HTMLButtonElement>("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+      $$("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      fImg.src = base + b.dataset.filter + ".webp";
+      fImg.alt = (ar ? "الرئيسية مفلترة: " : "Home filtered: ") + b.childNodes[0].textContent!.trim();
+      fImg.classList.remove("swap"); void fImg.offsetWidth; fImg.classList.add("swap");
+      if (!seenFilter.has(b.dataset.filter!)) { seenFilter.add(b.dataset.filter!); addXp(5); }
+      if (seenFilter.size === 4) unlock("filters", 30);
+    }));
+
+    // ---------- Level 4: code cards ----------
+    $$<HTMLDetailsElement>("[data-code]").forEach((d) => d.addEventListener("toggle", () => {
+      d.querySelector(".ag-open")!.textContent = d.open ? tt("سكّر", "Close") : tt("افتح", "Open");
+      if (d.open) unlock("code", 30);
+    }));
+
+    // ---------- Boss ----------
+    let hp = 6;
+    const hpBar = $("[data-hp-bar]");
+    $$<HTMLButtonElement>("[data-bug]").forEach((b) => b.addEventListener("click", () => {
+      const fix = b.querySelector<HTMLElement>(".ag-bug-fix")!;
+      const open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      fix.hidden = open;
+      if (b.dataset.done) return;
+      b.dataset.done = "1"; b.classList.add("fixed");
+      hp--; addXp(20); pop(b, "+20");
+      $("[data-hp]").textContent = String(hp);
+      hpBar.setAttribute("aria-valuenow", String(hp));
+      (hpBar.firstElementChild as HTMLElement).style.width = (hp / 6) * 100 + "%";
+      const icon = $(".ag-bossicon"); icon.classList.remove("hit"); void icon.offsetWidth; icon.classList.add("hit");
+      if (hp === 0) { const v = $("[data-victory]"); v.hidden = false; requestAnimationFrame(() => v.classList.add("in")); unlock("boss", 60); }
+    }));
+
+    // ---------- Replay ----------
+    $("[data-replay]").addEventListener("click", () => {
+      resetSort();
+      xp = 0; addXp(0); unlocked.clear();
+      $$("[data-ach]").forEach((li) => { li.classList.remove("on"); li.querySelector("[data-ach-state]")!.textContent = tt("مقفل", "Locked"); });
+      $("[data-end-line]").textContent = tt("افتح الإنجازات وأنت تتصفح الصفحة.", "Unlock achievements as you go through the page.");
+      hp = 6; $("[data-hp]").textContent = "6"; hpBar.setAttribute("aria-valuenow", "6"); (hpBar.firstElementChild as HTMLElement).style.width = "100%";
+      $$<HTMLButtonElement>("[data-bug]").forEach((b) => { delete b.dataset.done; b.classList.remove("fixed"); b.setAttribute("aria-expanded", "false"); b.querySelector<HTMLElement>(".ag-bug-fix")!.hidden = true; });
+      const v = $("[data-victory]"); v.hidden = true; v.classList.remove("in");
+      $$<HTMLDetailsElement>("[data-code]").forEach((d) => (d.open = false));
+      seenFeat.clear(); seenFeat.add(0); seenFilter.clear(); seenFilter.add("library");
+      document.getElementById("ag-l1")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+  document.addEventListener("astro:page-load", init);
+  init();
+</script>
+
+<style>
+  .ag {
+    --ag-want: #60a5fa; --ag-prog: #f59e0b; --ag-done: #10b981; --ag-sky: var(--brand-secondary);
+    --ag-gold: #ffcd53; --ag-red: var(--status-error); --ag-ok: var(--status-success);
+    --ag-px: "Press Start 2P", ui-monospace, monospace;
+    --ag-ink: #0e121c; --ag-s1: #181c26; --ag-s2: #222630; --ag-line: #40444d; --ag-line2: #6e7179;
+    --ag-t2: #d1d2d5; --ag-mut: #a2a4a9; --ag-white: #ffffff;
+    position: relative;
+    color: var(--ag-white);
+    background: var(--ag-ink);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 4vw, 56px);
+    overflow: clip;
+    isolation: isolate;
+  }
+  .ag-px { font-family: var(--ag-px); letter-spacing: 0; }
+  .ag h2 { font-family: var(--font-heading); font-size: clamp(1.9rem, 4.6vw, 3.25rem); line-height: 1.3; margin: 10px 0 8px; color: var(--ag-white); }
+  .ag h3 { margin: 0; }
+  .ag-lead { color: var(--ag-mut); font-size: clamp(1rem, 1.6vw, 1.2rem); margin: 0 0 28px; max-width: 42em; }
+  .ag-lv { display: inline-block; font-size: 0.95rem; font-weight: 700; color: var(--ag-sky); border: 1px solid var(--ag-line2); border-radius: var(--radius-pill); padding: 4px 14px; }
+  :lang(en) .ag-lv, .ag[data-locale="en"] .ag-lv { font-family: var(--ag-px); font-size: 0.66rem; padding: 8px 14px; }
+  .ag-lv-boss { color: var(--ag-red); border-color: var(--ag-red); }
+  .ag-sec { padding-block: clamp(48px, 7vw, 96px) 0; }
+  .ag-card { background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: var(--radius-md); padding: 26px 22px 22px; position: relative; }
+  .ag-panel { background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); position: relative; }
+  .ag-lift { transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), border-color 0.3s; }
+  .ag-lift:hover { transform: translateY(-5px); border-color: var(--ag-line2); }
+  .ag-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .ag-row-c { justify-content: center; }
+  .ag-row-sb { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-block-end: 10px; }
+  .ag-btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 22px; border-radius: var(--radius-sm); background: var(--action-default); color: var(--text-inverse); font-weight: 700; border: 0; text-decoration: none; cursor: pointer; }
+  .ag-btn-ghost { background: transparent; color: var(--ag-t2); border: 1px solid var(--ag-line2); }
+  .ag :is(button, a, summary):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+  /* XP pill */
+  .ag-xp { position: sticky; top: calc(var(--header-h, 64px) + 10px); z-index: 5; margin-inline-start: auto; inline-size: fit-content; display: flex; align-items: center; gap: 8px; background: rgb(14 18 28 / 0.9); border: 1px solid var(--ag-line); border-radius: var(--radius-pill); padding: 8px 14px; font-size: 0.8rem; color: var(--ag-t2); backdrop-filter: blur(10px); }
+  .ag-xp-n { color: var(--ag-white); font-size: 0.72rem; }
+  .ag-xp-bar { inline-size: clamp(80px, 14vw, 180px); block-size: 8px; border-radius: 4px; background: var(--ag-s2); overflow: hidden; }
+  .ag-xp-bar i { display: block; block-size: 100%; inline-size: 0; background: linear-gradient(90deg, var(--brand-primary), var(--ag-sky)); transition: inline-size 0.5s cubic-bezier(0.2, 0, 0, 1); }
+  .ag-xp b { color: var(--ag-white); font-size: 0.7rem; }
+
+  /* Hero */
+  .ag-hero { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 5vw, 64px); padding-block-start: 12px; }
+  .ag-hero-copy { flex: 1 1 380px; display: grid; gap: 20px; justify-items: start; }
+  .ag-tag { color: var(--ag-sky); border: 1px solid var(--ag-line2); border-radius: var(--radius-pill); padding: 6px 14px; font-size: 0.9rem; }
+  .ag-hero-line { font-size: clamp(1.15rem, 2.2vw, 1.45rem); color: var(--ag-t2); margin: 0; max-width: 24em; line-height: 1.7; }
+  .ag-status { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ag-status li { color: var(--c); border: 1px solid var(--c); border-radius: var(--radius-pill); padding: 6px 14px; font-size: 0.95rem; }
+  .ag-status li::before { content: "●"; margin-inline-end: 6px; font-size: 0.7em; }
+  .ag-start { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; background: var(--action-default); color: var(--text-inverse); border-radius: 14px; padding: 0 26px; font-weight: 700; text-decoration: none; animation: ag-glow 2.4s infinite; }
+  .ag-start .ag-px { font-size: 0.78rem; }
+  .ag-orbit { flex: 1 1 360px; position: relative; block-size: clamp(440px, 50vw, 600px); display: grid; place-items: center; }
+  .ag-ring { position: absolute; inline-size: min(480px, 92%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed var(--ag-line); background: radial-gradient(circle, rgb(117 135 207 / 0.35), transparent 62%); }
+  .ag-orb { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; margin: -34px; inline-size: 68px; block-size: 68px; border-radius: 16px; border: 2px solid var(--ag-s2); animation: ag-orbit 26s linear infinite; animation-delay: var(--d); }
+  .ag-phone { position: relative; inline-size: clamp(200px, 22vw, 250px); block-size: auto; border-radius: 32px; border: 8px solid var(--ag-s2); box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.8); }
+  .ag-spark { position: absolute; inset-block-start: var(--y); inset-inline-start: var(--x); color: var(--ag-sky); font-size: 24px; animation: ag-tw 2.6s ease-in-out infinite; }
+  .ag-spark-s { font-size: 16px; animation-delay: -1.2s; color: var(--brand-primary); }
+
+  /* Level 1 */
+  .ag-pains { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .ag-pains h3 { font-family: var(--font-heading); font-size: 1.35rem; margin-block-end: 8px; }
+  .ag-pains p { margin: 0; color: var(--ag-mut); }
+  .ag-q { position: absolute; inset-block-start: -20px; inset-inline-end: 20px; inline-size: 42px; block-size: 42px; border-radius: 12px; background: var(--brand-primary); color: var(--ag-white); display: grid; place-items: center; font-family: var(--ag-px); font-size: 14px; animation-delay: var(--d); }
+  .ag-sort-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-block-end: 16px; }
+  .ag-mini { font-size: 1.3rem; }
+  .ag-hint { margin: 6px 0 0; color: var(--ag-mut); min-height: 1.6em; }
+  .ag-score { display: grid; justify-items: center; color: var(--ag-mut); font-size: 0.85rem; }
+  .ag-score .ag-px { color: var(--ag-gold); font-size: 1.2rem; }
+  .ag-pool { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; }
+  .ag-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; background: var(--ag-s2); border: 1px solid var(--ag-line); border-radius: 12px; padding: 6px 12px 6px 6px; color: var(--ag-white); font: 500 0.9rem var(--font-latin); cursor: grab; direction: ltr; }
+  .ag-chip img { inline-size: 30px; block-size: 30px; border-radius: 8px; }
+  .ag-chip[aria-pressed="true"] { border-color: var(--ag-sky); box-shadow: 0 0 0 3px rgb(190 218 247 / 0.3); transform: translateY(-3px); }
+  .ag-chip.dragging { opacity: 0.5; }
+  .ag-chip.placed { cursor: default; border-color: var(--c); animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
+  .ag-chip.placed:disabled { opacity: 1; }
+  .ag-chip.shake { animation: ag-shake 0.4s; border-color: var(--ag-red); }
+  .ag-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ag-col { border: 2px dashed var(--c); border-radius: var(--radius-md); padding: 10px; min-height: 240px; display: flex; flex-direction: column; gap: 10px; transition: background 0.2s; }
+  .ag-col.over { background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .ag-col-btn { min-height: 44px; display: flex; justify-content: space-between; align-items: center; background: transparent; border: 0; color: var(--c); font: 700 1.02rem var(--font-body); cursor: pointer; padding: 4px 6px; border-radius: 10px; }
+  .ag-col-btn:hover { background: color-mix(in srgb, var(--c) 10%, transparent); }
+  .ag-col-btn .ag-px { font-size: 0.7rem; }
+  .ag-col-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .ag-clear { position: absolute; inset: 0; border-radius: inherit; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 20px; background: radial-gradient(circle, rgb(117 135 207 / 0.45), rgb(14 18 28 / 0.88) 70%); animation: ag-fade 0.5s both; }
+  .ag-clear[hidden] { display: none; }
+  .ag-clear p { margin: 0; color: var(--ag-t2); }
+  .ag-clear-h { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; color: var(--ag-white) !important; }
+  .ag-clear-h .ag-px { font-size: clamp(1rem, 3vw, 1.9rem); text-shadow: 0 4px 0 #2b3358; }
+  .ag-stars { display: flex; gap: 12px; font-size: 48px; color: var(--ag-gold); }
+  .ag-stars span { animation: ag-pop 0.6s cubic-bezier(0, 0, 0, 1) both; }
+  .ag-stars span:nth-child(2) { font-size: 64px; animation-delay: 0.12s; }
+  .ag-stars span:nth-child(3) { animation-delay: 0.24s; }
+
+  /* Level 2 */
+  .ag-split { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; }
+  .ag-feats { flex: 999 1 520px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .ag-feat { text-align: start; display: flex; gap: 14px; align-items: flex-start; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 18px; padding: 16px 18px; color: var(--ag-white); cursor: pointer; font: inherit; }
+  .ag-feat b { display: block; font-size: 1.05rem; }
+  .ag-feat small { display: block; color: var(--ag-mut); font-size: 0.9rem; margin-block-start: 2px; }
+  .ag-feat-n { flex: none; inline-size: 38px; block-size: 38px; border-radius: 11px; background: var(--ag-s2); color: var(--ag-sky); display: grid; place-items: center; font-size: 0.62rem; }
+  .ag-feat[aria-pressed="true"] { background: #2b3358; border-color: var(--ag-sky); }
+  .ag-feat[aria-pressed="true"] .ag-feat-n { background: var(--ag-sky); color: var(--ag-ink); }
+  .ag-device { flex: 1 1 260px; margin: 0; display: grid; justify-items: center; gap: 12px; }
+  .ag-device img, .ag-device-img { inline-size: min(280px, 80vw); block-size: auto; border-radius: 34px; border: 8px solid var(--ag-s2); box-shadow: 0 30px 70px -20px rgb(117 135 207 / 0.5); }
+  .ag-device figcaption { display: grid; justify-items: center; gap: 8px; text-align: center; }
+  .ag-device figcaption small { color: var(--ag-mut); font-size: 0.82rem; }
+  .ag-solves { background: var(--ag-s2); border: 1px solid var(--ag-line2); border-radius: var(--radius-pill); padding: 6px 14px; color: var(--ag-sky); font-size: 0.92rem; }
+  .ag-solves[hidden] { display: none; }
+  .swap { animation: ag-pop 0.45s cubic-bezier(0, 0, 0, 1); }
+
+  /* Level 3 */
+  .ag-filter { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: center; }
+  .ag-fchips { display: flex; flex-direction: column; gap: 12px; }
+  .ag-fchip { min-width: 210px; min-height: 52px; border-radius: var(--radius-pill); border: 1px solid var(--c); background: transparent; color: var(--c); font: 600 1rem var(--font-latin); padding: 0 22px; text-align: start; cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .ag-fchip span { opacity: 0.8; }
+  .ag-fchip[aria-pressed="true"] { background: var(--c); color: var(--ag-ink); }
+
+  /* Level 4 */
+  .ag-slots { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ag-slots li { inline-size: 102px; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 14px; padding: 8px; display: grid; gap: 4px; font-size: 0.78rem; color: var(--ag-t2); }
+  .ag-slots i { block-size: 52px; border-radius: 9px; border: 1px solid var(--ag-line); }
+  .ag-slots code { color: var(--ag-mut); font-size: 0.74rem; }
+  .ag-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
+  .ag-code { background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: var(--radius-md); padding: 0 20px; }
+  .ag-code[open] { border-color: var(--ag-sky); }
+  .ag-code summary { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; list-style: none; font-size: 1.08rem; }
+  .ag-code summary::-webkit-details-marker { display: none; }
+  .ag-open { font-size: 0.82rem; color: var(--ag-sky); border: 1px solid var(--ag-line2); border-radius: var(--radius-pill); padding: 4px 12px; }
+  .ag-code pre { margin: 0 0 12px; background: var(--ag-ink); border-radius: 12px; padding: 14px; color: var(--ag-sky); font-size: 0.8rem; line-height: 1.7; white-space: pre-wrap; text-align: start; animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
+  .ag-code p { margin: 0 0 18px; color: var(--ag-mut); }
+
+  /* Boss */
+  .ag-bossbar { display: flex; gap: 22px; align-items: center; margin-block-end: 16px; }
+  .ag-bossicon { flex: none; inline-size: 96px; block-size: 96px; border-radius: 24px; background: color-mix(in srgb, var(--ag-red) 18%, transparent); border: 2px solid var(--ag-red); color: var(--ag-red); display: grid; place-items: center; }
+  .ag-bossicon.hit { animation: ag-shake 0.45s; }
+  .ag-boss-meta { flex: 1; }
+  .ag-boss-meta b { font-size: 1.25rem; }
+  .ag-hp-n { color: var(--ag-red); font-size: 0.75rem; }
+  .ag-hp { display: block; block-size: 18px; border-radius: 9px; border: 2px solid var(--ag-red); background: color-mix(in srgb, var(--ag-red) 10%, transparent); overflow: hidden; }
+  .ag-hp i { display: block; block-size: 100%; inline-size: 100%; background: var(--ag-red); transition: inline-size 0.5s cubic-bezier(0.2, 0, 0, 1); }
+  .ag-bugs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .ag-bug { inline-size: 100%; min-height: 128px; text-align: start; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-content: start; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 18px; padding: 16px; color: var(--ag-white); font: inherit; cursor: pointer; transition: border-color 0.3s, background 0.3s; }
+  .ag-bug:hover { border-color: var(--ag-line2); }
+  .ag-bug-id { font-size: 0.62rem; color: var(--ag-sky); grid-column: 1 / -1; }
+  .ag-bug-t { font-size: 1.02rem; }
+  .ag-hearts { color: var(--ag-red); letter-spacing: 2px; direction: ltr; }
+  .ag-bug-f { color: var(--ag-mut); font-size: 0.85rem; grid-column: 1 / -1; }
+  .ag-bug-fix { color: var(--ag-ok); grid-column: 1 / -1; }
+  .ag-bug-fix[hidden] { display: none; }
+  .ag-bug.fixed { border-color: var(--ag-ok); background: var(--status-surface-success); }
+  .ag-bug.fixed .ag-bug-t { text-decoration: line-through; color: var(--ag-mut); }
+  .ag-victory { margin-block-start: 18px; text-align: center; border-color: var(--ag-sky); background: radial-gradient(circle at 50% 20%, rgb(117 135 207 / 0.4), transparent 60%), var(--ag-s1); opacity: 0; transform: scale(0.96); transition: opacity 0.5s, transform 0.5s cubic-bezier(0, 0, 0, 1); }
+  .ag-victory.in { opacity: 1; transform: none; }
+  .ag-victory[hidden] { display: none; }
+  .ag-victory-h { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; margin: 8px 0; }
+  .ag-victory-h .ag-px { font-size: clamp(1rem, 3vw, 1.8rem); text-shadow: 0 4px 0 #2b3358; }
+  .ag-victory > p { color: var(--ag-t2); margin: 0 0 20px; }
+  .ag-rewards { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .ag-rewards li { inline-size: 190px; border-radius: 20px; background: linear-gradient(160deg, #2b3358, var(--ag-s1)); border: 1px solid var(--ag-line2); padding: 18px; display: grid; gap: 2px; }
+  .ag-rewards span { color: var(--ag-gold); font-size: 26px; }
+  .ag-rewards b { font: 700 2.2rem var(--font-latin); }
+  .ag-rewards small { color: var(--ag-t2); }
+  .ag-players { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 8px; max-inline-size: 520px; }
+  .ag-players li { display: grid; grid-template-columns: 44px 1fr 48px; align-items: center; gap: 10px; }
+  .ag-pl { font-size: 0.62rem; color: var(--ag-sky); }
+  .ag-plbar { block-size: 10px; border-radius: 5px; background: var(--ag-s2); overflow: hidden; }
+  .ag-plbar i { display: block; block-size: 100%; inline-size: 0; background: linear-gradient(90deg, #78e8af, var(--ag-sky)); transition: inline-size 1.2s cubic-bezier(0.2, 0, 0, 1) 0.2s; }
+  .ag-victory.in .ag-plbar i { inline-size: var(--w); }
+
+  /* Next + end */
+  .ag-locked { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .ag-locked li { border: 1px dashed var(--ag-line2); border-radius: 18px; padding: 18px; background: var(--ag-s1); display: grid; gap: 8px; color: var(--ag-t2); }
+  .ag-lock { font-size: 0.78rem; color: var(--ag-mut); }
+  .ag[data-locale="en"] .ag-lock { font-family: var(--ag-px); font-size: 0.55rem; }
+  .ag-end { padding-block: clamp(64px, 8vw, 112px) 0; text-align: center; display: grid; justify-items: center; }
+  .ag-end .ag-lv { color: var(--ag-gold); border-color: var(--ag-gold); }
+  .ag-ach { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .ag-ach li { inline-size: 170px; border: 1px dashed var(--ag-line2); border-radius: 18px; padding: 16px; display: grid; gap: 4px; justify-items: center; opacity: 0.55; transition: opacity 0.4s, border-color 0.4s; }
+  .ag-ach li.on { opacity: 1; border: 1px solid var(--ag-sky); background: var(--ag-s1); }
+  .ag-ach-star { font-size: 26px; color: var(--ag-line2); }
+  .ag-ach li.on .ag-ach-star { color: var(--ag-gold); animation: ag-pop 0.5s; }
+  .ag-ach small { color: var(--ag-mut); }
+  .ag-marquee { inline-size: 100%; overflow: hidden; margin-block-start: 56px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .ag-track { display: flex; gap: 18px; inline-size: max-content; animation: ag-mq 70s linear infinite; }
+  .ag-track img { inline-size: 150px; block-size: auto; border-radius: 22px; border: 1px solid var(--ag-line); }
+  .ag-marquee:hover .ag-track { animation-play-state: paused; }
+
+  .ag-bob { animation: ag-bob 4s ease-in-out infinite; }
+  .ag-blink { animation: ag-blink 1.1s steps(1) infinite; }
+  .ag-blink-soft { animation: ag-blink 1.6s steps(1) infinite; }
+
+  @keyframes ag-bob { 50% { transform: translateY(-12px); } }
+  @keyframes ag-tw { 50% { opacity: 0.25; transform: scale(0.55) rotate(45deg); } }
+  @keyframes ag-orbit { from { transform: rotate(0deg) translateX(min(230px, 40vw)) rotate(0deg); } to { transform: rotate(360deg) translateX(min(230px, 40vw)) rotate(-360deg); } }
+  @keyframes ag-blink { 50% { opacity: 0; } }
+  @keyframes ag-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(190 218 247 / 0.45); } 50% { box-shadow: 0 0 0 14px rgb(190 218 247 / 0); } }
+  @keyframes ag-pop { 0% { transform: scale(0.7); opacity: 0; } 70% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes ag-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  @keyframes ag-fade { from { opacity: 0; } }
+  @keyframes ag-mq { to { transform: translateX(-50%); } }
+  :global([dir="rtl"]) .ag-track { animation-name: ag-mq-rtl; }
+  @keyframes ag-mq-rtl { to { transform: translateX(50%); } }
+
+  @media (max-width: 720px) {
+    .ag-cols { grid-template-columns: 1fr; }
+    .ag-col { min-height: 120px; }
+    .ag-sort-top { flex-direction: column; }
+    .ag-orbit { block-size: 420px; }
+    .ag-bossbar { flex-direction: column; align-items: stretch; }
+    .ag-bossicon { inline-size: 72px; block-size: 72px; }
+    .ag-xp-bar { inline-size: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ag *, .ag *::before { animation: none !important; transition: none !important; }
+    .ag-victory { opacity: 1; transform: none; }
+    .ag-orb { transform: rotate(var(--a)) translateX(min(230px, 40vw)) rotate(calc(var(--a) * -1)); }
+  }
+  :global(.ag-toasts) { position: fixed; inset-block-end: 20px; inset-inline-start: 20px; z-index: 60; display: grid; gap: 10px; pointer-events: none; }
+  :global(.ag-toast) { display: flex; gap: 12px; align-items: center; inline-size: min(320px, calc(100vw - 40px)); background: linear-gradient(160deg, #2b3358, #181c26); color: #fff; border: 1px solid #bedaf7; border-radius: 16px; padding: 12px 14px; box-shadow: 0 20px 50px -10px rgb(117 135 207 / 0.6); animation: ag-toast-in 0.4s cubic-bezier(0, 0, 0, 1); transition: opacity 0.5s, transform 0.5s; }
+  :global(.ag-toast.out) { opacity: 0; transform: translateY(10px); }
+  :global(.ag-toast-ic) { inline-size: 40px; block-size: 40px; flex: none; border-radius: 12px; background: #ffcd53; color: #0e121c; display: grid; place-items: center; font-size: 20px; }
+  :global(.ag-toast small) { display: block; color: #bedaf7; font-size: 0.75rem; }
+  :global(.ag-toast b) { display: block; font-size: 1rem; }
+  :global(.ag-toast em) { display: block; font-style: normal; color: #d1d2d5; font-size: 0.85rem; }
+  :global(.ag-pop) { position: fixed; z-index: 70; transform: translate(-50%, -100%); font-family: "Press Start 2P", monospace; font-size: 12px; color: #ffcd53; pointer-events: none; animation: ag-float 0.9s ease-out forwards; }
+  @keyframes ag-toast-in { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes ag-float { to { opacity: 0; transform: translate(-50%, -180%); } }
+  @media (prefers-reduced-motion: reduce) { :global(.ag-toast), :global(.ag-pop) { animation: none !important; } }
+</style>
