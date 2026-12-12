@@ -41,7 +41,10 @@
   --font-serif: var(--font-heading);
 }
 
-:root[data-theme="light"] {
+/* [data-palette="light"] pins the same light values on one subtree, for a page whose approved
+   design has its own light bands and must look the same in both site themes (VUI case study). */
+:root[data-theme="light"],
+[data-palette="light"] {
   --surface-default: #ffffff;
   --surface-subtle: #f2f7fe;
   --surface-elevated: #ffffff;
@@ -179,7 +182,8 @@
   /* Grain recipe is a proposal: Figma's texture component values are UNVERIFIED. */
   --grain-opacity: 0.07;
 }
-:root[data-theme="light"] {
+:root[data-theme="light"],
+[data-palette="light"] {
   --halo: var(--halo-light);
   --star-a: #6172b5; --star-b: #bedaf7;
   --accent-graphic: #6172b5;
