@@ -2,14 +2,21 @@
 import Base from "../../../layouts/Base.astro";
 import CaseLayout from "../../../components/case/CaseLayout.astro";
 import StudioEditor from "../../../components/case/StudioEditor.astro";
+import WejdanStudioStory from "../../../components/case/WejdanStudioStory.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const data = CASES["wejdan-studio"];
 ---
-<Base locale={locale} title={`${data.title[locale]}: ${locale === "ar" ? "قوالب محتوى LinkedIn وX" : "LinkedIn and X content templates"}`} description={data.lede[locale].replace(/<[^>]+>/g, "")} path="/work/wejdan-studio">
-  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: النص يتغيّر، التنسيق ثابت", en: "Try it: the words change, the layout doesn’t" }}>
-    <StudioEditor locale={locale} />
-  </CaseLayout>
-</Base>
+{locale === "ar" ? (
+  <Base locale="ar" title="أخذت هويتي وسوّيتها موقع: دليل الهوية واستوديو السوشال" description="حوّلت هويتي البصرية من ملف تصميم إلى موقعين: دليل يعرضها، واستوديو أصمّم فيه منشوراتي بثواني. جرّب الاستوديو داخل الصفحة." path="/work/wejdan-studio">
+    <WejdanStudioStory />
+  </Base>
+) : (
+  <Base locale={locale} title={`${data.title[locale]}: LinkedIn and X content templates`} description={data.lede[locale].replace(/<[^>]+>/g, "")} path="/work/wejdan-studio">
+    <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: النص يتغيّر، التنسيق ثابت", en: "Try it: the words change, the layout doesn’t" }}>
+      <StudioEditor locale={locale} />
+    </CaseLayout>
+  </Base>
+)}
