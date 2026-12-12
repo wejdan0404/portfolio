@@ -21,8 +21,8 @@ const alt2026 = t("الشاشة في إعادة تصميم 2026", "The screen in
 
 // Research: only figures that reconcile with the source are numbers; the rest are in words.
 const facts = [
-  { big: "24", k: t("مشاركًا في البحث", "research participants"), s: t("4 مجموعة تركيز + 20 استبيان", "4 focus group + 20 survey") },
-  { big: "75%", k: t("يريدون أن يتعلموا أكثر عن الشاي", "want to learn more about tea"), s: t("15 من 20", "15 of 20") },
+  { big: "24", num: 24, suf: "", k: t("مشاركًا في البحث", "research participants"), s: t("4 مجموعة تركيز + 20 استبيان", "4 focus group + 20 survey") },
+  { big: "75%", num: 75, suf: "%", k: t("يريدون أن يتعلموا أكثر عن الشاي", "want to learn more about tea"), s: t("15 من 20", "15 of 20") },
   { big: t("3 من 4", "3 in 4"), k: t("يريدون فيديوهات تشرح التحضير", "want brewing videos"), s: t("تقريبًا", "roughly") },
   { big: t("نصف+", "Half+"), k: t("وجدوا تحضير الشاي صعبًا", "found brewing hard"), s: t("أكثر من النصف", "more than half") },
 ];
@@ -54,13 +54,19 @@ const answers = [
         {pairs.map((p, i) => <button type="button" role="tab" id={`wr-bt-${i}`} aria-controls={`wr-bp-${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{p.tab}</button>)}
       </div>
       {pairs.map((p, i) => (
-        <div role="tabpanel" id={`wr-bp-${i}`} aria-labelledby={`wr-bt-${i}`} hidden={i !== 0}>
-          <div class="wr-duo">
-            <figure><img src={img(p.a)} alt={alt2024} loading="lazy" decoding="async" /><figcaption><b dir="ltr">2024</b></figcaption></figure>
-            <span class="arrow" aria-hidden="true">→</span>
-            <figure class="new"><img src={img(p.b)} alt={alt2026} loading="lazy" decoding="async" /><figcaption><b dir="ltr">2026</b></figcaption></figure>
+        <div class="wr-cpanel" role="tabpanel" id={`wr-bp-${i}`} aria-labelledby={`wr-bt-${i}`} hidden={i !== 0}>
+          <div class="wr-cmp" data-wr-cmp>
+            <img class="n" src={img(p.b)} alt={alt2026} width="428" height="926" loading="lazy" decoding="async" />
+            <img class="o" src={img(p.a)} alt={alt2024} width="428" height="926" loading="lazy" decoding="async" />
+            <span class="tag o-tag" aria-hidden="true">2024</span>
+            <span class="tag n-tag" aria-hidden="true">2026</span>
+            <span class="bar" aria-hidden="true"><i></i></span>
+            <input type="range" min="0" max="100" step="1" value="50" aria-label={t("اسحب لمقارنة تصميم 2024 بتصميم 2026", "Drag to compare the 2024 and 2026 designs")} />
           </div>
-          <p class="wr-change"><b>{t("ما تغيّر:", "What changed:")}</b> {p.change}</p>
+          <div class="wr-cside">
+            <p class="wr-change"><b>{t("ما تغيّر", "What changed")}</b>{p.change}</p>
+            <p class="wr-hint">{t("اسحب الشريط على الشاشة لترى الفرق.", "Drag the bar across the screen to see the difference.")}</p>
+          </div>
         </div>
       ))}
     </div>
@@ -71,13 +77,13 @@ const answers = [
     <p class="wr-kicker">{t("بحث 2024 · تولّيت بحث المستخدم", "2024 research · I led user research")}</p>
     <h2 id="wr-why">{t("ما الذي دفع إعادة التصميم", "What drove the redesign")}</h2>
     <ul class="wr-facts" role="list">
-      {facts.map((f) => <li data-wr-reveal><strong>{f.big}</strong><span>{f.k}</span><small>{f.s}</small></li>)}
+      {facts.map((f) => <li data-wr-reveal><strong data-to={f.num} data-suf={f.suf}>{f.big}</strong><span>{f.k}</span><small>{f.s}</small></li>)}
     </ul>
     <h3 class="wr-q">{t("اختبار الاستخدام مع 7 مشاركين: كم واحدًا واجه كل مشكلة", "Usability test, 7 participants: how many hit each problem")}</h3>
     <ul class="wr-issues" role="list">
       {issues.map((it) => (
         <li data-wr-reveal>
-          <span class="wr-dots" role="img" aria-label={t(`${it.n} من 7`, `${it.n} of 7`)}>{Array.from({ length: 7 }, (_, k) => <i class={k < it.n ? "on" : ""}></i>)}</span>
+          <span class="wr-dots" role="img" aria-label={t(`${it.n} من 7`, `${it.n} of 7`)}>{Array.from({ length: 7 }, (_, k) => <i class={k < it.n ? "on" : ""} style={`--i:${k}`}></i>)}</span>
           <p>{it.text}</p>
         </li>
       ))}
@@ -92,10 +98,12 @@ const answers = [
     <div class="wr-match" data-wr-match>
       <div class="wr-list" role="tablist" aria-label={t("الملاحظات", "Findings")} aria-orientation="vertical">
         {answers.map((a, i) => (
-          <button type="button" role="tab" id={`wr-tab-${i}`} aria-controls="wr-panel" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-img={img(a.img)} data-did={a.did}>
-            <small>{a.from}</small>
-            <span>{a.need}</span>
-          </button>
+          <div class="wr-step" role="presentation">
+            <button type="button" role="tab" id={`wr-tab-${i}`} aria-controls="wr-panel" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-img={img(a.img)} data-did={a.did}>
+              <small>{a.from}</small>
+              <span>{a.need}</span>
+            </button>
+          </div>
         ))}
       </div>
       <div class="wr-panel" id="wr-panel" role="tabpanel" aria-labelledby="wr-tab-0" aria-live="polite">
@@ -121,30 +129,92 @@ const answers = [
 </section>
 
 <script>
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const desktop = () => matchMedia("(min-width: 52.01rem)").matches;
   function keys(tabs: HTMLElement[], select: (i: number, focus?: boolean) => void, i: number, e: KeyboardEvent) {
     const next = ({ ArrowDown: 1, ArrowUp: -1, ArrowLeft: 1, ArrowRight: -1 } as Record<string, number>)[e.key];
     if (e.key === "Home") { e.preventDefault(); select(0, true); }
     else if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
     else if (next !== undefined) { e.preventDefault(); select((i + next + tabs.length) % tabs.length, true); }
   }
+  function countUp(el: HTMLElement) {
+    const to = Number(el.dataset.to), suf = el.dataset.suf ?? "";
+    if (!to || reduce()) return;
+    const t0 = performance.now(), dur = 900;
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf;
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = to + suf;
+    };
+    el.textContent = "0" + suf;
+    requestAnimationFrame(tick);
+  }
+  function initCompare() {
+    const ar = document.documentElement.lang.startsWith("ar");
+    document.querySelectorAll<HTMLElement>("[data-wr-cmp]:not([data-ready])").forEach((box) => {
+      box.setAttribute("data-ready", "");
+      const input = box.querySelector<HTMLInputElement>("input")!;
+      let touched = false;
+      const set = (v: number) => {
+        box.style.setProperty("--p", v + "%");
+        input.setAttribute("aria-valuetext", ar ? `يظهر ${Math.round(v)}% من تصميم 2024` : `${Math.round(v)}% shows the 2024 design`);
+      };
+      input.addEventListener("input", () => { touched = true; set(Number(input.value)); });
+      set(50);
+      if (reduce() || !("IntersectionObserver" in window)) return;
+      // one small sweep the first time the screen is seen, so people notice it can be dragged
+      const io = new IntersectionObserver((en) => {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now(), dur = 1100;
+        const tick = (now: number) => {
+          if (touched) return;
+          const k = Math.min(1, (now - t0) / dur);
+          const val = k < 0.5 ? 50 + 42 * (k * 2) : 92 - 42 * ((k - 0.5) * 2);
+          input.value = String(val); set(val);
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.7 });
+      io.observe(box);
+    });
+  }
   function initWraf() {
     const root = document.querySelector<HTMLElement>("[data-wr-match]");
     if (root && !root.hasAttribute("data-ready")) {
       root.setAttribute("data-ready", "");
       const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const steps = tabs.map((t) => t.closest<HTMLElement>(".wr-step")!);
       const panel = root.querySelector<HTMLElement>(".wr-panel")!;
       const img = panel.querySelector("img")!;
       const did = panel.querySelector(".wr-did span")!;
-      const select = (i: number, focus = false) => {
+      let current = 0;
+      const select = (i: number, focus = false, fromScroll = false) => {
+        current = i;
         tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
         const t = tabs[i];
         panel.setAttribute("aria-labelledby", t.id);
         panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
         img.src = t.dataset.img!; img.alt = t.dataset.did!; did.textContent = t.dataset.did!;
-        t.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-        if (focus) t.focus();
+        if (!fromScroll) {
+          if (desktop()) steps[i].scrollIntoView({ block: "center" });
+          else t.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce() ? "auto" : "smooth" });
+        }
+        if (focus) t.focus({ preventScroll: true });
       };
       tabs.forEach((t, i) => { t.addEventListener("click", () => select(i)); t.addEventListener("keydown", (e) => keys(tabs, select, i, e)); });
+      // desktop: the phone stays put and the screen changes as each finding reaches the middle of the window
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (!desktop()) return;
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            const i = steps.indexOf(en.target as HTMLElement);
+            if (i >= 0 && i !== current) select(i, false, true);
+          });
+        }, { rootMargin: "-45% 0px -45% 0px" });
+        steps.forEach((s) => io.observe(s));
+      }
     }
     document.querySelectorAll<HTMLElement>("[data-wr-tabs]:not([data-ready])").forEach((set) => {
       set.setAttribute("data-ready", "");
@@ -160,9 +230,17 @@ const answers = [
       };
       tabs.forEach((t, i) => { t.addEventListener("click", () => select(i)); t.addEventListener("keydown", (e) => keys(tabs, select, i, e)); });
     });
+    initCompare();
     const items = document.querySelectorAll<HTMLElement>("[data-wr-reveal]:not(.in)");
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach((el) => el.classList.add("in")); return; }
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.2 });
+    if (!("IntersectionObserver" in window) || reduce()) { items.forEach((el) => el.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target as HTMLElement;
+      el.classList.add("in");
+      const n = el.querySelector<HTMLElement>("[data-to]");
+      if (n) countUp(n);
+      io.unobserve(el);
+    }), { threshold: 0.2 });
     items.forEach((el) => io.observe(el));
   }
   document.addEventListener("astro:page-load", initWraf);
@@ -186,18 +264,26 @@ const answers = [
   .wr-ba { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 1.6rem); border-radius: 1.4rem; background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
   .wr-ba [role="tabpanel"][hidden] { display: none; }
   .wr-ba [role="tabpanel"] { display: grid; gap: 1rem; animation: wr-in .45s cubic-bezier(.2, .8, .2, 1); }
-  .wr-duo { display: flex; align-items: center; justify-content: center; gap: clamp(.6rem, 3vw, 2rem); }
-  .wr-duo figure { margin: 0; display: grid; gap: .5rem; justify-items: center; inline-size: min(240px, 38%); }
-  .wr-duo img { inline-size: 100%; block-size: auto; border-radius: 1.2rem; border: 1px solid var(--border-subtle); background: #fff; }
-  .wr-duo figure:not(.new) img { filter: saturate(.75); opacity: .92; }
-  .wr-duo figure.new img { box-shadow: 0 18px 44px rgb(14 18 28 / .2); border-color: var(--brand-primary); }
-  .wr-duo figcaption b { color: var(--text-muted); } .wr-duo .new figcaption b { color: var(--text-accent); }
-  .arrow { font-size: 1.6rem; color: var(--text-accent); } [dir="rtl"] .arrow { display: inline-block; transform: scaleX(-1); }
-  .wr-change { margin: 0; text-align: center; color: var(--text-secondary); line-height: 1.8; } .wr-change b { color: var(--text-primary); }
+  .wr-cpanel { display: grid; gap: 1.6rem; justify-items: center; align-items: center; }
+  .wr-cmp { --p: 50%; position: relative; isolation: isolate; inline-size: 300px; max-inline-size: 100%; aspect-ratio: 428 / 926; overflow: hidden; border-radius: 2rem; border: 8px solid var(--surface-inverse); background: #fff; box-shadow: 0 24px 60px rgb(14 18 28 / .22); touch-action: pan-y; }
+  .wr-cmp img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; object-position: top; background: #fff; }
+  .wr-cmp .o { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+  :global([dir="rtl"]) .wr-cmp .o { clip-path: inset(0 0 0 calc(100% - var(--p))); }
+  .wr-cmp .bar { position: absolute; inset-block: 0; inset-inline-start: var(--p); inline-size: 2px; margin-inline-start: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(14 18 28 / .3); pointer-events: none; }
+  .wr-cmp .bar i { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 40px; block-size: 40px; margin-block-start: -20px; margin-inline-start: -20px; border-radius: 50%; background: var(--surface-inverse); box-shadow: 0 6px 18px rgb(14 18 28 / .35); display: grid; place-items: center; }
+  .wr-cmp .bar i::before { content: "‹ ›"; direction: ltr; color: var(--text-inverse); font-weight: 700; letter-spacing: 2px; font-size: .95rem; }
+  .wr-cmp .tag { position: absolute; inset-block-start: 10px; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; pointer-events: none; }
+  .wr-cmp .o-tag { inset-inline-start: 10px; background: rgb(14 18 28 / .78); color: #fff; }
+  .wr-cmp .n-tag { inset-inline-end: 10px; background: var(--action-default); color: var(--text-inverse); }
+  .wr-cmp input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .wr-cmp:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  .wr-cside { display: grid; gap: .7rem; max-inline-size: 34ch; justify-items: start; }
+  .wr-hint { margin: 0; color: var(--text-muted); font-size: .9rem; }
+  .wr-change { margin: 0; display: grid; gap: .4rem; color: var(--text-secondary); line-height: 1.8; font-size: 1.2rem; } .wr-change b { color: var(--text-accent); font-size: .95rem; }
 
-  .wr-facts { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .wr-facts { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
   .wr-facts li { padding: 1.1rem; border-radius: 1.2rem; background: var(--surface-subtle); border: 1px solid var(--border-subtle); display: grid; gap: .3rem; align-content: start; }
-  .wr-facts strong { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; color: var(--text-primary); }
+  .wr-facts strong { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; color: var(--text-primary); font-variant-numeric: tabular-nums; }
   .wr-facts span { line-height: 1.5; } .wr-facts small { color: var(--text-muted); }
 
   .wr-issues { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
@@ -206,17 +292,19 @@ const answers = [
   .wr-dots { display: inline-flex; gap: 5px; flex: none; }
   .wr-dots i { inline-size: 12px; block-size: 12px; border-radius: 50%; border: 1.5px solid var(--border-default); transform: scale(.6); opacity: .4; transition: transform .4s, opacity .4s, background .4s; }
   .wr-dots i.on { background: var(--brand-primary); border-color: var(--brand-primary); }
-  li.in .wr-dots i { transform: none; opacity: 1; }
+  li.in .wr-dots i { transform: none; opacity: 1; transition-delay: calc(var(--i) * 80ms); }
 
   .wr-match { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
   .wr-list { display: grid; gap: .45rem; }
+  .wr-step { display: block; }
+  .wr-step button { inline-size: 100%; }
   .wr-list button { display: grid; gap: .1rem; text-align: start; padding: .75rem 1rem; min-block-size: 56px; border-radius: 1rem; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-primary); cursor: pointer; transition: background .2s, border-color .2s, transform .15s; font: inherit; }
   .wr-list button small { color: var(--text-muted); font-size: .82rem; }
   .wr-list button span { font-weight: 600; line-height: 1.5; }
   .wr-list button:hover { border-color: var(--border-default); }
   .wr-list button:active { transform: scale(.99); }
   .wr-list button[aria-selected="true"] { background: var(--surface-subtle); border-color: var(--brand-primary); box-shadow: inset 3px 0 0 var(--brand-primary); }
-  [dir="rtl"] .wr-list button[aria-selected="true"] { box-shadow: inset -3px 0 0 var(--brand-primary); }
+  :global([dir="rtl"]) .wr-list button[aria-selected="true"] { box-shadow: inset -3px 0 0 var(--brand-primary); }
   .wr-list button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .wr-panel { position: sticky; inset-block-start: calc(var(--header-h, 64px) + 1rem); display: grid; gap: .8rem; justify-items: center; inline-size: min(300px, 100%); }
   .wr-phone { inline-size: 100%; border-radius: 2rem; padding: 8px; background: var(--surface-inverse); box-shadow: 0 24px 60px rgb(14 18 28 / .18); }
@@ -236,13 +324,20 @@ const answers = [
   [data-wr-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s cubic-bezier(.2, .8, .2, 1); }
   [data-wr-reveal].in { opacity: 1; transform: none; }
 
+  @media (min-width: 52.01rem) {
+    .wr-cpanel { grid-template-columns: 300px minmax(0, 1fr); justify-items: start; gap: clamp(2rem, 6vw, 4.5rem); padding-inline: clamp(.5rem, 3vw, 2.5rem); }
+    .wr-list { gap: 0; }
+    .wr-step { min-block-size: 44vh; display: grid; align-content: center; }
+    .wr-list button { padding: 1.1rem 1.3rem; }
+    .wr-list button span { font-size: 1.15rem; }
+  }
   @media (max-width: 52rem) {
     .wr-match, .wr-try { grid-template-columns: minmax(0, 1fr); }
     .wr-panel { position: static; justify-self: center; }
     .wr-list { grid-auto-flow: column; grid-auto-columns: minmax(13rem, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: .4rem; }
-    .wr-list button { scroll-snap-align: start; }
+    .wr-step { scroll-snap-align: start; }
     .wr-try iframe { justify-self: center; }
-    .wr-duo figure { inline-size: 42%; }
+    .wr-cside { justify-items: center; text-align: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     [data-wr-reveal], .wr-dots i { transition: none; }
