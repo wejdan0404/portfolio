@@ -94,7 +94,6 @@ const EV = { idle: D.ev.idle, long: D.ev.long, endA: ar ? "<b>صمت 1.5 ثان�
 const G = D.g;
 const payload = { ar, hero: D.hero, who: D.who, cutTag: D.cutTag, traits: D.traits, items: D.items, g: G, picks: D.picks, pickHint: D.pickHint, ev: EV, barge: D.barge, curtain: D.curtain };
 const workHref = localePath(locale, "/work");
-const appHref = localePath(locale, "/work/vui/app");
 ---
 
 <div class="vui" data-vui>
@@ -109,10 +108,7 @@ const appHref = localePath(locale, "/work/vui/app");
           <li>{L("طبقة التعرّف على الكلام", "Speech-recognition layer")}</li>
           <li>{L("خطة اختبار لم تُنفَّذ بعد", "Test planned, not yet run")}</li>
         </ul>
-        <div class="v-cta">
-          <a class="v-btn v-btn-solid-dark" href={appHref}>{L("جرّب المشروع", "Try the project")}</a>
-          <a class="v-btn v-btn-on-dark" href="#vui-work">{L("رحلة التصميم", "The design journey")}</a>
-        </div>
+        <a class="v-btn v-btn-on-dark" href="#vui-work">{L("رحلة التصميم", "The design journey")}</a>
       </div>
       <div class="v-scene" data-scene>
         <button class="v-replay" type="button" data-replay>{L("إعادة المشهد", "Replay")}</button>
@@ -496,7 +492,6 @@ const appHref = localePath(locale, "/work/vui/app");
   .v-hero h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.25; }
   .v-lede { color: var(--v-ondark2); font-size: 18px; margin-block: 18px 22px; max-inline-size: 40ch; line-height: 1.75; }
   .v-meta { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 24px; }
-  .v-cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .v-meta li { font-size: 14px; border: 1px solid color-mix(in oklab, var(--v-sky) 45%, transparent); border-radius: 999px; padding: 4px 14px; color: var(--v-sky); }
   .v-scene { position: relative; block-size: 440px; }
   .v-svg { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: auto; }
