@@ -106,7 +106,7 @@ const S = {
         <li style="--c:var(--ag-prog)">{cols[1].label}</li>
         <li style="--c:var(--ag-done)">{cols[2].label}</li>
       </ul>
-      <a class="ag-start" href="#ag-l1"><span class="ag-blink" aria-hidden="true">▶</span> <span class={ar ? "" : "ag-px"}>{t("ابدأ اللعبة", "PRESS START")}</span></a>
+      <a class="ag-start" href="#ag-l1"><span class="ag-blink" aria-hidden="true">▶</span> <span class={ar ? "" : "ag-px"}>{t("بداية اللعبة", "PRESS START")}</span></a>
     </div>
     <div class="ag-orbit" aria-hidden="true">
       <span class="ag-ring"></span>
@@ -129,7 +129,7 @@ const S = {
       <div class="ag-sort-top">
         <div>
           <h3 class="ag-mini">{t("رتّب المكتبة بنفسك", "Sort the library yourself")}</h3>
-          <p class="ag-hint" id="ag-sort-hint">{t("اسحب كل لعبة لعمود حالتها، أو اختر اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
+          <p class="ag-hint" id="ag-sort-hint">{t("كل لعبة تُسحب لعمود حالتها، أو تُختار اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
         </div>
         <div class="ag-score"><span class="ag-px" data-sort-count>0/9</span><span>{t("رتّبت", "sorted")}</span></div>
       </div>
@@ -161,7 +161,7 @@ const S = {
   <!-- LEVEL 2 -->
   <section class="ag-sec" id="ag-l2" aria-labelledby="ag-l2-h">
     <span class="ag-lv">{lvl("02")}</span>
-    <h2 id="ag-l2-h">{t("اختر قوّة، وشوفها تشتغل", "Pick a power and watch it work")}</h2>
+    <h2 id="ag-l2-h">{t("قوّة واحدة، وكيف تشتغل", "Pick a power and watch it work")}</h2>
     <p class="ag-lead">{t("سبع قدرات في التطبيق. كل بطاقة تفتح شاشتها.", "Seven things the app can do. Each card opens its screen.")}</p>
     <div class="ag-split">
       <div class="ag-feats" role="group" aria-label={t("قدرات التطبيق", "App powers")}>
@@ -183,7 +183,7 @@ const S = {
   <section class="ag-sec" id="ag-l3" aria-labelledby="ag-l3-h">
     <span class="ag-lv">{lvl("03")}</span>
     <h2 id="ag-l3-h">{t("العب بالفلتر", "Play with the filter")}</h2>
-    <p class="ag-lead">{t("اضغط شريحة، وشوف الرئيسية تتحوّل لنتيجتها.", "Tap a chip and the home screen turns into its result.")}</p>
+    <p class="ag-lead">{t("كل شريحة تحوّل الرئيسية إلى نتيجتها.", "Tap a chip and the home screen turns into its result.")}</p>
     <div class="ag-filter">
       <div class="ag-fchips" role="group" aria-label={t("فلترة المكتبة", "Filter the library")} lang="en" dir="ltr">
         {filters.map((f, i) => <button type="button" class="ag-fchip" style={`--c:${f.c}`} aria-pressed={i === 0 ? "true" : "false"} data-filter={f.k}>{f.l} <span>· {f.n}</span></button>)}
@@ -215,7 +215,7 @@ const S = {
   <section class="ag-sec" id="ag-boss" aria-labelledby="ag-boss-h">
     <span class="ag-lv ag-lv-boss">{t("مرحلة الزعيم", "BOSS LEVEL")}</span>
     <h2 id="ag-boss-h">{t("اهزم زعيم الأخطاء", "Defeat the bug boss")}</h2>
-    <p class="ag-lead">{t("اختبرت التطبيق مع خمسة مستخدمين في عشر مهام، وطلعت ست مشاكل. اضغط على كل خطأ عشان تشوف حلّه.", "I tested the app with five users across ten tasks, and six problems came up. Press each bug to see its fix.")}</p>
+    <p class="ag-lead">{t("اختبرت التطبيق مع خمسة مستخدمين في عشر مهام، وطلعت ست مشاكل. كل خطأ يكشف حلّه عند الضغط عليه.", "I tested the app with five users across ten tasks, and six problems came up. Press each bug to see its fix.")}</p>
     <div class="ag-panel ag-bossbar">
       <span class="ag-bossicon" aria-hidden="true">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a4 4 0 0 1 8 0"/><rect x="6" y="7" width="12" height="12" rx="6"/><path d="M12 9v10M3 11h3M18 11h3M3 17h3M18 17h3M5 5l2 2M19 5l-2 2"/></svg>
