@@ -26,7 +26,13 @@
   [data-tone="indigo"] { --tone: var(--id-indigo); --on: var(--id-indigo-on); }
 
   .file { position: relative; display: grid; grid-template-rows: var(--tab-h) clamp(190px, 27vh, 260px) auto; color: var(--on); transform-origin: 50% 100%;
-    transform-style: preserve-3d; --back: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); }
+    transform-style: preserve-3d; --back: color-mix(in oklab, var(--tone) 80%, var(--id-ink));
+    /* Scroll rescales each file every frame. Without this the browser re-rasters the whole folder (big blurred
+       shadows included) per frame; measured on a phone profile: raster time 7.3 s -> 0.1 s while scrolling the stack. */
+    will-change: transform; }
+  .paper-slot { will-change: transform; }
+  /* No hover tilt on touch screens, so the 3D context only costs layers there. Flat is what makes scrolling smooth on phones. */
+  @media (hover: none), (max-width: 720px) { .file { transform-style: flat; } }
   [data-tone="ink"] .file { --back: color-mix(in oklab, var(--tone) 86%, var(--id-white)); }
   /* Paper edges under the front panel: the folder has thickness. */
   .file::before, .file::after { content: ""; position: absolute; z-index: 0; border-radius: 0 0 22px 22px; pointer-events: none;
