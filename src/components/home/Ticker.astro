@@ -1,8 +1,8 @@
 ---
 /**
- * Two rows of what I do, moving in opposite directions as the page scrolls (delight.ts).
- * It never moves on its own, so there is nothing to pause (WCAG 2.2.2). Decorative: the same
- * skills are listed on the About page, so the whole strip is aria-hidden.
+ * What I do, as two calm lines. Static: nothing moves and nothing is cropped, so every word reads at a glance.
+ * (It used to scroll sideways at display size, which pulled the eye away from the buttons above it.)
+ * Decorative: the same skills are listed on the About page, so the strip is aria-hidden.
  */
 import type { Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; }
@@ -16,24 +16,24 @@ const b = ar
   : ["Interactive prototypes", "Design systems", "UX evaluation", "Information architecture", "Product design"];
 const STAR = "M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z";
 ---
-<div class="tk" aria-hidden="true" data-ticker>
+<div class="tk container-wide" aria-hidden="true">
   {[a, b].map((row, r) => (
-    <div class={`tk-row tk-row-${r}`} data-ticker-row>
-      {[0, 1, 2].map(() => row.map((w) => (
+    <p class={`tk-row tk-row-${r}`}>
+      {row.map((w) => (
         <span class="tk-i"><span>{w}</span><svg viewBox="0 0 24 24" class="tk-star"><path d={STAR} /></svg></span>
-      )))}
-    </div>
+      ))}
+    </p>
   ))}
 </div>
 <style>
-  .tk { overflow: hidden; padding-block: clamp(16px, 4vw, 40px); display: grid; gap: clamp(4px, 1vw, 12px); user-select: none;
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .tk-row { display: flex; inline-size: max-content; gap: 0; justify-self: center; will-change: translate; }
-  .tk-i { display: inline-flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); padding-inline-end: clamp(14px, 2.4vw, 32px); white-space: nowrap;
-    font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 1rem + 4vw, 4.4rem); line-height: 1.35; }
+  .tk { display: grid; gap: 6px; padding-block: clamp(28px, 6vw, 64px); user-select: none; }
+  .tk-row { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
+  .tk-i { display: inline-flex; align-items: center; gap: clamp(10px, 1.6vw, 18px); padding-inline-end: clamp(10px, 1.6vw, 18px);
+    font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.05rem, .95rem + .5vw, 1.4rem); line-height: 1.8; }
+  .tk-i:last-child { padding-inline-end: 0; }
+  .tk-i:last-child .tk-star { display: none; }
   .tk-row-0 .tk-i { color: var(--text-primary); }
   .tk-row-1 .tk-i { color: var(--text-accent); }
-  .tk-star { inline-size: .42em; block-size: .42em; fill: var(--glow-accent); flex: none; }
+  .tk-star { inline-size: .5em; block-size: .5em; fill: var(--glow-accent); flex: none; }
   .tk-row-1 .tk-star { fill: var(--brand-primary); }
-  @media (prefers-reduced-motion: reduce) { .tk-row { translate: none !important; } }
 </style>

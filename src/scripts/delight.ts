@@ -7,7 +7,6 @@ export {};
  *  3. Magnetic primary buttons that lean toward the pointer (mouse only).
  *  4. A burst of identity stars on pressing a primary button.
  *  5. Hero sky parallax: stars and halo drift with the pointer (mouse only).
- *  6. Skills ticker on the home page moves with scroll, never on its own (WCAG 2.2.2).
  * Under prefers-reduced-motion only the progress line stays (it only reflects scroll).
  */
 type Off = () => void;
@@ -121,26 +120,6 @@ function heroParallax() {
   on(hero, "pointerleave", () => { hero.style.removeProperty("--px"); hero.style.removeProperty("--py"); });
 }
 
-function ticker() {
-  const box = document.querySelector<HTMLElement>("[data-ticker]");
-  if (!box) return;
-  const rows = Array.from(box.querySelectorAll<HTMLElement>("[data-ticker-row]"));
-  let raf = 0;
-  const set = () => {
-    raf = 0;
-    const r = box.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const t = (innerHeight - r.top) / (innerHeight + r.height); // 0 → 1 while it crosses the screen
-    rows.forEach((row, i) => {
-      const span = row.scrollWidth / 3;
-      const x = (t - 0.5) * span * 0.9 * (i % 2 ? -1 : 1);
-      row.style.translate = `${x.toFixed(1)}px 0`;
-    });
-  };
-  set();
-  on(window, "scroll", () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
-}
-
 function ambient() {
   const sky = document.querySelector<HTMLElement>("[data-dl-sky]");
   const orb = document.querySelector<HTMLElement>("[data-dl-orb]");
@@ -180,7 +159,6 @@ function init() {
   progress();
   if (calm()) return;
   ambient();
-  ticker();
   bursts();
   if (fine()) { spotlight(); magnets(); heroParallax(); }
 }
