@@ -4,13 +4,13 @@ import CaseLayout from "../../../components/case/CaseLayout.astro";
 import StudioEditor from "../../../components/case/StudioEditor.astro";
 import WejdanStudioStory from "../../../components/case/WejdanStudioStory.astro";
 import { CASES } from "../../../data/cases";
-import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const data = CASES["wejdan-studio"];
 ---
 {locale === "ar" ? (
-  <Base locale="ar" title="أخذت هويتي وسوّيتها موقع: دليل الهوية واستوديو السوشال" description="حوّلت هويتي البصرية من ملف تصميم إلى موقعين: دليل يعرضها، واستوديو أصمّم فيه منشوراتي بثواني. جرّب الاستوديو داخل الصفحة." path="/work/wejdan-studio">
+  <Base locale="ar" title="أخذت هويتي وسوّيتها موقع: دليل الهوية واستوديو السوشال" description="حوّلت هويتي البصرية من ملف تصميم إلى موقعين: دليل يعرضها، واستوديو أصمّم فيه منشوراتي بثواني. والاستوديو قابل للتجربة داخل الصفحة." path="/work/wejdan-studio">
     <WejdanStudioStory />
   </Base>
 ) : (
