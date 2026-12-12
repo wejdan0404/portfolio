@@ -215,7 +215,7 @@ function pflags(){
   finds().forEach(f=>{const s=fstat(f).s;if(s==='open'||s==='kept')f.p.forEach(p=>{fl[p]=fl[p]||[];if(!fl[p].includes(f.t))fl[p].push(f.t)})});
   return fl;
 }
-const per=()=>innerWidth>=861?11:innerWidth>=560?8:6;
+const per=()=>innerWidth>=861?11:innerWidth>=340?8:6;
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس'];
 function rows(){
   if(st.scene===5){const L=ORDER.filter(id=>!st.removed.has(id)),n=per(),R=[];[['الوجه','f'],['الشعر','h'],['الجسم','b']].forEach(([nm,c])=>{const ids=L.filter(id=>BY[id].cat===c);for(let i=0;i<ids.length;i+=n)R.push([i?nm+'، تكملة':nm,ids.slice(i,i+n)])});return R}
@@ -238,7 +238,7 @@ function flip(b){
   $('#inci').innerHTML=`<b>مكوّنات ${rich(p.n)}</b>`+(p.inci?`<span class="lt" lang="en">${esc(p.inci)}</span>`:'<span>ما عندنا قائمة مكوّنات لهذا المنتج.</span>');
   if(st.scene===1&&++st.flips===2)$('#ip').textContent='أسماء علمية بالإنجليزي، وأغلب الناس ما يعرفون وش تسوي. وهنا يجي دور خُزامى.';
 }
-const mq=matchMedia('(max-width:360px)');
+const mq=matchMedia('(max-width:340px)');
 const applyTxt=()=>{GST.classList.toggle('txt',st.txt||mq.matches);$('#gtxt').setAttribute('aria-pressed',st.txt);render();};
 on(mq,'change',applyTxt);
 $('#gtxt').onclick=()=>{st.txt=!st.txt;applyTxt();say(st.txt?'العرض النصّي مفعّل: المنتجات قائمة بأسمائها.':'رجع عرض الرفوف.')};
