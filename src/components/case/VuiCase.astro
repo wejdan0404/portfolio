@@ -10,14 +10,15 @@ const ar = locale === "ar";
 const L = (a: string, e: string) => (ar ? a : e);
 
 const steps = [
-  { t: L("فهم الموقف", "Reading the situation"), d: L("حددت سياق خدمة السيارات في مكة وقت المواسم، ومشكلة بطء الطلب وأخطائه.", "I framed the drive-thru in Makkah during Hajj and Umrah, and the problem of slow, error-prone ordering.") },
-  { t: L("القائمة وخياراتها", "The menu and its options"), d: L("صممت قائمة من 5 أصناف، لكل صنف أحجامه وخيارات تخصيصه.", "I specified a five-item menu, each item with its sizes and customisation options.") },
-  { t: L("سيناريوهات المحادثة", "Conversation scenarios"), d: L("كتبت حوارات الطلب والتخصيص والمراجعة، من الترحيب حتى نافذة الدفع.", "I wrote the ordering, customisation and review dialogues, from the greeting to the payment window.") },
-  { t: L("قاعدة التأكيد", "The confirmation rule"), d: L("ثلاثة عوامل تحدد متى يكون التأكيد صريحاً ومتى يكون ضمنياً.", "Three factors decide when confirmation is explicit and when it is implicit."), go: "vui-order" },
-  { t: L("ردود التعثر", "Repair responses"), d: L("فرّقت بين الإدخال غير الصالح وغير الواضح والتعديل، ولكل منها رد.", "I separated invalid input, unclear input and mid-order changes, each with its own response."), go: "vui-confuse" },
-  { t: L("طبقة الكلام", "The speech layer"), d: L("اخترت محرك التعرّف، وحددت المفردات والمقاطعة وثلاث مهلات زمنية.", "I chose the recognition engine and set the vocabulary, barge-in and three timeouts."), go: "vui-turns" },
-  { t: L("سيناريوهات الوصول", "Accessibility scenarios"), d: L("طلب كامل بالصوت لسائق ضعيف البصر ولسائق محدود الحركة.", "A full order by voice for a driver with low vision and a driver with limited mobility."), go: "vui-access" },
-  { t: L("خطة الاختبار", "The test plan"), d: L("اختبار «ساحر أوز» بثلاثة أدوار وأهداف قابلة للقياس، قبل بناء أي نظام.", "A Wizard-of-Oz test with three roles and measurable targets, before anything is built."), go: "vui-oz" },
+  { t: L("قراءة الموقف", "Reading the situation"), d: L("بدأت من نافذة الطلب في مكة وقت الحج والعمرة: طابور طويل، وضجيج حول السيارة، وسائق يداه على المقود.", "I started at the ordering window in Makkah during Hajj and Umrah: a long queue, noise around the car, and a driver with both hands on the wheel.") },
+  { t: L("حدود المنتج", "Drawing the product's edges"), d: L("حددت أين يعمل المساعد وماذا يقدّم: جهاز طلب صوتي في مسار السيارات، وقائمة من خمسة أصناف بأحجامها وخيارات تخصيصها.", "I set where the assistant lives and what it offers: a voice kiosk in the drive-thru lane and a five-item menu with sizes and customisations.") },
+  { t: L("شخصية المساعد", "The assistant's personality"), d: L("منحته صوتاً ودوداً ومبادراً بلمسة مرح خفيفة، وقررت أن يكون بلا شاشة ولا وجه.", "I gave it a friendly, proactive voice with a light touch of humour, and decided it would have no screen and no face."), go: "vui-meet" },
+  { t: L("كتابة المحادثة", "Writing the conversation"), d: L("كتبت حوار الطلب كاملاً: الترحيب، والتخصيص، والمراجعة، حتى نافذة الدفع.", "I wrote the whole ordering dialogue: greeting, customisation and review, through to the payment window.") },
+  { t: L("قاعدة التأكيد", "The confirmation rule"), d: L("ربطت نوع التأكيد باحتمال الخطأ: صريح للطلب المعدّل والدفع، وضمني للطلب البسيط.", "I tied the type of confirmation to the risk of error: explicit for customised orders and payment, implicit for simple ones."), go: "vui-order" },
+  { t: L("ردود التعثر", "Repair responses"), d: L("صنّفت سوء الفهم إلى ثلاثة أنواع، وصممت لكل نوع رداً يناسبه.", "I sorted misunderstandings into three kinds and designed a fitting response for each."), go: "vui-confuse" },
+  { t: L("إيقاع الكلام", "The rhythm of speech"), d: L("اخترت محرك التعرّف على الكلام، وحددت المفردات والمقاطعة وثلاث مهلات زمنية.", "I chose the speech-recognition engine and set the vocabulary, barge-in and three timeouts."), go: "vui-turns" },
+  { t: L("الوصول للجميع", "Access for everyone"), d: L("كتبت سيناريوهات تضمن طلباً كاملاً بالصوت لسائق ضعيف البصر ولسائق محدود الحركة.", "I wrote scenarios that guarantee a full order by voice for a driver with low vision and a driver with limited mobility."), go: "vui-access" },
+  { t: L("خطة الاختبار", "The test plan"), d: L("خططت لاختبار «ساحر أوز» بثلاثة أدوار وأهداف قابلة للقياس، قبل بناء أي نظام.", "I planned a Wizard-of-Oz test with three roles and measurable targets, before anything is built."), go: "vui-oz" },
 ];
 
 const D = {
@@ -107,7 +108,7 @@ const workHref = localePath(locale, "/work");
           <li>{L("طبقة التعرّف على الكلام", "Speech-recognition layer")}</li>
           <li>{L("خطة اختبار لم تُنفَّذ بعد", "Test planned, not yet run")}</li>
         </ul>
-        <a class="v-btn v-btn-on-dark" href="#vui-work">{L("ما عملته في المشروع", "What I did")}</a>
+        <a class="v-btn v-btn-on-dark" href="#vui-work">{L("رحلة التصميم", "The design journey")}</a>
       </div>
       <div class="v-scene" data-scene>
         <button class="v-replay" type="button" data-replay>{L("إعادة المشهد", "Replay")}</button>
@@ -140,7 +141,7 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec" id="vui-work">
     <div class="v-w">
       <div class="v-whead">
-        <div><h2>{L("ما عملته في المشروع", "What I did")}</h2><p class="v-lead v-lead-tight">{L("من فهم الموقف حتى خطة الاختبار. المحطات الملونة لها تجربة تفاعلية في الصفحة.", "From reading the situation to the test plan. The filled stops have an interactive demo on this page.")}</p></div>
+        <div><h2>{L("رحلة التصميم", "The design journey")}</h2><p class="v-lead v-lead-tight">{L("تسع محطات، من قراءة الموقف حتى خطة الاختبار. المحطات الملونة لها تجربة تفاعلية في هذه الصفحة.", "Nine stops, from reading the situation to the test plan. The filled stops have an interactive demo on this page.")}</p></div>
         <div class="v-out"><span class="v-num">22</span><span>{L("صفحة مواصفة تصميم", "pages of design specification")}<br />{L("من السيناريو حتى خطة الاختبار", "from scenarios to the test plan")}</span></div>
       </div>
       <div class="v-lane">
@@ -175,7 +176,7 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-stage" id="vui-meet">
     <div class="v-w">
       <h2>{L("تعرّف على المساعد", "Meet the assistant")}</h2>
-      <p class="v-lead">{L("بلا شاشة ولا وجه: صوته هو كل شخصيته. لذلك صُمّمت شخصيته بعناية، من طريقة الترحيب حتى طريقة الاقتراح.", "No screen and no face: its voice is its whole personality, so that personality is designed with care, from how it greets to how it suggests.")}</p>
+      <p class="v-lead">{L("بلا شاشة ولا وجه: صوته هو كل شخصيته. لذلك صمّمت شخصيته بعناية، من طريقة الترحيب حتى طريقة الاقتراح.", "No screen and no face: its voice is its whole personality, so I designed that personality with care, from how it greets to how it suggests.")}</p>
       <div class="v-mgrid">
         <div class="v-orbwrap" data-orbw>
           <span class="v-orbcap">{L("لكل صفة جملة بأسلوبها", "Each trait has a line in its own voice")}</span>
@@ -530,7 +531,7 @@ const workHref = localePath(locale, "/work");
   [dir="rtl"] .v-minicar { transform: scaleX(-1); }
   .m-body { fill: var(--brand-primary); } .m-glass { fill: var(--v-sky); } .m-tyre { fill: var(--v-ink); }
   @keyframes v-drive { 0% { inset-inline-start: 0; } 100% { inset-inline-start: calc(100% - 54px); } }
-  .v-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 22px; list-style: none; padding: 0; margin: 0; position: relative; }
+  .v-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 22px; list-style: none; padding: 0; margin: 0; position: relative; }
   .v-steps li { padding-block-start: 70px; position: relative; }
   .v-steps li::before { content: attr(data-n); position: absolute; inset-block-start: 16px; inset-inline-start: 0; inline-size: 42px; block-size: 42px; border-radius: 50%; background: var(--surface-default); border: 3px solid var(--brand-primary); display: grid; place-items: center; font: 600 16px var(--font-latin); color: var(--text-primary); }
   .v-steps li.is-try::before { background: var(--brand-primary); color: var(--v-white); }
