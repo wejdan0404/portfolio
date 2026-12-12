@@ -13,7 +13,7 @@ const t = ar ? { pause: "إيقاف المقطع", play: "تشغيل المقط�
 ---
 <div class="lv" data-lv>
   <span class="lv-phone">
-    <video muted loop playsinline preload={eager ? "metadata" : "none"} width="600" height="1298"
+    <video muted loop playsinline preload={eager ? "metadata" : "none"} width="780" height="1688"
       poster={withBase(`/img/projects/mishkat/loops/${name}.webp`)} aria-label={label} data-lv-video>
       <source src={withBase(`/video/mishkat/${name}.webm`)} type="video/webm" />
       <source src={withBase(`/video/mishkat/${name}.mp4`)} type="video/mp4" />
@@ -28,7 +28,7 @@ const t = ar ? { pause: "إيقاف المقطع", play: "تشغيل المقط�
 <style>
   .lv { position: relative; inline-size: 100%; max-inline-size: 300px; justify-self: center; }
   .lv-phone { display: block; padding: 6px; border-radius: 34px; background: var(--id-ink, #0e121c); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .75); }
-  .lv video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 600 / 1298; border-radius: 28px; background: #fafafa; object-fit: cover; }
+  .lv video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 780 / 1688; border-radius: 28px; background: #fafafa; object-fit: cover; }
   .lv-btn { position: absolute; inset-block-end: 16px; inset-inline-end: 16px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
     border: 1px solid rgb(255 255 255 / .35); background: rgb(14 18 28 / .72); color: #fff; cursor: pointer;
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
