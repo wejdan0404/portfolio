@@ -1,0 +1,721 @@
+---
+/* Drive-thru voice assistant case study: interactive page (Dec 2026).
+   Every claim traces to the VUI report (portfolio/case-studies/vui.md and
+   portfolio/vui-case-extraction-and-story-2026-12-12.md in the claude.ai Project).
+   No prices or totals are shown: the report's totals do not match its own price list. */
+import { type Locale, localePath } from "../../lib/i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const L = (a: string, e: string) => (ar ? a : e);
+
+const steps = [
+  { t: L("فهم الموقف", "Reading the situation"), d: L("حددت سياق خدمة السيارات في مكة وقت المواسم، ومشكلة بطء الطلب وأخطائه.", "I framed the drive-thru in Makkah during Hajj and Umrah, and the problem of slow, error-prone ordering.") },
+  { t: L("القائمة وخياراتها", "The menu and its options"), d: L("صممت قائمة من 5 أصناف، لكل صنف أحجامه وخيارات تخصيصه.", "I specified a five-item menu, each item with its sizes and customisation options.") },
+  { t: L("سيناريوهات المحادثة", "Conversation scenarios"), d: L("كتبت حوارات الطلب والتخصيص والمراجعة، من الترحيب حتى نافذة الدفع.", "I wrote the ordering, customisation and review dialogues, from the greeting to the payment window.") },
+  { t: L("قاعدة التأكيد", "The confirmation rule"), d: L("ثلاثة عوامل تحدد متى يكون التأكيد صريحاً ومتى يكون ضمنياً.", "Three factors decide when confirmation is explicit and when it is implicit."), go: "vui-order" },
+  { t: L("ردود التعثر", "Repair responses"), d: L("فرّقت بين الإدخال غير الصالح وغير الواضح والتعديل، ولكل منها رد.", "I separated invalid input, unclear input and mid-order changes, each with its own response."), go: "vui-confuse" },
+  { t: L("طبقة الكلام", "The speech layer"), d: L("اخترت محرك التعرّف، وحددت المفردات والمقاطعة وثلاث مهلات زمنية.", "I chose the recognition engine and set the vocabulary, barge-in and three timeouts."), go: "vui-turns" },
+  { t: L("سيناريوهات الوصول", "Accessibility scenarios"), d: L("طلب كامل بالصوت لسائق ضعيف البصر ولسائق محدود الحركة.", "A full order by voice for a driver with low vision and a driver with limited mobility."), go: "vui-access" },
+  { t: L("خطة الاختبار", "The test plan"), d: L("اختبار «ساحر أوز» بثلاثة أدوار وأهداف قابلة للقياس، قبل بناء أي نظام.", "A Wizard-of-Oz test with three roles and measurable targets, before anything is built."), go: "vui-oz" },
+];
+
+const D = {
+  ar,
+  hero: ar
+    ? [["bot", "أهلاً بك. ماذا تحب أن تطلب؟"], ["drv", "أبغى وجبة بيق ماك."], ["cut", "هل تريد تخصيص الوجبة؟", 14], ["drv", "غيّر المشروب إلى سبرايت."], ["bot", "غيّرت المشروب إلى سبرايت. هل تريد تعديل شيء آخر؟"]]
+    : [["bot", "Welcome. What would you like to order?"], ["drv", "I'd like a Big Mac meal."], ["cut", "Would you like to customize it?", 18], ["drv", "Change the drink to a Sprite."], ["bot", "Drink updated to Sprite. Anything else you'd like to modify?"]],
+  who: ar ? { bot: "المساعد", drv: "السائق" } : { bot: "Assistant", drv: "Driver" },
+  cutTag: L("السائق يقاطع، فيتوقف المساعد", "The driver cuts in, and the assistant stops"),
+  traits: [
+    { n: L("ودود", "Friendly"), sp: "2.4s", l: L("أهلاً بك! كيف أساعدك اليوم؟", "Hey there! How can I help you today?"), d: L("يرحّب بدفء ويريح السائق، خصوصاً من لم يتعامل مع جهاز طلب من قبل.", "Greets warmly and puts drivers at ease, especially those new to ordering kiosks.") },
+    { n: L("متعاطف", "Empathetic"), sp: "3.2s", l: L("أهلاً بك، سأجعل طلبك سهلاً قدر الإمكان.", "I'm here to make your ordering experience as easy as possible."), d: L("يفهم حاجة السائق ويرد عليها بعناية.", "Understands the driver's needs and responds with care.") },
+    { n: L("لمسة مرح", "A touch of humour"), sp: "1.6s", l: L("تضيف بطاطس لوجبتك؟ ستكون لذيذة معها!", "Would you like to add fries to your meal? They'll be delicious with it!"), d: L("مرح خفيف يجعل الطلب ممتعاً، بلا مبالغة.", "Light fun that makes ordering enjoyable, without overdoing it.") },
+    { n: L("محترف", "Professional"), sp: "2.8s", l: L("بيق ماك بدون مخلل ومشروب وسط. أؤكد طلبك؟", "Big Mac without pickles and a medium drink. Do you want to confirm your order?"), d: L("دقيق وسريع في إنجاز الطلب، ويؤكد في اللحظات المهمة.", "Accurate and quick, and confirms at the moments that matter.") },
+    { n: L("مبادر", "Proactive"), sp: "2s", l: L("هل تريد تكبير المشروب مقابل مبلغ بسيط؟", "Would you like to upgrade your drink to a larger for just a little more?"), d: L("يقترح خيارات تسهّل الطلب بدل أن ينتظر السؤال.", "Suggests options that smooth the order instead of waiting to be asked.") },
+  ],
+  items: ar ? [
+    { n: "بطاطس وسط", r: 12, say: "زد بطاطس وسط.", bot: "أُضيفت بطاطس وسط.", exp: false },
+    { n: "سبرايت", r: 10, say: "وسبرايت وسط.", bot: "أُضيف سبرايت وسط.", exp: false },
+    { n: "ماكفلوري", r: 14, say: "وماكفلوري.", bot: "أُضيف ماكفلوري.", exp: false },
+    { n: "ناجتس 9 قطع وصوص", r: 62, say: "أبغى ناجتس 9 قطع وصوص زيادة.", bot: "اخترت ناجتس 9 قطع مع صوص إضافي. هل هذا صحيح؟", exp: true },
+    { n: "بيق ماك بدون مخلل", r: 66, say: "بيق ماك بدون مخلل.", bot: "اخترت بيق ماك بدون مخلل. هل هذا صحيح؟", exp: true },
+  ] : [
+    { n: "Medium fries", r: 12, say: "Add medium fries.", bot: "Medium fries added.", exp: false },
+    { n: "Sprite", r: 10, say: "And a medium Sprite.", bot: "Medium Sprite added.", exp: false },
+    { n: "McFlurry", r: 14, say: "And a McFlurry.", bot: "McFlurry added.", exp: false },
+    { n: "9 nuggets with sauce", r: 62, say: "I'd like 9 nuggets with extra sauce.", bot: "You've selected 9 Chicken Nuggets with extra sauce. Is this correct?", exp: true },
+    { n: "Big Mac, no pickles", r: 66, say: "A Big Mac without pickles.", bot: "You've selected a Big Mac without pickles. Is this correct?", exp: true },
+  ],
+  g: ar ? {
+    hello: "أهلاً بك. ماذا تحب أن تطلب؟", empty: "طلبك فارغ. الأصناف في القائمة.", done: "خلاص، كذا تمام.",
+    imp: "تأكيد ضمني: يذكر ما أضافه ويكمل", exp: "تأكيد صريح: ينتظر الموافقة", payTag: "قبل الدفع يُقرأ الطلب كله",
+    vImp: "تأكيد ضمني", vExp: "تأكيد صريح", vPay: "تأكيد صريح للطلب كاملاً", vOk: "تأكد الطلب", vStart: "البداية من القائمة",
+    yes: "نعم", no: "لا", yesSay: "إيه صحيح.", noSay: "لا، مو كذا.", fix: "حسناً، ما الذي تريد تصحيحه؟", fixTag: "فرع التصحيح",
+    more: "تم. ماذا تحب أن تضيف؟", confirmed: "تم تأكيد طلبك. تفضل إلى نافذة الدفع.", orderPre: "طلبك: ", orderPost: ". أؤكد الطلب؟", sep: "، ",
+  } : {
+    hello: "Welcome. What would you like to order?", empty: "Your order is empty. Items are in the menu.", done: "That's all.",
+    imp: "Implicit: it says what it added and moves on", exp: "Explicit: it waits for a yes", payTag: "Before payment the whole order is read back",
+    vImp: "Implicit confirmation", vExp: "Explicit confirmation", vPay: "Explicit confirmation of the whole order", vOk: "Order confirmed", vStart: "Start from the menu",
+    yes: "Yes", no: "No", yesSay: "Yes, that's correct.", noSay: "No, that's not it.", fix: "Okay, what would you like to correct?", fixTag: "Correction branch",
+    more: "Done. What else would you like?", confirmed: "Your order is confirmed. Please proceed to the payment window.", orderPre: "Your order: ", orderPost: ". Confirm your order?", sep: ", ",
+  },
+  picks: ar ? [
+    { u: "«أضف…»", h: "إدخال غير صالح", lvl: 0, a: "عذراً، لم ألتقط ذلك. هل تقصد إضافة صنف؟", w: "لم يلتقط شيئاً واضحاً، فيعترف ويقترح المقصود الأقرب." },
+    { u: "«أبغى أعدّل طلبي.»", h: "إدخال غير واضح", lvl: 50, a: "أي صنف أو تفصيل تريد تعديله؟", w: "فهم نصف الطلب، فيسأل عن التفصيل الناقص فقط." },
+    { u: "«لحظة، غيّر المشروب لسبرايت كبير.»", h: "تعديل في منتصف الطلب", lvl: 100, a: "غيّرت المشروب إلى سبرايت كبير. هل تريد مراجعة طلبك؟", w: "فهم كل شيء، لكن السائق غيّر رأيه. ينفّذ ويذكر الأثر ويعرض المراجعة." },
+  ] : [
+    { u: "“Add…”", h: "Invalid input", lvl: 0, a: "Sorry, I didn't catch that. Do you mean to add a product?", w: "Nothing clear came through, so it admits the miss and proposes the likely intent." },
+    { u: "“I'd like to customize my order.”", h: "Unclear input", lvl: 50, a: "Could you specify what item or detail you'd like to customize?", w: "Half understood, so it asks only for the missing detail." },
+    { u: "“Wait, change the drink to a large Sprite.”", h: "A mid-order change", lvl: 100, a: "The drink has been upgraded to a large Sprite. Would you like to review your order?", w: "Fully understood, but the driver changed their mind. It applies the change, states it and offers a review." },
+  ],
+  pickHint: L("كم فهم المساعد؟", "How much did it understand?"),
+  ev: ar ? {
+    idle: "<b>مرّت 10 ثوانٍ دون كلام.</b> المساعد يبادر برسالة متابعة بدل أن يبقى صامتاً.",
+    long: "<b>تجاوز الكلام المتواصل 7 ثوانٍ.</b> هذا حد الإطالة، لتبقى الطلبات قصيرة وواضحة.",
+    talk: "يتكلم…", idleBtn: "ضغطة مطوّلة",
+  } : {
+    idle: "<b>10 seconds without speech.</b> The assistant follows up instead of staying silent.",
+    long: "<b>Over 7 seconds of continuous speech.</b> That is the limit that keeps orders short and clear.",
+    talk: "Speaking…", idleBtn: "Press and hold",
+  },
+  barge: ar ? {
+    q: "هل تريد تخصيص الوجبة؟ يمكنك إزالة المخلل أو إضافة جبنة.", d1: "أبغى وجبة بيق ماك.", cut: "غيّر المشروب إلى سبرايت.",
+    a: "غيّرت المشروب إلى سبرايت. هل تريد تعديل شيء آخر؟", wait: "ينتظر حتى ينهي المساعد جملته…",
+  } : {
+    q: "Would you like to customize your meal? You can remove the pickles or add cheddar cheese.", d1: "I'd like a Big Mac meal.", cut: "Change the drink to a Sprite.",
+    a: "Drink updated to Sprite. Anything else you'd like to modify?", wait: "Waiting for the assistant to finish…",
+  },
+  curtain: ar ? ["رفع الستارة", "إنزال الستارة"] : ["Lift the curtain", "Lower the curtain"],
+};
+// functions do not serialise; the script rebuilds them from these templates
+const EV = { idle: D.ev.idle, long: D.ev.long, endA: ar ? "<b>صمت 1.5 ثانية.</b> المساعد يفهم أن الكلام انتهى بعد " : "<b>1.5 seconds of silence.</b> The assistant takes the turn as finished after ", endB: ar ? " ث، ويبدأ الرد." : " s and starts replying.", talk: D.ev.talk, idleBtn: D.ev.idleBtn };
+const G = D.g;
+const payload = { ar, hero: D.hero, who: D.who, cutTag: D.cutTag, traits: D.traits, items: D.items, g: G, picks: D.picks, pickHint: D.pickHint, ev: EV, barge: D.barge, curtain: D.curtain };
+const workHref = localePath(locale, "/work");
+---
+
+<div class="vui" data-vui>
+  <!-- Hero: the drive-thru window -->
+  <header class="v-hero">
+    <div class="v-w v-hgrid">
+      <div class="v-htext">
+        <h1>{L("مساعد صوتي يأخذ الطلب والسائق على المقود", "A voice assistant that takes the order while hands stay on the wheel")}</h1>
+        <p class="v-lede">{L("صمّمت منطق المحادثة لطلب الوجبات من نافذة السيارة في مكة وقت الحج والعمرة: متى يتأكد المساعد، وكيف يصلح سوء الفهم، ومتى يترك الكلمة للسائق.", "I designed the conversation logic for drive-thru ordering in Makkah during Hajj and Umrah: when the assistant confirms, how it repairs a misunderstanding, and when it gives the driver the turn.")}</p>
+        <ul class="v-meta">
+          <li>{L("تصميم محادثة", "Conversation design")}</li>
+          <li>{L("طبقة التعرّف على الكلام", "Speech-recognition layer")}</li>
+          <li>{L("خطة اختبار لم تُنفَّذ بعد", "Test planned, not yet run")}</li>
+        </ul>
+        <a class="v-btn v-btn-on-dark" href="#vui-work">{L("ما عملته في المشروع", "What I did")}</a>
+      </div>
+      <div class="v-scene" data-scene>
+        <button class="v-replay" type="button" data-replay>{L("إعادة المشهد", "Replay")}</button>
+        <div class="v-bubbles" data-hb aria-live="polite"></div>
+        <svg viewBox="0 0 640 190" aria-hidden="true" class="v-svg">
+          <rect x="0" y="168" width="640" height="22" class="s-road"/>
+          <g class="s-lane"><rect x="40" y="177" width="44" height="4" rx="2"/><rect x="140" y="177" width="44" height="4" rx="2"/><rect x="240" y="177" width="44" height="4" rx="2"/><rect x="340" y="177" width="44" height="4" rx="2"/></g>
+          <g>
+            <rect x="560" y="40" width="58" height="128" rx="12" class="s-post"/>
+            <rect x="570" y="52" width="38" height="44" rx="8" class="s-grille"/>
+            <g class="s-dots"><circle cx="580" cy="64" r="2.4"/><circle cx="589" cy="64" r="2.4"/><circle cx="598" cy="64" r="2.4"/><circle cx="580" cy="74" r="2.4"/><circle cx="589" cy="74" r="2.4"/><circle cx="598" cy="74" r="2.4"/><circle cx="580" cy="84" r="2.4"/><circle cx="589" cy="84" r="2.4"/><circle cx="598" cy="84" r="2.4"/></g>
+            <rect x="572" y="108" width="34" height="6" rx="3" class="s-violet"/>
+            <g class="s-wave" data-spk><circle cx="589" cy="74" r="30"/><circle cx="589" cy="74" r="30"/><circle cx="589" cy="74" r="30"/></g>
+          </g>
+          <g class="s-car" data-car>
+            <path d="M120 150 C122 118 150 104 196 100 L236 76 C252 66 268 62 300 62 L392 62 C418 62 432 70 448 88 L474 108 C508 112 528 124 530 150 Z" class="s-body"/>
+            <path d="M256 84 C266 76 276 74 298 74 L338 74 L338 104 L232 104 Z" class="s-glass"/>
+            <path d="M350 74 L392 74 C410 74 420 80 432 92 L446 104 L350 104 Z" class="s-glass"/>
+            <rect x="120" y="140" width="410" height="12" rx="6" class="s-trim"/>
+            <g class="s-wave s-wave-car" data-dsp><circle cx="452" cy="96" r="22"/><circle cx="452" cy="96" r="22"/><circle cx="452" cy="96" r="22"/></g>
+            <g class="s-wheel"><circle cx="196" cy="152" r="22" class="s-tyre"/><circle cx="196" cy="152" r="9" class="s-hub"/><rect x="194" y="134" width="4" height="10" class="s-hub"/></g>
+            <g class="s-wheel"><circle cx="452" cy="152" r="22" class="s-tyre"/><circle cx="452" cy="152" r="9" class="s-hub"/><rect x="450" y="134" width="4" height="10" class="s-hub"/></g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- What I did -->
+  <section class="v-sec" id="vui-work">
+    <div class="v-w">
+      <div class="v-whead">
+        <div><h2>{L("ما عملته في المشروع", "What I did")}</h2><p class="v-lead v-lead-tight">{L("من فهم الموقف حتى خطة الاختبار. المحطات الملونة لها تجربة تفاعلية في الصفحة.", "From reading the situation to the test plan. The filled stops have an interactive demo on this page.")}</p></div>
+        <div class="v-out"><span class="v-num">22</span><span>{L("صفحة مواصفة تصميم", "pages of design specification")}<br />{L("من السيناريو حتى خطة الاختبار", "from scenarios to the test plan")}</span></div>
+      </div>
+      <div class="v-lane">
+        <div class="v-road" aria-hidden="true"></div>
+        <svg class="v-minicar" viewBox="0 0 54 30" aria-hidden="true"><path d="M3 22 C3 14 8 11 14 10 L19 4 C21 2 23 2 26 2 L36 2 C39 2 41 3 43 6 L46 10 C50 11 52 14 52 22 Z" class="m-body"/><rect x="21" y="5" width="8" height="5" rx="1.5" class="m-glass"/><rect x="31" y="5" width="9" height="5" rx="1.5" class="m-glass"/><circle cx="14" cy="23" r="5" class="m-tyre"/><circle cx="42" cy="23" r="5" class="m-tyre"/></svg>
+        <ol class="v-steps">
+          {steps.map((s, i) => (
+            <li class={s.go ? "is-try" : ""} data-n={i + 1}>
+              <b>{s.t}</b><p>{s.d}</p>
+              {s.go && <a href={`#${s.go}`}>{L("إلى التجربة", "To the demo")}</a>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setting -->
+  <section class="v-sec v-subtle">
+    <div class="v-w">
+      <h2>{L("كل قرار يبدأ من مقعد السائق", "Every decision starts in the driver's seat")}</h2>
+      <p class="v-lead">{L("لحظة الطلب قصيرة، والصوت هو الواجهة الوحيدة بين السائق والمطعم.", "The ordering moment is short, and voice is the only interface between driver and restaurant.")}</p>
+      <div class="v-conds">
+        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="22" class="c-stroke"/><path d="M8 29h42M29 29v22" class="c-stroke"/><circle cx="29" cy="29" r="6" class="c-fill2"/></svg><div><b>{L("اليدان على المقود", "Hands on the wheel")}</b><span>{L("الطلب كله بالصوت، بلا ضغط على شاشة.", "The whole order happens by voice, with no screen to tap.")}</span></div></div>
+        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><g class="c-fill"><rect x="6" y="22" width="6" height="14" rx="3"/><rect x="16" y="12" width="6" height="34" rx="3"/><rect x="26" y="6" width="6" height="46" rx="3"/><rect x="36" y="16" width="6" height="26" rx="3"/><rect x="46" y="24" width="6" height="10" rx="3"/></g></svg><div><b>{L("ضجيج حول السيارة", "Noise around the car")}</b><span>{L("المحرك والطريق يصعّبان التقاط الكلام.", "Engines and traffic make speech harder to catch.")}</span></div></div>
+        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><g class="c-fill2"><rect x="2" y="30" width="16" height="12" rx="5"/><rect x="21" y="30" width="16" height="12" rx="5"/></g><rect x="40" y="26" width="16" height="16" rx="5" class="c-fill"/></svg><div><b>{L("طابور المواسم", "Seasonal queues")}</b><span>{L("زوار الحج والعمرة يرفعون الضغط على نافذة الطلب.", "Hajj and Umrah visitors add pressure at the ordering window.")}</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the assistant -->
+  <section class="v-sec v-stage" id="vui-meet">
+    <div class="v-w">
+      <h2>{L("تعرّف على المساعد", "Meet the assistant")}</h2>
+      <p class="v-lead">{L("بلا شاشة ولا وجه: صوته هو كل شخصيته. لذلك صُمّمت شخصيته بعناية، من طريقة الترحيب حتى طريقة الاقتراح.", "No screen and no face: its voice is its whole personality, so that personality is designed with care, from how it greets to how it suggests.")}</p>
+      <div class="v-mgrid">
+        <div class="v-orbwrap" data-orbw>
+          <span class="v-orbcap">{L("لكل صفة جملة بأسلوبها", "Each trait has a line in its own voice")}</span>
+          <i></i><i></i><i></i><div class="v-orb" aria-hidden="true"></div>
+          <div class="v-line" aria-live="polite"><span class="v-say v-say-light" data-tline>{D.traits[0].l}</span></div>
+        </div>
+        <div>
+          <div class="v-traits" data-traits role="group" aria-label={L("صفات المساعد", "Assistant traits")}>
+            {D.traits.map((t, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-i={i}>{t.n}</button>)}
+          </div>
+          <p class="v-tdesc" data-tdesc>{D.traits[0].d}</p>
+          <div class="v-dials" data-dials>
+            <div class="v-dial"><div class="v-ends"><span>{L("رسمي", "Formal")}</span><span>{L("ودود وبسيط", "Friendly and simple")}</span></div><div class="v-tr"><b data-v="80"></b></div></div>
+            <div class="v-dial"><div class="v-ends"><span>{L("جاد تماماً", "Fully serious")}</span><span>{L("مرح", "Playful")}</span></div><div class="v-tr"><b data-v="38"></b></div></div>
+            <div class="v-dial"><div class="v-ends"><span>{L("ينتظر السؤال", "Waits to be asked")}</span><span>{L("يبادر بالاقتراح", "Suggests first")}</span></div><div class="v-tr"><b data-v="85"></b></div></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="v-sub3">{L("لمن يتكلم؟", "Who it talks to")}</h3>
+      <div class="v-two">
+        <div class="v-dcard"><b>{L("العائلات والشباب", "Families and young people")}</b><span>{L("يبحثون عن تجربة سريعة وسهلة، ويناسبهم الترحيب الودود واللمسة المرحة.", "Looking for a quick, easy experience; the warm greeting and light humour suit them.")}</span></div>
+        <div class="v-dcard"><b>{L("المستعجلون", "People in a hurry")}</b><span>{L("يريدون طلباً سريعاً ودقيقاً بلا وقت ضائع، فيناسبهم الوضوح والاحتراف.", "They want a fast, accurate order with no wasted time; clarity and professionalism suit them.")}</span></div>
+      </div>
+
+      <h3 class="v-sub3">{L("لماذا بلا شاشة ولا وجه؟", "Why no screen and no face?")}</h3>
+      <div class="v-three">
+        <div class="v-dcard"><b>{L("اليدان على المقود", "Hands on the wheel")}</b><span>{L("اللمس غير عملي لسائق داخل سيارته، والقناة الصوتية تكفيه.", "Touch is impractical from the driver's seat; the voice channel is enough.")}</span></div>
+        <div class="v-dcard"><b>{L("أقل تشتيت", "Fewer distractions")}</b><span>{L("أكثر من طريقة إدخال تعقّد الطلب في مكان سريع مثل نافذة الطلب.", "Several input methods would complicate ordering in a fast setting like the drive-thru.")}</span></div>
+        <div class="v-dcard"><b>{L("صورة رمزية لا تضيف شيئاً", "An avatar adds nothing")}</b><span>{L("الهدف طلب أسرع، والأفاتار لا يخدم هذا الهدف. التأكيد الشفهي يعوّض عن أي عنصر مرئي.", "The goal is a faster order and an avatar doesn't serve it; spoken confirmation replaces any visual cue.")}</span></div>
+      </div>
+
+      <h3 class="v-sub3">{L("مواصفات المساعد", "Assistant specification")}</h3>
+      <dl class="v-spec">
+        <div><dt>{L("القناة", "Channel")}</dt><dd>{L("صوت فقط", "Voice only")}</dd></div>
+        <div><dt>{L("الشكل", "Form")}</dt><dd>{L("بلا شاشة ولا أفاتار", "No screen, no avatar")}</dd></div>
+        <div><dt>{L("محرك التعرّف", "Recognition engine")}</dt><dd><bdi>Google Cloud Speech-to-Text</bdi></dd></div>
+        <div><dt>{L("اللغات", "Languages")}</dt><dd>{L("العربية والإنجليزية", "Arabic and English")}</dd></div>
+        <div><dt>{L("المفردات", "Vocabulary")}</dt><dd>{L("الأصناف، والتعديلات، والأوامر", "Products, customisations, commands")}</dd></div>
+        <div><dt>{L("التأكيد", "Confirmation")}</dt><dd>{L("صريح أو ضمني بحسب الخطأ", "Explicit or implicit by error risk")}</dd></div>
+        <div><dt>{L("المقاطعة", "Barge-in")}</dt><dd>{L("مفعّلة", "Enabled")}</dd></div>
+        <div><dt>{L("المهلات", "Timeouts")}</dt><dd>{L("1.5 ثانية، و 7، و 10 ثوانٍ", "1.5 s, 7 s and 10 s")}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Order game -->
+  <section class="v-sec" id="vui-order">
+    <div class="v-w">
+      <h2>{L("لعبة الطلب: متى يتأكد المساعد؟", "The ordering game: when does it confirm?")}</h2>
+      <p class="v-lead">{L("التأكيد بعد كل جملة يبطّئ الطابور، وتركه يزيد الأخطاء. قررت أن يشتد التأكيد كلما زاد احتمال الخطأ. كل صنف من القائمة يحرّك المؤشر.", "Confirming every sentence slows the queue; skipping it adds errors. I made confirmation tighten as the chance of error grows. Each menu item moves the meter.")}</p>
+      <div class="v-game">
+        <div>
+          <div class="v-menu" data-menu>
+            {D.items.map((it, i) => <button type="button" data-i={i}>{it.n}</button>)}
+            <button type="button" class="is-pay" data-i="pay">{L("الدفع", "Checkout")}</button>
+          </div>
+          <div class="v-meter"><div class="v-mlab"><span>{L("احتمال الخطأ منخفض", "Low error risk")}</span><span>{L("مرتفع", "High")}</span></div><div class="v-bar"><div class="v-fill" data-fill></div></div></div>
+          <div class="v-verdict" data-verdict aria-live="polite">{D.g.vStart}</div>
+          <div class="v-tray" data-tray aria-label={L("طلبك", "Your order")}></div>
+          <button type="button" class="v-btn" data-reset>{L("طلب جديد", "New order")}</button>
+        </div>
+        <div class="v-chat" data-chat aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Repair -->
+  <section class="v-sec v-subtle" id="vui-confuse">
+    <div class="v-w">
+      <h2>{L("جمل تربك المساعد", "Sentences that trip the assistant")}</h2>
+      <p class="v-lead">{L("بدل رسالة «لم أفهم» واحدة لكل مشكلة، صنّفت التعثر بحسب كم فهم المساعد فعلاً. كل جملة تكشف ردها عند الضغط عليها.", "Instead of one “I didn't understand” for every problem, I classified breakdowns by how much the assistant actually understood. Each sentence reveals its response when opened.")}</p>
+      <div class="v-picks" data-picks>
+        {D.picks.map((p, i) => (
+          <button type="button" class="v-pick" aria-expanded="false" data-i={i}>
+            <span class="v-ring" aria-hidden="true"><svg viewBox="0 0 86 86"><circle class="r-bg" cx="43" cy="43" r="36"/><circle class="r-fg" cx="43" cy="43" r="36"/></svg><b>?</b></span>
+            <span class="v-q">{p.u}</span>
+            <span class="v-hint">{D.pickHint}</span>
+            <span class="v-ans"><span class="v-h3">{p.h}</span><span class="v-say v-say-dark">{p.a}</span><span class="v-why">{p.w}</span></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Turn-taking -->
+  <section class="v-sec v-stage" id="vui-turns">
+    <div class="v-w">
+      <h2>{L("ضغطة للكلام: من يملك الدور؟", "Hold to talk: who holds the turn?")}</h2>
+      <p class="v-lead">{L("حددت ثلاث مهلات تضبط إيقاع المحادثة. الضغط المطوّل على الزر يمثّل كلام السائق، والإفلات يمثّل سكوته. وبلا أي ضغط، يبادر المساعد بعد عشر ثوانٍ.", "I set three timeouts that pace the conversation. Holding the button stands for the driver speaking; letting go is silence. With no press at all, the assistant follows up after ten seconds.")}</p>
+      <div class="v-lab2">
+        <div><button type="button" class="v-mic" data-mic aria-describedby="vui-miclab">{D.ev.idleBtn}</button><p class="v-miclab" id="vui-miclab">{L("بالماوس أو اللمس أو مفتاح المسافة", "Mouse, touch or the space bar")}</p></div>
+        <div>
+          <div class="v-tl" aria-hidden="true">
+            <div class="v-track"><span class="v-spk" data-tspk></span><span class="v-sil" data-tsil></span></div>
+            <div class="v-mk" data-k="15" style="--x:15%"><span>1.5 {L("ث", "s")}</span></div>
+            <div class="v-mk" data-k="7" style="--x:70%"><span>7 {L("ث", "s")}</span></div>
+            <div class="v-mk is-end" data-k="10" style="--x:100%"><span>10 {L("ث", "s")}</span></div>
+          </div>
+          <div class="v-ev" data-ev aria-live="polite"><p>{L("المساعد يستمع الآن، والوقت بدأ.", "The assistant is listening; the clock has started.")}</p></div>
+        </div>
+      </div>
+
+      <div class="v-barge">
+        <div>
+          <h3 class="v-sub3 v-sub3-flush">{L("المقاطعة مفعّلة", "Barge-in is on")}</h3>
+          <p class="v-lead v-lead-tight">{L("السائق لا ينتظر حتى ينهي المساعد جملته. إطفاء المقاطعة يكشف الفرق.", "The driver doesn't wait for the assistant to finish. Turning barge-in off shows the difference.")}</p>
+          <button type="button" class="v-sw" data-sw role="switch" aria-checked="true"><i aria-hidden="true"></i>{L("السماح بالمقاطعة", "Allow barge-in")}</button>
+          <div class="v-bctl"><button type="button" class="v-btn v-btn-on-dark" data-bplay>{L("تشغيل السؤال", "Play the question")}</button><button type="button" class="v-btn v-btn-solid-dark" data-bcut>{L("مقاطعة: «غيّر المشروب لسبرايت»", "Cut in: “Change the drink to a Sprite”")}</button></div>
+        </div>
+        <div class="v-bstage" data-bst aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessibility -->
+  <section class="v-sec" id="vui-access">
+    <div class="v-w">
+      <h2>{L("سائقون لا يعتمدون على الرؤية أو الحركة", "Drivers who can't rely on sight or reach")}</h2>
+      <p class="v-lead">{L("كتبت سيناريوهات تضمن أن الطلب يكتمل بالصوت وحده، من أول جملة حتى التأكيد.", "I wrote scenarios that make sure an order can be completed by voice alone, from the first sentence to confirmation.")}</p>
+      <div class="v-two">
+        <div class="v-person"><b>{L("سائق ضعيف البصر", "A driver with low vision")}</b><span>{L("لا يرى لوحة القائمة. المساعد يعيد الطلب كاملاً بصوته، ويعرض خيارات التخصيص شفهياً.", "Can't read the menu board. The assistant reads the whole order back and offers customisations out loud.")}</span><span class="v-say v-say-dark">{L("«أضفت وجبة بيق ماك مع بطاطس كبيرة وسبرايت. هل تريد إزالة المخلل أو إضافة جبنة؟»", "“I've added a Big Mac meal with large fries and a Sprite. Would you like to remove the pickles or add cheddar?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="v-person"><b>{L("سائق محدود الحركة", "A driver with limited mobility")}</b><span>{L("يقود سيارة مهيأة لاحتياجه، ولا يستطيع الوصول إلى جهاز الطلب. يكمل الطلب والتعديل والتأكيد بصوته.", "Drives an adapted vehicle and can't reach the kiosk. Ordering, changes and confirmation all happen by voice.")}</span><span class="v-say v-say-dark">{L("«أهلاً بك، سأجعل طلبك سهلاً قدر الإمكان. ماذا تحب أن تطلب اليوم؟»", "“Welcome! I'm here to make your ordering experience as easy as possible. What would you like to order today?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wizard of Oz -->
+  <section class="v-sec v-subtle" id="vui-oz">
+    <div class="v-w">
+      <h2>{L("من خلف الستارة؟", "Who's behind the curtain?")}</h2>
+      <p class="v-lead">{L("خطّطت لاختبار «ساحر أوز»: شخص يؤدي دور المساعد من خلف ستار، فنختبر المحادثة قبل بناء أي نظام.", "I planned a Wizard-of-Oz test: a person plays the assistant from behind a curtain, so the conversation is tested before anything is built.")}</p>
+      <div class="v-ozg">
+        <div>
+          <div class="v-stage2" data-st2 id="vui-st2">
+            <div class="v-roles">
+              <div class="v-role"><div class="v-d">{L("س", "D")}</div><b>{L("السائق", "Driver")}</b><span>{L("يطلب وجبته كالمعتاد", "Orders as usual")}</span></div>
+              <div class="v-role is-wz"><div class="v-d">{L("م", "W")}</div><b>{L("«الساحر»", "The “wizard”")}</b><span>{L("شخص يرد بنص المساعد", "A person reading the assistant's lines")}</span></div>
+              <div class="v-role"><div class="v-d">{L("ر", "O")}</div><b>{L("المراقب", "Observer")}</b><span>{L("يسجّل مواضع الالتباس", "Notes points of confusion")}</span></div>
+            </div>
+            <div class="v-curt is-a"><span>{L("المساعد", "The assistant")}</span></div><div class="v-curt is-b"></div>
+          </div>
+          <button type="button" class="v-btn v-btn-solid" data-curtain aria-controls="vui-st2">{D.curtain[0]}</button>
+        </div>
+        <div class="v-goal">
+          <span class="v-ring v-ring-lg" aria-hidden="true"><svg viewBox="0 0 86 86"><circle class="r-bg" cx="43" cy="43" r="36"/><circle class="r-fg" data-goal cx="43" cy="43" r="36"/></svg><b>90%</b></span>
+          <div><span class="v-pill">{L("هدف الخطة، لا نتيجة", "A target in the plan, not a result")}</span><p>{L("من السيناريوهات تمضي دون التباس. ويكشف الاختبار المفردات الناقصة، ومدى نجاح ردود التعثر.", "of scenarios should progress without confusion. The test also finds missing vocabulary and checks whether repair responses work.")}</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="v-sec v-close">
+    <div class="v-w">
+      <div class="v-cg">
+        <div><h2 class="v-h2s">{L("ما يميّز هذا التصميم", "What sets this design apart")}</h2><ul><li>{L("التأكيد يشتد ويخف بحسب احتمال الخطأ، فلا يتباطأ الطابور.", "Confirmation tightens and relaxes with error risk, so the queue keeps moving.")}</li><li>{L("لكل نوع من سوء الفهم رد مختلف، بدل رسالة خطأ واحدة.", "Each kind of misunderstanding has its own response, not one error message.")}</li><li>{L("أرقام واضحة لإيقاع المحادثة، لكل رقم سبب.", "Clear numbers set the conversation's rhythm, each with a reason.")}</li></ul></div>
+        <div><h2 class="v-h2s">{L("ما أطوّره في النسخة القادمة", "What I'd develop next")}</h2><ul><li>{L("كتابة الحوارات بالعربية وبلهجات زوار مكة، واختبار المفردات عليها.", "Writing the dialogues in Arabic and in the dialects of Makkah's visitors, and testing the vocabulary on them.")}</li><li>{L("تنفيذ اختبار «ساحر أوز» مع سائقين حقيقيين.", "Running the Wizard-of-Oz test with real drivers.")}</li><li>{L("حسم بديل للسائق الذي لا يسمع جيداً.", "Settling an alternative for drivers who don't hear well.")}</li></ul></div>
+      </div>
+      <div class="v-foot"><span>{L("تصوّر أكاديمي، غير مرتبط بأي علامة تجارية.", "An academic concept, not affiliated with any brand.")}</span><a class="v-btn v-btn-light" href={workHref}>{L("كل المشاريع", "All projects")}</a></div>
+    </div>
+  </section>
+</div>
+
+<script is:inline define:vars={{ V: payload }}>
+{
+  const root = document.querySelector("[data-vui]");
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = "1";
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
+    const q = (s) => root.querySelector(s);
+    const io = (el, fn, th) => { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { fn(); o.disconnect(); } }, { threshold: th || 0 }); o.observe(el); };
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+    /* hero */
+    const hb = q("[data-hb]"), car = q("[data-car]"), spk = q("[data-spk]"), dsp = q("[data-dsp]");
+    let run = 0;
+    const bubble = (cls, who) => { const d = el("div", "v-b " + cls); d.append(el("span", "v-who", who)); const s = el("span", "v-say"); d.append(s); hb.append(d); while (hb.children.length > (innerWidth < 820 ? 3 : 4)) hb.firstChild.remove(); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("is-on"))); return [d, s]; };
+    const typeIn = async (s, text, stop) => { s.textContent = ""; for (let i = 0; i < text.length; i++) { if (stop && i === stop) return text.slice(i); s.textContent += text[i]; await wait(36); } return ""; };
+    async function hero() {
+      const id = ++run; hb.textContent = ""; car.classList.remove("is-in"); spk.classList.remove("is-on"); dsp.classList.remove("is-on");
+      await wait(250); car.classList.add("is-in", "is-rolling"); await wait(1600); car.classList.remove("is-rolling");
+      for (const [kind, text, stop] of V.hero) {
+        if (id !== run) return;
+        const isDrv = kind === "drv", w = isDrv ? dsp : spk; w.classList.add("is-on");
+        const [d, s] = bubble(isDrv ? "is-drv" : "is-bot", isDrv ? V.who.drv : V.who.bot);
+        const rest = await typeIn(s, text, kind === "cut" ? stop : 0);
+        w.classList.remove("is-on");
+        if (kind === "cut") { s.append(el("span", "v-cutoff", rest)); d.append(el("span", "v-chip", V.cutTag)); }
+        else await wait(450);
+      }
+    }
+    q("[data-replay]").addEventListener("click", hero);
+    io(q("[data-scene]"), hero);
+
+    /* persona */
+    const tr = q("[data-traits]"), tl = q("[data-tline]"), td = q("[data-tdesc]"), ow = q("[data-orbw]");
+    tr.addEventListener("click", async (e) => {
+      const b = e.target.closest("button"); if (!b) return; const t = V.traits[b.dataset.i];
+      tr.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      td.textContent = t.d; ow.style.setProperty("--sp", t.sp);
+      tl.textContent = ""; for (const ch of t.l) { tl.textContent += ch; await wait(28); }
+    });
+    io(q("[data-dials]"), () => root.querySelectorAll(".v-tr b").forEach((b) => (b.style.insetInlineStart = `calc(${b.dataset.v}% - 20px)`)), 0.4);
+
+    /* order game */
+    const menu = q("[data-menu]"), chat = q("[data-chat]"), fill = q("[data-fill]"), verdict = q("[data-verdict]"), tray = q("[data-tray]"), G = V.g;
+    let order = [], busy = false;
+    const msg = (cls, text, tag) => { const d = el("div", "v-m " + cls); d.append(el("span", "v-say", text)); if (tag) d.append(el("span", "v-tag", tag)); chat.append(d); chat.scrollTop = chat.scrollHeight; return d; };
+    const typing = async () => { const t = el("div", "v-typing"); t.innerHTML = "<i></i><i></i><i></i>"; chat.append(t); chat.scrollTop = chat.scrollHeight; await wait(650); t.remove(); };
+    const setV = (text, r) => { verdict.textContent = text; verdict.classList.remove("is-pop"); void verdict.offsetWidth; verdict.classList.add("is-pop"); fill.style.inlineSize = r + "%"; };
+    const addTray = (n) => { order.push(n); tray.append(el("span", "", n)); };
+    const ask = (m, yes) => {
+      const y = el("div", "v-yn"); const by = el("button", "", G.yes), bn = el("button", "", G.no); by.type = bn.type = "button"; y.append(by, bn); m.append(y); busy = true;
+      y.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const ok = b === by; y.remove(); msg("is-drv", ok ? G.yesSay : G.noSay); busy = false; if (ok) yes(); else msg("is-bot", G.fix, G.fixTag); });
+    };
+    menu.addEventListener("click", async (e) => {
+      const b = e.target.closest("button"); if (!b || busy) return; busy = true;
+      if (b.dataset.i === "pay") {
+        if (!order.length) { msg("is-bot", G.empty); busy = false; return; }
+        msg("is-drv", G.done); setV(G.vPay, 94); await typing();
+        const m = msg("is-bot", G.orderPre + order.join(G.sep) + G.orderPost, G.payTag); ask(m, () => { msg("is-bot", G.confirmed); setV(G.vOk, 94); }); return;
+      }
+      const it = V.items[b.dataset.i]; msg("is-drv", it.say); await typing();
+      if (!it.exp) { msg("is-bot", it.bot, G.imp); setV(G.vImp, it.r); addTray(it.n); busy = false; }
+      else { setV(G.vExp, it.r); const m = msg("is-bot", it.bot, G.exp); ask(m, () => { addTray(it.n); msg("is-bot", G.more); }); }
+    });
+    const startGame = () => { order = []; tray.textContent = ""; chat.textContent = ""; busy = false; setV(G.vStart, 8); msg("is-bot", G.hello); };
+    q("[data-reset]").addEventListener("click", startGame); startGame();
+
+    /* repair */
+    q("[data-picks]").addEventListener("click", (e) => {
+      const b = e.target.closest(".v-pick"); if (!b) return; const p = V.picks[b.dataset.i]; const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      b.querySelector(".r-fg").style.strokeDashoffset = open ? 226 - (226 * Math.max(p.lvl, 3)) / 100 : 226;
+      b.querySelector(".v-ring b").textContent = open ? p.lvl + "%" : "?";
+    });
+
+    /* turn-taking */
+    const mic = q("[data-mic]"), ev = q("[data-ev]"), sp = q("[data-tspk]"), sil = q("[data-tsil]"), E = V.ev;
+    let t0 = 0, holding = false, timer = 0, idle = 0, flags = {};
+    const pct = (s) => Math.min(100, s * 10);
+    const log = (h) => { const p = el("p"); p.innerHTML = h; ev.prepend(p); while (ev.children.length > 3) ev.lastChild.remove(); };
+    const hit = (k, on) => root.querySelector(`.v-mk[data-k="${k}"]`).classList.toggle("is-hit", on);
+    const resetTL = () => { sp.style.inlineSize = 0; sil.style.inlineSize = 0; ["15", "7", "10"].forEach((k) => hit(k, false)); flags = {}; };
+    const idleWatch = () => { clearInterval(idle); const s0 = performance.now(); sil.style.insetInlineStart = "0"; idle = setInterval(() => { const s = (performance.now() - s0) / 1000; sil.style.inlineSize = pct(s) + "%"; if (s >= 10) { hit("10", true); log(E.idle); clearInterval(idle); } }, 100); };
+    const down = (e) => { if (holding) return; if (e) e.preventDefault(); clearInterval(idle); clearInterval(timer); resetTL(); holding = true; mic.classList.add("is-hold"); mic.textContent = E.talk; t0 = performance.now();
+      timer = setInterval(() => { const s = (performance.now() - t0) / 1000; sp.style.inlineSize = pct(s) + "%"; if (s >= 7 && !flags.long) { flags.long = 1; hit("7", true); log(E.long); } }, 50); };
+    const up = () => { if (!holding) return; holding = false; mic.classList.remove("is-hold"); mic.textContent = E.idleBtn; clearInterval(timer);
+      const spoke = (performance.now() - t0) / 1000, st = performance.now(); sil.style.insetInlineStart = pct(spoke) + "%";
+      timer = setInterval(() => { const s = (performance.now() - st) / 1000; sil.style.inlineSize = Math.min(100 - pct(spoke), s * 10) + "%"; if (s >= 1.5) { clearInterval(timer); hit("15", true); log(E.endA + spoke.toFixed(1) + E.endB); } }, 50); };
+    mic.addEventListener("pointerdown", down); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    mic.addEventListener("keydown", (e) => { if (e.key === " ") { if (!e.repeat) down(e); e.preventDefault(); } });
+    mic.addEventListener("keyup", (e) => { if (e.key === " ") up(); });
+    mic.addEventListener("contextmenu", (e) => e.preventDefault());
+    io(mic, idleWatch, 0.6);
+
+    /* barge-in */
+    const sw = q("[data-sw]"), bst = q("[data-bst]"), B = V.barge;
+    let bargeOn = true, bTimer = 0, speaking = false, pos = 0, botSay = null, pending = null;
+    const bmsg = (cls, t) => { const d = el("div", "v-m " + cls); const s = el("span", "v-say", t); d.append(s); bst.append(d); return s; };
+    const bplay = () => { clearInterval(bTimer); bst.textContent = ""; pending = null; bmsg("is-drv", B.d1); botSay = bmsg("is-bot", ""); pos = 0; speaking = true;
+      bTimer = setInterval(() => { pos++; botSay.textContent = B.q.slice(0, pos); if (pos >= B.q.length) { clearInterval(bTimer); speaking = false;
+        if (pending) { pending.parentElement.classList.remove("is-wait"); pending.textContent = B.cut; pending = null; setTimeout(() => bmsg("is-bot", B.a), RM ? 0 : 500); } } }, RM ? 1 : 50); };
+    sw.addEventListener("click", () => { bargeOn = !bargeOn; sw.setAttribute("aria-checked", String(bargeOn)); bplay(); });
+    q("[data-bplay]").addEventListener("click", bplay);
+    q("[data-bcut]").addEventListener("click", () => {
+      if (!speaking) { bplay(); return; }
+      if (bargeOn) { clearInterval(bTimer); speaking = false; botSay.textContent = B.q.slice(0, pos); botSay.append(el("span", "v-cutoff", B.q.slice(pos))); bmsg("is-drv", B.cut); setTimeout(() => bmsg("is-bot", B.a), RM ? 0 : 500); }
+      else if (!pending) { pending = bmsg("is-drv", B.wait); pending.parentElement.classList.add("is-wait"); }
+    });
+    io(bst, bplay);
+
+    /* curtain + goal */
+    const cb = q("[data-curtain]");
+    cb.addEventListener("click", () => { const o = q("[data-st2]").classList.toggle("is-open"); cb.textContent = V.curtain[o ? 1 : 0]; });
+    io(q("[data-goal]"), () => (q("[data-goal]").style.strokeDashoffset = String(226 * 0.1)), 0.5);
+  }
+}
+</script>
+
+<style is:global>
+  .vui { --v-ink: var(--id-ink); --v-white: var(--id-white); --v-sky: var(--id-sky); --v-violet: var(--id-violet);
+    --v-stage: color-mix(in oklab, var(--id-violet) 22%, var(--id-ink));
+    --v-hero: color-mix(in oklab, var(--id-violet) 42%, var(--id-ink));
+    --v-panel: color-mix(in oklab, var(--id-white) 7%, var(--v-stage));
+    --v-ondark: var(--id-white); --v-ondark2: color-mix(in oklab, var(--id-white) 80%, var(--v-stage)); --v-ondark3: color-mix(in oklab, var(--id-white) 62%, var(--v-stage));
+    color: var(--text-primary); overflow-x: clip; }
+  .vui h1, .vui h2, .vui .v-sub3, .vui .v-h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.3; }
+  .vui h2 { font-size: clamp(28px, 4vw, 40px); }
+  .v-w { max-inline-size: 1200px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 40px); }
+  .v-sec { padding-block: clamp(64px, 9vw, 110px); background: var(--surface-default); }
+  .v-subtle { background: var(--surface-subtle); }
+  .v-lead { color: var(--text-secondary); max-inline-size: 56ch; margin-block: 10px 36px; line-height: 1.75; }
+  .v-lead-tight { margin-block-end: 0; }
+  .vui :where(button) { font: inherit; cursor: pointer; color: inherit; }
+  .vui button:focus-visible, .vui a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  .v-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 46px; padding-inline: 22px; border-radius: 999px; border: 1.5px solid var(--border-strong); background: none; color: var(--text-primary); font-weight: 600; text-decoration: none; }
+  .v-btn-solid { background: var(--surface-inverse); color: var(--text-inverse); border-color: var(--surface-inverse); }
+  .v-btn-on-dark { border-color: var(--v-ondark); color: var(--v-ondark); }
+  .v-btn-solid-dark { background: var(--v-white); color: var(--v-ink); border-color: var(--v-white); }
+  .v-btn-light { background: var(--v-white); color: var(--v-ink); border-color: var(--v-white); }
+  .v-say { display: inline-block; border-radius: 20px; padding: 10px 16px; line-height: 1.6; max-inline-size: 34ch; }
+  .v-say-dark { background: var(--surface-inverse); color: var(--text-inverse); }
+  .v-say-light { background: var(--v-white); color: var(--v-ink); }
+  .v-num { font-family: var(--font-latin); font-weight: 600; }
+
+  /* hero */
+  .v-hero { background: var(--v-hero); color: var(--v-ondark); padding-block: 40px 0; overflow: hidden; }
+  .v-hgrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: end; }
+  .v-htext { padding-block-end: 72px; }
+  .v-hero h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.25; }
+  .v-lede { color: var(--v-ondark2); font-size: 18px; margin-block: 18px 22px; max-inline-size: 40ch; line-height: 1.75; }
+  .v-meta { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 24px; }
+  .v-meta li { font-size: 14px; border: 1px solid color-mix(in oklab, var(--v-sky) 45%, transparent); border-radius: 999px; padding: 4px 14px; color: var(--v-sky); }
+  .v-scene { position: relative; block-size: 440px; }
+  .v-svg { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: auto; }
+  .s-road, .s-post, .s-tyre { fill: var(--v-ink); } .s-lane, .s-violet { fill: var(--v-violet); } .s-lane { opacity: .5; }
+  .s-grille { fill: var(--v-stage); } .s-dots { fill: var(--v-sky); }
+  .s-body { fill: var(--v-white); } .s-glass { fill: var(--v-sky); } .s-trim { fill: color-mix(in oklab, var(--v-sky) 70%, var(--v-white)); } .s-hub { fill: color-mix(in oklab, var(--v-white) 45%, var(--v-ink)); }
+  .s-car { transform: translateX(-120%); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+  .s-car.is-in { transform: translateX(0); }
+  .s-wheel { transform-box: fill-box; transform-origin: center; }
+  .s-car.is-rolling .s-wheel { animation: v-spin .5s linear infinite; }
+  @keyframes v-spin { to { transform: rotate(360deg); } }
+  .s-wave { fill: none; stroke: var(--v-sky); stroke-width: 3; } .s-wave-car { stroke: var(--v-white); }
+  .s-wave circle { transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .s-wave.is-on circle { animation: v-ring 1.4s ease-out infinite; }
+  .s-wave.is-on circle:nth-child(2) { animation-delay: .45s; } .s-wave.is-on circle:nth-child(3) { animation-delay: .9s; }
+  @keyframes v-ring { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
+  .v-bubbles { position: absolute; inset: 60px 0 150px 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding-inline: 8px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70px); mask-image: linear-gradient(to bottom, transparent, #000 70px); }
+  .v-b { opacity: 0; transform: translateY(10px) scale(.96); transition: .35s; display: flex; flex-direction: column; }
+  .v-b.is-on { opacity: 1; transform: none; }
+  .v-b.is-drv { align-items: flex-end; } .v-b.is-bot { align-items: flex-start; }
+  .v-b.is-drv .v-say { background: var(--v-white); color: var(--v-ink); border-end-end-radius: 6px; }
+  .v-b.is-bot .v-say { background: var(--v-violet); color: var(--v-white); border-end-start-radius: 6px; }
+  .v-who { font-size: 12px; color: var(--v-sky); margin-block-end: 3px; }
+  .v-cutoff { opacity: .4; text-decoration: line-through; }
+  .v-chip { font-size: 12px; background: var(--v-sky); color: var(--v-ink); border-radius: 999px; padding: 2px 10px; margin-block-start: 6px; }
+  .v-replay { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; min-block-size: 44px; padding-inline: 16px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--v-sky) 45%, transparent); background: color-mix(in oklab, var(--v-white) 10%, transparent); color: var(--v-white); font-size: 14px; z-index: 1; }
+
+  /* what I did */
+  .v-whead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .v-out { display: flex; align-items: center; gap: 14px; background: var(--surface-subtle); border: 1px solid var(--border-subtle); border-radius: 22px; padding: 14px 20px; }
+  .v-out .v-num { font-size: 40px; line-height: 1; color: var(--brand-primary); }
+  .v-out span:last-child { font-size: 15px; color: var(--text-secondary); line-height: 1.5; }
+  .v-lane { position: relative; margin-block-start: 44px; }
+  .v-road { position: absolute; inset-inline: 0; inset-block-start: 34px; block-size: 6px; border-radius: 3px; background: repeating-linear-gradient(to left, var(--border-subtle) 0 18px, transparent 18px 30px); }
+  .v-minicar { position: absolute; inset-block-start: 18px; inline-size: 54px; block-size: 30px; animation: v-drive 9s ease-in-out infinite; }
+  [dir="rtl"] .v-minicar { transform: scaleX(-1); }
+  .m-body { fill: var(--brand-primary); } .m-glass { fill: var(--v-sky); } .m-tyre { fill: var(--v-ink); }
+  @keyframes v-drive { 0% { inset-inline-start: 0; } 100% { inset-inline-start: calc(100% - 54px); } }
+  .v-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 22px; list-style: none; padding: 0; margin: 0; position: relative; }
+  .v-steps li { padding-block-start: 70px; position: relative; }
+  .v-steps li::before { content: attr(data-n); position: absolute; inset-block-start: 16px; inset-inline-start: 0; inline-size: 42px; block-size: 42px; border-radius: 50%; background: var(--surface-default); border: 3px solid var(--brand-primary); display: grid; place-items: center; font: 600 16px var(--font-latin); color: var(--text-primary); }
+  .v-steps li.is-try::before { background: var(--brand-primary); color: var(--v-white); }
+  .v-steps b { display: block; font-family: var(--font-heading); font-size: 21px; margin-block-end: 4px; }
+  .v-steps p { color: var(--text-secondary); font-size: 15px; line-height: 1.65; margin: 0; }
+  .v-steps a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: 14px; color: var(--text-accent); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* setting */
+  .v-conds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .v-cond { background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 26px; padding: 26px; display: flex; gap: 16px; align-items: flex-start; }
+  .v-cond svg { flex: none; inline-size: 58px; block-size: 58px; animation: v-bob 3s ease-in-out infinite; }
+  .v-cond:nth-child(2) svg { animation-delay: .5s; } .v-cond:nth-child(3) svg { animation-delay: 1s; }
+  @keyframes v-bob { 50% { transform: translateY(-4px); } }
+  .c-stroke { fill: none; stroke: var(--brand-primary); stroke-width: 6; } .c-fill { fill: var(--brand-primary); } .c-fill2 { fill: var(--brand-secondary); }
+  .v-cond b { display: block; font-family: var(--font-heading); font-size: 21px; }
+  .v-cond span { color: var(--text-secondary); font-size: 15px; }
+
+  /* stage sections (always dark) */
+  .v-stage { background: var(--v-stage); color: var(--v-ondark); }
+  .v-stage .v-lead { color: var(--v-ondark2); }
+  .vui .v-hero h1, .vui .v-stage h2, .vui .v-stage h3, .vui .v-stage .v-dcard b, .vui .v-close h2 { color: var(--v-ondark); }
+  .vui .v-stage .v-traits button[aria-pressed="true"] { color: var(--v-ink); }
+  .v-mgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+  .v-orbwrap { position: relative; display: grid; place-items: center; block-size: 380px; }
+  .v-orb { inline-size: 180px; block-size: 180px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--v-sky), var(--v-violet) 55%, color-mix(in oklab, var(--v-violet) 40%, var(--v-ink))); box-shadow: 0 0 80px color-mix(in oklab, var(--v-sky) 45%, transparent); animation: v-breathe 3.2s ease-in-out infinite; position: relative; z-index: 1; }
+  .v-orbwrap i { position: absolute; inline-size: 180px; block-size: 180px; border-radius: 50%; border: 2px solid var(--v-sky); opacity: 0; animation: v-ring var(--sp, 2.4s) ease-out infinite; }
+  .v-orbwrap i:nth-of-type(2) { animation-delay: calc(var(--sp, 2.4s) / 3); } .v-orbwrap i:nth-of-type(3) { animation-delay: calc(var(--sp, 2.4s) / 1.5); }
+  @keyframes v-breathe { 50% { transform: scale(1.05); } }
+  .v-line { position: absolute; inset-block-end: 0; inset-inline: 0; text-align: center; min-block-size: 64px; }
+  .v-orbcap { position: absolute; inset-block-start: 8px; inset-inline: 0; text-align: center; font-size: 13px; color: var(--v-ondark3); }
+  .v-traits { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 8px 24px; }
+  .v-traits button { min-block-size: 46px; border-radius: 999px; border: 1.5px solid color-mix(in oklab, var(--v-white) 25%, transparent); background: var(--v-panel); color: var(--v-white); padding-inline: 18px; transition: .25s; }
+  .v-traits button[aria-pressed="true"] { background: var(--v-sky); color: var(--v-ink); border-color: var(--v-sky); }
+  .v-tdesc { color: var(--v-ondark2); font-size: 15px; min-block-size: 48px; }
+  .v-dials { display: grid; gap: 18px; margin-block-start: 24px; }
+  .v-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--v-ondark3); }
+  .v-tr { block-size: 8px; border-radius: 4px; background: var(--v-panel); position: relative; margin-block-start: 6px; }
+  .v-tr b { position: absolute; inset-block-start: -6px; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--v-sky); inset-inline-start: 0; transition: inset-inline-start 1.4s cubic-bezier(.3, 1.3, .5, 1); }
+  .v-sub3 { font-size: 26px; margin-block: 72px 24px; }
+  .v-sub3-flush { margin-block-start: 0; margin-block-end: 8px; }
+  .v-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .v-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .v-dcard { background: var(--v-panel); border-radius: 24px; padding: 22px; }
+  .v-dcard b { display: block; font-family: var(--font-heading); font-size: 20px; margin-block-end: 6px; }
+  .v-dcard span { color: var(--v-ondark2); font-size: 15px; }
+  .v-spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .v-spec div { border-block-start: 2px solid var(--v-violet); padding-block-start: 14px; }
+  .v-spec dt { font-size: 13px; color: var(--v-ondark3); }
+  .v-spec dd { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+  /* order game */
+  .v-game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: start; }
+  .v-menu { display: flex; flex-wrap: wrap; gap: 10px; }
+  .v-menu button { min-block-size: 48px; border-radius: 16px; border: 1.5px solid var(--border-default); background: var(--surface-elevated); padding-inline: 16px; transition: transform .15s, border-color .15s; }
+  .v-menu button:hover { transform: translateY(-2px); border-color: var(--brand-primary); }
+  .v-menu button:active { transform: scale(.96); }
+  .v-menu .is-pay { background: var(--surface-inverse); color: var(--text-inverse); border-color: var(--surface-inverse); }
+  .v-meter { margin-block-start: 28px; }
+  .v-mlab { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+  .v-bar { block-size: 14px; border-radius: 7px; background: var(--surface-subtle); border: 1px solid var(--border-subtle); overflow: hidden; margin-block: 8px; }
+  .v-fill { block-size: 100%; inline-size: 8%; border-radius: 7px; background: linear-gradient(to left, var(--brand-secondary), var(--brand-primary)); transition: inline-size .6s cubic-bezier(.3, 1.4, .5, 1); }
+  [dir="ltr"] .v-fill { background: linear-gradient(to right, var(--brand-secondary), var(--brand-primary)); }
+  .v-verdict { margin-block-start: 18px; font-family: var(--font-heading); font-size: 26px; min-block-size: 42px; }
+  .v-verdict.is-pop { animation: v-pop .45s; }
+  @keyframes v-pop { 40% { transform: scale(1.08); } }
+  .v-tray { display: flex; gap: 6px; flex-wrap: wrap; margin-block: 14px; min-block-size: 34px; }
+  .v-tray span { font-size: 13px; background: var(--v-sky); color: var(--v-ink); border-radius: 999px; padding: 3px 12px; animation: v-in .4s; }
+  .v-chat { background: var(--surface-subtle); border: 1px solid var(--border-subtle); border-radius: 30px; padding: 22px; block-size: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+  .v-m { display: flex; flex-direction: column; animation: v-in .35s ease-out; }
+  @keyframes v-in { from { opacity: 0; transform: translateY(12px); } }
+  .v-m.is-drv { align-items: flex-end; } .v-m.is-bot { align-items: flex-start; }
+  .v-chat .is-drv .v-say { background: var(--surface-elevated); border: 1px solid var(--border-default); border-end-end-radius: 6px; }
+  .v-chat .is-bot .v-say { background: var(--surface-inverse); color: var(--text-inverse); border-end-start-radius: 6px; }
+  .v-tag { font-size: 12px; color: var(--text-accent); margin-block-start: 4px; }
+  .v-yn { display: flex; gap: 8px; margin-block-start: 8px; }
+  .v-yn button { min-block-size: 44px; padding-inline: 18px; border-radius: 999px; border: 1.5px solid var(--brand-primary); background: var(--surface-elevated); }
+  .v-typing { display: inline-flex; gap: 4px; background: var(--surface-inverse); border-radius: 20px; padding: 14px 16px; align-self: flex-start; }
+  .v-typing i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--brand-secondary); animation: v-dot 1s infinite; }
+  .v-typing i:nth-child(2) { animation-delay: .15s; } .v-typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes v-dot { 50% { transform: translateY(-5px); opacity: .4; } }
+
+  /* repair */
+  .v-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .v-pick { background: var(--surface-elevated); border-radius: 28px; padding: 24px; border: 2px solid var(--border-subtle); text-align: start; display: flex; flex-direction: column; gap: 12px; transition: border-color .3s, transform .2s; }
+  .v-pick:hover { transform: translateY(-3px); }
+  .v-pick[aria-expanded="true"] { border-color: var(--brand-primary); }
+  .v-ring { inline-size: 86px; block-size: 86px; position: relative; display: block; flex: none; }
+  .v-ring svg { inline-size: 100%; block-size: 100%; transform: rotate(-90deg); }
+  .v-ring circle { fill: none; stroke-width: 9; }
+  .r-bg { stroke: var(--border-subtle); }
+  .r-fg { stroke: var(--brand-primary); stroke-linecap: round; stroke-dasharray: 226; stroke-dashoffset: 226; transition: stroke-dashoffset 1s cubic-bezier(.3, 1.2, .5, 1); }
+  .v-ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 600 18px var(--font-latin); }
+  .v-q { font-size: 20px; font-weight: 600; }
+  .v-hint { font-size: 14px; color: var(--text-accent); }
+  .v-ans { display: flex; flex-direction: column; gap: 6px; max-block-size: 0; overflow: hidden; opacity: 0; transition: max-block-size .5s, opacity .4s; }
+  .v-pick[aria-expanded="true"] .v-ans { max-block-size: 320px; opacity: 1; }
+  .v-h3 { font-size: 22px; }
+  .v-ans .v-say { background: var(--surface-inverse); color: var(--text-inverse); font-size: 16px; align-self: flex-start; }
+  .v-why { font-size: 15px; color: var(--text-secondary); }
+
+  /* turn-taking */
+  .v-lab2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center; }
+  .v-mic { inline-size: 170px; block-size: 170px; border-radius: 50%; border: 0; background: var(--v-violet); color: var(--v-white) !important; font-size: 18px; font-weight: 600; position: relative; touch-action: none; user-select: none; -webkit-user-select: none; margin-inline: auto; display: block; }
+  .v-mic::before, .v-mic::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 2px solid var(--v-sky); opacity: 0; }
+  .v-mic.is-hold::before { animation: v-ring 1.2s infinite; } .v-mic.is-hold::after { animation: v-ring 1.2s .6s infinite; }
+  .v-mic.is-hold { background: color-mix(in oklab, var(--v-violet) 80%, var(--v-white)); transform: scale(.97); }
+  .v-miclab { text-align: center; color: var(--v-ondark3); font-size: 14px; margin-block-start: 14px; }
+  .v-tl { direction: ltr; position: relative; block-size: 120px; margin-block: 10px 0; }
+  .v-track { position: absolute; inset-block-start: 56px; inset-inline: 0; block-size: 16px; border-radius: 8px; background: var(--v-panel); overflow: hidden; }
+  .v-spk { position: absolute; inset-inline-start: 0; inset-block: 0; inline-size: 0; background: var(--v-sky); }
+  .v-sil { position: absolute; inset-block: 0; inline-size: 0; background: repeating-linear-gradient(90deg, var(--v-violet) 0 6px, transparent 6px 12px); }
+  .v-mk { position: absolute; inset-block-start: 44px; inset-inline-start: var(--x); block-size: 40px; border-inline-start: 2px solid color-mix(in oklab, var(--v-white) 25%, transparent); transition: border-color .3s; }
+  .v-mk.is-hit { border-color: var(--v-sky); }
+  .v-mk span { position: absolute; inset-block-start: -38px; inset-inline-start: 0; transform: translateX(-50%); font: 600 20px var(--font-latin); color: var(--v-ondark3); white-space: nowrap; transition: color .3s; }
+  .v-mk.is-end span { transform: translateX(-100%); }
+  .v-mk.is-hit span { color: var(--v-white); }
+  .v-ev { min-block-size: 120px; }
+  .v-ev p { font-size: 17px; padding: 12px 16px; border-radius: 16px; background: var(--v-panel); margin: 0 0 8px; animation: v-in .35s; }
+  .v-ev b { color: var(--v-sky); }
+  .v-barge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; margin-block-start: 80px; align-items: center; }
+  .v-sw { display: flex; align-items: center; gap: 12px; min-block-size: 44px; background: none; border: 0; color: var(--v-white) !important; font-size: 16px; padding: 0; margin-block-start: 18px; }
+  .v-sw i { inline-size: 52px; block-size: 30px; border-radius: 15px; background: var(--v-panel); position: relative; transition: background .3s; }
+  .v-sw i::after { content: ""; position: absolute; inset-block-start: 4px; inset-inline-start: 4px; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--v-white); transition: inset-inline-start .3s; }
+  .v-sw[aria-checked="true"] i { background: var(--brand-secondary); }
+  .v-sw[aria-checked="true"] i::after { inset-inline-start: 26px; background: var(--v-ink); }
+  .v-bctl { display: flex; gap: 10px; flex-wrap: wrap; margin-block-start: 16px; }
+  .v-bstage { background: var(--v-panel); border-radius: 28px; padding: 22px; min-block-size: 240px; display: flex; flex-direction: column; gap: 10px; }
+  .v-bstage .is-bot .v-say { background: var(--v-violet); color: var(--v-white); }
+  .v-bstage .is-drv .v-say { background: var(--v-white); color: var(--v-ink); }
+  .v-bstage .is-wait { opacity: .5; }
+
+  /* access */
+  .v-person { background: var(--surface-subtle); border: 1px solid var(--border-subtle); border-radius: 30px; padding: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .v-person b { font-family: var(--font-heading); font-size: 23px; }
+  .v-person > span:not(.v-say):not(.v-eq) { color: var(--text-secondary); }
+  .v-person .v-say { align-self: flex-start; margin-block-start: 10px; font-size: 15px; }
+  .v-eq { display: flex; gap: 4px; align-items: flex-end; block-size: 28px; margin-block-start: 8px; }
+  .v-eq i { inline-size: 5px; border-radius: 3px; background: var(--brand-primary); animation: v-eq 1s ease-in-out infinite; }
+  .v-eq i:nth-child(2n) { animation-delay: .2s; } .v-eq i:nth-child(3n) { animation-delay: .4s; }
+  @keyframes v-eq { 0%, 100% { block-size: 6px; } 50% { block-size: 26px; } }
+
+  /* oz */
+  .v-ozg { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .v-stage2 { position: relative; block-size: 300px; border-radius: 30px; background: var(--surface-elevated); border: 1px solid var(--border-subtle); overflow: hidden; margin-block-end: 16px; }
+  .v-roles { position: absolute; inset: 0; display: flex; justify-content: space-around; align-items: center; padding: 20px; }
+  .v-role { text-align: center; inline-size: 30%; }
+  .v-d { inline-size: 84px; block-size: 84px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font: 700 22px var(--font-heading); border: 2px solid var(--brand-secondary); background: var(--surface-default); }
+  .v-role.is-wz .v-d { background: var(--v-violet); color: var(--v-white); border-color: var(--v-violet); }
+  .v-role b { display: block; font-size: 16px; } .v-role span { font-size: 13px; color: var(--text-muted); }
+  .v-curt { position: absolute; inset-block: 0; inline-size: 50.5%; background: repeating-linear-gradient(90deg, var(--v-hero) 0 22px, var(--v-stage) 22px 44px); transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); display: grid; place-items: center; }
+  .v-curt.is-a { inset-inline-start: 0; } .v-curt.is-b { inset-inline-end: 0; }
+  .v-curt span { color: var(--v-white); font: 700 22px var(--font-heading); }
+  .is-open .v-curt.is-a { transform: translateX(100%); } .is-open .v-curt.is-b { transform: translateX(-100%); }
+  [dir="ltr"] .is-open .v-curt.is-a { transform: translateX(-100%); }
+  [dir="ltr"] .is-open .v-curt.is-b { transform: translateX(100%); }
+  .v-goal { background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 30px; padding: 28px; display: flex; gap: 22px; align-items: center; }
+  .v-ring-lg { inline-size: 120px; block-size: 120px; } .v-ring-lg b { font-size: 26px; }
+  .v-pill { display: inline-block; font-size: 12px; border: 1px solid var(--brand-primary); color: var(--text-accent); border-radius: 999px; padding: 2px 10px; margin-block-end: 8px; }
+  .v-goal p { margin: 0; color: var(--text-secondary); }
+
+  /* closing */
+  .v-close { background: var(--v-hero); color: var(--v-ondark); }
+  .v-cg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+  .vui .v-h2s { font-size: 26px; margin-block-end: 14px; }
+  .v-cg ul { padding: 0; margin: 0; list-style: none; }
+  .v-cg li { color: var(--v-ondark2); margin-block-end: 12px; padding-inline-start: 26px; position: relative; }
+  .v-cg li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 9px; inline-size: 12px; block-size: 12px; background: var(--v-sky); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .v-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-block-start: 64px; padding-block-start: 28px; border-block-start: 1px solid color-mix(in oklab, var(--v-sky) 30%, transparent); font-size: 14px; color: var(--v-ondark3); }
+
+  @media (max-width: 820px) {
+    .v-hgrid, .v-mgrid, .v-game, .v-lab2, .v-barge, .v-ozg, .v-cg, .v-two, .v-three, .v-picks, .v-conds { grid-template-columns: minmax(0, 1fr); }
+    .v-htext { padding-block-end: 10px; }
+    .v-scene { block-size: 460px; }
+    .v-spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v-steps { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-inline-start: 60px; }
+    .v-road, .v-minicar { display: none; }
+    .v-steps li { padding-block-start: 0; }
+    .v-steps li::before { inset-block-start: 0; inset-inline-start: -60px; }
+    .v-steps::before { content: ""; position: absolute; inset-inline-start: 19px; inset-block: 10px; inline-size: 4px; background: repeating-linear-gradient(to bottom, var(--border-subtle) 0 14px, transparent 14px 24px); }
+    .v-orbwrap { block-size: 330px; } .v-orb, .v-orbwrap i { inline-size: 140px; block-size: 140px; }
+    .v-mic { inline-size: 140px; block-size: 140px; }
+    .v-d { inline-size: 62px; block-size: 62px; font-size: 18px; }
+    .v-chat { block-size: 380px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vui *, .vui *::before, .vui *::after { animation: none !important; transition: none !important; }
+  }
+</style>
