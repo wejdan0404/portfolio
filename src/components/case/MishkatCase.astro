@@ -17,46 +17,48 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 
-type Shot = { file: string; cap: string; note: string; why: string; alt: string };
-const shots: Shot[] = [
-  { file: "activities",
-    cap: ar ? "منطقة اللعب" : "The play zone",
-    note: ar ? "لعبتان بمدتهما وزر بدء، وشريط من خمسة أقسام." : "Two games with their durations and a Start button, above a five-tab bar.",
-    why: ar ? "المشاركات فضّلن أنشطة قصيرة بجهد قليل ونبرة دافئة، فجاء اللعب مدخلًا خفيفًا، ورسالة أسفل الشاشة تفتح الوقت وتشيل ضغطه." : "Participants preferred short, low-effort activities in a warm tone, so play is a light way in, and “take your time” removes time pressure.",
-    alt: ar ? "شاشة «منطقة اللعب»: بطاقتا لعبتين، «الوجه المبتسم» و«بطاقات المشاعر»، لكل منهما مدتها وزر للبدء، وتحتها شريط تنقّل بخمسة أقسام." : "The “play zone” screen: two game cards, Smiling face and Feeling cards, each with its duration and a Start button, above a five-tab navigation bar." },
-  { file: "mood-match-color",
-    cap: ar ? "لعبة: طابق كل شعور بلونه" : "Game: match each feeling to a colour",
-    note: ar ? "كل شعور له لون واسم مكتوب، فلا يعتمد الفهم على اللون وحده." : "Each feeling has a colour and a written name, so meaning never rests on colour alone.",
-    why: ar ? "فحص إمكانية الوصول اجتاز معيار «عدم الاعتماد على اللون وحده»، والمشاركات فضّلن الرموز والنص القصير." : "The accessibility check passed the “not colour alone” criterion, and participants preferred symbols and short text.",
-    alt: ar ? "شاشة لعبة «طابق كل شعور بلونه»: ثلاث بطاقات لشخصيات ملوّنة، وأزرار مشاعر لكل منها لون، مثل سعيد وحزين وغاضب، وزر بدء اللعب." : "The “match each feeling to its colour” game: three coloured character cards, colour-coded feeling buttons such as happy, sad and angry, and a Start playing button." },
-  { file: "mood-find-smile",
-    cap: ar ? "لعبة: اعثر على الوجه المبتسم" : "Game: find the smiling face",
-    note: ar ? "طريقة اللعب في ثلاث خطوات قبل البدء." : "The way to play is three short steps before the game starts.",
-    why: ar ? "لعبة قصيرة من غير حالة خسارة، وفق التقرير النهائي، فلا تضيف ضغط أداء." : "A short game with no losing state, per the final report, so it adds no performance pressure.",
-    alt: ar ? "شاشة لعبة «اعثر على الوجه المبتسم»: شبكة من تسع شخصيات ملوّنة بينها وجه مبتسم واحد، وطريقة اللعب في ثلاث خطوات، وزر بدء اللعب." : "The “find the smiling face” game: a grid of nine coloured characters with one smiling face among them, three-step instructions, and a Start playing button." },
-  { file: "breathe-inspire",
-    cap: ar ? "اليقظة الذهنية: تمرين الحواس" : "Mindfulness: the senses exercise",
-    note: ar ? "ثلاث خطوات مرقّمة: النظر والسمع وإحساس بسيط في الجسم، ومدة التمرين دقيقة." : "Three numbered steps: looking, listening and one simple body sensation, over one minute.",
-    why: ar ? "لا توجد إجابة صحيحة أو خاطئة، فالتمرين لا يحمّل الطالبة أداءً." : "There is no right or wrong answer, so the exercise puts no performance on the student.",
-    alt: ar ? "شاشة «خطوات ترجّعك للحظة»: ثلاث خطوات مرقّمة في الأعلى، وتمرين مدته دقيقة، وزر بدء التمرين في الأسفل." : "The “steps that bring you back to the moment” screen: three numbered steps at the top, a one-minute exercise, and a Start exercise button at the bottom." },
+type Screen = { file: string; cap: string; note: string; alt: string };
+const screens: Screen[] = ar ? [
+  { file: "home-main", cap: "الشاشة الرئيسية", note: "من تصميمي: تبدأ بسؤال «كيف مزاجك الآن؟»، ثم الخطوة التالية والمهام والتركيز.",
+    alt: "الشاشة الرئيسية في مِشكاة: تحية في الأعلى، وبطاقة «كيف مزاجك الآن؟» وزر لتسجيل المزاج، ثم بطاقات الخطوة التالية والمهام المتبقية ولحظة التركيز، وشريط تنقّل بخمسة أقسام." },
+  { file: "activities-hub", cap: "الأنشطة", note: "أربعة مداخل: مقترح اليوم، ومحطة التوازن، ومساحة التدوين، ومنطقة اللعب.",
+    alt: "شاشة «الأنشطة»: بطاقة مقترح اليوم، ثم محطة التوازن بتمارين التنفّس واليقظة، ومساحة التدوين، ومنطقة اللعب بلعبتي الوجه المبتسم وبطاقات المشاعر." },
+  { file: "games-list", cap: "منطقة اللعب", note: "لكل لعبة مدتها ووسم المهارة: «تركيز» للوجه المبتسم، و«مشاعر» لبطاقات المشاعر.",
+    alt: "شاشة «منطقة اللعب»: بطاقة لعبة الوجه المبتسم بوسم تركيز ومدة دقيقة، وبطاقة لعبة بطاقات المشاعر بوسم مشاعر ومدة دقيقة إلى دقيقتين، ولكل منهما زر لمعرفة المزيد وزر لبدء اللعب." },
+  { file: "my-journey", cap: "رحلتي", note: "أيام النشاط وجلسات التركيز والأنشطة، واتجاه المزاج بالأسبوع أو الشهر.",
+    alt: "شاشة «رحلتي»: ثلاث بطاقات لأيام النشاط وجلسات التركيز والأنشطة، ورسم «اتجاه مزاجك» بالأسبوع أو الشهر، ثم «توازنك هذا الأسبوع»." },
+] : [
+  { file: "home-main", cap: "Home", note: "My design: it opens with “How is your mood now?”, then the next step, tasks and focus.",
+    alt: "Mishkat’s home screen: a greeting, a “How is your mood now?” card with a log-mood button, then cards for the next step, remaining tasks and a focus moment, above a five-tab bar." },
+  { file: "activities-hub", cap: "Activities", note: "Four ways in: today’s suggestion, the balance station, the journaling space and the play zone.",
+    alt: "The Activities screen: today’s suggestion, the balance station with breathing and mindfulness exercises, the journaling space, and the play zone with its two games." },
+  { file: "games-list", cap: "Play zone", note: "Each game shows its length and the skill it tags: “focus” for the smiling face, “feelings” for the cards.",
+    alt: "The play zone: the smiling-face game tagged focus, one minute, and the feeling-cards game tagged feelings, one to two minutes, each with Learn more and Start playing buttons." },
+  { file: "my-journey", cap: "My journey", note: "Active days, focus sessions and activities, and the mood trend by week or month.",
+    alt: "The My journey screen: three tiles for active days, focus sessions and activities, a mood-trend chart by week or month, then this week’s balance." },
 ];
 
 const t = ar ? {
   back: "كل الأعمال", kicker: "مشروع تخرج · تطبيق ويب تقدمي", live: "جرّب المشروع", liveSr: " (يفتح في نافذة جديدة)",
   lede: "تطبيق عربي يساعد الطلبة الموهوبين على تسمية شعورهم وأخذ خطوة صغيرة بعده، من غير طابع علاجي.",
-  role: "دوري", roleList: [
-    "قدت البحث الذي بُني عليه التطبيق، من فهم احتياج الطلبة إلى اختيار الأنشطة.",
-    "من بحثي ربطت كل شعور من المشاعر التسعة بلونه وبالنشاط الذي يناسبه.",
-    "صمّمت الشاشة الرئيسية، والشخصيات.",
-    "صمّمت الألعاب: فكرة كل لعبة ومعناها.",
-    "صمّمت تجربة اليقظة الذهنية، وحدود المساعد الذكي.",
-    "بنيت الواجهة الخلفية (الباك إند) لواجهاتي وربطتها بها.",
-    "شاركت زميلةً في إعداد القصص المصوّرة وهندسة المعلومات، وصمّمت زميلاتي باقي الواجهات.",
-  ],
+  made: { h: "ما صمّمته وبنيته", lead: "قدت البحث، وصمّمت قلب التجربة: ما يراه الطالب حين يفتح التطبيق، وما يصله بعد أن يسمّي شعوره.",
+    items: [
+      ["البحث", "قدت البحث الذي بُني عليه التطبيق: 15 مقابلة، و287 ردًا معتمدًا على الاستبانة."],
+      ["المشاعر والألوان", "ربطت تسعة مشاعر بألوانها، وبالنشاط الذي يناسب كل شعور."],
+      ["الشاشة الرئيسية والشخصيات", "صمّمت الشاشة الرئيسية، وشخصيات المشاعر التي تظهر في الألعاب واليقظة الذهنية."],
+      ["الألعاب", "صمّمت فكرة كل لعبة ومعناها."],
+      ["اليقظة الذهنية", "صمّمت التجربة بمساريها، وحدود المساعد الذكي."],
+      ["الواجهة الخلفية", "بنيت الباك إند لواجهاتي وربطتها به."],
+    ],
+    foot: "شاركت زميلةً في القصص المصوّرة وهندسة المعلومات، وصمّمت زميلاتي باقي الواجهات." },
   chapters: "فصول الملف",
-  c1: { n: "01", t: "الواجهة", lead: "هذه شاشات من التطبيق. كل شاشة تسمّي الخيار بالكلمة واللون، وتعطي خطوة واحدة بدل قائمة طويلة." },
-  shotsLabel: "شاشات من مشروعي",
-  c2: { n: "02", t: "الفكرة", lead: "بدل أن يبدأ الطالب بقائمة، تبدأ التجربة بلحظة واحدة: يسمّي شعوره، فيصله اقتراح نشاط واحد." },
+  c1: { n: "01", t: "من الشعور إلى النشاط", lead: "يبدأ الطالب بتسجيل مزاجه من تسعة مشاعر، لكل شعور لون. ومن بحثي ربطت كل شعور بالنشاط الذي يناسبه. وعند اختيار شعور هنا يظهر النشاط الذي يقود إليه." },
+  moodCap: "تسجيل المزاج في التطبيق: يتغيّر اللون مع كل شعور.",
+  moodAlt: "مقطع من التطبيق: نافذة «كيف مزاجك الآن؟» يمرّ فيها المؤشر على المشاعر من سعيد إلى محايد، ويتغيّر لون النافذة والوجه مع كل شعور.",
+  shotsLabel: "شاشات أخرى من التطبيق المنفّذ",
+  c2: { n: "02", t: "الألعاب", lead: "صمّمت فكرة كل لعبة ومعناها: جولات قصيرة بلا خسارة، ولكل لعبة مهارة واحدة تدرّبها." },
+  c3: { n: "03", t: "اليقظة الذهنية", lead: "صمّمت التجربة بمسارين: «فعّل حواسك» يسأل ماذا يحدث حولي، و«افهم شعورك» يسأل ماذا يحدث بداخلي." },
+  c4: { n: "04", t: "البحث والاختبار", lead: "البحث سبق التصميم، والتطبيق المنفّذ اختُبر مع طالبات. الاختبار قاس سهولة الاستخدام، لا أثر التطبيق على العافية." },
   flowLabel: "الرحلة من الشعور إلى النشاط",
   flow: [["١", "يختار شعورًا"], ["٢", "يرى اقتراحًا واحدًا"], ["٣", "يفتح النشاط"]],
   flowNote: "هذا تصوّر تصميمي للتجربة، وليس أداة تشخيص ولا بديل عن الدعم المهني.",
@@ -68,7 +70,6 @@ const t = ar ? {
   lab: { basis: "من مشروعي:", lit: "من الأبحاث المنشورة:", limit: "حدّه:" },
   whyLabel: "الأساس:",
   refsSum: "المراجع", refsNote: "اسم المؤلف الأول وسنة النشر وعنوان الورقة، للرجوع إليها. وأفصل بين ما ذكره التقرير النهائي وما أضفته أنا لاحقًا لشرح القرارات.", refsGp2Label: "مراجع ذكرها تقرير GP2", refsExtraLabel: "مراجع إضافية أضفتها لشرح القرارات، ولم ترد في المراجع التي سجّلتها من التقرير",
-  c3: { n: "03", t: "الخلاصة", lead: "التطبيق مبني ومُختبَر مع طالبات، والاختبار قاس سهولة الاستخدام، لا أثر التطبيق على العافية." },
   testSum: "ما سجّله اختبار التطبيق المنفَّذ",
   testRows: [["طالبات في جلسات مُدارة", "6"], ["أنهين السيناريوهات الثلاثة دون مساعدة", "6 من 6"], ["لم يذكرن شيئًا صعبًا أو مربكًا", "5 من 6"], ["اختبارات وظيفية اجتازت بعد إصلاحين", "15 من 15"]],
   limitsSum: "حدود الاختبار",
@@ -84,19 +85,24 @@ const t = ar ? {
 } : {
   back: "All work", kicker: "Graduation project · progressive web app", live: "Try the project", liveSr: " (opens in a new tab)",
   lede: "An Arabic app that helps gifted students name how they feel and take one small step after it, without clinical framing.",
-  role: "My role", roleList: [
-    "I led the research the app is built on, from understanding students’ needs to choosing the activities.",
-    "From my research, I matched each of the nine feelings with its colour and the activity that suits it.",
-    "I designed the home screen and the characters.",
-    "I designed the games: the idea behind each game and what it means.",
-    "I designed the mindfulness experience and the AI companion’s limits.",
-    "I built the backend for my screens and connected them to it.",
-    "With a teammate I prepared the storyboards and the information architecture; my teammates designed the other interfaces.",
-  ],
+  made: { h: "What I designed and built", lead: "I led the research and designed the heart of the experience: what a student sees on opening the app, and what reaches them after they name a feeling.",
+    items: [
+      ["Research", "I led the research the app is built on: 15 interviews and 287 validated survey responses."],
+      ["Feelings and colours", "I matched nine feelings with their colours and with the activity that suits each one."],
+      ["Home screen and characters", "I designed the home screen and the feeling characters that appear in the games and mindfulness."],
+      ["Games", "I designed the idea behind each game and what it means."],
+      ["Mindfulness", "I designed the experience and its two paths, and the AI companion’s limits."],
+      ["Backend", "I built the backend for my screens and connected them to it."],
+    ],
+    foot: "With a teammate I prepared the storyboards and the information architecture; my teammates designed the other interfaces." },
   chapters: "Chapters",
-  c1: { n: "01", t: "The interface", lead: "These are screens from the app. Each one names a choice in words and colour, and gives one step instead of a long list." },
-  shotsLabel: "Screens from my project",
-  c2: { n: "02", t: "The idea", lead: "Instead of opening with a list, the experience starts with one moment: the student names a feeling and gets one suggested activity." },
+  c1: { n: "01", t: "From a feeling to an activity", lead: "A student starts by logging their mood from nine feelings, each with a colour. From my research I matched each feeling with the activity that suits it. Choose a feeling here to see the activity it leads to." },
+  moodCap: "Logging a mood in the app: the colour changes with each feeling.",
+  moodAlt: "Clip from the app: the “How is your mood now?” sheet steps through the feelings from happy to neutral, and the sheet’s colour and face change with each one.",
+  shotsLabel: "More screens from the built app",
+  c2: { n: "02", t: "The games", lead: "I designed the idea behind each game and what it means: short rounds with no losing, and one skill per game." },
+  c3: { n: "03", t: "Mindfulness", lead: "I designed the experience as two paths: “Wake your senses” asks what is happening around me, and “Understand your feeling” asks what is happening inside me." },
+  c4: { n: "04", t: "Research and testing", lead: "The research came before the design, and the built app was tested with students. The test measured ease of use, not the app’s effect on well-being." },
   flowLabel: "From a feeling to an activity",
   flow: [["1", "Choose a feeling"], ["2", "See one suggestion"], ["3", "Open the activity"]],
   flowNote: "This is a design concept for the experience, not a diagnostic tool or a substitute for professional support.",
@@ -108,7 +114,6 @@ const t = ar ? {
   lab: { basis: "From my project:", lit: "From published research:", limit: "Its limit:" },
   whyLabel: "Basis:",
   refsSum: "References", refsNote: "First author, year and title, so each paper can be found. I keep apart what the final report cites and what I added later to explain the decisions.", refsGp2Label: "Cited by the GP2 report", refsExtraLabel: "Added by me to explain the decisions; not among the references I recorded from the report",
-  c3: { n: "03", t: "The takeaway", lead: "The app is built and was tested with students; the test measured ease of use, not the app’s effect on well-being." },
   testSum: "What the test of the built app recorded",
   testRows: [["Students in moderated sessions", "6"], ["Finished all three scenarios unaided", "6 of 6"], ["Reported nothing difficult or confusing", "5 of 6"], ["Functional tests passed after two fixes", "15 of 15"]],
   limitsSum: "Limits of the test",
@@ -199,9 +204,18 @@ const refsExtra = [
   "Helsper et al. (2025). Under pressure: gifted students’ vulnerabilities, stressors, and coping mechanisms within a high achieving high school. Behavioral Sciences 15(2):235. doi:10.3390/bs15020235",
   "Valentine et al. (2025). A meta-analysis of persuasive design, engagement, and efficacy in 92 RCTs of mental health apps. npj Digital Medicine. doi:10.1038/s41746-025-01567-5",
   "University of Rochester Medical Center, Behavioral Health Partners blog (April 2018). 5-4-3-2-1 coping technique for anxiety.",
+  "Kress and Aue (2019). Learning to look at the bright side of life: attention bias modification training enhances optimism bias. Frontiers in Human Neuroscience 13:222. doi:10.3389/fnhum.2019.00222",
+  "Schoeneman Patel et al. (2022). Social cognition training improves recognition of distinct facial emotions and decreases misattribution errors in healthy individuals. Frontiers in Psychiatry 13:1026418. doi:10.3389/fpsyt.2022.1026418",
+  "Lieberman et al. (2007). Putting feelings into words: affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science 18(5):421–428. doi:10.1111/j.1467-9280.2007.01916.x",
+  "Nummenmaa et al. (2014). Bodily maps of emotions. PNAS 111(2):646–651. doi:10.1073/pnas.1321664111",
+  "Zainal and Newman (2023). A randomized controlled trial of a 14-day mindfulness ecological momentary intervention (MEMI) for generalized anxiety disorder. European Psychiatry 66(1):e12. doi:10.1192/j.eurpsy.2023.2",
 ];
-const ids = { interface: "mishkat-interface", idea: "mishkat-idea", takeaway: "mishkat-takeaway" };
+const ids = { map: "mishkat-map", games: "mishkat-games", mind: "mishkat-mind", research: "mishkat-research" };
 import Reflection from "./Reflection.astro";
+import LoopVideo from "./mishkat/LoopVideo.astro";
+import MoodMap from "./mishkat/MoodMap.astro";
+import MishkatGames from "./mishkat/MishkatGames.astro";
+import MishkatMind from "./mishkat/MishkatMind.astro";
 ---
 <article class="mk container-wide" data-mishkat>
   <a class="mk-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{t.back}</a>
@@ -215,48 +229,71 @@ import Reflection from "./Reflection.astro";
     </div>
   </header>
 
+  <section class="mk-made" aria-labelledby="mk-made-h">
+    <h2 id="mk-made-h">{t.made.h}</h2>
+    <p class="mk-made-lead">{t.made.lead}</p>
+    <ul class="mk-made-grid" role="list">
+      {t.made.items.map(([h, d], i) => <li><b dir="ltr">{`0${i + 1}`}</b><h3>{h}</h3><p>{d}</p></li>)}
+    </ul>
+    <p class="mk-note">{t.made.foot}</p>
+  </section>
+
   <nav class="mk-nav" aria-label={t.chapters} data-mk-nav>
     <ul role="list">
-      <li><a href={`#${ids.interface}`} data-ch={ids.interface}><b dir="ltr">{t.c1.n}</b>{t.c1.t}</a></li>
-      <li><a href={`#${ids.idea}`} data-ch={ids.idea}><b dir="ltr">{t.c2.n}</b>{t.c2.t}</a></li>
-      <li><a href={`#${ids.takeaway}`} data-ch={ids.takeaway}><b dir="ltr">{t.c3.n}</b>{t.c3.t}</a></li>
+      {([["map", t.c1], ["games", t.c2], ["mind", t.c3], ["research", t.c4]] as const).map(([k, c]) => (
+        <li><a href={`#${ids[k]}`} data-ch={ids[k]}><b dir="ltr">{c.n}</b>{c.t}</a></li>
+      ))}
     </ul>
   </nav>
 
-  <section class="mk-ch mk-ui" id={ids.interface} aria-labelledby="mk-c1">
+  <section class="mk-ch" id={ids.map} aria-labelledby="mk-c1">
     <header class="mk-ch-head">
       <p class="mk-num" dir="ltr">{t.c1.n}</p>
       <h2 id="mk-c1">{t.c1.t}</h2>
       <p>{t.c1.lead}</p>
     </header>
+    <figure class="mk-moodfig">
+      <LoopVideo locale={locale} name="mood" label={t.moodAlt} eager />
+      <figcaption>{t.moodCap}</figcaption>
+    </figure>
+    <MoodMap locale={locale} />
+    <p class="mk-note">{t.flowNote}</p>
     <ul class="mk-shots" role="list" aria-label={t.shotsLabel}>
-      {shots.map((s, i) => (
+      {screens.map((s) => (
         <li>
           <figure>
-            <span class="mk-phone"><img src={withBase(`/img/projects/mishkat/${s.file}.webp`)} width="393" height="852" alt={s.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" /></span>
-            <figcaption><b>{s.cap}</b><span>{s.note}</span><small class="mk-why"><b>{t.whyLabel}</b> {s.why}</small></figcaption>
+            <span class="mk-phone"><img src={withBase(`/img/projects/mishkat/app/${s.file}.webp`)} srcset={`${withBase(`/img/projects/mishkat/app/${s.file}.webp`)} 393w, ${withBase(`/img/projects/mishkat/app/${s.file}@2x.webp`)} 786w`} sizes="(min-width: 900px) 260px, 45vw" width="393" height="852" alt={s.alt} loading="lazy" decoding="async" /></span>
+            <figcaption><b>{s.cap}</b><span>{s.note}</span></figcaption>
           </figure>
         </li>
       ))}
     </ul>
-    <aside class="mk-role">
-      <h3>{t.role}</h3>
-      <ul>{t.roleList.map((r) => <li>{r}</li>)}</ul>
-    </aside>
-    <ReviewFlag locale={locale} required={["home_screen_capture", "running_app_screens"]} />
   </section>
 
-  <section class="mk-ch mk-idea" id={ids.idea} aria-labelledby="mk-c2">
+  <section class="mk-ch" id={ids.games} aria-labelledby="mk-c2">
     <header class="mk-ch-head">
       <p class="mk-num" dir="ltr">{t.c2.n}</p>
       <h2 id="mk-c2">{t.c2.t}</h2>
       <p>{t.c2.lead}</p>
     </header>
-    <figure class="mk-flow">
-      <figcaption>{t.flowLabel}</figcaption>
-      <ol>{t.flow.map(([n, label]) => <li><b dir="ltr">{n}</b><span>{label}</span></li>)}</ol>
-      <p class="mk-note">{t.flowNote}</p>
-    </figure>
+    <MishkatGames locale={locale} />
+  </section>
+
+  <section class="mk-ch" id={ids.mind} aria-labelledby="mk-c3">
+    <header class="mk-ch-head">
+      <p class="mk-num" dir="ltr">{t.c3.n}</p>
+      <h2 id="mk-c3">{t.c3.t}</h2>
+      <p>{t.c3.lead}</p>
+    </header>
+    <MishkatMind locale={locale} />
+  </section>
+
+  <section class="mk-ch" id={ids.research} aria-labelledby="mk-c4">
+    <header class="mk-ch-head">
+      <p class="mk-num" dir="ltr">{t.c4.n}</p>
+      <h2 id="mk-c4">{t.c4.t}</h2>
+      <p>{t.c4.lead}</p>
+    </header>
     <details class="mk-more">
       <summary>{t.researchSum}</summary>
       <div class="mk-more-body">
@@ -280,27 +317,9 @@ import Reflection from "./Reflection.astro";
             </article>
           ))}
         </div>
-        <ReviewFlag locale={locale} required={["breathing_exercise_parameters_basis", "privacy_design_response", "home_charts_design_response", "iteration_attribution_gp1_gp2", "own_notes_games_characters_mindfulness"]} />
+        <ReviewFlag locale={locale} required={["breathing_exercise_parameters_basis", "privacy_design_response", "home_charts_design_response", "iteration_attribution_gp1_gp2"]} />
       </div>
     </details>
-    <details class="mk-more">
-      <summary>{t.refsSum}</summary>
-      <div class="mk-more-body">
-        <p class="mk-note">{t.refsNote}</p>
-        <p class="mk-note"><strong>{t.refsGp2Label}</strong></p>
-        <ol class="mk-refs" dir="ltr" lang="en">{refsGp2.map((r) => <li>{r}</li>)}</ol>
-        <p class="mk-note"><strong>{t.refsExtraLabel}</strong></p>
-        <ol class="mk-refs" dir="ltr" lang="en">{refsExtra.map((r) => <li>{r}</li>)}</ol>
-      </div>
-    </details>
-  </section>
-
-  <section class="mk-ch mk-take" id={ids.takeaway} aria-labelledby="mk-c3">
-    <header class="mk-ch-head">
-      <p class="mk-num" dir="ltr">{t.c3.n}</p>
-      <h2 id="mk-c3">{t.c3.t}</h2>
-      <p>{t.c3.lead}</p>
-    </header>
     <details class="mk-more">
       <summary>{t.testSum}</summary>
       <div class="mk-more-body">
@@ -311,6 +330,16 @@ import Reflection from "./Reflection.astro";
     <details class="mk-more">
       <summary>{t.limitsSum}</summary>
       <div class="mk-more-body"><ul class="mk-list">{t.limits.map((d) => <li>{d}</li>)}</ul></div>
+    </details>
+    <details class="mk-more">
+      <summary>{t.refsSum}</summary>
+      <div class="mk-more-body">
+        <p class="mk-note">{t.refsNote}</p>
+        <p class="mk-note"><strong>{t.refsGp2Label}</strong></p>
+        <ol class="mk-refs" dir="ltr" lang="en">{refsGp2.map((r) => <li>{r}</li>)}</ol>
+        <p class="mk-note"><strong>{t.refsExtraLabel}</strong></p>
+        <ol class="mk-refs" dir="ltr" lang="en">{refsExtra.map((r) => <li>{r}</li>)}</ol>
+      </div>
     </details>
     <ReviewFlag locale={locale} required={["contribution_gp1_gp2"]} />
   </section>
@@ -369,6 +398,21 @@ import Reflection from "./Reflection.astro";
   .mk-role h3 { margin: 0; font-family: var(--font-heading); font-size: 1.35rem; }
   .mk-role ul, .mk-list { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-2); color: var(--text-secondary); line-height: 1.75; }
   .mk-role li::marker, .mk-list li::marker { color: var(--brand-secondary); }
+
+  /* What I designed and built. */
+  .mk-made { display: grid; gap: var(--space-4); padding: clamp(18px, 4vw, 40px); border-radius: var(--radius-32); border: 1px solid var(--border-subtle);
+    background: radial-gradient(80% 90% at 100% 0%, color-mix(in oklab, var(--brand-primary) 30%, transparent), transparent 65%), var(--surface-subtle); }
+  .mk-made h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem); line-height: 1.2; }
+  .mk-made-lead { margin: 0; max-inline-size: 44rem; font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem); line-height: 1.75; color: var(--text-primary); }
+  .mk-made-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  @media (min-width: 900px) { .mk-made-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .mk-made-grid li { display: grid; gap: 6px; align-content: start; padding: 16px 18px; border-radius: var(--radius-20); background: var(--surface-default); border: 1px solid var(--border-subtle); }
+  .mk-made-grid b { font-family: var(--font-latin); font-size: .85rem; color: var(--text-accent); letter-spacing: .06em; }
+  .mk-made-grid h3 { margin: 0; font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.35; }
+  .mk-made-grid p { margin: 0; color: var(--text-secondary); line-height: 1.75; }
+  .mk-moodfig { margin: 0; display: grid; gap: var(--space-3); justify-items: center; }
+  @media (min-width: 760px) { .mk-moodfig { grid-template-columns: minmax(200px, 260px) minmax(0, 24rem); align-items: center; justify-content: start; justify-items: start; } }
+  .mk-moodfig figcaption { color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }
 
   /* Chapter 2: the three-step path. */
   .mk-flow { margin: 0; display: grid; gap: var(--space-3); padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-24); border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
@@ -438,7 +482,7 @@ import Reflection from "./Reflection.astro";
   // A chapter link opened with a query string can land at the top after Astro restores history; reveal it.
   function revealChapter() {
     const hash = location.hash;
-    if (!/^#mishkat-(?:idea|interface|takeaway)$/.test(hash)) return;
+    if (!/^#mishkat-(?:map|games|mind|research)$/.test(hash)) return;
     requestAnimationFrame(() => {
       if (location.hash !== hash || scrollY !== 0) return;
       document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });

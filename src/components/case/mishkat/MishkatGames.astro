@@ -1,0 +1,85 @@
+---
+/**
+ * Mishkat's two games, each with a loop from the live app, the idea, the skill it trains, its in-game language,
+ * and the published research behind the direction (with its limit). Research claims were checked against the papers.
+ */
+import type { Locale } from "../../../lib/i18n";
+import LoopVideo from "./LoopVideo.astro";
+import EvidenceDot from "../../work/EvidenceDot.astro";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const L = ar
+  ? { idea: "الفكرة", skill: "ما تدرّبه", voice: "لغة اللعبة", research: "الأساس البحثي", limit: "حدّه:" }
+  : { idea: "The idea", skill: "What it trains", voice: "How it speaks", research: "The research behind it", limit: "Its limit:" };
+type Game = { id: string; video: string; alt: string; h: string; idea: string; skill: string; voice?: string[]; lit: string; limit: string };
+const games: Game[] = ar ? [
+  { id: "smile", video: "game-smile", h: "الوجه المبتسم",
+    alt: "مقطع من التطبيق: في كل جولة شبكة من الشخصيات، يُلمس الوجه المبتسم فتبدأ جولة جديدة، وبعد ثلاث جولات تظهر «أحسنت».",
+    idea: "في كل جولة شبكة من الشخصيات، وبينها وجه مبتسم واحد. يلمسه الطالب فتبدأ جولة جديدة، وبعد ثلاث جولات تظهر «أحسنت». ولا توجد فيها خسارة.",
+    skill: "توجيه الانتباه إلى الإشارة الإيجابية بين إشارات أخرى.",
+    lit: "<bdi>Kress</bdi> و<bdi>Aue</bdi> (2019): تدرّب 149 مشاركًا يوميًا لأسبوعين على 80 محاولة توجّه الانتباه نحو الوجوه المتقبّلة وبعيدًا عن الرافضة، فزاد عندهم الانحياز التفاؤلي المقارن، ولم يزد في التدريب الضابط.",
+    limit: "في الدراسة تدريب يومي لأسبوعين، ولعبة مشكاة ثلاث جولات قصيرة. الورقة تدعم الاتجاه، ولم يُقَس أثر اللعبة." },
+  { id: "cards", video: "game-cards", h: "بطاقات المشاعر",
+    alt: "مقطع من التطبيق: لعبة بطاقات من 12 بطاقة، تُقلب كل بطاقتين، والمتطابقتان تبقيان مكشوفتين حتى تكتمل الأزواج الستة وتظهر «أحسنت».",
+    idea: "12 بطاقة، ستة أزواج من شخصيات المشاعر. يقلب الطالب بطاقتين: إذا تطابقتا بقيتا مكشوفتين، وإذا اختلفتا عادتا مقلوبتين.",
+    skill: "تمييز المشاعر من شكل الشخصية ولونها.",
+    voice: ["عند الخطأ: «مو مشكلة، نجرّب من جديد» أو «محاولة حلوة، نعيدها بهدوء؟»", "عند التطابق: «رائع! نكمل»", "في النهاية: «اكتملت أزواج المشاعر، ومنحت نفسك لحظة ممتعة وهادئة»"],
+    lit: "<bdi>Schoeneman Patel</bdi> وزملاؤها (2022): تجربة عشوائية مضبوطة على مشاركين أصحاء. تدريب حاسوبي على الإدراك الاجتماعي مدته 10.5 ساعات خلال أسبوعين إلى ثلاثة، مقارنةً بألعاب ضابطة، حسّن التعرّف على مشاعر بعينها في الوجوه وقلّل أخطاء الخلط بينها.",
+    limit: "الدراسة اختبرت برنامجًا كاملًا من 12 تمرينًا (<bdi>SocialVille</bdi>)، لا لعبة ذاكرة. فهي تدعم اتجاه التدريب على تمييز المشاعر، ولا تثبت أثر لعبة مشكاة." },
+] : [
+  { id: "smile", video: "game-smile", h: "Smiling face",
+    alt: "Clip from the app: each round is a grid of characters; tapping the smiling face starts a new round, and after three rounds “Well done” appears.",
+    idea: "Each round is a grid of characters with one smiling face among them. The student taps it and a new round begins; after three rounds, “Well done”. There is no losing state.",
+    skill: "Turning attention towards the positive cue among other cues.",
+    lit: "<bdi>Kress</bdi> and <bdi>Aue</bdi> (2019): 149 participants trained daily for two weeks on 80 trials that directed attention towards accepting faces and away from rejecting ones; their comparative optimism bias rose, and it did not in the control training.",
+    limit: "The study trained daily for two weeks; Mishkat’s game is three short rounds. The paper supports the direction; the game’s effect was not measured." },
+  { id: "cards", video: "game-cards", h: "Feeling cards",
+    alt: "Clip from the app: a 12-card memory game; two cards are turned at a time, matching pairs stay face up until all six pairs are found and “Well done” appears.",
+    idea: "12 cards, six pairs of feeling characters. The student turns two cards: a match stays face up, a miss turns back over.",
+    skill: "Telling feelings apart by a character’s shape and colour.",
+    voice: ["On a miss: “No problem, let’s try again” or “Nice try, shall we redo it calmly?”", "On a match: “Great! Keep going”", "At the end: “You completed the feeling pairs and gave yourself a fun, calm moment”"],
+    lit: "<bdi>Schoeneman Patel</bdi> and colleagues (2022): a randomised controlled trial with healthy participants. Computerised social-cognition training of 10.5 hours over two to three weeks, against control games, improved recognition of distinct facial emotions and cut misattribution errors.",
+    limit: "The study tested a full 12-exercise programme (<bdi>SocialVille</bdi>), not a memory game. It supports training emotion recognition as a direction; it does not prove the effect of Mishkat’s game." },
+];
+---
+<div class="mg">
+  {games.map((g, i) => (
+    <article class="mg-card" id={`mishkat-game-${g.id}`}>
+      <LoopVideo locale={locale} name={g.video} label={g.alt} />
+      <div class="mg-body">
+        <p class="mg-n" dir="ltr">{`0${i + 1}`}</p>
+        <h3>{g.h}</h3>
+        <dl class="mg-dl">
+          <div><dt>{L.idea}</dt><dd>{g.idea}</dd></div>
+          <div><dt>{L.skill}</dt><dd>{g.skill}</dd></div>
+          {g.voice && <div><dt>{L.voice}</dt><dd><ul role="list" class="mg-voice">{g.voice.map((v) => <li>{v}</li>)}</ul></dd></div>}
+        </dl>
+        <div class="mg-lit">
+          <p class="mg-lit-h"><EvidenceDot status="early" locale={locale} small />{L.research}</p>
+          <p set:html={g.lit} />
+          <p class="mg-lim"><b>{L.limit}</b> <span set:html={g.limit} /></p>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .mg { display: grid; gap: var(--space-5); }
+  .mg-card { display: grid; gap: var(--space-5); align-items: start; padding: clamp(16px, 3.5vw, 36px); border-radius: var(--radius-32); border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
+  @media (min-width: 820px) { .mg-card { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); } }
+  .mg-body { display: grid; gap: var(--space-3); }
+  .mg-n { margin: 0; font-family: var(--font-latin); font-weight: 700; color: var(--text-accent); letter-spacing: .08em; }
+  .mg-body h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.2; }
+  .mg-dl { margin: 0; display: grid; gap: var(--space-3); }
+  .mg-dl dt { font-weight: 650; color: var(--text-accent); margin-block-end: 2px; }
+  .mg-dl dd { margin: 0; color: var(--text-secondary); line-height: 1.8; }
+  .mg-voice { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .mg-voice li { padding: 8px 12px; border-radius: var(--radius-12); background: var(--surface-default); border: 1px solid var(--border-subtle); line-height: 1.7; }
+  .mg-lit { display: grid; gap: var(--space-2); padding: 14px 16px; border-radius: var(--radius-16); background: var(--surface-default); border: 1px solid var(--border-subtle); }
+  .mg-lit p { margin: 0; color: var(--text-secondary); line-height: 1.8; }
+  .mg-lit-h { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text-primary) !important; }
+  .mg-lim { color: var(--text-muted) !important; font-size: .95rem; }
+  .mg-lim b { color: var(--text-primary); font-weight: 650; }
+</style>

@@ -1,0 +1,113 @@
+---
+/**
+ * Mishkat's mindfulness experience: two paths, each with a loop from the live app, its steps as built,
+ * the design decisions, and the research behind the direction (claims checked against the papers).
+ */
+import type { Locale } from "../../../lib/i18n";
+import LoopVideo from "./LoopVideo.astro";
+import EvidenceDot from "../../work/EvidenceDot.astro";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const L = ar
+  ? { steps: "الخطوات كما في التطبيق", decisions: "قراراتي فيه", research: "الأساس البحثي", limit: "حدّه:" }
+  : { steps: "The steps as built", decisions: "My decisions in it", research: "The research behind it", limit: "Its limit:" };
+type Path = { id: string; video: string; alt: string; q: string; h: string; steps: [string, string][]; decisions?: string[]; lit: string[]; limit: string };
+const paths: Path[] = ar ? [
+  { id: "senses", video: "senses", q: "ماذا يحدث حولي؟", h: "فعّل حواسك",
+    alt: "مقطع من التطبيق: ثلاث خطوات مرقّمة، ملاحظة ثم إنصات ثم إحساس، لكل خطوة أمثلة، وفي النهاية «أحسنت».",
+    steps: [["ملاحظة", "ثلاثة أشياء يراها حوله، يقولها بصوت مسموع."], ["إنصات", "صوتان يسمعهما، مثل صوت قريب وآخر بعيد."], ["إحساس", "إحساس واحد في الجسم، مثل يد ماسكة الجوال أو قدم على الأرض."]],
+    decisions: [
+      "اختصرت تقنية التأريض المعروفة <bdi>5-4-3-2-1</bdi>، وفيها 15 ملاحظة، إلى <bdi>3-2-1</bdi>، وفيها ست ملاحظات.",
+      "لكل خطوة أمثلة جاهزة، فلا يبدأ الطالب من فراغ.",
+      "في خطوة الإنصات يُحسب الصمت أيضًا، وفي خطوة الجسم يكفي أي إحساس صغير، فلا توجد إجابة خاطئة.",
+    ],
+    lit: ["تقنية التأريض <bdi>5-4-3-2-1</bdi> كما تشرحها صفحة المركز الطبي لجامعة روتشستر: تسمية أشياء تُرى وتُلمس وتُسمع وتُشم وتُذاق لإعادة الانتباه إلى اللحظة."],
+    limit: "الاختصار قرار تصميمي يقلّل عدد الملاحظات، ولم يُقَس أثره على الانتباه ولا على التوتر." },
+  { id: "feel", video: "feel", q: "ماذا يحدث بداخلي؟", h: "افهم شعورك",
+    alt: "مقطع من التطبيق: خمس مراحل، اختيار الشعور وتتغيّر الشخصية معه، ثم مكانه في الجسم، ثم شدّته، ثم ملخص، ثم اختيار خطوة صغيرة.",
+    steps: [["شعورك", "يختار كلمة واحدة من ست، وتتغيّر الشخصية مع كل كلمة."], ["مكانه", "يحدّد أين يحسّ الشعور في جسمه، ومن الخيارات «ما أدري»."], ["شدّته", "من 1 خفيف إلى 5 قوي."], ["الملخص", "يرى اختياراته في سطر: الشعور، ومكانه، وقوته."], ["احتياجك", "يختار خطوة صغيرة: يهدأ قليلًا، أو يأخذ استراحة، أو يكلّم شخصًا يثق فيه، أو يكمل يومه."]],
+    decisions: [
+      "«ما أدري» خيار صحيح في مرحلة الجسم، فلا يُجبَر الطالب على إجابة.",
+      "المقياس خمس درجات فقط، مع جملة تشرح طرفيه.",
+      "آخر مرحلة تسأل عمّا يحتاجه الطالب الآن، ومن خياراتها التواصل مع شخص يثق فيه.",
+    ],
+    lit: [
+      "<bdi>Lieberman</bdi> وزملاؤه (2007): في تجربة تصوير دماغي على 30 بالغًا، خفّضت تسمية الشعور بالكلمات استجابة اللوزة الدماغية للصور السلبية، مقارنةً بطرق أخرى لمعالجة الصورة.",
+      "<bdi>Nummenmaa</bdi> وزملاؤه (2014): لوّن 701 مشارك على صورة جسم أين يحسّون كل شعور، فظهرت خريطة مميّزة لكل شعور، متسقة بين عينات من غرب أوروبا وشرق آسيا.",
+      "<bdi>Zainal</bdi> و<bdi>Newman</bdi> (2023): تدخّل قصير لليقظة عبر الجوال لمدة 14 يومًا، مقارنةً بالمراقبة الذاتية وحدها، على 110 بالغين مشخّصين بالقلق العام، خفّض شدّة القلق والتفكير المتكرر أكثر. ووصف المؤلفان الأثر بالمتواضع.",
+    ],
+    limit: "الدراسات الثلاث على بالغين، ولم يُقَس أثر هذا المسار على الطلبة. ومقياس الخمس درجات وخيار «ما أدري» قرارات تصميمية." },
+] : [
+  { id: "senses", video: "senses", q: "What is happening around me?", h: "Wake your senses",
+    alt: "Clip from the app: three numbered steps, notice, listen and feel, each with examples, then “Well done”.",
+    steps: [["Notice", "Three things you see around you, said out loud."], ["Listen", "Two sounds you hear, such as one near and one far."], ["Feel", "One sensation in your body, such as a hand holding the phone or a foot on the floor."]],
+    decisions: [
+      "I shortened the well-known <bdi>5-4-3-2-1</bdi> grounding technique, with 15 observations, to <bdi>3-2-1</bdi>, with six.",
+      "Every step comes with ready examples, so the student never starts from nothing.",
+      "In the listening step silence counts too, and in the body step any small sensation is enough, so there is no wrong answer.",
+    ],
+    lit: ["The <bdi>5-4-3-2-1</bdi> grounding technique as a University of Rochester Medical Center page explains it: naming things you see, touch, hear, smell and taste to bring attention back to the moment."],
+    limit: "The shortening is a design decision that cuts the number of observations; its effect on attention or stress was not measured." },
+  { id: "feel", video: "feel", q: "What is happening inside me?", h: "Understand your feeling",
+    alt: "Clip from the app: five stages, choosing a feeling while the character changes with it, then where it sits in the body, how strong it is, a summary, and one small step.",
+    steps: [["Feeling", "Pick one word out of six; the character changes with each word."], ["Where", "Where the feeling sits in the body, with “I don’t know” as an option."], ["Strength", "From 1, light, to 5, strong."], ["Summary", "The choices in one line: the feeling, where it sits, how strong."], ["What you need", "Pick a small step: calm down a little, take a break, talk to someone you trust, or carry on with the day."]],
+    decisions: [
+      "“I don’t know” is a valid answer in the body stage, so the student is never forced to answer.",
+      "The scale has only five points, with a line explaining its two ends.",
+      "The last stage asks what the student needs now, and one option is reaching out to someone they trust.",
+    ],
+    lit: [
+      "<bdi>Lieberman</bdi> and colleagues (2007): in a brain-imaging study of 30 adults, putting a feeling into words lowered the amygdala’s response to negative images, compared with other ways of processing the image.",
+      "<bdi>Nummenmaa</bdi> and colleagues (2014): 701 participants coloured where they felt each emotion on a body outline; each emotion had a distinct map, consistent across West European and East Asian samples.",
+      "<bdi>Zainal</bdi> and <bdi>Newman</bdi> (2023): a 14-day brief mindfulness intervention on the phone, against self-monitoring alone, in 110 adults diagnosed with generalised anxiety disorder, reduced anxiety severity and repetitive thinking more. The authors call the effect modest.",
+    ],
+    limit: "All three studies are on adults, and this path’s effect on students was not measured. The five-point scale and the “I don’t know” option are design decisions." },
+];
+---
+<div class="mi">
+  {paths.map((p) => (
+    <article class="mi-card" id={`mishkat-mind-${p.id}`}>
+      <LoopVideo locale={locale} name={p.video} label={p.alt} />
+      <div class="mi-body">
+        <p class="mi-q">{p.q}</p>
+        <h3>{p.h}</h3>
+        <p class="mi-sub">{L.steps}</p>
+        <ol class="mi-steps" role="list">
+          {p.steps.map(([h, d], i) => <li><b dir="ltr">{`0${i + 1}`}</b><span><strong>{h}</strong> {d}</span></li>)}
+        </ol>
+        {p.decisions && <>
+          <p class="mi-sub">{L.decisions}</p>
+          <ul class="mi-dec">{p.decisions.map((d) => <li set:html={d} />)}</ul>
+        </>}
+        <div class="mi-lit">
+          <p class="mi-lit-h"><EvidenceDot status="early" locale={locale} small />{L.research}</p>
+          {p.lit.map((x) => <p set:html={x} />)}
+          <p class="mi-lim"><b>{L.limit}</b> <span set:html={p.limit} /></p>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .mi { display: grid; gap: var(--space-5); }
+  .mi-card { display: grid; gap: var(--space-5); align-items: start; padding: clamp(16px, 3.5vw, 36px); border-radius: var(--radius-32); border: 1px solid var(--border-subtle); background: var(--surface-subtle); }
+  @media (min-width: 820px) { .mi-card { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); } }
+  .mi-body { display: grid; gap: var(--space-3); }
+  .mi-q { margin: 0; color: var(--text-accent); font-weight: 650; }
+  .mi-body h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.2; }
+  .mi-sub { margin: var(--space-2) 0 0; font-weight: 650; color: var(--text-primary); }
+  .mi-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .mi-steps li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: var(--radius-12); background: var(--surface-default); border: 1px solid var(--border-subtle); line-height: 1.75; color: var(--text-secondary); }
+  .mi-steps b { flex: none; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--action-default); color: var(--text-inverse); font-family: var(--font-latin); font-size: .85rem; }
+  :global(:root[data-theme="light"]) .mi-steps b { color: #fff; }
+  .mi-steps strong { color: var(--text-primary); font-weight: 650; }
+  .mi-dec { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; color: var(--text-secondary); line-height: 1.8; }
+  .mi-dec li::marker { color: var(--brand-secondary); }
+  .mi-lit { display: grid; gap: var(--space-2); padding: 14px 16px; border-radius: var(--radius-16); background: var(--surface-default); border: 1px solid var(--border-subtle); }
+  .mi-lit p { margin: 0; color: var(--text-secondary); line-height: 1.8; }
+  .mi-lit-h { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text-primary) !important; }
+  .mi-lim { color: var(--text-muted) !important; font-size: .95rem; }
+  .mi-lim b { color: var(--text-primary); font-weight: 650; }
+</style>

@@ -1,0 +1,77 @@
+---
+/**
+ * A short screen recording from the live Mishkat app, shown in a phone frame.
+ * Plays muted on a loop only while it is on screen; a visible button pauses it (WCAG 2.2.2).
+ * Under prefers-reduced-motion it does not start by itself: the poster shows until the visitor presses play.
+ */
+import type { Locale } from "../../../lib/i18n";
+import { withBase } from "../../../lib/i18n";
+export interface Props { locale: Locale; name: string; label: string; eager?: boolean; }
+const { locale, name, label, eager = false } = Astro.props;
+const ar = locale === "ar";
+const t = ar ? { pause: "إيقاف المقطع", play: "تشغيل المقطع" } : { pause: "Pause the clip", play: "Play the clip" };
+---
+<div class="lv" data-lv>
+  <span class="lv-phone">
+    <video muted loop playsinline preload={eager ? "metadata" : "none"} width="600" height="1298"
+      poster={withBase(`/img/projects/mishkat/loops/${name}.webp`)} aria-label={label} data-lv-video>
+      <source src={withBase(`/video/mishkat/${name}.webm`)} type="video/webm" />
+      <source src={withBase(`/video/mishkat/${name}.mp4`)} type="video/mp4" />
+    </video>
+  </span>
+  <button class="lv-btn" type="button" data-lv-btn data-play={t.play} data-pause={t.pause} aria-label={t.play}>
+    <svg class="lv-i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+    <svg class="lv-i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+  </button>
+</div>
+
+<style>
+  .lv { position: relative; inline-size: 100%; max-inline-size: 300px; justify-self: center; }
+  .lv-phone { display: block; padding: 6px; border-radius: 34px; background: var(--id-ink, #0e121c); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .75); }
+  .lv video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 600 / 1298; border-radius: 28px; background: #fafafa; object-fit: cover; }
+  .lv-btn { position: absolute; inset-block-end: 16px; inset-inline-end: 16px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / .35); background: rgb(14 18 28 / .72); color: #fff; cursor: pointer;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .lv-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .lv-btn .lv-i-pause { display: none; }
+  .lv[data-playing] .lv-btn .lv-i-pause { display: block; }
+  .lv[data-playing] .lv-btn .lv-i-play { display: none; }
+</style>
+
+<script>
+  // One observer for every loop on the page: play while visible, pause when not, never against the visitor's choice.
+  function bind() {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const boxes = [...document.querySelectorAll<HTMLElement>("[data-lv]:not([data-lv-bound])")];
+    if (!boxes.length) return;
+    const sync = (box: HTMLElement) => {
+      const v = box.querySelector("video")!;
+      const btn = box.querySelector<HTMLButtonElement>("[data-lv-btn]")!;
+      const on = !v.paused;
+      box.toggleAttribute("data-playing", on);
+      btn.setAttribute("aria-label", (on ? btn.dataset.pause : btn.dataset.play) ?? "");
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const box = e.target as HTMLElement;
+        const v = box.querySelector("video")!;
+        if (e.isIntersecting && !box.dataset.userPaused && !reduce) v.play().catch(() => {});
+        else if (!e.isIntersecting && !v.paused) v.pause();
+      }
+    }, { threshold: 0.35 });
+    for (const box of boxes) {
+      box.setAttribute("data-lv-bound", "");
+      const v = box.querySelector("video")!;
+      const btn = box.querySelector<HTMLButtonElement>("[data-lv-btn]")!;
+      v.addEventListener("play", () => sync(box));
+      v.addEventListener("pause", () => sync(box));
+      btn.addEventListener("click", () => {
+        if (v.paused) { delete box.dataset.userPaused; v.play().catch(() => {}); }
+        else { box.dataset.userPaused = "1"; v.pause(); }
+      });
+      io.observe(box);
+    }
+  }
+  document.addEventListener("astro:page-load", bind);
+  bind();
+</script>

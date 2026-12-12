@@ -1,0 +1,120 @@
+---
+/**
+ * The nine feelings of Mishkat's mood check-in, each with the colour the app gives it and the activity it leads to.
+ * Mapping and colours: as built in the live app (colours sampled from its mood sheet) and as listed in the GP2 report.
+ * Without JavaScript every feeling and its activity is listed; with it, one is shown at a time.
+ */
+import type { Locale } from "../../../lib/i18n";
+import { withBase } from "../../../lib/i18n";
+import LoopVideo from "./LoopVideo.astro";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+
+type Act = { name: string; desc: string; media: { video?: string; img?: string; alt: string } };
+const acts: Record<string, Act> = ar ? {
+  focus: { name: "جلسة تركيز", desc: "يكتب الطالب مهمة واحدة ويختار مدتها، من 25 إلى 60 دقيقة.", media: { img: "focus-session", alt: "شاشة «تخصيص الجلسة»: حقل لكتابة المهمة، وأزرار المدة 25 و35 و45 و60 دقيقة، وزر بدء الجلسة." } },
+  journal: { name: "مساحة التدوين", desc: "موضوع جاهز يساعد على بدء الكتابة، مثل «قلق» أو «شي أسعدك» أو «رسالة للنفس».", media: { img: "journal-topics", alt: "نافذة اختيار موضوع للتدوين، فيها ستة مواضيع ملوّنة: قلق، ضغط، لحظة جميلة، شي أسعدك، رسالة للنفس، فضفضة." } },
+  senses: { name: "فعّل حواسك", desc: "ثلاث خطوات تعيد الانتباه لما حوله: ثلاثة أشياء يراها، وصوتان يسمعهما، وإحساس واحد في جسمه.", media: { video: "senses", alt: "مقطع من التطبيق: خطوات «فعّل حواسك» الثلاث، ثم شاشة «أحسنت»." } },
+  smile: { name: "لعبة الوجه المبتسم", desc: "يبحث عن الوجه المبتسم بين الشخصيات، جولة بعد جولة.", media: { video: "game-smile", alt: "مقطع من التطبيق: ثلاث جولات من لعبة الوجه المبتسم، ثم شاشة «أحسنت»." } },
+  feel: { name: "افهم شعورك", desc: "يسمّي شعوره، ثم مكانه في جسمه، ثم شدّته، ثم يختار الخطوة التي يحتاجها.", media: { video: "feel", alt: "مقطع من التطبيق: مراحل «افهم شعورك» الخمس، وتتغيّر الشخصية مع كل شعور." } },
+  breath: { name: "أطفئ الضغط", desc: "تمرين تنفّس في أربع جولات: شهيق، ثم حبس، ثم زفير، مع عدّ ظاهر.", media: { video: "breath", alt: "مقطع من التطبيق: جولة من تمرين «أطفئ الضغط»، دائرة تكبر وتصغر مع الشهيق والحبس والزفير." } },
+  ai: { name: "اسأل مِشكاة", desc: "مرافق ذكي يشاركه الطالب ما يشغل تفكيره. حدوده مكتوبة: لا تشخيص، ويوجّه إلى بالغ موثوق أو مختص عند أي إشارة خطر.", media: { img: "ai-companion", alt: "شاشة «اسأل مِشكاة»: شخصية برتقالية مبتسمة، وترحيب «أهلًا أنا مِشكاة، مرافقك الذكي»، وزر لبدء المحادثة." } },
+} : {
+  focus: { name: "Focus session", desc: "The student writes one task and picks a length from 25 to 60 minutes.", media: { img: "focus-session", alt: "The “customise session” sheet: a task field, length buttons for 25, 35, 45 and 60 minutes, and a Start session button." } },
+  journal: { name: "Journaling space", desc: "A ready topic to start writing from, such as “worry”, “something that made me happy” or “a note to myself”.", media: { img: "journal-topics", alt: "The “pick a journaling topic” dialog with six coloured topics." } },
+  senses: { name: "Wake your senses", desc: "Three steps that bring attention back to the room: three things you see, two sounds you hear, one sensation in your body.", media: { video: "senses", alt: "Clip from the app: the three steps of “Wake your senses”, then the “Well done” screen." } },
+  smile: { name: "Smiling-face game", desc: "Find the smiling face among the characters, round after round.", media: { video: "game-smile", alt: "Clip from the app: three rounds of the smiling-face game, then the “Well done” screen." } },
+  feel: { name: "Understand your feeling", desc: "Name the feeling, then where it sits in the body, then how strong it is, then choose the step you need.", media: { video: "feel", alt: "Clip from the app: the five stages of “Understand your feeling”; the character changes with each feeling." } },
+  breath: { name: "Release the pressure", desc: "A breathing exercise in four rounds: breathe in, hold, breathe out, with a visible count.", media: { video: "breath", alt: "Clip from the app: one round of “Release the pressure”, a circle growing and shrinking with each breath." } },
+  ai: { name: "Ask Mishkat", desc: "An AI companion the student can talk to. Its limits are written down: no diagnosis, and it points to a trusted adult or a professional at any sign of danger.", media: { img: "ai-companion", alt: "The “Ask Mishkat” screen: a smiling orange character, a greeting, and a Start conversation button." } },
+};
+const moods: { key: string; name: string; c: string; act: keyof typeof acts }[] = [
+  { key: "excited", name: ar ? "متحمس" : "Excited", c: "#fee388", act: "focus" },
+  { key: "happy", name: ar ? "سعيد" : "Happy", c: "#7ce2ab", act: "journal" },
+  { key: "relaxed", name: ar ? "مسترخي" : "Relaxed", c: "#89dad3", act: "senses" },
+  { key: "calm", name: ar ? "هادئ" : "Calm", c: "#8fceff", act: "focus" },
+  { key: "bored", name: ar ? "ملول" : "Bored", c: "#fdb328", act: "smile" },
+  { key: "sad", name: ar ? "حزين" : "Sad", c: "#5ab4fd", act: "journal" },
+  { key: "annoyed", name: ar ? "منزعج" : "Annoyed", c: "#fda8a1", act: "feel" },
+  { key: "stressed", name: ar ? "متوتر" : "Stressed", c: "#938dcc", act: "breath" },
+  { key: "neutral", name: ar ? "محايد" : "Neutral", c: "#a4a4a4", act: "ai" },
+];
+const start = "stressed";
+const t = ar
+  ? { pick: "المشاعر التسعة", leads: "يقود إلى", note: "الألوان والربط كما في التطبيق المنفّذ وتقرير المشروع النهائي. الربط قرار تصميمي من بحثي، ولم يُقَس أثره على مزاج الطلبة." }
+  : { pick: "The nine feelings", leads: "leads to", note: "Colours and pairings as built in the app and listed in the project’s final report. The pairing is a design decision from my research; its effect on students’ mood was not measured." };
+---
+<div class="mm" data-mm>
+  <div class="mm-pick" role="group" aria-label={t.pick} data-mm-pick>
+    {moods.map((m) => (
+      <button type="button" class="mm-chip" data-mm-key={m.key} aria-pressed={m.key === start ? "true" : "false"} aria-controls={`mm-${m.key}`} style={`--mm:${m.c}`}>
+        <span class="mm-dot" aria-hidden="true"></span>{m.name}
+      </button>
+    ))}
+  </div>
+  <div class="mm-panels" aria-live="polite">
+    {moods.map((m) => {
+      const a = acts[m.act];
+      return (
+        <section class="mm-panel" id={`mm-${m.key}`} data-mm-panel={m.key} style={`--mm:${m.c}`} aria-label={`${m.name} — ${a.name}`}>
+          <div class="mm-text">
+            <p class="mm-from"><span class="mm-dot" aria-hidden="true"></span><b>{m.name}</b> <span>{t.leads}</span></p>
+            <h3>{a.name}</h3>
+            <p>{a.desc}</p>
+          </div>
+          <div class="mm-media">
+            {a.media.video
+              ? <LoopVideo locale={locale} name={a.media.video} label={a.media.alt} />
+              : <span class="mm-phone"><img src={withBase(`/img/projects/mishkat/app/${a.media.img}.webp`)} srcset={`${withBase(`/img/projects/mishkat/app/${a.media.img}.webp`)} 393w, ${withBase(`/img/projects/mishkat/app/${a.media.img}@2x.webp`)} 786w`} sizes="300px" width="393" height="852" alt={a.media.alt} loading="lazy" decoding="async" /></span>}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+  <p class="mm-note">{t.note}</p>
+</div>
+
+<style>
+  .mm { display: grid; gap: var(--space-4); padding: clamp(16px, 3.5vw, 36px); border-radius: var(--radius-32); border: 1px solid var(--border-subtle);
+    background: radial-gradient(70% 60% at 50% 0%, color-mix(in oklab, var(--brand-primary) 22%, transparent), transparent 70%), var(--surface-subtle); }
+  .mm-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mm-chip { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 14px 16px; border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong); background: var(--surface-default); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer;
+    transition: background var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+  .mm-chip[aria-pressed="true"] { border-color: var(--mm); background: color-mix(in oklab, var(--mm) 26%, var(--surface-default)); box-shadow: inset 0 0 0 1px var(--mm); }
+  .mm-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .mm-dot { inline-size: 14px; block-size: 14px; border-radius: 50%; background: var(--mm); box-shadow: 0 0 0 2px color-mix(in oklab, var(--mm) 35%, transparent); flex: none; }
+  .mm-panels { display: grid; gap: var(--space-5); }
+  .mm-panel { display: grid; gap: var(--space-4); align-items: center; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2); }
+  @media (min-width: 760px) { .mm-panel { grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); } }
+  :global(.mm[data-js]) .mm-panel:not([data-on]) { display: none; }
+  .mm-text { display: grid; gap: var(--space-2); max-inline-size: 30rem; }
+  .mm-from { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+  .mm-from b { color: var(--text-primary); }
+  .mm-text h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.2; }
+  .mm-text p:last-child { margin: 0; color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }
+  .mm-media { display: grid; }
+  .mm-phone { display: block; inline-size: 100%; max-inline-size: 300px; justify-self: center; padding: 6px; border-radius: 34px; background: var(--id-ink, #0e121c); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .75); }
+  .mm-phone img { display: block; inline-size: 100%; block-size: auto; border-radius: 28px; }
+  .mm-note { margin: 0; color: var(--text-muted); font-size: .9rem; line-height: 1.7; }
+  @media (prefers-reduced-motion: reduce) { .mm-chip { transition: none; } }
+</style>
+
+<script>
+  function bindMM() {
+    for (const root of document.querySelectorAll<HTMLElement>("[data-mm]:not([data-js])")) {
+      root.setAttribute("data-js", "");
+      const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-mm-key]")];
+      const panels = [...root.querySelectorAll<HTMLElement>("[data-mm-panel]")];
+      const show = (key: string) => {
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.mmKey === key)));
+        panels.forEach((p) => p.toggleAttribute("data-on", p.dataset.mmPanel === key));
+      };
+      show(chips.find((c) => c.getAttribute("aria-pressed") === "true")?.dataset.mmKey ?? chips[0].dataset.mmKey!);
+      chips.forEach((c) => c.addEventListener("click", () => show(c.dataset.mmKey!)));
+    }
+  }
+  document.addEventListener("astro:page-load", bindMM);
+  bindMM();
+</script>
