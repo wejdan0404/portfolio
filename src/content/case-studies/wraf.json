@@ -13,7 +13,7 @@
       "src": "/img/projects/wraf/recipe-butterfly-pea.webp",
       "alt": {
         "en": "Recipe · Iced Butterfly Pea Flower Tea Latte",
-        "ar": "وصفة · شاي زهرة البازلاء المثلّج"
+        "ar": "وصفة · لاتيه الشاي الأزرق المثلّج"
       },
       "w": 428,
       "h": 926
@@ -125,14 +125,14 @@
     }
   ],
   "closing": {
-    "en": "The documents record no redesign after the test, so no post-test results are claimed.",
-    "ar": "لا تسجّل الوثائق إعادة تصميم بعد الاختبار، لذا لا تُدَّعى نتائج بعده."
+    "en": "In 2026 I redesigned the app and applied the three fixes the participants asked for. The new version has not been tested with users yet, so no post-test results are claimed.",
+    "ar": "في 2026 أعدت تصميم التطبيق وطبّقت الإصلاحات الثلاثة التي طلبها المشاركون. النسخة الجديدة لم تُختبر مع مستخدمين بعد، فلا أدّعي نتائج لها."
   },
   "images": [],
   "flags": {
     "contentRequired": [
       "reflection",
-      "post_test_iteration_and_final_screens",
+      "post_test_redesign_user_test",
       "uizard_persuasive_screens",
       "fidelity_prototype_screens",
       "survey_and_interview_results",

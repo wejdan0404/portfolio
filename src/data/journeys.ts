@@ -109,8 +109,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   wraf: {
     lead: {
-      ar: "من الملخص الأول حتى اختبار الاستخدام، عبر أربعة مقررات. المشروع جماعي، وأوضّح حصتي في كل خطوة.",
-      en: "From the first brief to the usability test, across four courses. It was a team project; each step shows my share.",
+      ar: "من الملخص الأول حتى اختبار الاستخدام عبر أربعة مقررات، ثم إعادة تصميم كاملة في 2026. أوضّح ما عملته في كل خطوة.",
+      en: "From the first brief to the usability test across four courses, then a full redesign in 2026. Each step shows what I did.",
     },
     steps: [
       {
@@ -187,12 +187,25 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "تعليقات المشاركين في تقرير المرحلة الخامسة", en: "Participant comments in the Phase 5 report" },
         limit: {
-          ar: "الإصلاحات مقترحة، ولا أعرض نسخة معدّلة بعد الاختبار.",
-          en: "The fixes are proposed; I show no revised version after the test.",
+          ar: "طبّقتها في إعادة تصميم 2026: شريط تنقّل ثابت في كل الصفحات، وزر «منشور جديد» مكتوب بدل أيقونة «+» وحدها، والسعر بجانب الكمية في السلة.",
+          en: "I applied them in the 2026 redesign: a navigation bar fixed on every page, a labelled “New post” button instead of a bare “+” icon, and the price beside the quantity in the cart.",
+        },
+      },
+      {
+        h: { ar: "إعادة التصميم في 2026", en: "The 2026 redesign" },
+        lvl: "early",
+        did: {
+          ar: "أعدت تصميم التطبيق كاملًا على نظام تصميم واحد بهوية ورف الأصلية، وبنيته تطبيقًا تفاعليًا بـ React. أضفت إعداد التحضير حسب عدد الأشخاص والأداة (كوب أو إبريق) مع كميات تتغيّر تلقائيًا، ووضع تحضير خطوة بخطوة بمؤقّت، وسجلّ للتحضير، واختبار ذوق واقتراحات، وصانع خلطات، وتقييمات المتجر وتتبّع الطلب، وبحثًا شاملًا، وتحدّي الأسبوع. وطبّقت أساليب الإقناع الثلاثين من مقرر تقنيات الإقناع على الشاشات.",
+          en: "I redesigned the whole app on one design system in WRAF’s original identity and built it as an interactive React app. I added brew setup by number of people and vessel (cup or teapot) with amounts that update automatically, a step-by-step brew mode with a timer, a brew journal, a taste quiz with suggestions, a blend maker, store reviews and order tracking, one search for everything, and a weekly challenge. I applied the thirty techniques from the Persuasive Techniques course across the screens.",
+        },
+        src: { ar: "التطبيق التفاعلي ومستودعه على GitHub", en: "The interactive app and its GitHub repository" },
+        limit: {
+          ar: "المحتوى والأسعار والأماكن تجريبية، والنسخة الجديدة لم تُختبر مع مستخدمين بعد.",
+          en: "Content, prices and places are sample data, and the new version has not been tested with users yet.",
         },
       },
     ],
-    gaps: ["wraf_duration_and_semester", "wraf_uizard_screens", "wraf_fidelity_screens", "wraf_post_test_iteration", "wraf_survey_and_interview_results"],
+    gaps: ["wraf_duration_and_semester", "wraf_uizard_screens", "wraf_fidelity_screens", "wraf_redesign_user_test", "wraf_survey_and_interview_results"],
   },
 
   vui: {

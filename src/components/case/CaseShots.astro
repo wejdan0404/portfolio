@@ -31,12 +31,12 @@ const data = {
   },
   wraf: {
     role: ar
-      ? ["صمّمت واجهات المتجر والوصفات.", "صمّمت نماذجها بثلاث درجات من الدقة.", "حلّلت ملاحظات اختبار الاستخدام مع 7 مشاركين، وكتبت مقدمة تقرير الاختبار."]
-      : ["I designed the store and recipe interfaces.", "I prototyped them at three levels of fidelity.", "I analysed the usability-test observations with 7 participants and wrote the introduction of the test report."],
+      ? ["صمّمت واجهات المتجر والوصفات.", "صمّمت نماذجها بثلاث درجات من الدقة.", "حلّلت ملاحظات اختبار الاستخدام مع 7 مشاركين، وكتبت مقدمة تقرير الاختبار.", "في 2026 أعدت تصميم التطبيق كاملًا وبنيته تطبيقًا تفاعليًا يمكن تجربته."]
+      : ["I designed the store and recipe interfaces.", "I prototyped them at three levels of fidelity.", "I analysed the usability-test observations with 7 participants and wrote the introduction of the test report.", "In 2026 I redesigned the whole app and built it as an interactive app you can try."],
     facts: ar
-      ? [["المجال", "مجتمع وتطبيق لعشّاق الشاي"], ["دوري", "تصميم الواجهات، النمذجة، تحليل الاختبار"], ["الاختبار", "اختبار موجَّه مع 7 مشاركين"], ["الشاشات", "صور ثابتة من التصميم"]]
-      : [["Domain", "A community app for tea lovers"], ["My role", "Interface design, prototyping, test analysis"], ["Testing", "Moderated test with 7 participants"], ["Screens", "Static design frames"]],
-    live: undefined,
+      ? [["المجال", "مجتمع وتطبيق لعشّاق الشاي"], ["دوري", "تصميم الواجهات، النمذجة، تحليل الاختبار، إعادة التصميم"], ["الاختبار", "اختبار موجَّه مع 7 مشاركين (النسخة الأولى)"], ["الشاشات", "تصميم 2024، وتطبيق تفاعلي من إعادة تصميم 2026"]]
+      : [["Domain", "A community app for tea lovers"], ["My role", "Interface design, prototyping, test analysis, redesign"], ["Testing", "Moderated test with 7 participants (first version)"], ["Screens", "2024 design, and an interactive app from the 2026 redesign"]],
+    live: withBase("/projects/wraf-app/"),
     dir: "wraf",
     shots: [
       { file: "tea-store", w: 428, h: 958, cap: ar ? "متجر الشاي" : "Tea store",
@@ -46,7 +46,7 @@ const data = {
       { file: "recipes-grid", w: 428, h: 958, cap: ar ? "الوصفات" : "Recipes",
         alt: ar ? "شبكة الوصفات: فلاتر في الأعلى (الكل، شاي ساخن، أعشاب، شاي مثلّج، ماتشا)، وبطاقات وصفات مصوّرة مثل الشاي الأحمر والشاي الأخضر، لكل بطاقة زر للتحضير." : "Recipe grid: filters at the top (all, hot tea, herbal, iced tea, matcha) and photographed recipe cards such as red tea and green tea, each with a Make it button." },
       { file: "recipe-butterfly-pea", w: 428, h: 958, cap: ar ? "صفحة الوصفة" : "Recipe page",
-        alt: ar ? "صفحة وصفة لاتيه زهرة البازلاء الفراشية المثلّج: صورة الكأس، والمدة 10 دقائق لحصة واحدة، وتبويبات المكوّنات والتحضير والفيديو، وتحتها قائمة المكوّنات." : "Recipe page for an iced butterfly-pea flower latte: a photo of the glass, 10 minutes for one serving, tabs for ingredients, preparation and video, and the ingredient list below." },
+        alt: ar ? "صفحة وصفة لاتيه الشاي الأزرق المثلّج: صورة الكأس، والمدة 10 دقائق لحصة واحدة، وتبويبات المكوّنات والتحضير والفيديو، وتحتها قائمة المكوّنات." : "Recipe page for an iced butterfly-pea flower latte: a photo of the glass, 10 minutes for one serving, tabs for ingredients, preparation and video, and the ingredient list below." },
     ] as Shot[],
   },
 }[slug];

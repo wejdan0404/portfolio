@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../../lib/i18n";
+import { withBase } from "../../lib/i18n";
 const { locale } = Astro.props as { locale: Locale };
 const ar = locale === "ar";
 const chapters = ar ? [
@@ -11,14 +12,22 @@ const chapters = ar ? [
   { id: "wraf-design-system", label: "Design system", heading: "From separate elements to a consistent system", role: "I specified and designed the components, and refined their consistency after review.", context: "The Figma system included buttons, inputs and navigation elements. Shared usage rules and two font families kept the interface consistent.", steps: ["Buttons", "Inputs", "Navigation"] },
   { id: "wraf-prototypes", label: "Prototyping and testing", heading: "From an initial sketch to a testable prototype", role: "I prototyped at three fidelity levels, analysed the usability observations, and wrote the test report introduction.", context: "The test recorded difficulty reaching navigation and finding the add-post control. The report notes post-test changes, but their effect was not measured in a follow-up test.", steps: ["Early sketch", "Mid-fidelity", "High-fidelity"] },
 ];
+const shots = [
+  { file: "rd-home", cap: ar ? "الرئيسية" : "Home", alt: ar ? "الرئيسية: شعار ورف، واختصارات للوصفات والمجتمع والمتجر والأماكن، ووصفة اليوم مع عدّاد لوقت تغيّرها." : "Home: the WRAF logo, shortcuts to recipes, community, store and places, and the recipe of the day with a countdown." },
+  { file: "rd-setup", cap: ar ? "إعداد التحضير" : "Brew setup", alt: ar ? "إعداد التحضير: عدد الأشخاص، والاختيار بين أكواب فردية ودورق للمشاركة، وقوة الطعم والتحلية، وقائمة المكونات بكمياتها المحسوبة." : "Brew setup: number of people, a choice between single cups and a sharing jug, strength and sweetness, and the ingredient list with calculated amounts." },
+  { file: "rd-brew", cap: ar ? "وضع التحضير" : "Brew mode", alt: ar ? "وضع التحضير: خطوة التجهيز بقائمة تحقق للمكونات وكمياتها لثلاثة أشخاص." : "Brew mode: the prep step with a checklist of ingredients and their amounts for three people." },
+  { file: "rd-community", cap: ar ? "المجتمع" : "Community", alt: ar ? "المجتمع: بطاقة تحدي الأسبوع، وتبويبا «لك» و«أتابعهم»، ومنشور بصورة كوب كرك مع الإعجابات والتعليقات والمشاهدات." : "Community: the weekly challenge card, For you and Following tabs, and a post with a karak cup, likes, comments and views." },
+  { file: "rd-product", cap: ar ? "صفحة المنتج" : "Product page", alt: ar ? "صفحة منتج إبريق زجاجي: معرض صور، والسعر، وعدد من طلبوه هذا الأسبوع، وتنبيه بأن الكمية المتبقية قليلة." : "Product page for a glass teapot: a photo gallery, the price, how many people ordered it this week, and a low-stock note." },
+];
 ---
 <section class="wraf-portfolio" aria-label={ar ? "دراسة وَرَف" : "WRAF case study"}>
-  <p class="lead">{ar ? "فكرة واحدة لتجربة الشاي، تناولتها من البحث إلى نظام التصميم والنموذج التفاعلي." : "One tea experience, examined through research, a design system and an interactive prototype."}</p>
+  <p class="lead">{ar ? "فكرة واحدة لتجربة الشاي، تناولتها من البحث إلى نظام التصميم والنموذج، ثم أعدت تصميمها في 2026 تطبيقًا تفاعليًا." : "One tea experience, taken from research to a design system and prototypes, then redesigned in 2026 as an interactive app."}</p>
   <nav aria-label={ar ? "داخل الدراسة" : "Inside the case study"}>
     {chapters.map((chapter, i) => <a href={"#" + chapter.id}><span dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{chapter.label}</a>)}
+    <a href="#wraf-redesign"><span dir="ltr" aria-hidden="true">04</span>{ar ? "إعادة التصميم 2026" : "The 2026 redesign"}</a>
   </nav>
   {chapters.map((chapter, i) => (
-    <section id={chapter.id} class="chapter" tabindex="-1" aria-labelledby={chapter.id + "-title"}>
+    <section id={chapter.id} data-kind="chapter" class="chapter" tabindex="-1" aria-labelledby={chapter.id + "-title"}>
       <div class="text">
         <p class="overline"><span dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span> {chapter.label}</p>
         <h2 id={chapter.id + "-title"}>{chapter.heading}</h2>
@@ -30,6 +39,30 @@ const chapters = ar ? [
       </ol>
     </section>
   ))}
+  <section id="wraf-redesign" class="redesign" tabindex="-1" aria-labelledby="wraf-redesign-title">
+    <div class="rd-text">
+      <p class="overline"><span dir="ltr" aria-hidden="true">04</span> {ar ? "إعادة التصميم 2026" : "The 2026 redesign"}</p>
+      <h2 id="wraf-redesign-title">{ar ? "من نموذج مقرر إلى تطبيق تفاعلي" : "From a course prototype to an interactive app"}</h2>
+      <p>{ar ? "أعدت تصميم ورف كاملًا بهوية تصميمه الأصلية: الأخضر والخطوط المزخرفة والبطاقات الهادئة، وبنيته بـ React على نظام تصميم واحد. بدأت من ملاحظات اختبار الاستخدام: ثبّتُّ شريط التنقل في كل الصفحات، وكتبت «منشور جديد» على الزر بدل أيقونة «+» وحدها، ووضعت السعر بجانب الكمية في السلة." : "I redesigned WRAF in its original identity — the greens, the serif type, the calm cards — and built it in React on one design system. I started from the usability-test notes: the navigation bar is fixed on every page, the add-post button now says “New post” instead of a bare “+”, and the cart price sits next to the quantity."}</p>
+      <p class="context">{ar ? "وأضفت ما كان ناقصًا ليصبح تطبيقًا كاملًا: إعداد التحضير حسب عدد الأشخاص والأداة (كوب أو إبريق) بكميات تتغيّر تلقائيًا، ووضع تحضير بمؤقّت، وسجلّ للتحضير، واقتراحات حسب الذوق، وصانع خلطات، وتتبّع الطلب، وتحدّي الأسبوع، مع أساليب الإقناع الثلاثين من مقرر تقنيات الإقناع. المحتوى تجريبي، ولم تُختبر النسخة الجديدة مع مستخدمين بعد." : "I added what was missing to make it a complete app: brew setup by number of people and vessel (cup or teapot) with amounts that update automatically, a timed brew mode, a brew journal, taste-based suggestions, a blend maker, order tracking and a weekly challenge, with the thirty techniques from the Persuasive Techniques course. The content is sample data, and the new version has not been tested with users yet."}</p>
+      <div class="rd-links">
+        <a class="rd-btn" href={withBase("/projects/wraf-app/")} target="_blank" rel="noopener">{ar ? "افتح التطبيق" : "Open the app"}<span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>
+        <a class="rd-link" href="https://github.com/wejdan0404/Warf" target="_blank" rel="noopener" dir="ltr">GitHub<span class="sr-only">{ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)"}</span></a>
+      </div>
+    </div>
+    <figure class="rd-phone">
+      <iframe src={withBase("/projects/wraf-app/")} title={ar ? "تطبيق ورف التفاعلي" : "The interactive WRAF app"} loading="lazy" width="390" height="780"></iframe>
+      <figcaption>{ar ? "جرّب التطبيق هنا مباشرة" : "Try the app right here"}</figcaption>
+    </figure>
+    <ul class="rd-shots" role="list" aria-label={ar ? "شاشات من إعادة التصميم" : "Screens from the redesign"}>
+      {shots.map((s) => (
+        <li><figure>
+          <img src={withBase(`/img/projects/wraf/${s.file}.webp`)} width="428" height="926" alt={s.alt} loading="lazy" decoding="async" />
+          <figcaption>{s.cap}</figcaption>
+        </figure></li>
+      ))}
+    </ul>
+  </section>
 </section>
 <style>
   .wraf-portfolio{display:grid;gap:clamp(.8rem,2vw,1.4rem);font-family:var(--font-body)}
@@ -42,6 +75,20 @@ const chapters = ar ? [
   .text{display:grid;gap:.5rem}.text p{max-inline-size:59ch}.context{color:var(--text-secondary)}
   h2{font-size:clamp(1.35rem,3vw,2.35rem);line-height:1.35}.overline{font-size:.87rem}
   ol{display:grid;padding:0;margin:0;list-style:none;gap:.4rem}
-  li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.45rem;border:1px solid var(--hairline);border-radius:.6rem;padding:.5rem .7rem;line-height:1.5}
+  ol li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:.45rem;border:1px solid var(--hairline);border-radius:.6rem;padding:.5rem .7rem;line-height:1.5}
   @media (max-width:42rem){.chapter{grid-template-columns:minmax(0,1fr)}}
+  .redesign{display:grid;gap:clamp(1rem,3vw,2rem);grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:clamp(.9rem,3vw,2rem);background:var(--surface-subtle);border:1px solid var(--hairline);border-inline-start:3px solid var(--text-accent);border-radius:1rem;scroll-margin-block-start:calc(var(--header-h,64px) + 1rem)}
+  .rd-text{display:grid;gap:.6rem;align-content:start}.rd-text p{max-inline-size:60ch}
+  .rd-links{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-block-start:.4rem}
+  .rd-btn{display:inline-flex;align-items:center;min-block-size:48px;padding-inline:22px;border-radius:999px;background:var(--action-default);color:var(--text-inverse);font-weight:600;text-decoration:none}
+  .rd-btn:hover{background:var(--action-hover)}
+  .rd-link{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:14px;text-decoration:underline;text-underline-offset:.23em}
+  .rd-phone{margin:0;display:grid;gap:.5rem;justify-items:center}
+  .rd-phone iframe{inline-size:min(360px,86vw);block-size:720px;border:10px solid var(--surface-inverse);border-radius:44px;background:#fff;box-shadow:0 24px 60px rgb(14 18 28 / .18)}
+  .rd-phone figcaption,.rd-shots figcaption{color:var(--text-muted);font-size:.9rem}
+  .rd-shots{grid-column:1 / -1;display:flex;gap:1rem;overflow-x:auto;padding:0 0 .5rem;margin:0;list-style:none;scroll-snap-type:x mandatory}
+  .rd-shots li{flex:none;inline-size:min(200px,44vw);scroll-snap-align:start}
+  .rd-shots figure{margin:0;display:grid;gap:.4rem}
+  .rd-shots img{display:block;inline-size:100%!important;max-inline-size:none!important;max-block-size:none!important;block-size:auto!important;border-radius:1.1rem;border:1px solid var(--hairline)}
+  @media (max-width:56rem){.redesign{grid-template-columns:minmax(0,1fr)}}
 </style>
