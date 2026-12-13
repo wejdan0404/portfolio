@@ -66,6 +66,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
       <div>
         <h1>{T.name}</h1>
         <p class="cv-role">{T.role}</p>
+        <p class="cv-remote">{ar ? "متاحة للعمل عن بُعد من السعودية" : "Based in Saudi Arabia · Open to remote roles"}</p>
       </div>
       <ul class="cv-links" role="list">
         <li><a href={`mailto:${C.email}`} dir="ltr">{C.email}</a></li>
@@ -111,6 +112,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
   .cv { padding-block: clamp(2rem, 5vw, 4rem); display: grid; gap: var(--space-6); max-width: 60rem; }
   .cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-5); align-items: end; padding-block-end: var(--space-5); border-block-end: 1px solid var(--border-subtle); }
   .cv h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.4rem, 1.5rem + 3vw, 3.6rem); line-height: 1.2; }
+  .cv-remote { margin: 4px 0 0; color: var(--text-secondary); font-size: 1rem; }
   .cv-role { margin: var(--space-2) 0 0; color: var(--text-accent); font-size: 1.125rem; font-weight: 500; }
   .cv-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .cv-links a { display: inline-flex; min-height: 32px; align-items: center; color: var(--text-secondary); text-underline-offset: 4px; overflow-wrap: anywhere; }

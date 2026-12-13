@@ -106,7 +106,14 @@ const S = {
         <li style="--c:var(--ag-prog)">{cols[1].label}</li>
         <li style="--c:var(--ag-done)">{cols[2].label}</li>
       </ul>
-      <a class="ag-start" href="#ag-l1"><span class="ag-blink" aria-hidden="true">▶</span> <span class={ar ? "" : "ag-px"}>{t("بداية اللعبة", "PRESS START")}</span></a>
+      <div class="ag-entry">
+        <a class="ag-start" href="#ag-l1"><span class="ag-blink" aria-hidden="true">▶</span> <span class={ar ? "" : "ag-px"}>{t("بداية اللعبة", "PRESS START")}</span></a>
+        <details class="ag-results" id="ag-results">
+          <summary>{t("نتائج اختبار الاستخدام", "Usability test results")}</summary>
+          <p>{t("اختبر خمسة أشخاص التطبيق في عشر مهام. بلغ متوسط التقييم على مقياس سهولة الاستخدام 79.5 من 100، وأكملوا جميع المهام مع خمسة أخطاء في مجموع الجلسات.", "Five people tested ten tasks. The average System Usability Scale score was 79.5 out of 100. Participants completed all tasks with five errors across the sessions.")}</p>
+          <a href="#ag-boss">{t("عرض المشكلات الست وحلولها", "Explore the six issues and their fixes")}</a>
+        </details>
+      </div>
     </div>
     <div class="ag-orbit" aria-hidden="true">
       <span class="ag-ring"></span>
@@ -524,6 +531,12 @@ const S = {
   .ag-status li { color: var(--c); border: 1px solid var(--c); border-radius: var(--radius-pill); padding: 6px 14px; font-size: 0.95rem; }
   .ag-status li::before { content: "●"; margin-inline-end: 6px; font-size: 0.7em; }
   .ag-start { min-height: 52px; display: inline-flex; align-items: center; gap: 10px; background: var(--action-default); color: var(--text-inverse); border-radius: 14px; padding: 0 26px; font-weight: 700; text-decoration: none; animation: ag-glow 2.4s infinite; }
+  .ag-entry { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+  .ag-results { color: var(--ag-sky); }
+  .ag-results[open] { flex-basis: 100%; }
+  .ag-results summary { cursor: pointer; padding-block: 10px; font-weight: 600; }
+  .ag-results p { color: var(--ag-t2); max-inline-size: 38ch; margin: 0 0 8px; line-height: 1.7; }
+  .ag-results a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   .ag-start .ag-px { font-size: 0.78rem; }
   .ag-orbit { flex: 1 1 360px; position: relative; block-size: clamp(440px, 50vw, 600px); display: grid; place-items: center; }
   .ag-ring { position: absolute; inline-size: min(480px, 92%); aspect-ratio: 1; border-radius: 50%; border: 1px dashed var(--ag-line); background: radial-gradient(circle, rgb(117 135 207 / 0.35), transparent 62%); }

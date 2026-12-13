@@ -15,24 +15,57 @@ const target = switchLocaleFromPath(workIndex ? "/work" : current, other);
 </a>
 
 <script>
-  // P4c: carry the current #anchor and ?query (e.g. explorer filters) to the other language.
-  // Section ids are shared across locales; Astro-generated ids (wjs-*) are skipped.
-  function keepPlace() {
-    document.querySelectorAll<HTMLAnchorElement>("a[data-lang-toggle]").forEach((a) => {
-      if (a.dataset.ready) return;
-      a.dataset.ready = "1";
-      a.addEventListener("click", () => {
-        // Remember an explicit choice so the bare domain opens this language next time.
-        try { localStorage.setItem("wj-lang", a.getAttribute("hreflang") || ""); } catch (e) { /* storage blocked */ }
-        const url = new URL(a.href, location.href);
-        if (a.hasAttribute("data-work-index")) return;
-        url.search = location.search;
-        url.hash = /^#wjs-/.test(location.hash) ? "" : location.hash;
-        a.href = url.toString();
-      });
+  // Keep the reading point inside a shared chapter, even if its height changes.
+  type Place = { path: string; id: string; part: number; progress: number; open: boolean };
+  let pending: Place | undefined;
+  const marker = () => Math.min(200, innerHeight * 0.3);
+  const range = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-lang-toggle]") : null;
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try { localStorage.setItem("wj-lang", link.hreflang); } catch { /* storage blocked */ }
+    if (link.hasAttribute("data-work-index")) return;
+    const url = new URL(link.href);
+    url.search = location.search;
+    const sections = [...document.querySelectorAll<HTMLElement>("main section[id], main article[id], main li[id], main [data-reading-point]")];
+    const current = sections.reverse().find(el => {
+      const box = el.getBoundingClientRect();
+      return box.top <= marker() && box.bottom > marker();
     });
-  }
-  document.addEventListener("astro:page-load", keepPlace);
+    const box = current?.getBoundingClientRect();
+    pending = {
+      path: url.pathname, id: current?.id || "",
+      part: box ? (marker() - box.top) / box.height : 0,
+      progress: scrollY / range(),
+      open: !!document.querySelector("#ag-results[open]")
+    };
+    // Astro records pixel offsets, but motion setup can reset them during a history traversal.
+    history.replaceState({ ...history.state, readingPlace: { ...pending, path: location.pathname } }, "");
+    url.hash = "";
+    link.href = url.href;
+  }, true);
+
+  document.addEventListener("astro:page-load", async () => {
+    const place: Place | undefined = pending ?? history.state?.readingPlace;
+    pending = undefined;
+    if (!place || place.path !== location.pathname) return;
+    if (place.open) document.querySelector("#ag-results")?.setAttribute("open", "");
+    await document.fonts.ready;
+    requestAnimationFrame(() => {
+      if (location.pathname !== place.path) return;
+      const target = place.id ? document.getElementById(place.id) : null;
+      const box = target?.getBoundingClientRect();
+      const top = box?.height && place.progress > 0
+        ? scrollY + box.top + place.part * box.height - marker()
+        : place.progress * range();
+      scrollTo({ top, behavior: "instant" });
+      if (target && target.tagName === "SECTION") {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+  });
 </script>
 
 <style>

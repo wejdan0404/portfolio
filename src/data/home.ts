@@ -199,8 +199,8 @@ export const HOME = {
   "en": "Email me"
  },
  "status": {
-  "ar": "متاحة للوظائف والمشاريع المستقلة",
-  "en": "Open to roles and freelance projects"
+  "ar": "متاحة للعمل عن بُعد من السعودية وللمشاريع المستقلة",
+  "en": "Open to remote roles and freelance work from Saudi Arabia"
  },
  "tags": [
   {

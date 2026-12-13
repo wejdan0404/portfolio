@@ -43,7 +43,7 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     background: radial-gradient(closest-side, color-mix(in oklab, var(--glow-accent) 30%, transparent), transparent 70%); filter: blur(10px); }
   .hero-star { position: absolute; fill: var(--glow-accent); opacity: .7; }
   .hero-c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-5); }
-  .hero-status { margin: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding-inline: 14px;
+  .hero-status { margin: 0; max-width: 100%; text-wrap: balance; padding-block: 5px; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding-inline: 14px;
     border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-secondary); font-size: .9375rem; font-weight: 500;
     background: color-mix(in oklab, var(--surface-default) 60%, transparent); }
   .hero-label { margin: 0; color: var(--text-accent); font-weight: 600; font-size: .95rem; text-wrap: balance; }

@@ -7,7 +7,7 @@ import { FEATURED } from "../../../data/featured";
 import "../../../styles/archive.css";
 import { SHOWCASE } from "../../../data/archive";
 import Icon from "../../../components/ui/Icon.astro";
-import { type Locale, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+import { type Locale, withBase, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 
 type Copy = Record<Locale, string>;
@@ -23,6 +23,11 @@ const KIND: Record<string, Copy> = {
   "fairmont-training": { ar: "تدريب تعاوني · تحليل بيانات وتقييم واجهة", en: "Co-op training · data analysis and interface review" },
   "vui": { ar: "مفهوم مساعد صوتي · خطة اختبار", en: "Voice assistant concept · test plan" },
   "masar": { ar: "موقع تعليمي · منفّذ", en: "Learning site · built" },
+};
+const previews: Record<string, string> = {
+  mishkat: "/img/projects/mishkat/app/mood-check-in.webp",
+  arcadea: "/img/projects/arcadea/library-all.webp",
+  wraf: "/img/projects/wraf/recipes-grid.webp",
 };
 const TONES = ["sky", "violet", "white", "ink"];
 const order = ["ittisaq", "nusuk-accessibility", "mental-health-platforms", "fairmont-training", "vui", "masar"];
@@ -73,6 +78,9 @@ const t = ar ? {
                 <span class="mini-body">
                   <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span>
                   <h3 class="mini-title">{p.title[locale]}</h3>
+                  {previews[p.slug] && <span class="mini-preview" aria-hidden="true">
+                    <img src={withBase(previews[p.slug])} width="360" height="780" loading="lazy" decoding="async" alt="" />
+                  </span>}
                   <span class="mini-sub" set:html={p.sub[locale]} />
                   <span class="mini-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span>
                 </span>
@@ -120,7 +128,10 @@ const t = ar ? {
     box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 22px 40px -28px rgb(5 8 14 / .8); }
   [dir="rtl"] .mini-body { border-radius: 16px 0 16px 16px; }
   [data-tone="ink"] .mini-body { background: linear-gradient(180deg, color-mix(in oklab, var(--tone) 84%, var(--id-sky)) 0%, var(--tone) 45%); }
-  .mini-kind { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; }
+  .mini-preview { display: block; block-size: 116px; overflow: hidden; border-radius: 10px; margin-block: 4px; background: color-mix(in srgb,var(--on) 9%,transparent); }
+  .mini-preview img[src*="mishkat"] { object-position: center 54%; }
+  .mini-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .mini-kind { padding-inline-end: 34px; display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; }
   .mini-title { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--on); padding-inline-end: 44px; }
   .mini-sub { font-size: .98rem; line-height: 1.75; }
   .mini-go { position: absolute; inset-block-start: 20px; inset-inline-end: 18px; display: grid; place-items: center; inline-size: 36px; block-size: 36px;

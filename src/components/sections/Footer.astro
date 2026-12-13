@@ -40,6 +40,15 @@ import Icon from "../ui/Icon.astro";
       <p class="cred-n">{CREDENTIAL.note[locale]}</p>
     </aside>
   </div>
+  <div class="container-wide usage">
+    <label>
+      <input type="checkbox" data-usage aria-describedby="usage-info" />
+      {locale === "ar" ? "السماح بإحصاءات الزيارة" : "Allow visit analytics"}
+    </label>
+    <small id="usage-info">{locale === "ar"
+      ? "اختياري. يستخدم Google Analytics ملفات تعريف الارتباط لقياس الصفحات المفتوحة ونقرات التجارب وبدء الطلب، دون محتوى الحقول. يمكنك إلغاء الاختيار هنا."
+      : "Optional. Google Analytics uses cookies to count page views, demo clicks and request starts without form contents. Uncheck here to opt out."}</small>
+  </div>
   <div class="container-wide meta">
     <span class="type-caption">© {year} {pick(strings.footer.rights, locale)}</span>
     <span class="type-caption">{pick(strings.footer.sourceNote, locale)}</span>
@@ -47,6 +56,10 @@ import Icon from "../ui/Icon.astro";
 </footer>
 
 <style>
+  .usage { margin-block: 18px; color: var(--text-secondary); }
+  .usage label { cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; gap: 9px; font-size: 0.95rem; }
+  .usage input { width: 18px; height: 18px; accent-color: var(--text-accent); }
+  .usage small { display: block; max-width: 68ch; line-height: 1.65; }
   .foot-mail { display: inline-flex; align-items: center; gap: 8px; }
   .site-footer {
     margin-top: 6rem;
