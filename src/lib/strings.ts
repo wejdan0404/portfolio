@@ -150,7 +150,7 @@ export const strings = {
   },
   footer: {
     rightsName: t("Wejdan", "وجدان"),
-    rightsText: t("All rights reserved", "كل الحقوق محفوظة"),
+    rightsText: t("Everything I design and write here is protected. No copying or republishing without my written permission.", "كل ما أصمّمه وأكتبه هنا محفوظ لي. لا يجوز نسخه ولا إعادة نشره دون إذن كتابي مني."),
     sourceNote: t("UI/UX · Research · Product Design", "تصميم UI/UX · أبحاث المستخدمين · تصميم المنتجات"),
     panelKicker: t("Get in touch", "التواصل"),
     panelTitle: t("Have a project or an opening? I’d like to hear about it.", "عندك مشروع أو فرصة؟ يسعدني أسمع عنها."),

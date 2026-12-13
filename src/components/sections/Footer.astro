@@ -126,13 +126,14 @@ const L = (o: { ar: string; en: string }) => o[locale];
   <div class="container-wide meta">
     <div class="rule" aria-hidden="true"><Star size={14} variant="solid" color="var(--text-accent)" /></div>
     <div class="meta-row">
-      <p class="rights">
-        <span class="rights-mark" aria-hidden="true">©</span>
-        <span class="rights-year">{year}</span>
-        <span class="rights-name">{pick(f.rightsName, locale)}</span>
-        <span class="rights-dot" aria-hidden="true"></span>
-        <span class="rights-text">{pick(f.rightsText, locale)}</span>
-      </p>
+      <div class="rights">
+        <p class="rights-top">
+          <span class="rights-mark" aria-hidden="true">©</span>
+          <span class="rights-year">{year}</span>
+          <span class="rights-name">{pick(f.rightsName, locale)}</span>
+        </p>
+        <p class="rights-text">{pick(f.rightsText, locale)}</p>
+      </div>
       <button type="button" class="to-top" data-to-top>
         <Icon name="up" size={16} />{pick(f.toTop, locale)}
       </button>
@@ -278,21 +279,14 @@ const L = (o: { ar: string; en: string }) => o[locale];
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
     gap: 1rem 1.5rem; margin-block-start: 1.5rem;
   }
-  .rights {
-    margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem;
-    color: var(--text-muted); font-size: 0.9375rem;
-  }
-  .rights-mark, .rights-year { color: var(--text-accent); font-family: var(--font-latin); font-weight: 500; }
+  .rights { display: grid; gap: 0.35rem; min-width: 0; max-inline-size: 46ch; }
+  .rights-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem; }
+  .rights-mark, .rights-year { color: var(--text-accent); font-family: var(--font-latin); font-weight: 500; font-size: 0.9375rem; }
   .rights-name {
     font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.4;
     color: var(--text-primary);
   }
-  .rights-dot {
-    align-self: center; inline-size: 5px; block-size: 5px; border-radius: 50%;
-    background: var(--brand-secondary); flex: none;
-  }
-  .rights-text { color: var(--text-secondary); }
-  :global(html[lang="en"]) .rights-text { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .rights-text { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.7; font-weight: 500; }
   .to-top {
     display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding-inline: 1rem;
     border: 1px solid var(--border-default); border-radius: var(--radius-pill); background: transparent;
