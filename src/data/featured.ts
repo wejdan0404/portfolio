@@ -39,18 +39,6 @@ const FEATURED_DRAFTS: Featured[] = [
     ],
   },
   {
-    slug: "ittisaq", hasPage: true, tools: ["React", "TypeScript", "PWA", "IndexedDB"],
-    title: { ar: "اتّساق", en: "Ittisaq" },
-    status: { ar: "منفّذ · استخدام شخصي", en: "Built · personal use" },
-    type: { ar: "تطبيق ويب PWA", en: "PWA web app" },
-    sub: {
-      ar: "يوم يُرتَّب بقواعد واضحة، ومع كل اقتراح سببه «ليش اليوم؟». البيانات تبقى على الجهاز.",
-      en: "A day arranged by clear rules, each suggestion with its reason, “why today?”. Data stays on the device.",
-    },
-    signature: { ar: "سؤالان، ثم ترتّب القواعد يومًا مع سبب لكل بند (عرض توضيحي).", en: "Answer two questions and watch the rules arrange a day, with a reason per item (demo)." },
-    shots: [],
-  },
-  {
     slug: "masar", hasPage: true, tools: ["HTML", "CSS", "JavaScript", "PWA", "IndexedDB", "Python"],
     title: { ar: "مِسار", en: "Masar" },
     status: { ar: "منفّذ · موقع منشور", en: "Built · live site" },

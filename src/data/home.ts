@@ -100,29 +100,10 @@ export const HOME = {
    }
   },
   {
-   "slug": "ittisaq",
-   "cat": {
-    "ar": "03 / أنظمة شخصية",
-    "en": "03 / PERSONAL SYSTEMS"
-   },
-   "title": {
-    "ar": "اتّساق",
-    "en": "Ittisaq"
-   },
-   "summary": {
-    "ar": "يوم يُرتَّب بقواعد واضحة، ومع كل اقتراح سببه.",
-    "en": "A day arranged by clear rules, each suggestion with its reason."
-   },
-   "focus": {
-    "ar": "منفّذ · استخدام شخصي",
-    "en": "Built · personal use"
-   }
-  },
-  {
    "slug": "rafiq",
    "cat": {
-    "ar": "04 / تنسيق المجموعات",
-    "en": "04 / COORDINATION"
+    "ar": "03 / تنسيق المجموعات",
+    "en": "03 / COORDINATION"
    },
    "title": {
     "ar": "سِراج",
