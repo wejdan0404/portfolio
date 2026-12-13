@@ -9,6 +9,7 @@
     try { return localStorage.getItem(key) === 'yes'; } catch { return false; }
   };
   const demos = new Map([
+    ['https://wejdan.info/demos/arcadea/', 'arcadea'],
     ['https://pwa.mishkat.us/', 'mishkat'],
     ['https://wejdan0404.github.io/Khuzama/', 'khuzama'],
     ['https://wejdan0404.github.io/masar-bmw/', 'masar'],
