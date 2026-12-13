@@ -491,7 +491,7 @@ const S = {
   }
   .ag-px { font-family: var(--ag-px); letter-spacing: 0; }
   .ag h2 { font-family: var(--font-heading); font-size: clamp(1.9rem, 4.6vw, 3.25rem); line-height: 1.3; margin: 10px 0 8px; color: var(--ag-white); }
-  .ag h3 { margin: 0; }
+  .ag h3 { margin: 0; color: var(--ag-white); }
   .ag-lead { color: var(--ag-mut); font-size: clamp(1rem, 1.6vw, 1.2rem); margin: 0 0 28px; max-width: 42em; }
   .ag-lv { display: inline-block; font-size: 0.95rem; font-weight: 700; color: var(--ag-sky); border: 1px solid var(--ag-line2); border-radius: var(--radius-pill); padding: 4px 14px; }
   :lang(en) .ag-lv, .ag[data-locale="en"] .ag-lv { font-family: var(--ag-px); font-size: 0.66rem; padding: 8px 14px; }
@@ -656,6 +656,16 @@ const S = {
   .ag-ach-star { font-size: 26px; color: var(--ag-line2); }
   .ag-ach li.on .ag-ach-star { color: var(--ag-gold); animation: ag-pop 0.5s; }
   .ag-ach small { color: var(--ag-mut); }
+  /* Locked items already dim their children through parent opacity. */
+  .ag-ach li:not(.on) small { color: var(--ag-white); }
+
+  /* The game stays dark in light mode, except for revealed solutions. */
+  :global([data-theme="light"]) .ag-lv-boss,
+  :global([data-theme="light"]) .ag-hp-n,
+  :global([data-theme="light"]) .ag-bug:not(.fixed) .ag-hearts { color: #f78383; }
+  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-id,
+  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-t,
+  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-f { color: var(--text-secondary); }
   .ag-marquee { inline-size: 100%; overflow: hidden; margin-block-start: 56px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .ag-track { display: flex; gap: 18px; inline-size: max-content; animation: ag-mq 70s linear infinite; }
   .ag-track img { inline-size: 150px; block-size: auto; border-radius: 22px; border: 1px solid var(--ag-line); }
