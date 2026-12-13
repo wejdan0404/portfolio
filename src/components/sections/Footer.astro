@@ -3,112 +3,331 @@ import { SITE_CONTACT } from "../../lib/site";
 import { type Locale, localePath } from "../../lib/i18n";
 import { strings, pick } from "../../lib/strings";
 import Logo from "../brand/Logo.astro";
+import Star from "../brand/Star.astro";
+import Icon from "../ui/Icon.astro";
 import { CREDENTIAL } from "../../data/academic";
 
-export interface Props { locale: Locale; }
-const { locale } = Astro.props;
+export interface Props { locale: Locale; path?: string; }
+const { locale, path = "" } = Astro.props;
 const year = new Date().getFullYear();
-import Icon from "../ui/Icon.astro";
+const f = strings.footer;
+// The contact page already is the call to action, so the big panel is skipped there.
+const showPanel = path.replace(/^\/|\/$/g, "") !== "contact";
+
+const social = [
+  { icon: "mail", label: { ar: "البريد", en: "Email" }, text: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}` },
+  { icon: "chat", label: { ar: "واتساب", en: "WhatsApp" }, text: SITE_CONTACT.whatsapp.display, href: SITE_CONTACT.whatsapp.url, ext: true },
+  { icon: "linkedin", label: { ar: "لينكدإن", en: "LinkedIn" }, text: SITE_CONTACT.linkedin.handle, href: SITE_CONTACT.linkedin.url, ext: true },
+  { icon: "x", label: { ar: "إكس", en: "X" }, text: SITE_CONTACT.x.handle, href: SITE_CONTACT.x.url, ext: true },
+  { icon: "github", label: { ar: "جيت هب", en: "GitHub" }, text: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
+];
+const nav = [
+  { k: "work", label: pick(strings.nav.work, locale) },
+  { k: "about", label: pick(strings.nav.about, locale) },
+  { k: "services", label: pick(strings.nav.services, locale) },
+  { k: "contact", label: pick(strings.nav.contact, locale) },
+  { k: "cv", label: pick(strings.nav.cv, locale) },
+];
+const L = (o: { ar: string; en: string }) => o[locale];
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-site-footer>
+  {showPanel && (
+    <div class="container-wide panel-wrap">
+      <section class="panel" aria-labelledby="ft-panel-title">
+        <div class="panel-copy">
+          <span class="panel-status"><span class="dot" aria-hidden="true"></span>{pick(f.panelBody, locale)}</span>
+          <h2 id="ft-panel-title" class="panel-title">{pick(f.panelTitle, locale)}</h2>
+          <div class="panel-actions">
+            <a class="btn btn-primary" href={`mailto:${SITE_CONTACT.email}`}>
+              <Icon name="mail" size={18} />{pick(f.email, locale)}
+            </a>
+            <a class="btn btn-ghost" href={SITE_CONTACT.whatsapp.url} target="_blank" rel="noopener noreferrer">
+              <Icon name="chat" size={18} />{pick(f.whatsapp, locale)}
+            </a>
+            <button type="button" class="btn btn-ghost" data-copy-email={SITE_CONTACT.email}
+              data-label={pick(f.copyEmail, locale)} data-done={pick(f.copied, locale)}>
+              <Icon name="copy" size={18} /><span data-copy-text>{pick(f.copyEmail, locale)}</span>
+            </button>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+        </div>
+        <div class="panel-art" aria-hidden="true">
+          <div class="art-halo"><Star size={96} /></div>
+        </div>
+      </section>
+    </div>
+  )}
+
   <div class="container-wide footer-inner">
     <div class="brand">
-      <Logo locale={locale} size={32} />
-      <p class="type-small">
+      <Logo locale={locale} size={40} />
+      <p class="type-small brand-line">
         {locale === "ar"
           ? "بكالوريوس تفاعل الإنسان مع الحاسب · جامعة أم القرى"
           : "Bachelor’s degree in HCI · Umm Al-Qura University"}
       </p>
+      <p class="type-caption brand-sub">{pick(f.sourceNote, locale)}</p>
     </div>
-    <nav aria-label={locale === "ar" ? "تذييل" : "Footer"} class="footer-nav">
-      <a href={localePath(locale, "work")}>{pick(strings.nav.work, locale)}</a>
-      <a href={localePath(locale, "about")}>{pick(strings.nav.about, locale)}</a>
-      <a href={localePath(locale, "services")}>{pick(strings.nav.services, locale)}</a>
-      <a href={localePath(locale, "contact")}>{pick(strings.nav.contact, locale)}</a>
-      <a href={localePath(locale, "cv")}>{pick(strings.nav.cv, locale)}</a>
+
+    <nav aria-labelledby="ft-site" class="col">
+      <h2 id="ft-site" class="col-title">{pick(f.siteTitle, locale)}</h2>
+      <ul class="list">
+        {nav.map((n) => (
+          <li><a class="link" href={localePath(locale, n.k)}>{n.label}</a></li>
+        ))}
+      </ul>
     </nav>
-    <div class="contact">
-      <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr" class="type-small foot-mail"><Icon name="mail" size={16} />{SITE_CONTACT.email}</a>
+
+    <div class="col">
+      <h2 id="ft-else" class="col-title">{pick(f.elsewhereTitle, locale)}</h2>
+      <ul class="list" aria-labelledby="ft-else">
+        {social.map((s) => (
+          <li>
+            <a class="link social" href={s.href}
+              {...(s.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              aria-label={`${L(s.label)}: ${s.text}`}>
+              <span class="ico"><Icon name={s.icon} size={18} /></span>
+              <span class="soc-text">
+                <span class="soc-name">{L(s.label)}</span>
+                <bdi dir="ltr" class="soc-val">{s.text}</bdi>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
+
   <div class="container-wide cred-wrap">
-    <aside class="cred" aria-label={CREDENTIAL.kicker[locale]}>
-      <span class="cred-k">{CREDENTIAL.kicker[locale]}</span>
-      <p class="cred-t">{CREDENTIAL.title[locale]}</p>
-      <p class="cred-d">{CREDENTIAL.date[locale]}</p>
-      <p class="cred-n">{CREDENTIAL.note[locale]}</p>
-    </aside>
+    <h2 class="col-title cred-head">{pick(f.credTitle, locale)}</h2>
+    <div class="cred-grid">
+      <aside class="cred cred-main" aria-label={CREDENTIAL.kicker[locale]}>
+        <span class="seal" aria-hidden="true"><Icon name="seal" size={30} /></span>
+        <div class="cred-body">
+          <span class="cred-k">{CREDENTIAL.kicker[locale]}</span>
+          <p class="cred-t">{CREDENTIAL.title[locale]}</p>
+          <p class="cred-d">{CREDENTIAL.date[locale]}</p>
+          <p class="cred-n">{CREDENTIAL.note[locale]}</p>
+          <div class="cred-meta">
+            {CREDENTIAL.number && (
+              <span class="cred-num">
+                <span class="cred-num-k">{pick(f.docNumber, locale)}</span>
+                <bdi dir="ltr" class="cred-num-v">{CREDENTIAL.number}</bdi>
+              </span>
+            )}
+            <a class="link portal" href={CREDENTIAL.portal.url} target="_blank" rel="noopener noreferrer">
+              {CREDENTIAL.portal.label[locale]}<Icon name="external" size={15} dir />
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <aside class="cred" aria-label={pick(f.degreeKicker, locale)}>
+        <span class="seal seal-soft" aria-hidden="true"><Icon name="file" size={26} /></span>
+        <div class="cred-body">
+          <span class="cred-k">{pick(f.degreeKicker, locale)}</span>
+          <p class="cred-t">{pick(f.degreeTitle, locale)}</p>
+          <p class="cred-d">{pick(f.degreeUni, locale)}</p>
+        </div>
+      </aside>
+    </div>
   </div>
+
   <div class="container-wide meta">
-    <span class="type-caption">© {year} {pick(strings.footer.rights, locale)}</span>
-    <span class="type-caption">{pick(strings.footer.sourceNote, locale)}</span>
+    <span class="type-caption">© {year} {pick(f.rights, locale)}</span>
+    <button type="button" class="to-top" data-to-top>
+      <Icon name="up" size={16} />{pick(f.toTop, locale)}
+    </button>
   </div>
 </footer>
 
 <style>
-  .foot-mail { display: inline-flex; align-items: center; gap: 8px; }
   .site-footer {
     margin-top: 6rem;
     border-top: 1px solid var(--hairline);
-    background: transparent;
-    padding-block: 3rem 2.5rem;
+    padding-block: 3rem 2rem;
   }
-  .footer-inner {
+  .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- Closing panel ---------- */
+  .panel-wrap { margin-block-end: 3.5rem; }
+  .panel {
+    position: relative;
+    overflow: hidden;
     display: grid;
-    gap: 2rem;
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
   }
+  .panel-copy { display: grid; gap: 1.1rem; min-width: 0; }
+  .panel-status {
+    display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start;
+    padding: 0.45rem 1rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-20);
+    background: var(--surface-default); color: var(--text-secondary); font-size: 0.875rem; line-height: 1.5;
+  }
+  .dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--status-success); flex: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .dot { animation: ft-pulse 2.4s ease-in-out infinite; }
+  }
+  @keyframes ft-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--status-success) 45%, transparent); }
+    50% { box-shadow: 0 0 0 6px transparent; }
+  }
+  .panel-title {
+    margin: 0; max-inline-size: 20em;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4.2vw, 3rem);
+    font-weight: 600; line-height: 1.25; color: var(--text-primary);
+  }
+  :global(html[lang="ar"]) .panel-title { line-height: 1.5; }
+  .panel-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 0.4rem; }
+  .panel-actions .btn { gap: 0.55rem; }
+  .panel-art { display: none; }
+  .art-halo {
+    inline-size: 240px; aspect-ratio: 1; border-radius: 50%; background: var(--halo);
+    display: grid; place-items: center;
+  }
+  .art-halo :global(.wj-star) { inline-size: 40%; block-size: 40%; }
+  @media (min-width: 860px) {
+    .panel { grid-template-columns: minmax(0, 1fr) 240px; gap: 2rem; }
+    .panel-art { display: grid; place-items: center; }
+  }
+
+  /* ---------- Main grid ---------- */
+  .footer-inner { display: grid; gap: 2.25rem; grid-template-columns: 1fr; }
   @media (min-width: 760px) {
-    .footer-inner {
-      grid-template-columns: 2fr 2fr 1.5fr;
-      gap: 2.5rem;
-    }
+    .footer-inner { grid-template-columns: 1.3fr 1fr 1.6fr; gap: 2.5rem; }
   }
-  .brand, .footer-nav, .contact { min-width: 0; }
-  .contact a { overflow-wrap: anywhere; }
-  .brand p { margin-top: 0.75rem; max-width: 36ch; }
-  .footer-nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-    gap: 0.5rem 1rem;
+  .brand, .col { min-width: 0; }
+  .brand-line { margin-block-start: 0.9rem; max-inline-size: 30ch; color: var(--text-secondary); }
+  .brand-sub { margin-block-start: 0.5rem; color: var(--text-muted); }
+  .col-title {
+    margin: 0 0 0.6rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-accent);
+    font-family: var(--font-body);
   }
-  .footer-nav a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.95rem;
-    /* 44px minimum tap target — these were 36px on mobile */
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-block: 0.25rem;
+  :global(html[lang="en"]) .col-title { letter-spacing: 0.06em; text-transform: uppercase; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .link {
+    display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; padding-block: 0.2rem;
+    color: var(--text-secondary); text-decoration: none; font-size: 0.975rem; border-radius: var(--radius-8);
+    transition: color 160ms ease;
   }
-  html[lang="ar"] .footer-nav a { font-size: 1rem; }
-  .footer-nav a:hover { color: var(--text-primary); }
-  .contact { align-self: start; }
-  /* 44px minimum tap target — the mail link was 22px tall */
-  .contact a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    color: var(--text-secondary);
+  :global(html[lang="ar"]) .link { font-size: 1rem; }
+  .link:hover { color: var(--text-primary); }
+  .link:hover .soc-name, .link:hover .ico { color: var(--text-primary); }
+  .social { inline-size: 100%; }
+  .ico {
+    flex: none; display: grid; place-items: center; inline-size: 36px; block-size: 36px;
+    border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--text-accent);
+    transition: border-color 160ms ease, color 160ms ease;
   }
-  .contact a:hover { color: var(--text-primary); text-decoration: underline; }
-  .cred-wrap { margin-top: 2.5rem; }
-  .cred { display: grid; gap: 4px; padding: 1.25rem 1.5rem; border: 1px solid var(--border-subtle); border-radius: 16px; max-width: 40rem; }
+  .social:hover .ico { border-color: var(--border-strong); }
+  .soc-text { display: grid; min-width: 0; line-height: 1.35; }
+  .soc-name { color: var(--text-primary); font-weight: 500; font-size: 0.9375rem; }
+  .soc-val { color: var(--text-muted); font-size: 0.8125rem; overflow-wrap: anywhere; }
+
+  /* ---------- Credentials ---------- */
+  .cred-wrap { margin-block-start: 2.5rem; }
+  .cred-head { margin-block-end: 0.9rem; }
+  .cred-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .cred-grid { grid-template-columns: 1.6fr 1fr; } }
+  .cred {
+    display: flex; gap: 1.1rem; align-items: flex-start; min-width: 0;
+    padding: 1.5rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+    background: var(--surface-default);
+  }
+  .cred:not(.cred-main) { align-items: center; }
+  .cred-main { border-color: var(--border-default); background: var(--surface-subtle); padding: 1.75rem; }
+  .seal {
+    flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 50%;
+    background: var(--brand-secondary); color: var(--text-on-light-accent);
+  }
+  .seal-soft { background: transparent; border: 1px solid var(--border-default); color: var(--text-accent); }
+  .cred-body { display: grid; gap: 0.3rem; min-width: 0; }
   .cred-k { font-size: 0.8125rem; font-weight: 600; color: var(--text-accent); }
-  .cred-t { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.6; }
+  .cred-t { margin: 0; font-weight: 600; font-size: 1.125rem; line-height: 1.6; color: var(--text-primary); }
+  .cred-main .cred-t { font-size: clamp(1.15rem, 2.4vw, 1.4rem); }
   .cred-d { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; }
   .cred-n { margin: 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
+  .cred-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-block-start: 0.6rem;
+  }
+  .cred-num { display: inline-flex; align-items: baseline; gap: 0.6rem; }
+  .cred-num-k { color: var(--text-muted); font-size: 0.8125rem; }
+  .cred-num-v {
+    font-family: var(--font-latin); font-weight: 600; font-size: 1rem; letter-spacing: 0.04em; /* rtl-check: ignore (Latin licence code) */
+    color: var(--text-primary); padding: 0.2rem 0.65rem; border: 1px solid var(--border-default);
+    border-radius: var(--radius-8); background: var(--surface-default);
+  }
+  .portal { color: var(--text-accent); gap: 0.4rem; font-size: 0.9375rem; text-decoration: underline; text-underline-offset: 4px; }
+  .portal:hover { color: var(--text-primary); }
+
+  /* ---------- Bottom bar ---------- */
   .meta {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border-subtle);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    margin-block-start: 2.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--border-subtle);
     color: var(--text-muted);
   }
+  .to-top {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding-inline: 1rem;
+    border: 1px solid var(--border-default); border-radius: var(--radius-pill); background: transparent;
+    color: var(--text-primary); font: inherit; font-size: 0.875rem; cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  .to-top:hover { background: var(--text-primary); color: var(--text-inverse); }
+  .to-top :global(svg) { transition: transform 160ms ease; }
+  @media (prefers-reduced-motion: no-preference) { .to-top:hover :global(svg) { transform: translateY(-2px); } }
+
+  @media (max-width: 480px) {
+    .cred, .cred:not(.cred-main) { flex-direction: column; align-items: flex-start; }
+    .cred-main { padding: 1.5rem; }
+    .panel-actions .btn { inline-size: 100%; }
+  }
 </style>
+
+<script>
+  // Bound once on the document so it survives view-transition page swaps.
+  const w = window as unknown as { __wjFooterBound?: boolean };
+  if (!w.__wjFooterBound) {
+    w.__wjFooterBound = true;
+    document.addEventListener("click", async (ev) => {
+      const target = ev.target as HTMLElement | null;
+      if (!target) return;
+
+      const top = target.closest("[data-to-top]");
+      if (top) {
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+        (document.getElementById("main") as HTMLElement | null)?.focus({ preventScroll: true });
+        return;
+      }
+
+      const copy = target.closest<HTMLElement>("[data-copy-email]");
+      if (copy) {
+        const value = copy.dataset.copyEmail ?? "";
+        let ok = false;
+        try { await navigator.clipboard.writeText(value); ok = true; } catch {
+          const ta = document.createElement("textarea");
+          ta.value = value; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { ok = document.execCommand("copy"); } catch { ok = false; }
+          ta.remove();
+        }
+        if (!ok) return;
+        const label = copy.querySelector<HTMLElement>("[data-copy-text]");
+        const status = copy.closest(".panel-copy")?.querySelector<HTMLElement>("[data-copy-status]");
+        if (label) label.textContent = copy.dataset.done ?? "";
+        if (status) status.textContent = copy.dataset.done ?? "";
+        window.setTimeout(() => {
+          if (label) label.textContent = copy.dataset.label ?? "";
+          if (status) status.textContent = "";
+        }, 2200);
+      }
+    });
+  }
+</script>

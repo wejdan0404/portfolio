@@ -20,6 +20,10 @@ export const ICONS: Record<string, string> = {
   layout: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M9.5 9v10.5"/>',
   cursor: '<path d="m5 4 5.5 15 2.2-6.3L19 10.5 5 4Z"/>',
   star: '<path fill="currentColor" stroke="none" d="M12 2C12.46 7.92 16.08 11.54 22 12C16.08 12.46 12.46 16.08 12 22C11.54 16.08 7.92 12.46 2 12C7.92 11.54 11.54 7.92 12 2Z"/>',
+  copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+  seal: '<path d="M12 3.5 14.4 5l2.8-.2 1.1 2.6 2.2 1.8-.9 2.7.9 2.7-2.2 1.8-1.1 2.6-2.8-.2L12 20.5 9.6 19l-2.8.2-1.1-2.6-2.2-1.8.9-2.7-.9-2.7 2.2-1.8 1.1-2.6L9.6 5 12 3.5Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.4"/>',
 };
 export type IconName = keyof typeof ICONS;
 export const iconSvg = (name: string, size = 20, cls = "") =>

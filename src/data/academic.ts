@@ -97,5 +97,9 @@ export const CREDENTIAL = {
  "note": {
   "ar": "مستقلة مسجّلة رسميًا في المملكة.",
   "en": "Officially registered as a freelancer in Saudi Arabia."
- }
+ },
+ // Document number as it appears in the project files. To hide it from the public footer, set it to "".
+ "number": "FL-383639302",
+ // Official platform that issues freelance documents in Saudi Arabia.
+ "portal": { "url": "https://freelance.sa", "label": { "ar": "منصة العمل الحر", "en": "Freelance platform" } }
 } as const;
