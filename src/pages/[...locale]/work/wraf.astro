@@ -1,7 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import CaseLayout from "../../../components/case/CaseLayout.astro";
-import WrafBrew from "../../../components/case/WrafBrew.astro";
 import WrafPortfolio from "../../../components/case/WrafPortfolio.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
@@ -11,8 +10,7 @@ const ar = locale === "ar";
 const data = CASES.wraf;
 ---
 <Base locale={locale} title={`${data.title[locale]}: ${ar ? "تطبيق لمجتمع الشاي" : "a tea-community app"}`} description={data.lede[locale]} path="/work/wraf">
-  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "حضّريه: الكميات والوقت يتغيران معك", en: "Brew it: amounts and time change with you" }}>
-    <WrafBrew locale={locale} />
+  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "قبل وبعد، والبحث بالأرقام والصور", en: "Before and after, and the research in numbers and pictures" }}>
     <WrafPortfolio locale={locale} />
   </CaseLayout>
 </Base>
