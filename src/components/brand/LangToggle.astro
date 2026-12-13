@@ -6,9 +6,11 @@ const { locale, path } = Astro.props;
 const other = otherLocale(locale);
 const otherLabel = other === "ar" ? "العربية" : "English";
 const current = `/${locale}${path.startsWith("/") ? path : "/" + path}`.replace(/\/+$/, "") || `/${locale}`;
-const target = switchLocaleFromPath(current, other);
+// The English Siraj summary has no equivalent Arabic page. Switch to the work index.
+const workIndex = path === "/work/rafiq";
+const target = switchLocaleFromPath(workIndex ? "/work" : current, other);
 ---
-<a href={target} class="lang-toggle" data-lang-toggle hreflang={other} lang={other} aria-label={other === "ar" ? "التبديل إلى العربية" : "Switch to English"}>
+<a href={target} class="lang-toggle" data-lang-toggle data-work-index={workIndex || undefined} hreflang={other} lang={other} aria-label={workIndex ? "العربية — فهرس الأعمال" : other === "ar" ? "التبديل إلى العربية" : "Switch to English"}>
   <Icon name="globe" size={18} /><span>{otherLabel}</span>
 </a>
 
@@ -23,6 +25,7 @@ const target = switchLocaleFromPath(current, other);
         // Remember an explicit choice so the bare domain opens this language next time.
         try { localStorage.setItem("wj-lang", a.getAttribute("hreflang") || ""); } catch (e) { /* storage blocked */ }
         const url = new URL(a.href, location.href);
+        if (a.hasAttribute("data-work-index")) return;
         url.search = location.search;
         url.hash = /^#wjs-/.test(location.hash) ? "" : location.hash;
         a.href = url.toString();

@@ -52,7 +52,9 @@ export function localeStaticPaths() {
 
 /** Build a path for a route under a locale, with BASE prefixed. */
 export function localePath(locale: Locale, path = ""): string {
-  const trimmed = path.replace(/^\/+/, "").replace(/\/+$/, "");
+  const route = path.replace(/^\/+/, "").replace(/\/+$/, "");
+  // The Arabic story is static. Keep the English case study at its existing URL.
+  const trimmed = locale === "ar" && route === "work/rafiq" ? "work/siraj" : route;
   // Trailing slash matches the built directory URLs, so GitHub Pages serves the
   // page directly instead of a 301 to the slashed URL.
   return `${BASE}${prefixOf(locale)}/${trimmed ? trimmed + "/" : ""}`;

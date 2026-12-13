@@ -29,9 +29,14 @@ export default defineConfig({
     react(),
     sitemap({
       i18n: { defaultLocale: "ar", locales: { ar: "ar", en: "en" } },
+      // Static public/ pages are not part of Astro’s generated routes.
+      customPages: [new URL("work/siraj/", new URL(BASE_PATH, SITE_URL)).href],
       // Arabic lives at the root, English under /en/. The legacy /ar/ redirect
       // pages and the 404 page stay out.
-      filter: (page) => { const p = new URL(page).pathname; return !/^\/ar\//.test(p) && !/404/.test(p); },
+      filter: (page) => {
+        const p = new URL(page).pathname.slice(BASE_PATH.replace(/\/$/, "").length);
+        return !p.startsWith("/ar/") && !p.includes("404") && p !== "/work/rafiq/";
+      },
     }),
   ],
   vite: {
