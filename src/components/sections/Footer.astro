@@ -7,12 +7,13 @@ import Star from "../brand/Star.astro";
 import Icon from "../ui/Icon.astro";
 import { CREDENTIAL } from "../../data/academic";
 
-export interface Props { locale: Locale; path?: string; }
-const { locale, path = "" } = Astro.props;
+export interface Props { locale: Locale; path?: string; hidePanel?: boolean; }
+const { locale, path = "", hidePanel = false } = Astro.props;
 const year = new Date().getFullYear();
 const f = strings.footer;
 // The contact page already is the call to action, so the big panel is skipped there.
-const showPanel = path.replace(/^\/|\/$/g, "") !== "contact";
+// The home page ends with its own CtaPanel, so the layout passes hidePanel to avoid two closing panels in a row.
+const showPanel = !hidePanel && path.replace(/^\/|\/$/g, "") !== "contact";
 
 const social = [
   { icon: "mail", label: { ar: "البريد", en: "Email" }, text: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}` },
