@@ -42,7 +42,13 @@ export default function ContactForm({ t, email, formKey }) {
     const first = order.find((k) => e[k]);
     if (!first) return false;
     const el = first === "service" ? formRef.current.querySelector('input[name="service"]') : formRef.current.elements[first === "idea" ? "idea" : "contactValue"];
-    el?.focus();
+    // Wait for the validation messages to take up space before locating the field.
+    requestAnimationFrame(() => {
+      if (!el?.isConnected) return;
+      el.focus({ preventScroll: true });
+      const target = el.closest(".cf-chip, .cf-field") || el;
+      target.scrollIntoView({ block: "center", behavior: "instant" });
+    });
     return true;
   };
 
@@ -121,7 +127,7 @@ export default function ContactForm({ t, email, formKey }) {
         <div className="cf-chips">
           {t.services.map((s) => (
             <label key={s.id} className="cf-chip">
-              <input type="radio" name="service" value={s.id} checked={service === s.id} onChange={() => { setService(s.id); clear("service"); }} />
+              <input type="radio" name="service" aria-describedby={describe("service")} value={s.id} checked={service === s.id} onChange={() => { setService(s.id); clear("service"); }} />
               <span>{s.label}</span>
             </label>
           ))}

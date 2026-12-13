@@ -9,7 +9,7 @@ document.addEventListener('astro:before-swap',()=>ac.abort(),{once:true});
 const LAYER=document.getElementById('kzlayer');document.querySelectorAll('body > #kzlayer').forEach(el=>{if(el!==LAYER)el.remove()});document.body.appendChild(LAYER);
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||KZ.classList.contains('calm');
+const calm=()=>(!!document.documentElement.dataset.calm || matchMedia('(prefers-reduced-motion: reduce)').matches)||KZ.classList.contains('calm');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* tabs helper with arrow keys */
@@ -224,7 +224,7 @@ function rows(){
 function prod(id,fl){
   const p=BY[id];
   const lab=`${p.n}، ${KN[p.k]}${fl.length?'. '+fl.map(t=>TY[t]).join('، '):''}`;
-  return `<li><button class="gp k-${p.k}${st.flip===id?' flip':''}" data-id="${id}" aria-label="${esc(lab)}" aria-controls="inci" style="--c:${p.c};--cc:${p.cc};--w:${p.w};--h:${p.h}"><span class="sh" aria-hidden="true"><span class="cp"></span><span class="bd"><span class="fr"></span><span class="bk">${esc(p.inci||'—')}</span></span>${fl.length?`<span class="bdg">${fl.map(t=>`<i class="b t-${t}${st.badges?' on':''}">${ICON[t]}</i>`).join('')}</span>`:''}</span><span class="tg" aria-hidden="true">${rich(p.n)}<span class="kd"> · ${KN[p.k]}</span></span><span class="chp" aria-hidden="true">${fl.map(t=>`<span class="c-${t}">${TY[t]}</span>`).join('')}</span></button></li>`;
+  return `<li><button class="gp k-${p.k}${st.flip===id?' flip':''}" data-id="${id}" aria-label="${esc(lab)}" aria-controls="inci" style="--c:${p.c};--cc:${p.cc};--w:${p.w};--h:${p.h}"><span class="sh" aria-hidden="true"><span class="cp"></span><span class="bd"><span class="fr"></span><span class="bk" lang="en" data-ingredients="${esc(p.inci||'—')}"></span></span>${fl.length?`<span class="bdg">${fl.map(t=>`<i class="b t-${t}${st.badges?' on':''}">${ICON[t]}</i>`).join('')}</span>`:''}</span><span class="tg" aria-hidden="true">${rich(p.n)}<span class="kd"> · ${KN[p.k]}</span></span><span class="chp" aria-hidden="true">${fl.map(t=>`<span class="c-${t}">${TY[t]}</span>`).join('')}</span></button></li>`;
 }
 function render(){
   const fl=pflags(),vis=st.scene===5||st.txt||mq.matches;SHV.classList.toggle('s5',st.scene===5);
@@ -364,7 +364,7 @@ function bloom(){
 let endRain=null;
 /* calm toggle (synced with the a11y section toggle) */
 function setCalm(on){KZ.classList.toggle('calm',on);LAYER.classList.toggle('calm',on);$$('[data-c=calm],#gcalm').forEach(b=>b.setAttribute('aria-pressed',on));if(on&&endRain)endRain()}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)setCalm(true);
+if((!!document.documentElement.dataset.calm || matchMedia('(prefers-reduced-motion: reduce)').matches))setCalm(true);
 $('#gcalm').onclick=()=>setCalm($('#gcalm').getAttribute('aria-pressed')!=='true');
 
 /* ingredient rain */

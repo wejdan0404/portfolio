@@ -207,7 +207,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   root.dataset.wsReady = '1';
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => Array.from(root.querySelectorAll(s));
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = (!!document.documentElement.dataset.calm || matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Everything bound outside the page root is released when ClientRouter swaps the page.
   const ac = new AbortController();
   const timers = new Set();
@@ -349,7 +349,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       const m = document.createElement('button');
       const sc = 108 / Math.max(t[1], t[2]);
       m.type = 'button'; m.dataset.k = k + i;
-      m.setAttribute('aria-label', `${f.name}، ${t[0]}، ${t[1]} في ${t[2]}`);
+      // Let the live preview, format and dimensions form the accessible name.
       m.innerHTML = `<span class="ws-th" style="width:${Math.round(t[1] * sc)}px;height:${Math.round(t[2] * sc)}px"></span><span><bdi>${f.name}</bdi> · ${t[0]}</span><small><bdi>${t[1]}×${t[2]}</bdi></small>`;
       m.addEventListener('click', () => { stopTour(); cur = { pl: k, ty: i }; apply(); });
       strip.appendChild(m);

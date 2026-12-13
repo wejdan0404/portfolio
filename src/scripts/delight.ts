@@ -11,7 +11,7 @@ export {};
  */
 type Off = () => void;
 let offs: Off[] = [];
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = () => !!document.documentElement.dataset.calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 const SPOT = [
@@ -167,6 +167,7 @@ function cleanup() { offs.splice(0).forEach((f) => f()); }
 const w = window as any;
 if (!w.__wjDelight) {
   w.__wjDelight = true;
+  document.addEventListener("wj:motion", init);
   document.addEventListener("astro:page-load", init);
   document.addEventListener("astro:before-swap", cleanup);
 }

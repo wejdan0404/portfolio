@@ -205,7 +205,7 @@ function render(k){
 
 
 
-&{--ink:#14151C;--mut:#5E6170;--line:#E4E6EE;--soft:#F5F7FB;--sky:#BEDAF7;--sky2:#E6F1FC;--vio:#5B4FD6;--vio2:#EEECFC;--pass:#1F8A5B;--fail:#C8344A}
+&{--ink:#14151C;--mut:#5E6170;--line:#E4E6EE;--soft:#F5F7FB;--sky:#BEDAF7;--sky2:#E6F1FC;--vio:#5B4FD6;--vio2:#EEECFC;--pass:#176640;--fail:#C8344A}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 
@@ -241,7 +241,7 @@ h1 em{font-style:normal;color:var(--vio)}
 .d3{width:170px;height:350px;top:200px;right:150px;animation-delay:.8s,2s;--r:5deg}
 
 
-.chip{position:absolute;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -10px rgba(0,0,0,.25);opacity:0;animation:mh-up .6s forwards,mh-bob 5s ease-in-out infinite}
+.chip{position:absolute;color:#14151C;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -10px rgba(0,0,0,.25);opacity:0;animation:mh-up .6s forwards,mh-bob 5s ease-in-out infinite}
 .c1{top:10px;left:120px;animation-delay:1.5s,2s}.c2{bottom:40px;left:0;animation-delay:1.7s,2.4s}.c3{top:290px;right:-10px;animation-delay:1.9s,2.8s}
 
 /* PATH */
@@ -641,6 +641,8 @@ details.dz[mh-open] .dzb>*:nth-child(2){animation-delay:.08s}details.dz[mh-open]
 }
 
 & .tl{font-family:inherit}
+& .card :is(.num,.tl){color:color-mix(in srgb,var(--c) 52%,#14151c)}
+& details.dz>summary span{color:color-mix(in srgb,var(--ac) 52%,#14151c)}
 }
 @keyframes mh-drift{50%{transform:translate(40px,30px) scale(1.08)}}
 @keyframes mh-up{to{opacity:1;transform:none}}

@@ -1,0 +1,26 @@
+@page { size: A4; margin: 16mm 15mm 18mm;
+  @bottom-center { content: "wejdan.info    ·    " counter(page) " / " counter(pages); font: 9pt sans-serif; color: #404659; } }
+@media print {
+  html,body[data-case],body[data-case] main { width:auto!important; height:auto!important; overflow:visible!important; background:white!important; }
+  body[data-case] :is(.site-header,footer,.skip-link,.dl-amb,.dl-progress,.dl-fx,.wj-cursor,.ag-orbit,.ag-toasts,.ag-xp,.ag-marquee,.lv-btn,.tools,.ag-start) {display:none!important}
+  body[data-case] *,body[data-case] *::before,body[data-case] *::after {
+    animation:none!important;transition:none!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  body[data-case] :is(main,article,section,div,summary,details,header,aside,figure,ul,li,p,span,a,h1,h2,h3,h4,strong,small,b,button,code,pre,table,th,td) {
+    color:#14151c!important; background-color:transparent!important; background-image:none!important;
+    -webkit-text-fill-color:currentColor!important; border-color:#bbc1ce!important;
+  }
+  body[data-case] :is([data-reveal],[data-hero-item],.reveal,.rv) { opacity:1!important; transform:none!important; }
+  body[data-case] :is(main,section,article) { min-height:0!important; padding-block:5mm!important; margin-block:0!important; }
+  body[data-case] :is(h1,h2,h3,h4,summary) { break-after:avoid; line-height:1.35!important; }
+  body[data-case] h1 {font-size:24pt!important}
+  body[data-case] h2 {font-size:17pt!important}
+  body[data-case] p {font-size:11pt!important;line-height:1.65!important;widows:3;orphans:3}
+  body[data-case] :is(img,video,svg,figure,tr,blockquote) {break-inside:avoid;max-width:100%!important;max-height:115mm!important;object-fit:contain}
+  /* Reveal content only on paper. Opening details in JS would award game points. */
+  body[data-case] details::details-content { display:block!important; content-visibility:visible!important; height:auto!important; }
+  body[data-case] .ag-bug-fix[hidden] { display:block!important; }
+  body[data-case] .ag-open { display:none!important; }
+  body[data-case] pre {white-space:pre-wrap!important;overflow-wrap:anywhere}
+  body[data-case] a {text-decoration:underline}
+}

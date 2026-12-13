@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/page/PageHero.astro";
+import { localeFrom, localeStaticPaths, localePath } from "../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+const title = ar ? "إمكانية الوصول" : "Accessibility";
+const intro = ar ? "أعمل على تطبيق المستوى الثاني من إرشادات إتاحة محتوى الويب، الإصدار 2.2." : "I’m working towards the second level of the Web Content Accessibility Guidelines, version 2.2."
+---
+<Base locale={locale} path="/accessibility" title={title} description={intro}>
+  <PageHero kicker={ar ? "استخدام الموقع" : "Using this site"} title={title} lede={intro} />
+  <article class="container-wide access-copy">
+    <h2>{ar ? "التنقل والحركة" : "Navigation and motion"}</h2>
+    <p>{ar ? "لتخطّي القائمة، يكفي الضغط على Tab ثم Enter. يغلق Escape قائمة الجوال." : "Press Tab then Enter to skip navigation. Escape closes the mobile menu."}</p>
+    <p>{ar ? "خيار «تقليل الحركة» أسفل الصفحة يخفف المؤثرات ويوقف تشغيل مقاطع مشكاة تلقائيًا. لسِراج زر مستقل." : "Reduce motion in the footer limits effects and stops Mishkat clips from autoplaying. Siraj has its own control."}</p>
+    <h2>{ar ? "نطاق المراجعة" : "Review scope"}</h2>
+    <p>{ar ? "شملت المراجعة فحوصًا آلية ولوحة المفاتيح. اختبارات قارئات الشاشة والألعاب والتجارب المستقلة مستمرة." : "Checks include automated scans and keyboard tests. Screen reader, game and standalone demo testing is ongoing."}</p>
+    <a href="https://www.w3.org/TR/WCAG22/#cc1">{ar ? "معيار المطابقة المستهدف" : "Target conformance standard"} <bdi dir="ltr" lang="en">WCAG 2.2 AA</bdi></a>
+    <h2>{ar ? "عند مواجهة صعوبة" : "Report a barrier"}</h2>
+    <p>{ar ? "يفيدني رابط الصفحة ووصف المشكلة. يمكن طلب المحتوى بصيغة أخرى." : "Please share the link and describe the issue. You can also request another format."}</p>
+    <a href={localePath(locale,"/contact")}>{ar ? "التواصل معي" : "Contact me"}</a>
+  </article>
+</Base>
+<style>
+  .access-copy { max-width: 68ch; padding-block: 1rem 5rem; }
+  h2 { font-size: clamp(1.35rem,3vw,1.85rem); margin-block: 1.6em .5em; }
+  p { margin-block: .75em; line-height: 1.85; }
+  a { display:inline-block; padding-block:.6rem; text-decoration:underline; color:var(--text-accent); }
+</style>

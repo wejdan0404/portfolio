@@ -463,7 +463,7 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
     root.dataset.bound = "1";
     if (/[?&]review=1/.test(location.search) || location.hash === "#review") document.body.setAttribute("data-review", "1");
     const links = [...root.querySelectorAll<HTMLAnchorElement>("[data-mk-nav] a[data-ch]")];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = (!!document.documentElement.dataset.calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
     const mark = (id: string) => links.forEach((a) => a.dataset.ch === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     links.forEach((a) => a.addEventListener("click", (e) => {
       const el = document.getElementById(a.dataset.ch ?? "");

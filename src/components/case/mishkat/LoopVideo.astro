@@ -55,7 +55,7 @@ const t = ar ? { pause: "إيقاف المقطع", play: "تشغيل المقط�
       for (const e of entries) {
         const box = e.target as HTMLElement;
         const v = box.querySelector("video")!;
-        if (e.isIntersecting && !box.dataset.userPaused && !reduce) v.play().catch(() => {});
+        if (e.isIntersecting && !box.dataset.userPaused && !reduce && !document.documentElement.dataset.calm) v.play().catch(() => {});
         else if (!e.isIntersecting && !v.paused) v.pause();
       }
     }, { threshold: 0.35 });

@@ -39,6 +39,12 @@ jobs:
       - name: Content guards (surname, prices, gendered imperatives)
         run: python3 scripts/qa-guards.py
 
+      - name: Install Chromium for accessibility checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Check built pages in both themes and narrow viewports
+        run: npm run test:a11y
+
       - name: Configure Pages
         uses: actions/configure-pages@v4
         with:

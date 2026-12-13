@@ -23,6 +23,7 @@ let st: GsapMod["ScrollTrigger"] | null = null;
 let generation = 0; // guards async init racing a navigation
 
 async function init() {
+  if (document.documentElement.dataset.calm) return;
   const gen = ++generation;
   const root = document;
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches) autoTag(root);
@@ -115,6 +116,7 @@ function cleanup() {
 const w = window as any;
 if (!w.__wjMotionBound) {
   w.__wjMotionBound = true;
+  document.addEventListener("wj:motion", () => { cleanup(); void init(); });
   document.addEventListener("astro:page-load", init); // fires on first load too: no extra init() call
   document.addEventListener("astro:before-swap", cleanup);
 }

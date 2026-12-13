@@ -88,7 +88,7 @@ const S = {
 };
 ---
 <div class="ag" data-ag data-locale={locale}>
-  <div class="ag-xp" aria-label={t("تقدّمك في الصفحة", "Your progress on this page")}>
+  <div class="ag-xp" role="group" aria-label={t("تقدّمك في الصفحة", "Your progress on this page")}>
     <span class="ag-px ag-xp-n" data-xp-label>0</span>
     <span class="ag-xp-unit">{S.xp}</span>
     <span class="ag-xp-bar" aria-hidden="true"><i data-xp-bar></i></span>
@@ -136,9 +136,9 @@ const S = {
       <div class="ag-sort-top">
         <div>
           <h3 class="ag-mini">{t("رتّب المكتبة بنفسك", "Sort the library yourself")}</h3>
-          <p class="ag-hint" id="ag-sort-hint">{t("كل لعبة تُسحب لعمود حالتها، أو تُختار اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
+          <p class="ag-hint" id="ag-sort-hint" aria-live="polite">{t("كل لعبة تُسحب لعمود حالتها، أو تُختار اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
         </div>
-        <div class="ag-score"><span class="ag-px" data-sort-count>0/9</span><span>{t("رتّبت", "sorted")}</span></div>
+        <div class="ag-score" role="status" aria-atomic="true"><span class="ag-px" data-sort-count>0/9</span><span>{t("رتّبت", "sorted")}</span></div>
       </div>
       <ul class="ag-pool" role="list" data-pool>
         {pool.map((g) => (
@@ -474,7 +474,7 @@ const S = {
       const v = $("[data-victory]"); v.hidden = true; v.classList.remove("in");
       $$<HTMLDetailsElement>("[data-code]").forEach((d) => (d.open = false));
       seenFeat.clear(); seenFeat.add(0); seenFilter.clear(); seenFilter.add("library");
-      document.getElementById("ag-l1")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      document.getElementById("ag-l1")?.scrollIntoView({ behavior: document.documentElement.dataset.calm || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   }
   document.addEventListener("astro:page-load", init);

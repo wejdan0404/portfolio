@@ -1,0 +1,21 @@
+/* The illustration repeats the ingredient list announced in #inci on activation. */
+.kz .gp .bk::before { content: attr(data-ingredients); }
+html[data-calm] { scroll-behavior: auto !important; }
+html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after {
+  animation-duration: .001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-calm] :is(.wj-cursor,.dl-amb,.dl-fx) { display:none !important; }
+html[data-calm] [data-hero-item] { opacity:1 !important; }
+html { scroll-padding-block-start: 5.5rem; }
+:where(main,footer) :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important; }
+  button, input, textarea, select { border: 1px solid ButtonText; }
+}

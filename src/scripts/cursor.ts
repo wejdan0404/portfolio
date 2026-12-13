@@ -65,6 +65,7 @@ if (!w.__wjCursor && fine.matches && !calm.matches) {
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
   addEventListener("pointermove", (e) => {
+    if (document.documentElement.dataset.calm || calm.matches) return;
     if (e.pointerType !== "mouse") { root.classList.remove("wj-cursor-on"); show(false); return; }
     root.classList.add("wj-cursor-on");
     const now = e.timeStamp, dt = Math.max(8, now - lastT) / 1000;

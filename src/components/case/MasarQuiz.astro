@@ -123,8 +123,8 @@ const t = {
         qs.forEach((q, k) => q.classList.toggle("is-current", k === i));
         done.hidden = i < qs.length;
         if (!focus) return;
-        if (i < qs.length) qs[i].querySelector<HTMLButtonElement>(".mq-opt")?.focus({ preventScroll: true });
-        else done.querySelector<HTMLButtonElement>("[data-again]")?.focus({ preventScroll: true });
+        if (i < qs.length) qs[i].querySelector<HTMLButtonElement>(".mq-opt")?.focus();
+        else done.querySelector<HTMLButtonElement>("[data-again]")?.focus();
       };
       const reset = (focus = true) => {
         answered = 0; right = 0; paint();
@@ -148,7 +148,7 @@ const t = {
           else { const ans = document.createElement("span"); ans.lang = "ar"; ans.dir = "rtl"; ans.textContent = rightText; live.replaceChildren(live.dataset.wrongLabel!, ans); }
           answered++; paint();
           (q.querySelector("[data-why]") as HTMLDetailsElement).open = true;
-          const nx = q.querySelector<HTMLButtonElement>("[data-next]")!; nx.hidden = false; nx.focus({ preventScroll: true });
+          const nx = q.querySelector<HTMLButtonElement>("[data-next]")!; nx.hidden = false; nx.focus();
         }));
         q.querySelector<HTMLButtonElement>("[data-next]")!.addEventListener("click", () => show(i + 1));
       });

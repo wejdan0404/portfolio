@@ -41,6 +41,10 @@ import Icon from "../ui/Icon.astro";
     </aside>
   </div>
   <div class="container-wide usage">
+    <div class="access-links">
+      <a href={localePath(locale,"/accessibility")}>{locale === "ar" ? "إمكانية الوصول" : "Accessibility"}</a>
+      <label><input type="checkbox" id="motion-choice" />{locale === "ar" ? "تقليل الحركة" : "Reduce motion"}</label>
+    </div>
     <label>
       <input type="checkbox" data-usage aria-describedby="usage-info" />
       {locale === "ar" ? "السماح بإحصاءات الزيارة" : "Allow visit analytics"}
@@ -56,6 +60,8 @@ import Icon from "../ui/Icon.astro";
 </footer>
 
 <style>
+  .access-links { display:flex; flex-wrap:wrap; align-items:center; gap: 4px 24px; }
+  .access-links a { padding-block:10px; text-decoration:underline; }
   .usage { margin-block: 18px; color: var(--text-secondary); }
   .usage label { cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; gap: 9px; font-size: 0.95rem; }
   .usage input { width: 18px; height: 18px; accent-color: var(--text-accent); }

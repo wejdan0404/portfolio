@@ -14,6 +14,7 @@ import "@fontsource/noto-naskh-arabic/arabic-700.css";
 import plexLatin400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import plexArabic400 from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
 import "../styles/globals.css";
+import "../styles/access.css";
 import "../styles/delight.css";
 
 import { existsSync } from "node:fs";
@@ -155,16 +156,18 @@ const shareAlt = hasCard ? pageTitle : locale === "ar" ? "علامة وجدان 
           } catch (e) { /* ignore */ }
         }
         applyTheme();
+        try { if (localStorage.getItem("wj-calm") === "1") document.documentElement.dataset.calm = "true"; } catch {}
         // Hero pre-hide (MOTION_GUIDELINES §3.2): full motion only, once per session.
         // A CSS failsafe in globals.css reveals the items at 1.2s if the module never boots.
         try {
-          if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && !sessionStorage.getItem("wj-hero-seen")) {
+          if (!document.documentElement.dataset.calm && window.matchMedia("(prefers-reduced-motion: no-preference)").matches && !sessionStorage.getItem("wj-hero-seen")) {
             document.documentElement.classList.add("wj-motion");
           }
         } catch (e) { /* storage blocked: no pre-hide */ }
         if (window.__wjSwapBound) return;
         window.__wjSwapBound = true;
         document.addEventListener("astro:before-swap", function (ev) {
+          if (document.documentElement.dataset.calm) ev.newDocument.documentElement.dataset.calm = "true";
           try {
             var stored = localStorage.getItem("wj-theme");
             if (stored === "light" || stored === "dark") {
@@ -175,14 +178,16 @@ const shareAlt = hasCard ? pageTitle : locale === "ar" ? "علامة وجدان 
       })();
     </script>
     <script is:inline defer src={withBase("/portfolio-analytics.js")}></script>
+    {path.startsWith("/work/") && <link rel="stylesheet" media="print" href={withBase("/case-print.css")} />}
     <ClientRouter />
   </head>
-  <body>
+  <body data-case={path.startsWith("/work/") && path !== "/work/" ? "true" : undefined}>
     <div class="dl-progress" data-dl-progress aria-hidden="true"></div>
     <div class="dl-amb" aria-hidden="true"><span class="dl-orb" data-dl-orb></span><div class="dl-sky" data-dl-sky></div></div>
     <a href="#main" class="skip-link">
       {locale === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}
     </a>
+    <a class="skip-link" href="#motion-choice">{locale === "ar" ? "خيارات الحركة" : "Motion settings"}</a>
     <Header locale={locale} path={path} />
     <!-- tabindex="-1" lets the skip link actually move focus into main (some mobile screen readers ignore the hash alone). -->
     <main id="main" tabindex="-1">
@@ -192,6 +197,7 @@ const shareAlt = hasCard ? pageTitle : locale === "ar" ? "علامة وجدان 
     <div class="wj-cursor" aria-hidden="true" transition:persist="wj-cursor"><svg class="wj-cursor-star" viewBox="-3 -3 30 30"><path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" /></svg></div>
     <div class="dl-fx" data-dl-fx aria-hidden="true" transition:persist="dl-fx"></div>
     <script>
+      import "../scripts/access.ts";
       import "../scripts/reveal.ts";
       import "../scripts/delight.ts";
       import "../scripts/cursor.ts";
