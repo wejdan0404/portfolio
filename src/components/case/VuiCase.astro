@@ -236,7 +236,7 @@ const workHref = localePath(locale, "/work");
           </div>
           <div class="v-meter"><div class="v-mlab"><span>{L("احتمال الخطأ منخفض", "Low error risk")}</span><span>{L("مرتفع", "High")}</span></div><div class="v-bar"><div class="v-fill" data-fill></div></div></div>
           <div class="v-verdict" data-verdict aria-live="polite">{D.g.vStart}</div>
-          <div class="v-tray" data-tray aria-label={L("طلبك", "Your order")}></div>
+          <div class="v-tray" data-tray role="group" aria-label={L("طلبك", "Your order")}></div>
           <button type="button" class="v-btn" data-reset>{L("طلب جديد", "New order")}</button>
         </div>
         <div class="v-chat" data-chat aria-live="polite"></div>
