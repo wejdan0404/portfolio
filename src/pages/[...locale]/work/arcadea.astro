@@ -9,6 +9,10 @@ const ar = locale === "ar";
 <Base locale={locale} title={ar ? "Arcadea: تطبيق لمتابعة قائمة الألعاب" : "Arcadea: a game backlog tracker app"} description={ar ? "تطبيق Flutter يرتّب ألعابك في ثلاث حالات ويذكّرك وين وقفت. صمّمته وبنيته واختبرته مع خمسة مستخدمين." : "A Flutter app that sorts your games into three statuses and reminds you where you stopped. Designed, built and tested with five users."} path="/work/arcadea">
   <div class="ag-page">
     <h1 class="ag-h1"><span lang="en" dir="ltr">Arcadea</span><span class="ag-h1-sub">{ar ? "تطبيق لمتابعة قائمة الألعاب" : "A game backlog tracker"}</span></h1>
+    <div class="ag-demo">
+      <a class="ag-demo-link" href="/demos/arcadea/">{ar ? "تجربة تطبيق Arcadea" : "Try the Arcadea app"}</a>
+      <p>{ar ? "نسخة Flutter الفعلية في المتصفح، بدون حساب. اللعبة التفاعلية أدناه جزء من دراسة الحالة." : "The actual Flutter app in your browser, no account required. The interactive game below is part of the case study."}</p>
+    </div>
     <ArcadeaGame locale={locale} />
   </div>
 </Base>
@@ -16,4 +20,8 @@ const ar = locale === "ar";
   .ag-page { max-inline-size: 1280px; margin-inline: auto; padding: var(--space-6) clamp(12px, 3vw, 32px) var(--space-9); }
   .ag-h1 { display: grid; gap: 6px; margin: 0 0 var(--space-5); font-family: var(--font-heading); font-size: clamp(2.6rem, 7vw, 4.75rem); line-height: 1.1; color: var(--text-primary); }
   .ag-h1-sub { font-family: var(--font-body); font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 500; color: var(--text-muted); }
+  .ag-demo { margin-block-end: var(--space-6); }
+  .ag-demo-link { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; padding: 5px 14px; border: 1px solid currentColor; border-radius: 10px; color: var(--text-primary); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .ag-demo-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .ag-demo p { margin-block: .5rem 0; color: var(--text-muted); }
 </style>
