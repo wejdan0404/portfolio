@@ -401,7 +401,7 @@ const count=el=>{const t=+el.dataset.n;if(calm()){el.textContent=t.toLocaleStrin
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);t.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(t)}),{threshold:.15});
 $$('.rv,#nums,.cnt,#fgrp,#cl').forEach(e=>io.observe(e));
 const secs=[...KZ.querySelectorAll('section[id]')],links=$$('#chap a');
-const onScroll=()=>{const h=document.documentElement;$('#bar').style.width=Math.max(0,Math.min(100,(h.scrollTop-KZ.offsetTop)/(KZ.offsetHeight-h.clientHeight)*100))+'%';let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<230)cur=s.id});links.forEach(a=>{const on=a.hash==='#'+cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+const onScroll=()=>{let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<230)cur=s.id});links.forEach(a=>{const on=a.hash==='#'+cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
 on(window,'scroll',onScroll,{passive:true});onScroll();
 
 }
