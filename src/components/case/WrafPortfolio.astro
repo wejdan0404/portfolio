@@ -144,8 +144,7 @@ const maxNav = 203;
 
   <!-- 1. The claim, then the proof: 2024 next to 2026 -->
   <section class="wr-block" aria-labelledby="wr-top">
-    <p class="wr-kicker">{t("إعادة تصميم · 2026", "Redesign · 2026")}</p>
-    <h2 id="wr-top">{t("أعدت تصميم ورف بالكامل وحدي", "I redesigned WRAF entirely on my own")}</h2>
+    <h2 id="wr-top">{t("2024 وبعده 2026: أعدت تصميمها كاملًا وحدي", "2024, then 2026: I redesigned it entirely on my own")}</h2>
     <p class="wr-sub">{t("ورف مشروع جامعي من 2024 عبر أربعة مقررات، وتولّيت فيه بحث المستخدم، وبياناته وأبحاثه كلها في هذه الصفحة. في 2026 عدت إليه فأعدت تصميمه من الصفر وحدي بهويته الأصلية، وبنيته تطبيقًا تفاعليًا، لأجيب عمّا أظهره البحث والاختبار.", "WRAF began in 2024 as a university project across four courses, where I led the user research, and all its data and research are on this page. In 2026 I went back and redesigned it from scratch, on my own, in its original identity, and built it as an interactive app, to answer what the research and the test had shown.")}</p>
     <div class="wr-ba" data-wr-tabs>
       <div class="wr-seg" role="tablist" aria-label={t("الشاشة", "Screen")}>
@@ -192,7 +191,7 @@ const maxNav = 203;
   <!-- 2b. The 2024 work, in full, one tab at a time -->
   <section class="wr-block" aria-labelledby="wr-dt-h">
     <p class="wr-kicker">{t("بحث 2024 وعمله كاملًا", "The 2024 research and work, in full")}</p>
-    <h2 id="wr-dt-h">{t("كل ما فعلناه في ورف", "Everything we did on WRAF")}</h2>
+    <h2 id="wr-dt-h">{t("بحث 2024 وعمله، كما هو", "The 2024 research and work, as it was")}</h2>
     <p class="wr-sub">{t("اخترت لك الأهم في الأعلى. وهنا بقية البيانات والنتائج كما جمعتها في 2024، تبويبًا بتبويب.", "The essentials are above. Here is the rest of the data and results as I gathered them in 2024, one tab at a time.")}</p>
     <div class="wr-dt" data-wr-tabs>
       <div class="wr-seg" role="tablist" aria-label={t("أقسام عمل 2024", "Sections of the 2024 work")}>
@@ -862,4 +861,12 @@ const maxNav = 203;
   .wr-dpanel[hidden] { display: none; }
   .wr-built { gap: .6rem; }
   @media (prefers-reduced-motion: reduce) { .wr-dpanel { animation: none; } }
+
+  /* ---- shared case-page look (matches CaseLayout / Ittisaq / Khuzama bands) ---- */
+  .wr-block h2 { font-family: var(--font-serif); font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 700; } /* rtl-check: ignore — tracking is 0 for Arabic via token */
+  .wr-kicker { font-size: var(--fs-label); letter-spacing: 0; }
+  .wr-card, .wr-ba, .wr-facts li { background: var(--sheet); border: 1px solid var(--hairline); border-radius: var(--radius-20); }
+  .wr-ba { border-radius: var(--radius-l); box-shadow: 0 40px 80px -40px rgb(97 114 181 / .35); }
+  .wr-facts li { box-shadow: inset 6px 0 0 var(--brand-primary); }
+  .wr { gap: var(--space-9); }
 </style>
