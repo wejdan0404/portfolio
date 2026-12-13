@@ -101,37 +101,26 @@ const L = (o: { ar: string; en: string }) => o[locale];
 
   <div class="container-wide cred-wrap">
     <h2 class="col-title cred-head">{pick(f.credTitle, locale)}</h2>
-    <div class="cred-grid">
-      <aside class="cred cred-main" aria-label={CREDENTIAL.kicker[locale]}>
-        <span class="seal" aria-hidden="true"><Icon name="seal" size={30} /></span>
-        <div class="cred-body">
-          <span class="cred-k">{CREDENTIAL.kicker[locale]}</span>
-          <p class="cred-t">{CREDENTIAL.title[locale]}</p>
-          <p class="cred-d">{CREDENTIAL.date[locale]}</p>
-          <p class="cred-n">{CREDENTIAL.note[locale]}</p>
-          <div class="cred-meta">
-            {CREDENTIAL.number && (
-              <span class="cred-num">
-                <span class="cred-num-k">{pick(f.docNumber, locale)}</span>
-                <bdi dir="ltr" class="cred-num-v">{CREDENTIAL.number}</bdi>
-              </span>
-            )}
-            <a class="link portal" href={CREDENTIAL.portal.url} target="_blank" rel="noopener noreferrer">
-              {CREDENTIAL.portal.label[locale]}<Icon name="external" size={15} dir />
-            </a>
-          </div>
-        </div>
-      </aside>
-
-      <aside class="cred" aria-label={pick(f.degreeKicker, locale)}>
-        <span class="seal seal-soft" aria-hidden="true"><Icon name="file" size={26} /></span>
-        <div class="cred-body">
-          <span class="cred-k">{pick(f.degreeKicker, locale)}</span>
-          <p class="cred-t">{pick(f.degreeTitle, locale)}</p>
-          <p class="cred-d">{pick(f.degreeUni, locale)}</p>
-        </div>
-      </aside>
-    </div>
+    <aside class="cred cred-main" aria-label={CREDENTIAL.kicker[locale]}>
+      <span class="seal" aria-hidden="true"><Icon name="seal" size={30} /></span>
+      <div class="cred-body">
+        <span class="cred-k">{CREDENTIAL.kicker[locale]}</span>
+        <p class="cred-t">{CREDENTIAL.title[locale]}</p>
+        <p class="cred-d">{CREDENTIAL.date[locale]}</p>
+        <p class="cred-n">{CREDENTIAL.note[locale]}</p>
+      </div>
+      <div class="cred-meta">
+        {CREDENTIAL.number && (
+          <span class="cred-num">
+            <span class="cred-num-k">{pick(f.docNumber, locale)}</span>
+            <bdi dir="ltr" class="cred-num-v">{CREDENTIAL.number}</bdi>
+          </span>
+        )}
+        <a class="link portal" href={CREDENTIAL.portal.url} target="_blank" rel="noopener noreferrer">
+          {CREDENTIAL.portal.label[locale]}<Icon name="external" size={15} dir />
+        </a>
+      </div>
+    </aside>
   </div>
 
   <div class="container-wide meta">
@@ -234,20 +223,16 @@ const L = (o: { ar: string; en: string }) => o[locale];
   /* ---------- Credentials ---------- */
   .cred-wrap { margin-block-start: 2.5rem; }
   .cred-head { margin-block-end: 0.9rem; }
-  .cred-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-  @media (min-width: 860px) { .cred-grid { grid-template-columns: 1.6fr 1fr; } }
   .cred {
     display: flex; gap: 1.1rem; align-items: flex-start; min-width: 0;
     padding: 1.5rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
     background: var(--surface-default);
   }
-  .cred:not(.cred-main) { align-items: center; }
   .cred-main { border-color: var(--border-default); background: var(--surface-subtle); padding: 1.75rem; }
   .seal {
     flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 50%;
     background: var(--brand-secondary); color: var(--text-on-light-accent);
   }
-  .seal-soft { background: transparent; border: 1px solid var(--border-default); color: var(--text-accent); }
   .cred-body { display: grid; gap: 0.3rem; min-width: 0; }
   .cred-k { font-size: 0.8125rem; font-weight: 600; color: var(--text-accent); }
   .cred-t { margin: 0; font-weight: 600; font-size: 1.125rem; line-height: 1.6; color: var(--text-primary); }
@@ -255,7 +240,11 @@ const L = (o: { ar: string; en: string }) => o[locale];
   .cred-d { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; }
   .cred-n { margin: 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.7; }
   .cred-meta {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-block-start: 0.6rem;
+    display: grid; gap: 0.75rem; justify-items: start; margin-block-start: 0.4rem;
+  }
+  @media (min-width: 860px) {
+    .cred-main { align-items: center; }
+    .cred-meta { margin-inline-start: auto; justify-items: end; padding-inline-start: 2rem; }
   }
   .cred-num { display: inline-flex; align-items: baseline; gap: 0.6rem; }
   .cred-num-k { color: var(--text-muted); font-size: 0.8125rem; }
@@ -284,7 +273,7 @@ const L = (o: { ar: string; en: string }) => o[locale];
   @media (prefers-reduced-motion: no-preference) { .to-top:hover :global(svg) { transform: translateY(-2px); } }
 
   @media (max-width: 480px) {
-    .cred, .cred:not(.cred-main) { flex-direction: column; align-items: flex-start; }
+    .cred { flex-direction: column; align-items: flex-start; }
     .cred-main { padding: 1.5rem; }
     .panel-actions .btn { inline-size: 100%; }
   }

@@ -160,11 +160,8 @@ export const strings = {
     copied: t("Copied", "تم النسخ"),
     siteTitle: t("On the site", "في الموقع"),
     elsewhereTitle: t("Elsewhere", "حساباتي"),
-    credTitle: t("Credentials", "التوثيق والمؤهل"),
+    credTitle: t("Registration", "التوثيق"),
     docNumber: t("Document no.", "رقم الوثيقة"),
-    degreeKicker: t("Degree", "المؤهل"),
-    degreeTitle: t("Bachelor’s degree in Human-Computer Interaction", "بكالوريوس تفاعل الإنسان مع الحاسب"),
-    degreeUni: t("Umm Al-Qura University", "جامعة أم القرى"),
     toTop: t("Back to top", "العودة للأعلى"),
   },
   work: {
