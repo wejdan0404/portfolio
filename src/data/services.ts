@@ -499,25 +499,9 @@ export const CAPABILITIES: Capability[] = [
      "ar": "بنية الأقسام، وتدفق المهمة من البداية للنهاية، وحالات المستخدم المختلفة، والخطأ والانتظار وغياب البيانات، والتراجع وتأكيد الإجراءات المهمة.",
      "en": "Section structure, the task from start to finish, the different user states, errors, waiting and missing data, and undo and confirmation for important actions."
     }
-   },
-   {
-    "k": {
-     "ar": "في أعمالي",
-     "en": "In my work"
-    },
-    "v": {
-     "ar": "<bdi>Ittisaq</bdi>: يوم يُرتَّب بقواعد واضحة وسبب لكل اقتراح.",
-     "en": "<bdi>Ittisaq</bdi>: a day arranged by clear rules with a reason for each suggestion."
-    }
    }
   ],
-  "link": {
-   "slug": "ittisaq",
-   "t": {
-    "ar": "دراسة حالة اتّساق",
-    "en": "Read the Ittisaq case study"
-   }
-  }
+  "link": null
  },
  {
   "id": "uxui",
@@ -586,8 +570,8 @@ export const CAPABILITIES: Capability[] = [
      "en": "In my work"
     },
     "v": {
-     "ar": "ورف: ثلاث درجات من دقة النماذج واختبار قابلية الاستخدام في إطار أكاديمي. <bdi>Ittisaq</bdi> و<bdi>Masar</bdi> منتجان مبنيان.",
-     "en": "WRAF spans three prototype fidelity levels and an academic usability test. <bdi>Ittisaq</bdi> and <bdi>Masar</bdi> are built products."
+     "ar": "ورف: ثلاث درجات من دقة النماذج واختبار قابلية الاستخدام في إطار أكاديمي. <bdi>Masar</bdi> منتج مبني.",
+     "en": "WRAF spans three prototype fidelity levels and an academic usability test. <bdi>Masar</bdi> is a built product."
     }
    }
   ],

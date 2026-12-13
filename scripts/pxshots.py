@@ -2,7 +2,7 @@
 import asyncio,sys
 from playwright.async_api import async_playwright
 OUT=sys.argv[1]
-P=sys.argv[2].split(',') if len(sys.argv)>2 else ['ar/','en/','ar/work','ar/work/rafiq','ar/work/ittisaq','ar/work/wejdan-studio','en/work/masar','ar/about','ar/services','ar/contact','ar/cv']
+P=sys.argv[2].split(',') if len(sys.argv)>2 else ['ar/','en/','ar/work','ar/work/rafiq','ar/work/wejdan-studio','en/work/masar','ar/about','ar/services','ar/contact','ar/cv']
 SETTLE="""async()=>{
  document.querySelectorAll('img').forEach(i=>{i.loading='eager';i.decoding='sync'});
  await Promise.all([...document.images].map(i=>(i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,5000)})).then(()=>i.decode().catch(()=>{}))));

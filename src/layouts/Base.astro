@@ -36,7 +36,7 @@ const SITE = Astro.site ?? new URL("https://wejdan.info");
 const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejdan", url: new URL(localePath(locale), SITE).toString(),
   jobTitle: locale === "ar" ? "مصممة تجربة مستخدم وواجهات" : "UI & UX designer",
   alumniOf: { "@type": "CollegeOrUniversity", name: locale === "ar" ? "جامعة أم القرى" : "Umm Al-Qura University" } };
-const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|ittisaq|masar)$/);
+const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|masar)$/);
 const jsonLd = noindex ? null
   : path === "" ? { "@context": "https://schema.org", "@graph": [
       { "@type": "WebSite", name: pick(strings.siteTitle, locale), alternateName: pick(strings.siteTitle, locale === "ar" ? "en" : "ar"), url: new URL(localePath(locale), SITE).toString(), inLanguage: locale },
