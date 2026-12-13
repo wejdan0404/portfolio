@@ -8,12 +8,14 @@
 /* Headings use the installed Thmanyah Serif Text only; the font is not served. */
 @font-face {
   font-family: "Wejdan Heading Local";
+  font-display: swap;
   font-style: normal;
   font-weight: 700;
   src: local("thmanyahseriftext-Bold"), local("thmanyah serif text Bold");
 }
 @font-face {
   font-family: "Wejdan Heading Local";
+  font-display: swap;
   font-style: normal;
   font-weight: 900;
   src: local("thmanyahseriftext-Black"), local("thmanyah serif text Black");
