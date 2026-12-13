@@ -423,9 +423,9 @@ details.more[mh-open]>.dc{animation:mh-open .45s cubic-bezier(.2,.8,.2,1)}
 .shots figure{border:1px solid var(--line)}
 .ring{border-color:var(--vio)}
 
-.viz{flex-basis:100%;margin-top:14px;padding-top:16px;border-top:1px dashed var(--line);display:grid;gap:14px}
+.viz{flex-basis:100%;min-width:0;margin-top:14px;padding-top:16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .vt{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px}
-.hb{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.hb{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
 .hb .tr{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex;direction:rtl}
 .hb .tr i{display:block;height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .card.in .hb .tr i{width:var(--w)}
@@ -441,12 +441,12 @@ details.more[mh-open]>.dc{animation:mh-open .45s cubic-bezier(.2,.8,.2,1)}
 .persona .av{width:42px;height:42px;border-radius:50%;background:var(--vio);color:#fff;display:grid;place-items:center;font-weight:700}
 .persona b{font-size:14px}.persona span{display:block;font-size:12px;color:var(--mut)}
 .persona em{margin-right:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--vio);background:var(--vio2);padding:3px 8px;border-radius:6px}
-.flowrow{display:grid;grid-template-columns:70px 1fr 92px;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}
+.flowrow{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:12.5px;margin:6px 0}
 .flowrow .st{display:flex;gap:4px;align-items:center}
 .flowrow .st i{width:22px;height:22px;border-radius:50%;background:var(--pass);color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .card.in .flowrow .st i{transform:scale(1)}
 .flowrow .st u{flex:0 0 10px;height:2px;background:var(--pass)}
-.role{font-size:11px;font-weight:700;color:var(--vio);background:var(--vio2);border-radius:6px;padding:3px 6px;text-align:center}
+.role{overflow-wrap:anywhere;font-size:11px;font-weight:700;color:var(--vio);background:var(--vio2);border-radius:6px;padding:3px 6px;text-align:center}
 .q4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11.5px;text-align:center}
 .q4 span{background:var(--soft);border-radius:10px;padding:8px 4px}
 .q4 b{display:block;font-size:16px}
@@ -471,7 +471,8 @@ details.more[mh-open]>.dc{animation:mh-open .45s cubic-bezier(.2,.8,.2,1)}
 .card.in .susx i{transform:scale(1)}
 .susx b{position:absolute;top:-4px;font-size:12px;transform:translateX(-50%)}
 .susrow{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:center;font-size:12.5px}
-.heatmini{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.heatmini{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+@media (max-width:420px){.heatmini{grid-template-columns:minmax(0,1fr)}}
 .heatmini img{width:100%;border-radius:10px;border:1px solid var(--line)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:99px}
@@ -515,8 +516,8 @@ details.more[mh-open]>.dc{animation:mh-open .45s cubic-bezier(.2,.8,.2,1)}
 .facts b{color:var(--ink)}
 
 /* ===== interactive deep ===== */
-.deep{display:grid;gap:12px;margin-top:34px}
-details.dz{background:#fff;border-radius:22px;padding:0 24px;box-shadow:0 10px 30px -24px rgba(20,21,28,.5);border:1px solid color-mix(in srgb,var(--ac) 18%,#fff)}
+.deep{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:34px}
+details.dz{min-width:0;background:#fff;border-radius:22px;padding:0 24px;box-shadow:0 10px 30px -24px rgba(20,21,28,.5);border:1px solid color-mix(in srgb,var(--ac) 18%,#fff)}
 details.dz>summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;align-items:center;gap:12px}
 details.dz>summary::-webkit-details-marker{display:none}
 details.dz>summary b{font-size:18px}
@@ -628,10 +629,10 @@ details.dz[mh-open] .dzb>*:nth-child(2){animation-delay:.08s}details.dz[mh-open]
  & .pane .top{grid-template-columns:minmax(0,1fr);gap:20px}
  & .panel{padding:20px}
  & details.dz{padding:0 14px}
- & .hb{grid-template-columns:90px 1fr 30px}
+ & .hb{grid-template-columns:90px minmax(0,1fr) 30px}
  & .race .ln{grid-template-columns:90px 1fr 60px}
  & .rk{grid-template-columns:1fr}
- & .flowrow,& .pp{grid-template-columns:56px 1fr 80px}
+ & .flowrow,& .pp{grid-template-columns:56px minmax(0,1fr) 80px}
  & .chain div{width:84px}
  & .shelf{gap:10px}
  & .bars{gap:8px}
