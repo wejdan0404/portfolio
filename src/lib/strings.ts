@@ -149,7 +149,7 @@ export const strings = {
     ),
   },
   footer: {
-    rights: t("Wejdan’s portfolio — HCI graduate.", "موقع وجدان — خريجة تفاعل الإنسان مع الحاسب."),
+    rights: t("Wejdan. All rights reserved.", "وجدان. كل الحقوق محفوظة."),
     sourceNote: t("UI/UX · Research · Product Design", "تصميم UI/UX · أبحاث المستخدمين · تصميم المنتجات"),
     panelKicker: t("Get in touch", "التواصل"),
     panelTitle: t("Have a project or an opening? I’d like to hear about it.", "عندك مشروع أو فرصة؟ يسعدني أسمع عنها."),
