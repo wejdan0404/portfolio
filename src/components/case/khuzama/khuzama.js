@@ -348,10 +348,19 @@ function summary(focus){
   const live=ORDER.filter(id=>!st.removed.has(id)).length,F=finds();
   const save=[...st.removed].reduce((s,[p,f])=>s+(F.find(x=>x.id===f)?.price?BY[p].pr:0),0);
   const kept=F.filter(f=>f.t==='c'&&fstat(f).s==='kept').length,open=F.filter(f=>fstat(f).s==='open').length;
-  const p=st.removed.size?'كل منتج أُزيل كان له سبب مكتوب، وكل منتج بقي، بقي بقرارك.':'ما أُزيل شيء، والقرار لك. خُزامى تعطي السبب، وما تفرض.';
-  head(5,'الرف بعد خُزامى',p,focus);
-  $('#gctl').innerHTML=`<div class="sum"><div><b>${live}</b><span>على الرف الآن (كان 22)</span></div><div><b>${save} ريال</b><span>توفير من المكرر (أسعار توضيحية)</span></div><div><b>${kept}</b><span>${kept===1?'تعارض باقٍ بعلمك':kept===2?'تعارضان باقيان بعلمك':'تعارضات باقية بعلمك'}</span></div>${open?`<div><b>${open}</b><span>${open===1?'نتيجة بدون قرار':open===2?'نتيجتان بدون قرار':'نتائج بدون قرار'}</span></div>`:''}</div>
-  <div class="gact"><button class="btn" id="gb4">→ رجوع للنتائج</button><button class="btn" id="gre">إعادة التجربة</button><button class="btn p" id="gbl">هذا خُزامى ←</button></div>`;
+  const openC=F.filter(f=>f.t==='c'&&fstat(f).s==='open').length,decided=F.length-open,was=ORDER.length;
+  /* الملخص يعرض فقط ما حدث فعلًا: لا أصفار بلا معنى، والتعارضات غير المحسومة تظهر ضمن «بدون قرار» لا كصفر في «باقية بعلمك» */
+  const p=decided===0?'لم يُتَّخذ قرار في أي نتيجة بعد، فالرف كما هو. خُزامى تعطي السبب، والقرار لك.'
+    :open?`اتُّخذ قرار في ${decided} من ${F.length} نتائج. الباقي ينتظر القرار.`
+    :st.removed.size?'كل منتج أُزيل كان له سبب مكتوب، وكل منتج بقي، بقي بقرارك.':'ما أُزيل شيء، والقرار لك. خُزامى تعطي السبب، وما تفرض.';
+  head(5,decided===0?'رفّك كما هو':'الرف بعد خُزامى',p,focus);
+  const card=(b,s,sm)=>`<div><b>${b}</b><span>${s}</span>${sm?`<small>${sm}</small>`:''}</div>`;
+  const cards=[card(live,'على الرف الآن',st.removed.size?`كان ${was}`:'لم يتغيّر')];
+  if(save>0)cards.push(card(`${save} ريال`,'توفير من المكرر','بأسعار توضيحية'));
+  if(kept>0)cards.push(card(kept,kept===1?'تعارض أُبقي بعلمك':kept===2?'تعارضان أُبقيا بعلمك':'تعارضات أُبقيت بعلمك'));
+  if(open>0)cards.push(card(open,open===1?'نتيجة بدون قرار':open===2?'نتيجتان بدون قرار':'نتائج بدون قرار',openC?(openC===1?'منها تعارض واحد':openC===2?'منها تعارضان':`منها ${openC} تعارضات`):''));
+  $('#gctl').innerHTML=`<div class="sum">${cards.join('')}</div>
+  <div class="gact"><button class="btn${open?' p':''}" id="gb4">→ رجوع للنتائج</button><button class="btn" id="gre">إعادة التجربة</button><button class="btn${open?'':' p'}" id="gbl">هذا خُزامى ←</button></div>`;
   $('#gb4').onclick=()=>go(4);$('#gre').onclick=restart;$('#gbl').onclick=bloom;
 }
 function restart(){Object.assign(st,{skin:null,scanned:false,badges:false,flip:null,ret:false,flips:0});st.removed.clear();st.kept.clear();$('#inci').innerHTML='<span>مكوّنات أي منتج تظهر هنا عند الضغط عليه.</span>';render();go(1)}
