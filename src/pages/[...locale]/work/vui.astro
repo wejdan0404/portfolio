@@ -1,0 +1,18 @@
+---
+import Base from "../../../layouts/Base.astro";
+import VuiCase from "../../../components/case/VuiCase.astro";
+import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+---
+<Base
+  locale={locale}
+  title={ar ? "مساعد صوتي لخدمة السيارات" : "Drive-thru voice assistant"}
+  description={ar
+    ? "تصميم محادثة لمساعد صوتي يأخذ طلبات خدمة السيارات في مكة: قاعدة التأكيد، وردود التعثر، والمهلات، وشخصية المساعد، وخطة اختبار ساحر أوز."
+    : "Conversation design for a drive-thru voice assistant in Makkah: the confirmation rule, repair responses, timeouts, the assistant's persona and a Wizard-of-Oz test plan."}
+  path="/work/vui"
+>
+  <VuiCase locale={locale} />
+</Base>

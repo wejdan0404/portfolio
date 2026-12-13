@@ -1,155 +1,568 @@
 ---
-// DSN-03 About — owner copy kept; layout per the AboutPage artboard.
+// About («عني»): one thread from "who I am" to "where I am now". Facts come from the site's own data files
+// (about.ts, services.ts, archive.ts, featured.ts, about-page.ts); nothing is invented here.
 import Base from "../../layouts/Base.astro";
-import PageHero from "../../components/page/PageHero.astro";
-import Section from "../../components/page/Section.astro";
-import Cards from "../../components/page/Cards.astro";
-import Path from "../../components/page/Path.astro";
+import Icon from "../../components/ui/Icon.astro";
+import Star from "../../components/brand/Star.astro";
 import { ABOUT } from "../../data/about";
 import { CAPABILITIES } from "../../data/services";
+import { ARCHIVE } from "../../data/archive";
+import { FEATURED } from "../../data/featured";
+import { HERO, THINK, DO, PATH, PROJECTS, NEXT, STUDIED } from "../../data/about-page";
 import { ACADEMIC } from "../../data/academic";
 import { SITE_CONTACT } from "../../lib/site";
-import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
+import { localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
-const facts = ar
-  ? [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "28 يونيو 2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]]
-  : [["University", "Umm Al-Qura University"], ["Degree", "Human-Computer Interaction (HCI)"], ["Graduated", "28 June 2026"], ["GPA", "3.59/4.00 · Excellent, Second Honors"]];
 const i = ar ? 0 : 1;
-const contact = SITE_CONTACT;
-const principles = ar
-  ? [{ k: "01", t: "البحث يوجّه التصميم", d: "أربط القرارات بنتائج البحث، وأوضح إذا ما توفر دليل." },
-     { k: "02", t: "العربي بنفس الدقة", d: "أراعي اتجاه الكتابة من البداية، لا كخطوة أضيفها في النهاية." },
-     { k: "03", t: "الأنظمة قبل الشاشات", d: "أرتّب الألوان والخطوط والمكوّنات أولًا، لتكون الشاشات متناسقة وسهلة التطوير." },
-     { k: "04", t: "الزينة لخدمة الوضوح", d: "كل عنصر في الواجهة لازم يساعد على وضوح الفكرة." }]
-  : [{ k: "01", t: "Research guides design", d: "I tie decisions to research findings, and say so when there is no evidence." },
-     { k: "02", t: "Arabic held to standard", d: "RTL is load-bearing from the first component — not a theme switch, not a translation." },
-     { k: "03", t: "Systems before screens", d: "Tokens, components, and type scales come first. Screens come out of them." },
-     { k: "04", t: "Decoration serves clarity", d: "When in doubt, cut the ornament before cutting the signal." }];
-const next = [
-  { k: "→", t: ar ? "ما أقدّمه" : "What I offer", d: ar ? "مراجعة تجربة المستخدم، وتصميم الواجهات، ونماذج تفاعلية." : "UX reviews, interface design and interactive prototypes.", href: localePath(locale, "services") },
-  { k: "→", t: ar ? "الأعمال" : "Work", d: ar ? "مشاريع في البحث والتصميم والبناء، ودوري في كل مشروع." : "Projects in research, design and build, with my part in each.", href: localePath(locale, "work") },
-  { k: "→", t: ar ? "السيرة الذاتية" : "CV", d: ar ? "التعليم والتدريب والمهارات في صفحة وحدة." : "Education, training and skills on one page.", href: localePath(locale, "cv") },
+const S = "M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z";
+
+// Latin runs inside Arabic text are isolated so the bidi algorithm cannot reorder them.
+const bdi = (t: string) => !ar || t.includes("<bdi>") ? t : t.replace(/[A-Za-z][A-Za-z0-9.+\-]*(?: [A-Za-z][A-Za-z0-9.+\-]*)*/g, (m) => `<bdi>${m}</bdi>`);
+
+const edu = ABOUT.find((s) => s.id === "education") as any;
+const toolsSec = ABOUT.find((s) => s.id === "tools") as any;
+const eduRow = (ar ? edu.m : edu.me)[0] as string[];
+const hf = HERO.facts[locale];
+const facts = [hf[0], eduRow, hf[1], hf[2], hf[3]];
+const tools: string[] = [...toolsSec.tools];
+const rot = [-4, 3, -2, 5, -3, 2, -5, 4, -1, 3, -4, 2, -3];
+const lift = [0, 6, -4, 2, 8, -2, 4, -6, 2, 6, -2, 4, 0];
+const tones = ["white", "ink", "violet"];
+
+const caps = CAPABILITIES;
+// Height of each capability star on the arc (px, desktop). Symmetric, so it needs an odd count.
+const capY = [56, 24.9, 6.2, 0, 6.2, 24.9, 56];
+const capN = caps.length;
+const AR_ = (slug: string) => ARCHIVE.find((f: any) => f.slug === slug) as any;
+const FE_ = (slug: string) => FEATURED.find((f: any) => f.slug === slug) as any;
+const projects = PROJECTS.map((p) => {
+  const src = p.src === "FEATURED" ? FE_(p.slug) : p.src === "ARCHIVE" ? AR_(p.slug) : null;
+  const name = p.name?.[locale] ?? src?.title?.[locale] ?? "";
+  const cat = p.cat?.[locale] ?? src?.cat?.[locale] ?? src?.type?.[locale] ?? "";
+  const d = p.d?.[locale] ?? src?.role?.[locale] ?? src?.sub?.[locale] ?? "";
+  return { slug: p.slug, tone: p.tone, mo: p.mo[locale], n: bdi(name), c: bdi(cat), d: bdi(d) };
+});
+const stations = PATH.items;
+const stN = stations.length;
+const ON = PATH.start;
+const pathY = [10, 24.7, 34.5, 39.4, 39.4, 34.5, 24.7, 10];
+const c = SITE_CONTACT;
+const sky = [
+  [3, 140, 9], [46, 60, 6], [93, 420, 8], [58, 610, 7], [2, 980, 10], [97, 1180, 7], [40, 1330, 6], [6, 1760, 8],
+  [95, 2080, 9], [1.5, 2620, 7], [52, 2700, 6], [97, 3050, 8], [30, 3330, 7], [4, 3560, 9],
 ];
-const lede = ar
-  ? "أنا وجدان، حاصلة على بكالوريوس تفاعل الإنسان مع الحاسب (<bdi>HCI</bdi>) من جامعة أم القرى، كلية الحاسبات، قسم هندسة البرمجيات. أهتم بتصميم واجهات وتجارب المستخدم، وأبحاث تجربة المستخدم، وتصميم المنتجات، والتفاعل بين الإنسان والذكاء الاصطناعي، وتجربة العميل (<bdi>CX</bdi>). وأحب أن تبدأ التجربة بفهم الإنسان قبل تصميم الواجهة."
-  : "I’m Wejdan. I earned a Bachelor’s degree in Human-Computer Interaction (HCI) from Umm Al-Qura University’s College of Computing, Software Engineering Department. My interests include UI/UX design, UX research, product design, human–AI interaction, and customer experience (CX) — digital experiences that start with understanding people before designing the interface.";
-const how = ar
-  ? ["أستخدم البحث والاختبار لتوجيه قرارات التصميم، ومع مستخدمين حقيقيين متى ما أمكن. أختار الأسلوب المناسب للسؤال، وأوثّق القرارات ليتمكّن الفريق من البناء عليها.", "أصمم بالعربي والإنجليزي من البداية، وأراعي اتجاه الكتابة في كل مكوّن."]
-  : ["I use research and testing to guide design decisions with real users whenever I can. I choose methods to fit the question and document decisions so the team can build on them.", "I design in Arabic and English with equal rigor. I account for right-to-left layouts from the first component."];
+const t = (o: Record<string, string>) => o[locale];
+const of = (n: number, total: number, word: string) => `${n} ${word} ${total}`;
+const desc = ar
+  ? "عن وجدان: خريجة تفاعل الإنسان مع الحاسب، أبحث مع المستخدمين وأصمّم الواجهات وأقيّمها. هنا طريقتي في العمل والأدوات التي أستخدمها."
+  : "About Wejdan: an HCI graduate who researches with users, then designs and evaluates interfaces. How I work and the tools I use.";
 ---
-<Base locale={locale} path="/about" title={ar ? "عنّي" : "About"} description={ar ? "عن وجدان: خريجة تفاعل الإنسان مع الحاسب، أبحث مع المستخدمين وأصمّم الواجهات وأقيّمها. هنا طريقتي في العمل والأدوات التي أستخدمها." : "About Wejdan: an HCI graduate who researches with users, then designs and evaluates interfaces. How I work and the tools I use."}>
-  <PageHero kicker={ar ? "عنّي" : "About"} title={ar ? "عن وجدان." : "About Wejdan."} lede={lede}>
-    <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-  </PageHero>
-  <Section title={ar ? "مساري." : "My path."} id="path">
-    <Path locale={locale} />
-  </Section>
-  <Section title={ar ? "السيرة باختصار." : "The CV in brief."} id="cv-brief">
-    <div class="rows">
-      {ABOUT.map((sec) => (
-        <details class="row" id={sec.id}>
-          <summary class="row-sum">
-            <h3 class="row-t">{sec.t[i]}</h3>
-            <p class="row-s">{sec.s[i]}</p>
-            <span class="row-more" aria-hidden="true">{ar ? "المزيد" : "More"}</span>
-          </summary>
-          <div class="row-body">
-            {"m" in sec && (ar ? sec.m : sec.me).map(([k, v]) => <div class="kv"><span class="k">{k}</span><span class="v">{v}</span></div>)}
-            {"tools" in sec && <ul class="tools" dir="ltr">{sec.tools.map((x) => <li>{x}</li>)}</ul>}
-            {"link" in sec && sec.link && <a class="rlink" href={localePath(locale, `work/${sec.link[0]}`)}>{sec.link[1][i]}</a>}
-            {sec.id === "links" && (
-              <ul class="tools links" dir="ltr">
-                <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-                <li><a href={contact.linkedin.url} rel="noopener">{contact.linkedin.handle}</a></li>
-                <li><a href={contact.x.url} rel="noopener">{contact.x.handle}</a></li>
-                <li><a href={contact.github.url} rel="noopener">{contact.github.handle}</a></li>
+<Base locale={locale} path="/about" title={ar ? "عنّي" : "About"} description={desc}>
+  <div class="ab" data-about>
+    <div class="ab-sky" aria-hidden="true">
+      {sky.map(([x, y, s], k) => <svg viewBox="0 0 24 24" class={k % 3 === 2 ? "v" : ""} style={`inset-inline-start:${x}%;inset-block-start:${y}px;inline-size:${s}px;block-size:${s}px`}><path d={S} /></svg>)}
+    </div>
+
+    <!-- 1 · who I am -->
+    <section class="container-wide ab-hero" aria-labelledby="ab-h1">
+      <div class="ab-hero-copy">
+        <h1 id="ab-h1" class="ab-h1"><span class="l1">{t(HERO.h1a)}<span class="ab-hero-star" aria-hidden="true"><Star size={40} /></span></span><span class="l2">{t(HERO.h1b)}</span></h1>
+        <p class="ab-lede" set:html={t(HERO.lede)} />
+        <nav class="ab-chapters" aria-label={t(HERO.chapters)}>
+          <a href="#think"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg>{t(THINK.title).replace(".", "")}</a>
+          <a href="#do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg>{t(DO.title).replace(".", "")}</a>
+          <a href="#path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg>{t(PATH.title).replace(".", "")}</a>
+        </nav>
+      </div>
+      <div class="ab-id" data-tilt>
+        <span class="ab-id-tab">{t(HERO.card)}</span>
+        <span class="ab-id-sheet" aria-hidden="true"></span>
+        <dl class="ab-id-body">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2 · how I think -->
+    <section class="ab-sec" id="think" aria-labelledby="think-h">
+      <div class="container-wide">
+        <svg class="ab-thread" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="th1" x1="0" x2="1"><stop offset="0" stop-color="var(--id-violet)" stop-opacity=".35" /><stop offset="1" stop-color="var(--id-sky)" /></linearGradient></defs><path d="M 210 2 C 380 150, 900 -20, 1187 108" stroke="url(#th1)" /></svg>
+        <div class="ab-head"><svg class="ab-node" viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg><h2 id="think-h">{t(THINK.title)}</h2></div>
+        <div class="ab-think" data-think>
+          <ul class="ab-pr" role="list" aria-label={t(THINK.nav)}>
+            {THINK.items.map((p, k) => (
+              <li>
+                <button type="button" class:list={["ab-pr-b", { "is-on": k === 0 }]} data-pr={k} aria-expanded={k === 0 ? "true" : "false"} aria-controls={`pr-m-${k}`}>
+                  <span class="ab-pr-mark" aria-hidden="true"><svg class="s" viewBox="0 0 24 24"><path d={S} /></svg><i></i></span>
+                  <span>{t(p.t)}</span>
+                </button>
+                <div class="ab-paper ab-paper-m" id={`pr-m-${k}`} data-pr-m={k} hidden={k !== 0}>
+                  <p class="ab-paper-d">{t(p.d)}</p>
+                  {p.x && <p class="ab-paper-x">{t(p.x)}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div class="ab-stack" aria-live="polite">
+            <span class="ab-stack-b b1" aria-hidden="true"></span>
+            <span class="ab-stack-b b2" aria-hidden="true"></span>
+            {THINK.items.map((p, k) => (
+              <div class="ab-paper" data-pr-d={k} hidden={k !== 0}>
+                <p class="ab-paper-d">{t(p.d)}</p>
+                {p.x && <p class="ab-paper-x">{t(p.x)}</p>}
+                <p class="ab-paper-n"><span class="ab-dots" aria-hidden="true">{THINK.items.map((_, j) => <svg class:list={{ on: j === k }} viewBox="0 0 24 24"><path d={S} /></svg>)}</span><span>{of(k + 1, THINK.items.length, t(THINK.of))}</span></p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · what I do -->
+    <section class="ab-sec" id="do" aria-labelledby="do-h">
+      <div class="container-wide">
+        <svg class="ab-thread" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="th2" x1="0" x2="1"><stop offset="0" stop-color="var(--id-violet)" stop-opacity=".35" /><stop offset="1" stop-color="var(--id-sky)" /></linearGradient></defs><path d="M 250 2 C 500 140, 900 -10, 1150 108" stroke="url(#th2)" /></svg>
+        <div class="ab-folder" data-do>
+          <span class="ab-folder-tab" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={S} /></svg><svg viewBox="0 0 24 24"><path d={S} /></svg><svg viewBox="0 0 24 24"><path d={S} /></svg></span>
+          <div class="ab-folder-body">
+            <div class="ab-do-head">
+              <h2 id="do-h">{t(DO.title)}</h2>
+              <p>{t(DO.intro)}</p>
+            </div>
+            <div class="ab-cons">
+              <svg class="ab-cons-arc" viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 86.2 Q350 -66.2 700 86.2" /></svg>
+              <ol class="ab-cons-list" role="list" style={`--n:${capN}`}>
+                {caps.map((x, k) => (
+                  <li style={`--y:${capY[k] ?? 0}`}>
+                    <button type="button" class:list={["ab-cons-b", { "is-on": k === 0 }]} data-cap={k} aria-pressed={k === 0 ? "true" : "false"} aria-label={x.t[locale]}>
+                      <span class="ab-cons-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={S} /></svg></span>
+                      <span class="ab-cons-t">{x.t[locale]}</span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            {caps.map((x, k) => (
+              <div class="ab-cap" data-cap-panel={k} hidden={k !== 0}>
+                <div class="ab-cap-main">
+                  <p class="ab-cap-k">{x.t[locale]}</p>
+                  <h3 class="ab-cap-s">{x.s[locale]}</h3>
+                  <div class="ab-cap-act">
+                    {x.link && <a class="ab-ink-link" href={localePath(locale, `work/${x.link.slug}`)}><span set:html={bdi(x.link.t[locale])} /><Icon name="arrow" size={18} dir /></a>}
+                    <button type="button" class="ab-ink-more" data-cap-more aria-expanded="false" data-more={t(DO.more)} data-less={t(DO.less)}>{t(DO.more)}</button>
+                  </div>
+                  <div class="ab-step">
+                    <button type="button" aria-label={t(DO.prev)} data-cap-step="-1" disabled={k === 0}><Icon name="arrow" size={18} class="ab-prev" /></button>
+                    <span>{of(k + 1, capN, t(DO.of))}</span>
+                    <button type="button" aria-label={t(DO.next)} data-cap-step="1" disabled={k === capN - 1}><Icon name="arrow" size={18} dir /></button>
+                  </div>
+                </div>
+                <dl class="ab-cap-rows">
+                  {x.rows.map((r) => <div><dt>{r.k[locale]}</dt><dd set:html={bdi(r.v[locale])} /></div>)}
+                </dl>
+              </div>
+            ))}
+            <div class="ab-tools">
+              <div class="ab-tools-head"><h3>{t(DO.tools)}</h3><p>{t(DO.toolsNote)}</p></div>
+              <ul class="ab-tools-list" role="list">
+                {tools.map((x, k) => <li data-tone={tones[k % 3]} style={`--r:${rot[k % rot.length]}deg;--t:${lift[k % lift.length]}px`}><bdi>{x}</bdi></li>)}
               </ul>
-            )}
+            </div>
           </div>
-        </details>
-      ))}
-    </div>
-    <a class="rlink" href={localePath(locale, "work")}>{ar ? "كل الأعمال" : "All work"}</a>
-  </Section>
-  <Section title={ar ? "قدراتي." : "What I can do."} id="capabilities" alt>
-    <div class="rows">
-      {CAPABILITIES.map((c) => (
-        <details class="row" id={`cap-${c.id}`}>
-          <summary class="row-sum">
-            <h3 class="row-t">{c.t[locale]}</h3>
-            <p class="row-s">{c.s[locale]}</p>
-            <span class="row-more" aria-hidden="true">{ar ? "المزيد" : "More"}</span>
-          </summary>
-          <div class="row-body">
-            {c.rows.map((r) => <div class="kv"><span class="k">{r.k[locale]}</span><span class="v" set:html={r.v[locale]} /></div>)}
-            {c.link && <a class="rlink" href={localePath(locale, `work/${c.link.slug}`)}>{c.link.t[locale]}</a>}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · my path -->
+    <section class="ab-sec" id="path" aria-labelledby="path-h">
+      <div class="container-wide">
+        <svg class="ab-thread" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="th3" x1="0" x2="1"><stop offset="0" stop-color="var(--id-violet)" stop-opacity=".35" /><stop offset="1" stop-color="var(--id-sky)" /></linearGradient></defs><path d="M 150 2 C 420 150, 880 -10, 1187 108" stroke="url(#th3)" /></svg>
+        <div class="ab-head"><svg class="ab-node" viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg><h2 id="path-h">{t(PATH.title)}</h2><p class="ab-head-s">{t(PATH.sub)}</p></div>
+        <div class="ab-tl" data-path data-start={ON} data-count={stN}>
+          <svg class="ab-tl-arc" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="var(--id-violet)" /><stop offset="1" stop-color="var(--id-sky)" /></linearGradient></defs>
+            <path class="base" d="M0 0.82 Q400 79.18 800 0.82" />
+            <path class="prog" d="M0 0.82 Q400 79.18 800 0.82" pathLength="100" stroke="url(#tlg)" stroke-dasharray={`${((ON + 0.5) / stN) * 100} 100`} />
+          </svg>
+          <ol class="ab-tl-list" role="list" aria-label={t(PATH.stations)}>
+            {stations.map((p, k) => (
+              <li class:list={[k % 2 ? "dn" : "up", { "is-done": k < ON, "is-on": k === ON, "is-now": p.now }]} style={`--y:${pathY[k]}`} data-st-li={k}>
+                <button type="button" class="ab-tl-b" data-st={k} aria-expanded={k === ON ? "true" : "false"}>
+                  <span class="ab-tl-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={S} /></svg></span>
+                  <span class="ab-tl-l">{p.now && <span class="ab-tl-nowtag">{t(PATH.now)}</span>}<span class="ab-tl-w">{p.when[locale]}</span><span class="ab-tl-t" set:html={bdi(p.t[locale])} /></span>
+                </button>
+                <div class="ab-st-m" data-st-m={k} hidden={k !== ON}>
+                  {p.proj ? (
+                    <ul class="ab-pj ab-pj-m" role="list" aria-label={t(PATH.works)}>
+                      {projects.map((q) => (
+                        <li class={`ab-pj-c t-${q.tone}`}>
+                          <p class="ab-pj-mo">{q.mo}</p>
+                          <p class="ab-pj-t" set:html={q.c} />
+                          <h3 class="ab-pj-n" set:html={q.n} />
+                          <p class="ab-pj-d" set:html={q.d} />
+                          {q.slug && <a class="ab-pj-go" href={localePath(locale, `work/${q.slug}`)}>{t(PATH.projectPage)}<Icon name="arrow" size={18} dir /></a>}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div class="ab-tl-card ab-tl-card-m">
+                      <p class="ab-tl-d" set:html={bdi(p.d?.[locale] ?? "")} />
+                      {p.href && <a class="ab-link" href={localePath(locale, p.href)}>{p.hrefLabel?.[locale]}<Icon name="arrow" size={18} dir /></a>}
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="ab-pj-wrap">
+            {stations.map((p, k) => (
+              <div class="ab-st-d" data-st-d={k} hidden={k !== ON}>
+                <div class="ab-pj-head">
+                  <div><p class="ab-tl-w">{p.when[locale]}</p><h3 class="ab-tl-h" set:html={bdi(p.t[locale])} /></div>
+                  <div class="ab-step ab-step-dark">
+                    <button type="button" aria-label={t(PATH.prev)} data-st-step="-1" disabled={k === 0}><Icon name="arrow" size={18} class="ab-prev" /></button>
+                    <span>{of(k + 1, stN, t(PATH.of))}</span>
+                    <button type="button" aria-label={t(PATH.next)} data-st-step="1" disabled={k === stN - 1}><Icon name="arrow" size={18} dir /></button>
+                  </div>
+                </div>
+                {p.proj ? (
+                  <>
+                    <ul class="ab-pj ab-pj-g" role="list" aria-label={t(PATH.works)}>
+                      {projects.map((q) => (
+                        <li class={`ab-pj-c t-${q.tone}`}>
+                          <p class="ab-pj-mo">{q.mo}</p>
+                          <p class="ab-pj-t" set:html={q.c} />
+                          <h4 class="ab-pj-n" set:html={q.n} />
+                          <p class="ab-pj-d" set:html={q.d} />
+                          {q.slug && <a class="ab-pj-go" href={localePath(locale, `work/${q.slug}`)}>{t(PATH.projectPage)}<Icon name="arrow" size={18} dir /></a>}
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="ab-tl-act"><a class="ab-link" href={localePath(locale, "work")}>{t(PATH.allWork)}<Icon name="arrow" size={18} dir /></a></div>
+                  </>
+                ) : (
+                  <div class="ab-tl-card ab-tl-card-d">
+                    <p class="ab-tl-d" set:html={bdi(p.d?.[locale] ?? "")} />
+                    {p.href && <a class="ab-link" href={localePath(locale, p.href)}>{p.hrefLabel?.[locale]}<Icon name="arrow" size={18} dir /></a>}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-        </details>
-      ))}
-    </div>
-    <a class="rlink" href={localePath(locale, "services")}>{ar ? "الخدمات" : "Services"}</a>
-  </Section>
-  <Section title={ACADEMIC.title[locale]} id="academic">
-    <p class="acad-lede">{ACADEMIC.lede[locale]}</p>
-    <div class="acad">
-      <div class="acad-col">
-        <h3 class="acad-h">{ACADEMIC.practiceTitle[locale]}</h3>
-        {ACADEMIC.practice.map((p) => <p class="acad-p">{p[locale]}</p>)}
-        <a class="rlink" href="#experience">{ar ? "تفاصيل التدريب" : "Training details"}</a>
+        </div>
+          <details class="ab-studied">
+            <summary><span>{t(STUDIED.summary)}</span><span class="ab-studied-more" aria-hidden="true">{t(DO.more)}</span></summary>
+            <div class="ab-studied-body">
+              <p class="ab-studied-lede">{t(ACADEMIC.lede)}</p>
+              <div class="ab-studied-cols">
+                <div>
+                  <h3>{t(ACADEMIC.practiceTitle)}</h3>
+                  {ACADEMIC.practice.map((x) => <p set:html={bdi(x[locale])} />)}
+                </div>
+                <div>
+                  <h3>{t(ACADEMIC.fieldsTitle)}</h3>
+                  <ul role="list">{ACADEMIC.fields.map((x) => <li set:html={bdi(x[locale])} />)}</ul>
+                </div>
+              </div>
+            </div>
+          </details>
       </div>
-      <div class="acad-col">
-        <h3 class="acad-h">{ACADEMIC.fieldsTitle[locale]}</h3>
-        <ul class="acad-list">{ACADEMIC.fields.map((f) => <li>{f[locale]}</li>)}</ul>
+    </section>
+
+    <!-- 5 · where next -->
+    <section class="ab-sec ab-next" aria-labelledby="next-h">
+      <div class="container-wide">
+        <svg class="ab-thread" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="th4" x1="0" x2="1"><stop offset="0" stop-color="var(--id-violet)" stop-opacity=".35" /><stop offset="1" stop-color="var(--id-sky)" /></linearGradient></defs><path d="M 170 2 C 420 150, 880 -10, 1187 108" stroke="url(#th4)" /></svg>
+        <div class="ab-head"><svg class="ab-node" viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg><h2 id="next-h">{t(NEXT.title)}</h2></div>
+        <ul class="ab-next-list" role="list">
+          {NEXT.items.map((n) => (
+            <li><a href={localePath(locale, n.href)}><span class="ab-next-t">{n.t[locale]}<span class="ab-next-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span></span><span class="ab-next-d">{n.d[locale]}</span></a></li>
+          ))}
+        </ul>
+        <ul class="ab-links" role="list">
+          <li><a href={`mailto:${c.email}`} dir="ltr"><Icon name="mail" size={16} />{c.email}</a></li>
+          <li><a href={c.linkedin.url} rel="noopener" dir="ltr"><Icon name="linkedin" size={16} />{c.linkedin.handle}</a></li>
+          <li><a href={c.x.url} rel="noopener" dir="ltr"><Icon name="x" size={16} />{c.x.handle}</a></li>
+          <li><a href={c.github.url} rel="noopener" dir="ltr"><Icon name="github" size={16} />{c.github.handle}</a></li>
+        </ul>
+        <svg class="ab-thread ab-thread-end" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="th5" x1="1" x2="0"><stop offset="0" stop-color="var(--id-sky)" /><stop offset="1" stop-color="var(--id-violet)" stop-opacity="0" /></linearGradient></defs><path d="M 1187 4 C 900 110, 420 -20, 40 60" stroke="url(#th5)" /></svg>
       </div>
-    </div>
-  </Section>
-  <Section title={ar ? "كيف أشتغل." : "How I work."} id="how">
-    <div class="how">{how.map((p) => <p>{p}</p>)}</div>
-    <svg class="arc" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ab-arc" x1="1" x2="0"><stop offset="0" stop-color="var(--star-b)"/><stop offset="1" stop-color="var(--brand-primary)" stop-opacity=".2"/></linearGradient></defs><path d="M1190 70 C 900 0, 300 0, 40 60" fill="none" stroke="url(#ab-arc)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-    <Cards items={principles} />
-  </Section>
-  <Section title={ar ? "التالي" : "Next"} id="next" alt>
-    <Cards items={next} cols={3} />
-  </Section>
+    </section>
+  </div>
 </Base>
+<script>
+  import "../../scripts/about";
+</script>
 <style>
-  .facts { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-7); margin: 0; padding-top: var(--space-2); }
-  .facts dt { font-weight: 600; font-size: var(--fs-small); }
-  .facts dd { margin: 4px 0 0; color: var(--text-secondary); font-size: var(--fs-small); }
-  .how { display: grid; gap: var(--space-6); grid-template-columns: 1fr; max-width: 72em; }
-  @media (min-width: 900px) { .how { grid-template-columns: 1fr 1fr; } }
-  .how p { margin: 0; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
-  .rows { display: flex; flex-direction: column; }
-  .row { border-top: 1px solid var(--border-subtle, rgba(190,218,247,.18)); }
-  .row:last-of-type { border-bottom: 1px solid var(--border-subtle, rgba(190,218,247,.18)); }
-  .row-sum { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) auto; gap: var(--space-5); align-items: baseline; padding-block: var(--space-5); cursor: pointer; list-style: none; min-height: 44px; }
-  .row-sum::-webkit-details-marker { display: none; }
-  .row-sum:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 4px; border-radius: 8px; }
-  .row-t { margin: 0; font-size: var(--fs-h3); line-height: 1.5; font-weight: 600; }
-  .row-s { margin: 0; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
-  .row-more { color: var(--text-accent); font-weight: 600; font-size: var(--fs-small); white-space: nowrap; }
-  .row[open] .row-more { opacity: .6; }
-  .row-body { display: flex; flex-direction: column; gap: var(--space-4); padding: 0 0 var(--space-6); margin-inline-start: calc(200px + var(--space-5)); max-width: 52em; }
-  .kv { display: flex; flex-direction: column; gap: 4px; }
-  .k { font-size: var(--fs-small); font-weight: 600; color: var(--text-accent); }
-  .v { color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.8; }
-  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .tools li { padding: 6px 14px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--star-b) 35%, transparent); font-family: var(--font-latin); font-size: var(--fs-small); }
-  .tools a { color: inherit; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 32px; }
-  .links li { padding-block: 2px; }
-  .rlink { color: var(--text-accent); font-weight: 500; }
-  @media (max-width: 760px) { .row-sum { grid-template-columns: 1fr auto; } .row-s { grid-column: 1 / -1; grid-row: 2; } .row-body { margin-inline-start: 0; } }
-  .acad-lede { margin: 0 0 var(--space-6); max-width: 52em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
-  .acad { display: grid; gap: var(--space-7); grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .acad { grid-template-columns: 1fr 1fr; } }
-  .acad-col { min-width: 0; display: flex; flex-direction: column; gap: var(--space-4); }
-  .acad-h { margin: 0; font-size: var(--fs-h3); line-height: 1.5; font-weight: 600; }
-  .acad-p { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.8; }
-  .acad-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-  .acad-list li { padding-block: 10px; border-top: 1px solid var(--border-subtle, rgba(190,218,247,.18)); color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.7; }
-  .acad-list li:last-child { border-bottom: 1px solid var(--border-subtle, rgba(190,218,247,.18)); }
-  .arc { width: 100%; height: 64px; display: block; }
-  :global(html[dir="ltr"]) .arc { transform: scaleX(-1); }
+  .ab { position: relative; overflow-x: clip; --ink: var(--id-ink); --ink-2: color-mix(in oklab, var(--id-ink) 78%, var(--id-sky)); }
+  .ab-sky { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .ab-sky svg { position: absolute; fill: var(--glow-accent); opacity: .38; }
+  .ab-sky svg.v { fill: var(--brand-primary); opacity: .55; }
+  .ab section { position: relative; z-index: 1; }
+
+  /* shared */
+  .ab-sec { padding-block: 0 var(--space-8); }
+  .ab-thread { display: block; inline-size: 100%; block-size: clamp(64px, 8vw, 110px); overflow: visible; }
+  .ab-thread path { fill: none; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-block: 6px var(--space-6); }
+  .ab-node { inline-size: 28px; block-size: 28px; flex: none; fill: var(--id-sky); }
+  .ab-head h2, .ab-do-head h2 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 1.1rem + 2.8vw, 3.25rem); line-height: 1.4; }
+  .ab-head-s { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); padding-inline-start: var(--space-2); }
+  .ab-link, .ab-ink-link { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; font-weight: 600; text-underline-offset: 6px; }
+  .ab-link { color: var(--text-accent); }
+  .ab-more, .ab-ink-more { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 18px; border-radius: 999px; background: none; font-weight: 600; cursor: pointer; }
+  .ab-more { border: 1px solid var(--border-strong); color: var(--text-primary); }
+  .ab-step { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: var(--fs-small); }
+  .ab-step button { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1px solid currentColor; background: none; cursor: pointer; }
+  .ab-step button[disabled] { opacity: .4; }
+
+  /* 1 · hero */
+  .ab-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center; padding-block: clamp(28px, 5vw, 72px) var(--space-5); }
+  .ab-hero-copy { display: grid; gap: var(--space-5); justify-items: start; }
+  .ab-h1 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.375rem, 1.1rem + 4vw, 3.875rem); line-height: 1.4; }
+  .ab-h1 > span { display: block; }
+  .ab-h1 .l2 { color: var(--text-accent); }
+  .ab-hero-star { display: inline-block; margin-inline-start: .28em; vertical-align: .1em; filter: drop-shadow(0 0 14px color-mix(in oklab, var(--glow-accent) 55%, transparent)); }
+  .ab-hero-star :global(svg) { inline-size: .5em; block-size: .5em; }
+  .ab-lede { margin: 0; max-inline-size: 34em; color: var(--text-secondary); font-size: clamp(1.125rem, 1rem + .4vw, 1.3125rem); line-height: 1.9; }
+  .ab-chapters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ab-chapters a { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 18px; border-radius: 999px; border: 1px solid var(--border-strong); font-weight: 600; text-decoration: none; }
+  .ab-chapters svg { inline-size: 12px; block-size: 12px; fill: var(--id-sky); }
+
+  .ab-id { position: relative; display: grid; grid-template-rows: 34px auto; color: var(--ink); max-inline-size: 420px; inline-size: 100%; justify-self: center; }
+  .ab-id-tab { grid-row: 1; justify-self: start; display: flex; align-items: center; padding-inline: 18px; min-inline-size: 84px; font-weight: 600; font-size: .95rem;
+    background: color-mix(in oklab, var(--id-sky) 80%, var(--id-ink)); border-start-start-radius: 12px; border-start-end-radius: 12px; }
+  .ab-id-sheet { position: absolute; inset-block-start: 22px; inset-inline: 12%; block-size: 44px; background: var(--id-white); border-radius: 8px 8px 0 0; box-shadow: 0 -4px 12px -6px rgb(5 8 14 / .4); }
+  .ab-id-body { grid-row: 2; position: relative; margin: 0; padding: 12px 26px 16px; border-radius: 20px; border-start-start-radius: 0;
+    border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--id-sky) 86%, #fff) 0%, var(--id-sky) 40%);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 28px 48px -30px rgb(5 8 14 / .85); }
+  .ab-id-body > div { padding-block: 12px; border-block-end: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
+  .ab-id-body > div:last-child { border-block-end: 0; }
+  .ab-id-body dt { font-size: .875rem; font-weight: 600; color: var(--ink-2); }
+  .ab-id-body dd { margin: 2px 0 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.7; }
+
+  /* 2 · think */
+  .ab-think { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+  .ab-pr { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .ab-pr-b { display: flex; align-items: center; gap: 16px; inline-size: 100%; min-block-size: 56px; padding: 6px 0; border: 0; background: none; cursor: pointer; text-align: start;
+    font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.5rem, 1rem + 1.9vw, 2.375rem); line-height: 1.5; color: var(--text-muted); }
+  .ab-pr-b.is-on { color: var(--text-primary); }
+  .ab-pr-mark { display: grid; place-items: center; inline-size: 26px; block-size: 26px; flex: none; }
+  .ab-pr-mark svg { inline-size: 24px; block-size: 24px; fill: var(--id-sky); }
+  .ab-pr-mark i { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--border-strong); }
+  .ab-paper { position: relative; background: var(--id-white); color: var(--ink); border-radius: 20px; padding: clamp(22px, 3vw, 40px); display: grid; gap: 14px;
+    box-shadow: 0 30px 60px -34px rgb(5 8 14 / .9); }
+  .ab-paper-d { margin: 0; font-size: clamp(1.25rem, 1rem + .9vw, 1.625rem); font-weight: 600; line-height: 1.7; }
+  .ab-paper-x { margin: 0; font-size: var(--fs-body); line-height: 1.9; color: var(--ink-2); }
+  .ab-paper-n { margin: 6px 0 0; display: flex; align-items: center; gap: 12px; font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
+  .ab-dots { display: inline-flex; gap: 6px; }
+  .ab-dots svg { inline-size: 14px; block-size: 14px; fill: none; stroke: var(--id-violet); stroke-width: 2; }
+  .ab-dots svg.on { fill: var(--id-violet); }
+  .ab-paper-m { margin-block: 8px 12px; margin-inline-start: 42px; }
+  .ab-stack { display: none; position: relative; }
+  .ab-stack-b { position: absolute; inset: 0; border-radius: 20px; }
+  .ab-stack-b.b1 { background: var(--id-violet); transform: rotate(-4deg) translate(18px, 10px); }
+  .ab-stack-b.b2 { background: var(--id-sky); transform: rotate(2.5deg) translate(-8px, 6px); }
+  .ab-stack .ab-paper { transform: rotate(-1deg); }
+
+  /* 3 · do */
+  .ab-folder { display: grid; grid-template-rows: 40px auto; color: var(--ink); }
+  .ab-folder-tab { justify-self: start; display: flex; align-items: center; gap: 8px; padding-inline: 22px; min-inline-size: 120px;
+    background: color-mix(in oklab, var(--id-sky) 80%, var(--id-ink)); border-start-start-radius: 16px; border-start-end-radius: 16px; }
+  .ab-folder-tab svg { inline-size: 14px; block-size: 14px; fill: var(--ink); }
+  .ab-folder-body { border-radius: 32px; border-start-start-radius: 0; padding: clamp(20px, 4.2vw, 56px);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--id-sky) 86%, #fff) 0%, var(--id-sky) 26%);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 40px 70px -50px rgb(5 8 14 / .9); }
+  .ab-do-head { display: grid; gap: var(--space-2); }
+  .ab-do-head h2 { color: var(--ink); }
+  .ab-do-head p { margin: 0; max-inline-size: 34em; font-size: var(--fs-lede); line-height: 1.85; color: var(--ink-2); }
+  .ab-cons { position: relative; margin-block-start: var(--space-6); }
+  .ab-cons-arc { position: absolute; inset-inline: 0; inset-block-start: 19px; inline-size: 100%; block-size: 50px; overflow: visible; }
+  .ab-cons-arc path { fill: none; stroke: color-mix(in oklab, var(--ink) 55%, transparent); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .ab-cons-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); }
+  .ab-cons-list li { padding-block-start: calc(var(--y) * .5px + 2px); display: grid; justify-items: center; }
+  .ab-cons-b { display: grid; justify-items: center; gap: 10px; inline-size: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); }
+  .ab-cons-star { display: grid; place-items: center; inline-size: 40px; block-size: 44px; }
+  .ab-cons-star svg { inline-size: 22px; block-size: 22px; fill: var(--id-sky); stroke: var(--ink); stroke-width: 1.6; }
+  .ab-cons-b.is-on .ab-cons-star svg { inline-size: 34px; block-size: 34px; fill: var(--ink); stroke: none; }
+  .ab-cons-t { display: none; font-size: .9375rem; font-weight: 600; line-height: 1.65; max-inline-size: 10.5em; text-align: center; color: var(--ink-2); }
+  .ab-cons-b.is-on .ab-cons-t { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .ab-cap { margin-block-start: var(--space-5); padding-block-start: var(--space-5); border-block-start: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); display: grid; gap: var(--space-5); }
+  .ab-cap-main { display: grid; gap: 10px; justify-items: start; }
+  .ab-cap-k { margin: 0; font-weight: 600; font-size: var(--fs-small); color: var(--ink-2); }
+  .ab-cap-s { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem); line-height: 1.6; color: var(--ink); }
+  .ab-cap-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .ab-ink-link { color: var(--ink); }
+  .ab-ink-more { border: 1px solid var(--ink); color: var(--ink); }
+  .ab-cap-rows { display: none; margin: 0; gap: var(--space-5); }
+  .ab-cap.is-open .ab-cap-rows { display: grid; }
+  .ab-cap-rows dt { font-weight: 600; font-size: var(--fs-small); color: var(--ink); }
+  .ab-cap-rows dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.85; color: var(--ink-2); }
+  .ab-tools { margin-block-start: var(--space-7); display: grid; gap: var(--space-4); }
+  .ab-tools-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .ab-tools-head h3 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; color: var(--ink); }
+  .ab-tools-head p { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+  .ab-tools-list { list-style: none; margin: 0; padding: 6px 0 4px; display: flex; flex-wrap: wrap; gap: 14px 12px; }
+  .ab-tools-list li { padding: 9px 18px; border-radius: 12px; font-family: var(--font-latin); font-weight: 600; font-size: 1rem; line-height: 1.5;
+    transform: rotate(var(--r)) translateY(var(--t)); box-shadow: 0 10px 18px -12px rgb(14 18 28 / .6); }
+  .ab-tools-list li[data-tone="white"] { background: var(--id-white); color: var(--ink); }
+  .ab-tools-list li[data-tone="ink"] { background: var(--ink); color: var(--id-white); }
+  .ab-tools-list li[data-tone="violet"] { background: var(--id-violet); color: var(--id-white); }
+
+  /* 4 · path (mobile first: vertical thread) */
+  .ab-tl { position: relative; }
+  .ab-tl-arc { display: none; }
+  .ab-tl-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .ab-tl-list::before { content: ""; position: absolute; inset-block: 22px; inset-inline-start: 21px; inline-size: 2px; border-radius: 2px; background: var(--border-subtle); }
+  .ab-tl-list::after { content: ""; position: absolute; inset-block-start: 22px; block-size: var(--fill, 400px); inset-inline-start: 21px; inline-size: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--id-violet), var(--id-sky)); }
+  .ab-tl-list li { position: relative; z-index: 1; min-inline-size: 0; }
+  .ab-tl-b { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; inline-size: 100%; min-block-size: 64px; padding: 4px 0; border: 0; background: none; cursor: pointer; text-align: start; color: inherit; }
+  .ab-tl-star { display: grid; place-items: center; inline-size: 44px; block-size: 44px; }
+  .ab-tl-star svg { inline-size: 20px; block-size: 20px; fill: var(--surface-default); stroke: var(--text-muted); stroke-width: 1.6; }
+  .is-done .ab-tl-star svg { fill: var(--id-sky); stroke: var(--id-sky); }
+  .is-on .ab-tl-star svg { inline-size: 32px; block-size: 32px; fill: var(--id-white); stroke: none; filter: drop-shadow(0 0 0 transparent); }
+  .is-now .ab-tl-star svg { stroke: var(--id-sky); filter: drop-shadow(0 0 9px color-mix(in oklab, var(--id-sky) 70%, transparent)); }
+  .ab-tl-l { display: grid; gap: 0; }
+  .ab-tl-nowtag { justify-self: start; margin-block-end: 2px; padding: 0 10px; border-radius: 999px; background: var(--id-sky); color: var(--id-ink); font-size: .75rem; font-weight: 700; line-height: 1.7; }
+  .ab-tl-w { margin: 0; color: var(--text-accent); font-weight: 600; font-size: .9rem; }
+  .ab-tl-t { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; line-height: 1.6; color: var(--text-secondary); }
+  .is-on .ab-tl-t, .is-done .ab-tl-t { color: var(--text-primary); }
+  .ab-tl-card { background: var(--surface-subtle); border: 1px solid var(--border-subtle); border-radius: 20px; }
+  .ab-tl-d { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.9; }
+  .ab-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ab-chips a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 16px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: var(--fs-small); text-decoration: none; color: var(--text-primary); }
+  .ab-pj { list-style: none; margin: 0; padding: 4px 0 10px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .ab-pj-m { margin-inline-end: -16px; padding-inline-end: 16px; }
+  .ab-pj-wrap { display: none; }
+  .ab-st-m { margin-inline-start: 54px; }
+  .ab-st-m .ab-pj-m { margin-inline-start: 0; }
+  .ab-pj-c { flex: 0 0 78%; scroll-snap-align: start; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 8px; min-block-size: 250px; padding: 20px; border-radius: 20px; min-inline-size: 0; }
+  .t-violet { background: var(--id-violet); color: var(--id-white); }
+  .t-ink { background: var(--surface-elevated); border: 1px solid var(--border-default); color: var(--text-primary); }
+  .t-sky { background: var(--id-sky); color: var(--id-ink); }
+  .t-white { background: var(--id-white); color: var(--id-ink); }
+  .ab-pj-mo { margin: 0; justify-self: start; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; font-size: .75rem; font-weight: 700; line-height: 1.7; }
+  .ab-pj-t { margin: 0; font-size: .8125rem; font-weight: 600; }
+  .ab-pj-n { margin: 0; color: inherit; font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.5; }
+  .ab-pj-d { margin: 0; font-size: .9375rem; line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .ab-pj-go { align-self: end; display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; font-weight: 700; font-size: .9375rem; color: inherit; text-decoration: none; }
+  .ab-tl-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+  .ab-step-dark { color: var(--text-secondary); }
+
+  /* 5 · next */
+  .ab-next { padding-block-end: 0; }
+  .ab-next-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ab-next-list li { border-block-start: 1px solid var(--border-subtle); }
+  .ab-next-list a { display: grid; gap: 6px; padding-block: var(--space-5); text-decoration: none; }
+  .ab-next-t { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); line-height: 1.5; }
+  .ab-next-go { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--id-sky); color: var(--ink); flex: none; }
+  .ab-next-d { color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.85; max-inline-size: 24em; }
+  .ab-links { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .ab-links a { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px; border-radius: 999px; border: 1px solid var(--border-strong); font-family: var(--font-latin); font-size: var(--fs-small); text-decoration: none; overflow-wrap: anywhere; }
+  .ab-thread-end { margin-block-start: var(--space-4); block-size: clamp(40px, 5vw, 72px); }
+
+  @media (min-width: 960px) {
+    .ab-sec { padding-block-end: var(--space-8); }
+    .ab-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-9); }
+    .ab-id { justify-self: end; transform: rotate(2deg); }
+    .ab-think { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-9); }
+    .ab-paper-m { display: none; }
+    .ab-stack { display: block; margin-inline: 12px 24px; }
+    .ab-step:not(.ab-step-dark) { display: none; }
+    .ab-ink-more { display: none; }
+    .ab-cons-arc { inset-block-start: 16px; block-size: 100px; }
+    .ab-cons-list li { padding-block-start: calc(var(--y) * 1px + 4px); }
+    .ab-cons-t { display: block; }
+    .ab-cap { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: var(--space-7); margin-block-start: var(--space-6); padding-block-start: var(--space-6); }
+    .ab-cap-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+
+    .ab-tl-arc { display: block; position: absolute; inset-inline: 0; inset-block-start: 132px; inline-size: 100%; block-size: 80px; overflow: visible; transform: scaleX(-1); }
+    .ab-tl-arc path { fill: none; stroke-linecap: round; }
+    .ab-tl-arc .base { vector-effect: non-scaling-stroke; }
+    .ab-tl-arc .base { stroke: var(--border-default); stroke-width: 1.5; stroke-dasharray: 2 7; }
+    .ab-tl-arc .prog { stroke-width: 2.5; }
+    .ab-tl-list { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; }
+    .ab-tl-list::before, .ab-tl-list::after { content: none; }
+    .ab-tl-list li { transform: translateY(calc(var(--y) * 1px - 10px)); }
+    .ab-tl-b { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: 120px 44px 112px; justify-items: center; gap: 0; padding: 0; min-block-size: 0; }
+    .ab-tl-star { grid-row: 2; }
+    .ab-tl-l { position: absolute; inset-inline: -68px; text-align: center; justify-items: center; }
+    .ab-tl-nowtag { justify-self: center; }
+    .ab-tl { margin-block-start: -48px; }
+    .up .ab-tl-l { inset-block-end: calc(112px + 44px + 10px); }
+    .dn .ab-tl-l { inset-block-start: calc(120px + 44px + 8px); }
+    .ab-tl-t { font-size: 1.1875rem; line-height: 1.55; }
+    .is-on .ab-tl-b::after { content: ""; position: absolute; inset-block-start: calc(120px + 44px - 2px); block-size: 84px; inset-inline-start: calc(50% - 1px); inline-size: 2px; background: linear-gradient(180deg, var(--id-white), var(--border-subtle)); }
+    .ab-st-m { display: none; }
+    .ab-pj-wrap { display: block; margin-block-start: 8px; }
+    .ab-pj-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); margin-block-end: var(--space-4); }
+    .ab-pj.ab-pj-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; overflow: visible; padding: 8px 0 var(--space-4); }
+    .ab-pj-c { flex: none; min-block-size: 260px; }
+    .ab-pj-g .ab-pj-c:nth-child(odd) { transform: rotate(-.8deg); }
+    .ab-pj-g .ab-pj-c:nth-child(even) { transform: rotate(.7deg); }
+    .ab-tl-h { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 1.75rem; line-height: 1.5; }
+    .ab-step-dark { flex: none; }
+
+    .ab-next-list { grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--border-subtle); }
+    .ab-next-list li { border-block-start: 0; padding-inline: var(--space-6); }
+    .ab-next-list li + li { border-inline-start: 1px solid var(--border-subtle); }
+    .ab-next-list li:first-child { padding-inline-start: 0; }
+    .ab-next-list a { padding-block: var(--space-6); }
+  }
+
+  /* states, behaviour */
+  .ab [hidden] { display: none !important; }
+  .ab-pr-mark .s { display: none; }
+  .ab-pr-b.is-on .ab-pr-mark .s { display: block; }
+  .ab-pr-b.is-on .ab-pr-mark i { display: none; }
+  .ab-pr-b:hover { color: var(--text-primary); }
+  .ab button:focus-visible, .ab a:focus-visible, .ab summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 8px; }
+  .ab-folder-body button:focus-visible, .ab-folder-body a:focus-visible { outline-color: var(--id-ink); }
+  .ab-cons-b:hover .ab-cons-star svg { transform: scale(1.12); }
+  .ab-tl-b:hover .ab-tl-star svg { transform: scale(1.12); }
+  .ab-tl-card { background: var(--surface-subtle); border: 1px solid var(--border-subtle); border-radius: 20px; }
+  .ab-tl-card-m { margin-block: 4px 14px; padding: 18px 20px; display: grid; gap: 10px; justify-items: start; }
+  .ab-tl-card-d { padding: 28px 32px; display: grid; gap: 10px; justify-items: start; max-inline-size: 860px; margin-inline-start: 8%; }
+  .ab-tl-card-d .ab-tl-d { max-inline-size: 38em; }
+  .ab-studied { margin-block-start: var(--space-7); border-block: 1px solid var(--border-subtle); }
+  .ab-studied summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 56px; cursor: pointer; list-style: none; font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; }
+  .ab-studied summary::-webkit-details-marker { display: none; }
+  .ab-studied-more { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; color: var(--text-accent); }
+  .ab-studied[open] .ab-studied-more { opacity: .6; }
+  .ab-studied-body { display: grid; gap: var(--space-5); padding-block: 4px var(--space-6); }
+  .ab-studied-lede { margin: 0; max-inline-size: 52em; color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.85; }
+  .ab-studied-cols { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  .ab-studied-cols h3 { margin: 0 0 var(--space-3); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; }
+  .ab-studied-cols p { margin: 0 0 var(--space-3); color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.85; }
+  .ab-studied-cols ul { list-style: none; margin: 0; padding: 0; }
+  .ab-studied-cols li { padding-block: 10px; border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.7; }
+  .ab-studied-cols li:last-child { border-block-end: 1px solid var(--border-subtle); }
+  @media (min-width: 900px) { .ab-studied-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); } }
+  :global(html[lang="en"]) .ab-h1 { line-height: 1.2; }
+  :global(html[lang="en"]) .ab-head h2, :global(html[lang="en"]) .ab-do-head h2 { line-height: 1.25; }
+  :global(html[lang="en"]) .ab-pr-b, :global(html[lang="en"]) .ab-cap-s, :global(html[lang="en"]) .ab-next-t { line-height: 1.3; }
+  /* light theme: sky on white has no presence, so the stars and cards take violet and ink */
+  :global(:root[data-theme="light"]) .ab-node, :global(:root[data-theme="light"]) .ab-chapters svg, :global(:root[data-theme="light"]) .ab-pr-mark svg { fill: var(--id-violet); }
+  :global(:root[data-theme="light"]) .is-done .ab-tl-star svg { fill: var(--id-violet); stroke: var(--id-violet); }
+  :global(:root[data-theme="light"]) .is-on .ab-tl-star svg { fill: var(--id-ink); }
+  :global(:root[data-theme="light"]) .is-now .ab-tl-star svg { stroke: var(--id-violet); filter: drop-shadow(0 0 8px color-mix(in oklab, var(--id-violet) 45%, transparent)); }
+  :global(:root[data-theme="light"]) .t-white { border: 1px solid var(--border-default); }
+  :global(:root[data-theme="light"]) .is-on .ab-tl-b::after { background: linear-gradient(180deg, var(--id-ink), var(--border-subtle)); }
+  :global(:root[data-theme="light"]) .ab-next-go { background: var(--id-violet); color: var(--id-white); }
+  /* the previous-arrow points at the start of the line: right in Arabic (as drawn), left in English */
+  :global(html[dir="ltr"] .ab-prev) { transform: scaleX(-1); }
+  /* the thread and the arc are drawn for right-to-left; flip them for English */
+  :global(html[dir="ltr"]) .ab-thread { transform: scaleX(-1); }
+  :global(html[dir="ltr"]) .ab-tl-arc { transform: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ab-in { animation: ab-in .28s cubic-bezier(.2, .7, .2, 1) both; }
+    @keyframes ab-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+    .ab-tl-arc .prog { transition: stroke-dasharray .52s cubic-bezier(.2, .7, .2, 1); }
+    .ab-tl-list::after { transition: block-size .4s cubic-bezier(.2, .7, .2, 1); }
+    .ab-cons-star svg, .ab-tl-star svg, .ab-pr-b { transition: transform .16s ease, width .16s ease, height .16s ease, color .16s ease; }
+  }
 </style>
+

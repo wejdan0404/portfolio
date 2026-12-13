@@ -8,6 +8,8 @@
 .gl-item[data-tone="violet"] { --tone: var(--id-violet); --on: var(--id-white); }
 .gl-item[data-tone="white"]  { --tone: var(--id-white);  --on: var(--id-ink); }
 .gl-item[data-tone="ink"]    { --tone: var(--id-ink);    --on: var(--id-white); }
+.gl-item[data-tone="iris"]   { --tone: var(--id-iris);   --on: var(--id-iris-on); }
+.gl-item[data-tone="indigo"] { --tone: var(--id-indigo); --on: var(--id-indigo-on); }
 @media (min-width: 860px) { .gl-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); } }
 
 /* Copy */

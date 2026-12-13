@@ -23,7 +23,7 @@ Pushing to `main` deploys via `.github/workflows/deploy.yml` to GitHub Pages (cu
 ## Scope
 
 The site shows exactly four projects, in this order (single source: `src/data/featured.ts`):
-Wejdan Studio, Rafiq, Ittisaq, Masar. Case-study content lives in `src/data/cases.ts`.
+Wejdan Studio, Rafiq, Masar. Case-study content lives in `src/data/cases.ts`.
 No prices are stored in this repo (it is public).
 
 ## Project structure

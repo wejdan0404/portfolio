@@ -7,9 +7,15 @@ import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); /* Unpaused 2026-12-09: the owner listed Siraj in the archive. */ }
 const locale = localeFrom(Astro.params.locale);
 const data = CASES.rafiq;
+// Arabic Siraj lives at /work/siraj/ (interactive story + project report, static file in public/).
+const siraj = "/work/siraj/";
 ---
+{locale === "ar" ? (
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${siraj}`}><link rel="canonical" href={`https://wejdan.info${siraj}`}><meta name="robots" content="noindex"><title>سِراج</title></head><body><a href={siraj}>سِراج</a></body></html>
+) : (
 <Base locale={locale} title={data.title[locale]} description={data.lede[locale]} path="/work/rafiq">
   <CaseLayout locale={locale} data={data} demoTitle={{ ar: "لحظة واحدة، ثلاث شاشات", en: "One moment, three screens" }}>
     <RafiqRoles locale={locale} />
   </CaseLayout>
 </Base>
+)}

@@ -1,0 +1,19 @@
+---
+/**
+ * Khuzama: the interactive case study, ported from the approved artifact.
+ * Markup, scoped styles (.kz) and behaviour live beside this file:
+ *   khuzama.html  page markup (images use %IMG%)
+ *   khuzama.css   every selector scoped under .kz, colours bound to the site tokens
+ *   khuzama.js    initKhuzama(): the shelf game, charts and tabs; listeners abort on page swap
+ */
+import { withBase } from "../../../lib/i18n";
+import raw from "./khuzama.html?raw";
+import "./khuzama.css";
+const IMG = withBase("/img/projects/khuzama/case");
+const html = raw.replaceAll("%IMG%", IMG);
+---
+<div class="kz" id="kz" data-img={IMG} set:html={html} />
+<script>
+  import { initKhuzama } from "./khuzama.js";
+  document.addEventListener("astro:page-load", initKhuzama);
+</script>

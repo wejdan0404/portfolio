@@ -4,7 +4,7 @@
 import type { Locale } from "../lib/i18n";
 type L = Record<Locale, string>;
 /** Identity colours only (CLAUDE.md §2): sky, violet, white, ink. */
-export type FileTone = "sky" | "violet" | "white" | "ink";
+export type FileTone = "sky" | "violet" | "white" | "ink" | "iris" | "indigo";
 /** The papers inside the file: three real screens of the project, the first is the lead. */
 export type Shot = { img: string; w: number; h: number; alt: L };
 export type ArchiveFile = {
@@ -23,7 +23,7 @@ export const ARCHIVE: ArchiveFile[] = [
     proof: { ar: "اختبار مع 6 طالبات", en: "Tested with 6 students" },
     live: "https://pwa.mishkat.us/",
     alt: { ar: "مِشكاة: لعبة مطابقة الشعور باللون", en: "Mishkat: match a feeling to a colour" } },
-  { slug: "arcadea", tone: "ink", img: "/img/projects/arcadea/library-all.webp", w: 402, h: 874, kind: "phone", more: [{ img: "/img/projects/arcadea/detail-ff7.webp", w: 402, h: 874, alt: { ar: "Arcadea: صفحة لعبة في المكتبة", en: "Arcadea: a game page in the library" } }, { img: "/img/projects/arcadea/stats.webp", w: 402, h: 874, alt: { ar: "Arcadea: إحصائيات المكتبة", en: "Arcadea: library statistics" } }],
+  { slug: "arcadea", tone: "iris", img: "/img/projects/arcadea/library-all.webp", w: 402, h: 874, kind: "phone", more: [{ img: "/img/projects/arcadea/detail-ff7.webp", w: 402, h: 874, alt: { ar: "Arcadea: صفحة لعبة في المكتبة", en: "Arcadea: a game page in the library" } }, { img: "/img/projects/arcadea/stats.webp", w: 402, h: 874, alt: { ar: "Arcadea: إحصائيات المكتبة", en: "Arcadea: library statistics" } }],
     cat: { ar: "نظام تصميم وتطبيق Flutter", en: "Design system · Flutter app" },
     title: { ar: "Arcadea", en: "Arcadea" },
     role: { ar: "صمّمت نظام التصميم والتطبيق، وبنيته بـ Flutter.", en: "I designed the design system and the app, and built it in Flutter." },
@@ -49,7 +49,7 @@ export const ARCHIVE: ArchiveFile[] = [
     proof: { ar: "منشور ويعمل · ضمن هاكاثون نمكّن", en: "Live · built for the Nmakkin hackathon" },
     live: "https://wejdan0404.github.io/Khuzama/",
     alt: { ar: "خُزامى: اختيار الوجه والشعر والجسم في البداية", en: "Khuzama: choosing face, hair and body at the start" } },
-  { slug: "rafiq", tone: "white", img: "/img/projects/rafiq/v6/home-light.webp", w: 402, h: 874, kind: "phone", more: [{ img: "/img/projects/rafiq/v6/map-light.webp", w: 402, h: 874, alt: { ar: "سِراج: الخريطة حول الحاج", en: "Siraj: the map around the pilgrim" } }, { img: "/img/projects/rafiq/v6/sos-light.webp", w: 402, h: 874, alt: { ar: "سِراج: طلب المساعدة", en: "Siraj: asking for help" } }],
+  { slug: "rafiq", tone: "indigo", img: "/img/projects/rafiq/v6/home-light.webp", w: 402, h: 874, kind: "phone", more: [{ img: "/img/projects/rafiq/v6/map-light.webp", w: 402, h: 874, alt: { ar: "سِراج: الخريطة حول الحاج", en: "Siraj: the map around the pilgrim" } }, { img: "/img/projects/rafiq/v6/sos-light.webp", w: 402, h: 874, alt: { ar: "سِراج: طلب المساعدة", en: "Siraj: asking for help" } }],
     cat: { ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" },
     title: { ar: "سِراج", en: "Siraj" },
     role: { ar: "صمّمت سِراج للحج والعمرة على الجوال والساعة: تجربة الحاج وقائد المجموعة، في 393 شاشة موثّقة لتطبيقَي الجوال والساعة.", en: "I designed Siraj for Hajj and Umrah on phone and watch: the pilgrim and group-leader journeys, in 393 documented screens across the phone and watch apps." },

@@ -1,0 +1,644 @@
+---
+// Arabic story page for Wejdan Studio: the identity turned into two live sites.
+// Arabic-only (rendered under <html lang="ar" dir="rtl">); the English route keeps the shared template.
+// Colours are fixed identity primitives, not the theme tokens: the dark and light bands are part of
+// the story and stay the same in both site themes.
+import { withBase } from "../../lib/i18n";
+import { W_MONOGRAM_PATH } from "../../lib/logo";
+const IMG = withBase("/img/projects/wejdan-studio/");
+const GUIDE = "https://wejdan0404.github.io/wejdan-studio/guide/";
+const STUDIO = "https://wejdan0404.github.io/wejdan-studio/";
+const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z";
+---
+<div class="ws" data-ws>
+
+<section class="ws-hero">
+  <div class="ws-wrap ws-hero-grid">
+    <div>
+      <p class="ws-crumb"><a href={withBase("/work/")}>الأعمال</a> / مشروع شخصي</p>
+      <p class="ws-over">هوية بصرية ← موقع</p>
+      <h1 class="ws-title" data-ws-title><span>أخذت</span> <span>هويتي،</span> <span>وسوّيتها</span> <span>موقع.</span></h1>
+      <p class="ws-lead ws-rv">كانت هويتي ملف تصميم ما يفتحه إلا أنا. حوّلتها لموقعين، وصرت أطلّع منشوراتي بثواني بدل ما أبدأ كل مرة من الصفر. وأقدر أسوي نفس الشي لهويتك.</p>
+      <div class="ws-meta ws-rv">
+        <span><b>النوع:</b> مشروع شخصي</span>
+        <span><b>دوري:</b> التصميم والبناء</span>
+        <span><b>الأدوات:</b> <bdi class="ws-en">Figma · HTML · CSS · JavaScript</bdi></span>
+      </div>
+    </div>
+    <div class="ws-stage" data-ws-stage aria-hidden="true">
+      <div class="ws-ring"></div><div class="ws-glow"></div>
+      <svg class="ws-herologo" data-ws-logo viewBox="0 0 48 48"><path fill-rule="evenodd" clip-rule="evenodd" pathLength="1" d={W_MONOGRAM_PATH} /></svg>
+      <svg class="ws-orbit" style="inset-inline-start:8%;top:22%;animation-delay:2.6s" viewBox="0 0 24 24"><path d={STAR} /></svg>
+      <svg class="ws-orbit" style="inset-inline-start:82%;top:14%;animation-delay:2.78s" viewBox="0 0 24 24"><path d={STAR} /></svg>
+      <svg class="ws-orbit" style="inset-inline-start:90%;top:70%;animation-delay:2.96s" viewBox="0 0 24 24"><path d={STAR} /></svg>
+      <svg class="ws-orbit" style="inset-inline-start:14%;top:80%;animation-delay:3.14s" viewBox="0 0 24 24"><path d={STAR} /></svg>
+    </div>
+  </div>
+  <div class="ws-scrollhint" aria-hidden="true">للأسفل<i></i></div>
+</section>
+
+<section class="ws-light" id="ws-why">
+  <div class="ws-wrap">
+    <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 01 · الفكرة</p>
+    <h2 class="ws-h2">الفرق اللي حسّيته بنفسي</h2>
+    <p class="ws-lead ws-rv">هويتي كانت جاهزة، لكنها محبوسة داخل ملف. كل منشور يعني أفتح برنامج التصميم، أدوّر على الألوان، وأرتّب من الصفر. بعد ما صارت موقع، تغيّر يومي. وهذا الفرق:</p>
+    <div class="ws-ba ws-rv">
+      <div class="ws-row" role="group" aria-label="قبل وبعد">
+        <button type="button" class="ws-pill" data-ws-ba="0" aria-pressed="true">قبل</button>
+        <button type="button" class="ws-pill" data-ws-ba="1" aria-pressed="false">بعد</button>
+      </div>
+      <div class="ws-bastage">
+        <div class="ws-bas" data-ws-pane="0">
+          <figure class="ws-figshot">
+            <div class="ws-figwin">
+              <div class="ws-figbar"><bdi class="ws-en">Figma</bdi><span>الهوية البصرية · صفحة اللغة الرسومية</span></div>
+              <div class="ws-figcanvas"><img src={IMG + "figma-before.webp"} width="1417" height="1600" loading="lazy" decoding="async" alt="لقطة من ملف الهوية في فيقما: أربع لوحات طويلة مليانة عناصر في صفحة وحدة" /></div>
+            </div>
+            <figcaption>هذي صفحة وحدة بس من ملف الهوية. الملف فيه أكثر من 100 صفحة.</figcaption>
+          </figure>
+          <ul>
+            <li>✕ ما يفتح إلا عندي</li>
+            <li>✕ كل منشور يبدأ من الصفر</li>
+            <li>✕ أدوّر وسط الزحمة على اللون والخط</li>
+            <li>✕ أحد يسأل؟ أبعث له صور متفرقة</li>
+          </ul>
+        </div>
+        <div class="ws-bas" data-ws-pane="1" hidden>
+          <figure class="ws-figshot">
+            <div class="ws-browser">
+              <div class="ws-bar"><i></i><i></i><i></i><bdi class="ws-url">wejdan0404.github.io/wejdan-studio</bdi></div>
+              <div class="ws-scrollshot"><img src={IMG + "live-studio.webp"} width="1100" height="2578" loading="lazy" decoding="async" alt="الصفحة الرئيسية لاستوديو وجدان" /></div>
+            </div>
+            <figcaption>نفس الهوية، الحين موقع يفتح من أي جوال.</figcaption>
+          </figure>
+          <ul>
+            <li>✓ رابط يفتح عند أي أحد</li>
+            <li>✓ 220 تصميم جاهز بهويتي</li>
+            <li>✓ الألوان والخطوط مطبّقة لحالها</li>
+            <li>✓ أكتب، أحمّل، أنشر</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ws-sites">
+  <div class="ws-wrap">
+    <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 02 · الموقعين</p>
+    <h2 class="ws-h2">موقع يعرض، وموقع يشتغل</h2>
+    <p class="ws-lead ws-rv">التبديل بينهم يوضّح وش يسوي كل واحد.</p>
+    <div class="ws-row ws-rv" role="group" aria-label="الموقعين" style="margin-top:32px">
+      <button type="button" class="ws-pill" data-ws-site="0" aria-pressed="true">دليل الهوية</button>
+      <button type="button" class="ws-pill" data-ws-site="1" aria-pressed="false">استوديو السوشال</button>
+    </div>
+    <div class="ws-browser ws-big ws-rv">
+      <div class="ws-bar"><i></i><i></i><i></i><bdi class="ws-url" data-ws-url>wejdan0404.github.io/wejdan-studio/guide</bdi></div>
+      <div class="ws-scrollshot ws-tall" data-ws-shot="0"><img src={IMG + "live-guide.webp"} width="1100" height="2252" loading="lazy" decoding="async" alt="دليل هوية وجدان: فهرس الفصول ثم فصل الأساس" /></div>
+      <div class="ws-scrollshot ws-tall" data-ws-shot="1" hidden><img src={IMG + "live-studio.webp"} width="1100" height="2578" loading="lazy" decoding="async" alt="استوديو وجدان: مكتبة التصاميم والفلاتر" /></div>
+    </div>
+    <div class="ws-sitecopy ws-rv" data-ws-copy="0">
+      <p>صفحة واحدة تعرض هويتي كاملة لأي أحد: مصمم، مبرمج، أو جهة أشتغل معها. يفتحها من جواله ويلقى كل شي في مكانه.</p>
+      <a class="ws-btn" href={GUIDE} target="_blank" rel="noopener">فتح الدليل ↗</a>
+    </div>
+    <div class="ws-sitecopy" data-ws-copy="1" hidden>
+      <p>أداة أختار فيها قالب، أعدّل النص على التصميم نفسه، وأحمّل الصورة. الهوية مطبّقة لحالها في كل منشور، فما أحتاج أفتح أي برنامج تصميم.</p>
+      <a class="ws-btn" href={STUDIO} target="_blank" rel="noopener">فتح الاستوديو ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="ws-bridge" data-ws-bridge>
+  <div class="ws-wrap">
+    <svg class="ws-bridgestar" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg>
+    <p class="ws-over ws-rv" style="justify-content:center">الدور عليك</p>
+    <h2 class="ws-h2" style="margin-inline:auto;max-width:900px">هذا الاستوديو مصغّر.<br />أي جملة تنكتب هنا تصير منشور<span class="ws-caret" aria-hidden="true"></span></h2>
+  </div>
+</section>
+
+<section class="ws-tint" id="ws-studio">
+  <div class="ws-wrap">
+    <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 03 · استوديو السوشال</p>
+    <h2 class="ws-h2">اختيار، كتابة، تحميل</h2>
+    <p class="ws-lead ws-rv">هذا اللي أستخدمه أنا كل يوم: أكتب، أختار المنصة، وأحمّل. الألوان والخطوط والمسافات تطلع صحيحة لحالها. والتجربة هنا:</p>
+    <div class="ws-lab">
+      <div class="ws-controls ws-rv">
+        <label class="ws-lbl" for="ws-text">الفكرة تنكتب هنا، أو مباشرة على المنشور</label>
+        <textarea id="ws-text" maxlength="120" dir="auto" data-ws-text>فكرة واضحة.
+أثر يبقى.</textarea>
+        <span class="ws-note" data-ws-count></span>
+        <span class="ws-lbl" id="ws-l-pl">المنصة</span>
+        <div class="ws-row" role="group" aria-labelledby="ws-l-pl" data-ws-platforms></div>
+        <span class="ws-lbl" id="ws-l-ty">نوع المنشور</span>
+        <div class="ws-row" role="group" aria-labelledby="ws-l-ty" data-ws-types></div>
+        <div class="ws-sizechip" aria-live="polite" data-ws-chip>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6" /></svg>
+          <bdi data-ws-size>1200×1500</bdi><small>المقاس تعدّل تلقائياً</small>
+        </div>
+        <button type="button" class="ws-pill ws-tour" aria-pressed="false" data-ws-tour>▶ نفس التصميم في كل المنصات</button>
+        <span class="ws-lbl" id="ws-l-md">الوضع</span>
+        <div class="ws-row" role="group" aria-labelledby="ws-l-md">
+          <button type="button" class="ws-pill" data-ws-mode="dark" aria-pressed="true">داكن</button>
+          <button type="button" class="ws-pill" data-ws-mode="light" aria-pressed="false">فاتح</button>
+        </div>
+        <span class="ws-lbl" id="ws-l-pt">النمط</span>
+        <div class="ws-row" role="group" aria-labelledby="ws-l-pt">
+          <button type="button" class="ws-pill" data-ws-pattern="0" aria-pressed="true">هادئ</button>
+          <button type="button" class="ws-pill" data-ws-pattern="1" aria-pressed="false">نجوم</button>
+        </div>
+        <p class="ws-note" aria-live="polite" data-ws-timer>المؤقّت يبدأ مع أول حرف.</p>
+      </div>
+      <div class="ws-postwrap ws-rv">
+        <span class="ws-typehint" data-ws-hint>الكتابة على المنشور مباشرة ✎</span>
+        <div class="ws-post ws-dark" data-ws-post>
+          <svg class="ws-pat" data-ws-pat viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <bdi class="ws-ptag" data-ws-tag>LinkedIn · منشور</bdi>
+          <div class="ws-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg width="12" height="12" viewBox="0 0 24 24"><path d={STAR} /></svg></div>
+          <p class="ws-ptext" dir="auto" contenteditable="true" role="textbox" aria-multiline="true" aria-label="نص المنشور، قابل للكتابة" data-ws-out></p>
+          <div class="ws-pfoot"><span>وجدان · تجربة المستخدم</span><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d={W_MONOGRAM_PATH} fill="currentColor" /></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-strip ws-rv" role="group" aria-label="نفس التصميم بكل المقاسات" data-ws-strip></div>
+  </div>
+</section>
+
+<section id="ws-anyone">
+  <div class="ws-wrap">
+    <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 04 · لأي هوية</p>
+    <h2 class="ws-h2">ساعدني كثير، وأقدر أسويه لك.</h2>
+    <p class="ws-lead ws-rv">إذا عندك هوية لمشروعك أو متجرك أو لنفسك، والنشر كل مرة متعب، نفس الطريقة تنفع لك. أستلم هويتك، وأرجّعها لك موقع يُستخدم كل يوم.</p>
+    <div class="ws-trio ws-rv"><span>سهلة</span><span>سريعة</span><span>تفاعلية</span></div>
+    <div class="ws-flow">
+      <div class="ws-card ws-rv"><span class="ws-num">01</span><h3>أستلم هويتك</h3><p>الشعار والألوان والخطوط، حتى لو كانت ملفات متفرقة. أرتّبها في دليل واحد واضح.</p>
+        <div class="ws-vis ws-vis-a" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="ws-card ws-rv"><span class="ws-num">02</span><h3>أحوّلها لموقع وقوالب</h3><p>دليل يفتح من أي جوال، واستوديو فيه قوالب منشوراتك جاهزة بهويتك.</p>
+        <div class="ws-vis ws-vis-b" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="ws-card ws-rv"><span class="ws-num">03</span><h3>النشر في ثواني، بدون مصمم</h3><p>كتابة النص، اختيار المنصة، ثم التحميل. بدون الرجوع لمصمم في كل منشور، والهوية تبقى سليمة.</p>
+        <div class="ws-vis ws-vis-c" aria-hidden="true"><span>تحميل <bdi>PNG</bdi> ✓</span></div></div>
+    </div>
+    <div class="ws-cta ws-rv">
+      <h3>ودّك هويتك تشتغل لك بنفس الطريقة؟</h3>
+      <a class="ws-btn" href={withBase("/contact/")}>ابدأ مشروعك معي</a>
+    </div>
+  </div>
+</section>
+
+<section class="ws-last" id="ws-links">
+  <div class="ws-wrap">
+    <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> الموقعين كاملين</p>
+    <div class="ws-links">
+      <a class="ws-rv" href={GUIDE} target="_blank" rel="noopener"><span class="ws-num">الدليل</span><h3>دليل الهوية</h3><p>كل القواعد: الشعار، اللون، الخط، الأنماط، الحركة، الوصول، والسوشال.</p><bdi class="ws-u">wejdan0404.github.io/wejdan-studio/guide ↗</bdi></a>
+      <a class="ws-rv" href={STUDIO} target="_blank" rel="noopener"><span class="ws-num">الأداة</span><h3>استوديو السوشال</h3><p>اختيار قالب، تعديل النص على التصميم، ثم تحميله صورة.</p><bdi class="ws-u">wejdan0404.github.io/wejdan-studio ↗</bdi></a>
+    </div>
+    <div class="ws-learn">
+      <div class="ws-card ws-rv"><h3>وش يوصلك</h3><ul><li>دليل هوية على رابط، يفتح من أي جهاز.</li><li>استوديو منشورات بقوالب على هويتك.</li><li>تعديل النص وتحميل الصورة بدون برنامج تصميم.</li></ul></div>
+      <div class="ws-card ws-rv"><h3>لمين ينفع</h3><ul><li>صاحب مشروع أو متجر ينشر باستمرار.</li><li>مستقل يبي حضوره مرتّب في كل مكان.</li><li>فريق صغير ما عنده مصمم دائم.</li></ul></div>
+    </div>
+    <div class="ws-next"><span>المشروع التالي</span><a href={withBase("/work/rafiq/")}>سِراج <svg data-ws-nextstar width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg></a></div>
+  </div>
+</section>
+</div>
+
+<script is:inline define:vars={{ STAR }}>
+(() => {
+  const root = document.querySelector('[data-ws]');
+  if (!root || root.dataset.wsReady) return;
+  root.dataset.wsReady = '1';
+  const $ = (s) => root.querySelector(s);
+  const $$ = (s) => Array.from(root.querySelectorAll(s));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Everything bound outside the page root is released when ClientRouter swaps the page.
+  const ac = new AbortController();
+  const timers = new Set();
+  const every = (fn, ms) => { const t = setInterval(fn, ms); timers.add(t); return t; };
+  const stop = (t) => { clearInterval(t); timers.delete(t); };
+  document.addEventListener('astro:before-swap', () => { ac.abort(); timers.forEach(clearInterval); }, { once: true });
+  const press = (btns, on) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+
+  // Hero: the mark draws itself, the title words rise in.
+  requestAnimationFrame(() => {
+    $('[data-ws-title]').classList.add('ws-go');
+    $('[data-ws-logo]').classList.add('ws-draw');
+    $('[data-ws-stage]').classList.add('ws-lit');
+  });
+  if (!RM && matchMedia('(pointer: fine)').matches) {
+    const stage = $('[data-ws-stage]'), logo = $('[data-ws-logo]');
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      logo.style.transform = `perspective(600px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+    });
+    stage.addEventListener('pointerleave', () => { logo.style.transform = ''; });
+  }
+
+  // Reveal on scroll (the site's own motion handles the h2s).
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('ws-in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  $$('.ws-rv, [data-ws-bridge]').forEach((el) => io.observe(el));
+  $$('.ws-flow .ws-rv, .ws-links .ws-rv, .ws-learn .ws-rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; });
+
+  // Before / after.
+  const baBtns = $$('[data-ws-ba]');
+  baBtns.forEach((b) => b.addEventListener('click', () => {
+    press(baBtns, b);
+    $$('[data-ws-pane]').forEach((p) => { p.hidden = p.dataset.wsPane !== b.dataset.wsBa; });
+  }));
+
+  // The two sites.
+  const URLS = ['wejdan0404.github.io/wejdan-studio/guide', 'wejdan0404.github.io/wejdan-studio'];
+  const siteBtns = $$('[data-ws-site]');
+  siteBtns.forEach((b) => b.addEventListener('click', () => {
+    const i = b.dataset.wsSite;
+    press(siteBtns, b);
+    $('[data-ws-url]').textContent = URLS[+i];
+    $$('[data-ws-shot]').forEach((p) => { p.hidden = p.dataset.wsShot !== i; });
+    $$('[data-ws-copy]').forEach((p) => { p.hidden = p.dataset.wsCopy !== i; p.classList.add('ws-in'); });
+  }));
+
+  // Mini studio.
+  const post = $('[data-ws-post]'), text = $('[data-ws-text]'), out = $('[data-ws-out]');
+  const hint = $('[data-ws-hint]'), timer = $('[data-ws-timer]'), strip = $('[data-ws-strip]');
+  const plRow = $('[data-ws-platforms]'), tyRow = $('[data-ws-types]'), tour = $('[data-ws-tour]');
+  let stars = '';
+  for (let i = 0; i < 40; i++) {
+    const x = (i % 5) * 100 + (Math.floor(i / 5) % 2 ? 50 : 0), y = Math.floor(i / 5) * 70;
+    stars += `<path d="${STAR}" transform="translate(${x} ${y}) scale(.7)"/>`;
+  }
+  $('[data-ws-pat]').innerHTML = stars;
+
+  const FMT = {
+    li: { name: 'LinkedIn', types: [['منشور', 1200, 1500], ['كاروسيل', 1200, 1500], ['غلاف البروفايل', 1584, 396]] },
+    x: { name: 'X', types: [['تغريدة بصورة', 1600, 900], ['غلاف الحساب', 1500, 500]] },
+    ig: { name: 'Instagram', types: [['منشور', 1080, 1350], ['ستوري', 1080, 1920]] },
+  };
+  let cur = { pl: 'li', ty: 0 };
+
+  const dur = (s) => {
+    if (s < 1) return 'أقل من ثانية';
+    if (s < 60) return s === 1 ? 'ثانية' : s === 2 ? 'ثانيتين' : s <= 10 ? s + ' ثوانٍ' : s + ' ثانية';
+    const m = Math.round(s / 60);
+    return m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتين' : m <= 10 ? m + ' دقائق' : m + ' دقيقة';
+  };
+  let t0 = 0;
+  const sync = (fromPost) => {
+    if (!fromPost) out.textContent = text.value || ' ';
+    $('[data-ws-count]').textContent = `${text.value.length} / 120 حرف`;
+    const first = (text.value || '').split('\n')[0].slice(0, 18);
+    strip.querySelectorAll('.ws-th').forEach((th) => { th.textContent = first; });
+  };
+  const typed = () => {
+    hint.hidden = true;
+    if (!t0) t0 = Date.now();
+    timer.textContent = `هذا المنشور تصمّم في ${dur(Math.round((Date.now() - t0) / 1000))}. هذي فكرة الاستوديو.`;
+  };
+  text.addEventListener('input', () => { sync(false); typed(); });
+  out.addEventListener('input', () => { text.value = out.innerText.slice(0, 120); sync(true); typed(); });
+  out.addEventListener('focus', () => { hint.hidden = true; });
+  out.addEventListener('paste', (e) => {
+    e.preventDefault();
+    const t = e.clipboardData ? e.clipboardData.getData('text') : '';
+    const sel = getSelection();
+    if (!t || !sel || !sel.rangeCount) return;
+    sel.deleteFromDocument();
+    sel.getRangeAt(0).insertNode(document.createTextNode(t));
+    sel.collapseToEnd();
+    out.dispatchEvent(new Event('input'));
+  });
+
+  const fit = (w, h) => {
+    const box = post.parentNode.getBoundingClientRect().width || 420;
+    const k = Math.min(Math.min(box, 520) / w, 520 / h);
+    return [Math.round(w * k), Math.round(h * k)];
+  };
+  const apply = () => {
+    const f = FMT[cur.pl], t = f.types[cur.ty];
+    const [W, H] = fit(t[1], t[2]);
+    const short = Math.min(W, H);
+    post.style.width = W + 'px';
+    post.style.height = H + 'px';
+    post.style.padding = Math.max(14, short * 0.08) + 'px';
+    post.style.setProperty('--ws-fs', Math.max(14, Math.min(34, short * 0.085)) + 'px');
+    post.classList.toggle('ws-short', H < 200);
+    $('[data-ws-tag]').textContent = f.name + ' · ' + t[0];
+    $('[data-ws-size]').textContent = t[1] + '×' + t[2];
+    const chip = $('[data-ws-chip]');
+    chip.classList.remove('ws-bump'); void chip.offsetWidth; chip.classList.add('ws-bump');
+    plRow.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === cur.pl)));
+    tyRow.textContent = '';
+    f.types.forEach((ty, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ws-pill'; b.textContent = ty[0];
+      b.setAttribute('aria-pressed', String(i === cur.ty));
+      b.addEventListener('click', () => { stopTour(); cur.ty = i; apply(); });
+      tyRow.appendChild(b);
+    });
+    strip.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === cur.pl + cur.ty)));
+  };
+
+  const ALL = [];
+  Object.entries(FMT).forEach(([k, f]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ws-pill'; b.dataset.k = k;
+    b.innerHTML = `<bdi class="ws-en">${f.name}</bdi>`;
+    b.addEventListener('click', () => { stopTour(); cur = { pl: k, ty: 0 }; apply(); });
+    plRow.appendChild(b);
+    f.types.forEach((t, i) => {
+      ALL.push([k, i]);
+      const m = document.createElement('button');
+      const sc = 108 / Math.max(t[1], t[2]);
+      m.type = 'button'; m.dataset.k = k + i;
+      m.setAttribute('aria-label', `${f.name}، ${t[0]}، ${t[1]} في ${t[2]}`);
+      m.innerHTML = `<span class="ws-th" style="width:${Math.round(t[1] * sc)}px;height:${Math.round(t[2] * sc)}px"></span><span><bdi>${f.name}</bdi> · ${t[0]}</span><small><bdi>${t[1]}×${t[2]}</bdi></small>`;
+      m.addEventListener('click', () => { stopTour(); cur = { pl: k, ty: i }; apply(); });
+      strip.appendChild(m);
+    });
+  });
+
+  let tourT = null, ti = 0;
+  function stopTour() {
+    if (tourT) stop(tourT);
+    tourT = null;
+    tour.setAttribute('aria-pressed', 'false');
+    tour.textContent = '▶ نفس التصميم في كل المنصات';
+  }
+  tour.addEventListener('click', () => {
+    if (tourT) { stopTour(); return; }
+    tour.setAttribute('aria-pressed', 'true');
+    tour.textContent = '❚❚ إيقاف';
+    const step = () => { ti = (ti + 1) % ALL.length; cur = { pl: ALL[ti][0], ty: ALL[ti][1] }; apply(); };
+    step();
+    tourT = every(step, RM ? 2500 : 1700);
+  });
+
+  const modeBtns = $$('[data-ws-mode]');
+  modeBtns.forEach((b) => b.addEventListener('click', () => {
+    press(modeBtns, b);
+    post.classList.toggle('ws-dark', b.dataset.wsMode === 'dark');
+    post.classList.toggle('ws-lightpost', b.dataset.wsMode === 'light');
+  }));
+  const patBtns = $$('[data-ws-pattern]');
+  patBtns.forEach((b) => b.addEventListener('click', () => {
+    press(patBtns, b);
+    post.classList.toggle('ws-starred', b.dataset.wsPattern === '1');
+  }));
+
+  addEventListener('resize', apply, { signal: ac.signal });
+  apply();
+  sync(false);
+
+  // The studio types a first line by itself, once, to show the post is live. Any focus stops it.
+  const demo = 'صممته في ثواني.\nوبهويتي.';
+  const demoIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    demoIO.disconnect();
+    if (RM) { text.value = demo; sync(false); return; }
+    let i = 0;
+    text.value = '';
+    const t = every(() => {
+      if (t0 || document.activeElement === text || document.activeElement === out) { stop(t); return; }
+      text.value = demo.slice(0, ++i);
+      sync(false);
+      if (i >= demo.length) stop(t);
+    }, 70);
+  }), { threshold: 0.5 });
+  demoIO.observe(post);
+
+  // A star lands on the next project.
+  const ns = $('[data-ws-nextstar]');
+  if (!RM && ns.animate) {
+    const nsIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      nsIO.disconnect();
+      ns.animate([{ transform: 'translateY(-160px) rotate(-180deg) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1200, easing: 'cubic-bezier(.2,0,0,1)' });
+    }), { threshold: 1 });
+    nsIO.observe(ns);
+  }
+
+  // Star trail behind the cursor, fine pointers only.
+  if (!RM && matchMedia('(pointer: fine)').matches) {
+    let last = 0;
+    root.addEventListener('pointermove', (e) => {
+      const n = performance.now();
+      if (n - last < 70) return;
+      last = n;
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 24 24');
+      s.setAttribute('aria-hidden', 'true');
+      s.classList.add('ws-trail');
+      s.style.transform = `translate(${e.clientX + 8}px, ${e.clientY + 8}px)`;
+      s.innerHTML = `<path d="${STAR}"/>`;
+      root.appendChild(s);
+      setTimeout(() => s.remove(), 800);
+    }, { passive: true });
+  }
+})();
+</script>
+
+<style is:global>
+.ws{--ws-ink:#0E121C;--ws-ink2:#181C26;--ws-ink3:#222630;--ws-white:#FFFFFF;--ws-sky50:#F2F7FE;--ws-sky100:#DDEBFC;--ws-sky200:#BEDAF7;--ws-sky300:#9BC4EE;--ws-v500:#6172B5;--ws-v600:#4E5C96;--ws-v800:#2B3358;--ws-n200:#E5E6E7;--ws-n400:#A2A4A9;--ws-n300:#D1D2D5;--ws-n700:#50545C;--ws-e:cubic-bezier(.2,0,0,1);
+  background:var(--ws-ink);color:var(--ws-white);font-family:var(--font-arabic);font-size:19px;line-height:1.8;overflow-x:clip}
+.ws *{box-sizing:border-box}
+.ws :is(h1,h2,h3,p,ul,figure){margin:0;color:inherit}
+.ws :is(h1,h2,h3){font-weight:700}
+.ws button,.ws textarea{font:inherit}
+.ws a{color:var(--ws-sky200)}
+.ws :focus-visible{outline:2px solid var(--ws-sky200);outline-offset:3px;border-radius:6px}
+.ws :is(.ws-light,.ws-tint) :focus-visible{outline-color:var(--ws-v500)}
+.ws .ws-en{font-family:var(--font-latin)}
+.ws .ws-wrap{max-width:1180px;margin-inline:auto;padding-inline:24px}
+.ws section{position:relative;padding-block:120px}
+.ws .ws-light{background:var(--ws-white);color:var(--ws-ink)}
+.ws .ws-tint{background:var(--ws-sky50);color:var(--ws-ink)}
+.ws .ws-last{padding-block-start:40px}
+
+.ws .ws-over{display:flex;align-items:center;gap:10px;font-size:14px;line-height:24px;font-weight:600;color:var(--ws-sky300);margin-block-end:14px}
+.ws .ws-over svg{flex:none;fill:currentColor}
+.ws :is(.ws-light,.ws-tint) .ws-over{color:var(--ws-v600)}
+.ws .ws-h2{font-size:clamp(32px,4.4vw,48px);line-height:1.45;max-width:860px}
+.ws .ws-lead{font-size:21px;line-height:1.8;color:var(--ws-n300);max-width:760px;margin-block-start:18px}
+.ws :is(.ws-light,.ws-tint) .ws-lead{color:var(--ws-v800)}
+.ws[data-ws-ready] .ws-rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ws-e),transform .7s var(--ws-e)}
+.ws[data-ws-ready] .ws-rv.ws-in{opacity:1;transform:none}
+.ws .ws-row{display:flex;flex-wrap:wrap;gap:8px}
+.ws .ws-pill{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid rgb(255 255 255 / .28);background:transparent;color:var(--ws-white);font-size:16px;font-weight:500;cursor:pointer;transition:background .2s var(--ws-e),border-color .2s var(--ws-e),color .2s var(--ws-e)}
+.ws .ws-pill:hover{border-color:var(--ws-sky200)}
+.ws .ws-pill[aria-pressed="true"]{background:var(--ws-sky200);color:var(--ws-ink);border-color:var(--ws-sky200)}
+.ws :is(.ws-light,.ws-tint) .ws-pill{border-color:var(--ws-ink);color:var(--ws-ink)}
+.ws :is(.ws-light,.ws-tint) .ws-pill[aria-pressed="true"]{background:var(--ws-v500);color:var(--ws-white);border-color:var(--ws-v500)}
+.ws .ws-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:12px;background:var(--ws-sky200);color:var(--ws-ink);font-weight:600;font-size:17px;text-decoration:none;transition:transform .2s var(--ws-e),background .2s}
+.ws .ws-btn:hover{background:var(--ws-white);transform:translateY(-2px)}
+.ws .ws-card{background:var(--ws-ink2);border:1px solid rgb(255 255 255 / .08);border-radius:20px;padding:28px}
+.ws .ws-num{font-family:var(--font-latin);font-size:14px;font-weight:600;color:var(--ws-sky300)}
+.ws .ws-note{font-size:14px;line-height:1.7;color:var(--ws-n700)}
+
+/* hero */
+.ws .ws-hero{min-height:min(92svh,860px);display:flex;align-items:center;padding-block:96px 100px}
+.ws .ws-hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center;width:100%}
+.ws .ws-crumb{font-size:15px;color:var(--ws-n400);margin-block-end:18px}
+.ws .ws-crumb a{color:inherit;text-decoration:none}
+.ws .ws-crumb a:hover{text-decoration:underline}
+.ws .ws-title{font-size:clamp(44px,6.4vw,84px);line-height:1.4}
+.ws .ws-title span{display:inline-block}
+.ws[data-ws-ready] .ws-title span{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ws-e),transform .6s var(--ws-e)}
+.ws .ws-title span:nth-child(2){transition-delay:.14s}
+.ws .ws-title span:nth-child(3){transition-delay:.28s}
+.ws .ws-title span:nth-child(4){transition-delay:.42s}
+.ws[data-ws-ready] .ws-title.ws-go span{opacity:1;transform:none}
+.ws .ws-meta{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:32px}
+.ws .ws-meta > span{font-size:15px;line-height:24px;padding:8px 16px;border-radius:999px;background:rgb(190 218 247 / .08);border:1px solid rgb(190 218 247 / .18);color:var(--ws-n300)}
+.ws .ws-meta b{color:var(--ws-white);font-weight:600}
+.ws .ws-stage{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.ws .ws-ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed rgb(190 218 247 / .18);animation:ws-spin 60s linear infinite}
+.ws .ws-glow{position:absolute;width:62%;height:62%;border-radius:50%;background:radial-gradient(circle,rgb(155 196 238 / .22),transparent 65%);filter:blur(10px)}
+.ws .ws-herologo{width:62%;height:auto;position:relative;overflow:visible}
+.ws .ws-herologo path{fill:var(--ws-white)}
+.ws[data-ws-ready] .ws-herologo path{fill:transparent;stroke:var(--ws-sky200);stroke-width:.25;stroke-dasharray:1;stroke-dashoffset:1}
+.ws[data-ws-ready] .ws-herologo.ws-draw path{animation:ws-draw 2.6s var(--ws-e) forwards,ws-fill .9s 2.2s var(--ws-e) forwards}
+.ws .ws-orbit{position:absolute;width:22px;height:22px;fill:var(--ws-sky200)}
+.ws[data-ws-ready] .ws-orbit{opacity:0}
+.ws .ws-orbit:nth-of-type(odd){fill:var(--ws-sky300)}
+.ws[data-ws-ready] .ws-lit .ws-orbit{animation:ws-pop .6s var(--ws-e) forwards}
+.ws .ws-scrollhint{position:absolute;inset-block-end:28px;inset-inline:0;margin-inline:auto;width:max-content;font-size:13px;color:var(--ws-n400);display:flex;flex-direction:column;align-items:center;gap:6px}
+.ws .ws-scrollhint i{width:1px;height:34px;background:linear-gradient(var(--ws-sky200),transparent);animation:ws-drip 1.8s infinite}
+
+/* before / after */
+.ws .ws-ba{margin-block-start:48px;display:flex;flex-direction:column;gap:20px}
+.ws .ws-bastage{min-height:300px;border-radius:32px;background:var(--ws-sky50);padding:40px;display:grid}
+.ws .ws-bas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;animation:ws-pop .5s var(--ws-e)}
+.ws .ws-bas[hidden],.ws .ws-scrollshot[hidden],.ws .ws-sitecopy[hidden]{display:none}
+.ws .ws-bas ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;font-size:21px;line-height:1.6}
+.ws .ws-bas li{opacity:0;transform:translateY(8px);animation:ws-rise .5s var(--ws-e) forwards}
+.ws .ws-bas li:nth-child(2){animation-delay:.1s}
+.ws .ws-bas li:nth-child(3){animation-delay:.2s}
+.ws .ws-bas li:nth-child(4){animation-delay:.3s}
+.ws .ws-figshot{display:flex;flex-direction:column;gap:12px}
+.ws .ws-figshot figcaption{font-size:15px;line-height:1.6;color:var(--ws-n700)}
+.ws .ws-figwin{border-radius:16px;overflow:hidden;background:var(--ws-n200);box-shadow:0 4px 16px rgb(14 18 28 / .12)}
+.ws .ws-figbar{min-height:36px;background:var(--ws-ink3);color:var(--ws-white);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 14px;font-size:12px;line-height:1.6}
+.ws .ws-figcanvas{--ws-h:300px;height:var(--ws-h);overflow:hidden;position:relative}
+/* The Figma page pans slowly to show how crowded it is. Anchored to the inline start; the page is Arabic-only. */
+.ws .ws-figcanvas img{width:150%;max-width:none;height:auto;position:absolute;inset-block-start:0;inset-inline-start:0;animation:ws-pan 14s ease-in-out infinite alternate}
+.ws .ws-browser{border-radius:20px;overflow:hidden;background:var(--ws-white);box-shadow:0 12px 32px rgb(0 0 0 / .25)}
+.ws .ws-browser.ws-big{margin-block-start:24px}
+.ws .ws-bar{min-height:44px;background:var(--ws-n200);display:flex;align-items:center;gap:8px;padding:8px 16px;direction:ltr}
+.ws .ws-bar i{width:11px;height:11px;border-radius:50%;background:var(--ws-n400);flex:none}
+.ws .ws-url{margin-inline-start:12px;flex:1;min-width:0;background:var(--ws-white);border-radius:8px;padding:2px 12px;font-family:var(--font-latin);font-size:13px;line-height:24px;color:var(--ws-n700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws .ws-scrollshot{--ws-h:300px;height:var(--ws-h);overflow:hidden;position:relative;background:var(--ws-white)}
+.ws .ws-scrollshot.ws-tall{--ws-h:460px}
+.ws .ws-scrollshot img{width:100%;height:auto;display:block;animation:ws-scroll 18s ease-in-out infinite alternate}
+.ws .ws-sitecopy{margin-block-start:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.ws .ws-sitecopy p{color:var(--ws-n300);max-width:720px}
+
+/* bridge */
+.ws .ws-bridge{padding-block:160px;text-align:center;overflow:hidden}
+.ws .ws-bridge .ws-over{margin-block-end:14px}
+.ws .ws-bridgestar{width:72px;height:72px;margin:0 auto 32px;display:block;fill:var(--ws-sky200);transition:transform 1.2s var(--ws-e)}
+.ws .ws-bridge.ws-in .ws-bridgestar{transform:translateY(40px) rotate(180deg) scale(.6)}
+.ws .ws-caret{display:inline-block;width:3px;height:1em;background:var(--ws-sky200);vertical-align:-0.15em;margin-inline-start:4px;animation:ws-blink 1s steps(1) infinite}
+
+/* mini studio */
+.ws .ws-lab{margin-block-start:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.ws .ws-controls{display:flex;flex-direction:column;gap:18px}
+.ws .ws-lbl{font-size:15px;font-weight:600;margin-block-end:-8px}
+.ws .ws-controls textarea{font-size:20px;line-height:1.7;padding:16px;border-radius:12px;border:1px solid var(--ws-ink);min-height:120px;resize:vertical;background:var(--ws-white);color:var(--ws-ink)}
+.ws .ws-sizechip{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:10px 16px;border-radius:12px;background:var(--ws-white);border:1px solid var(--ws-sky200);font-family:var(--font-latin);font-size:16px;font-weight:600}
+.ws .ws-sizechip small{font-family:var(--font-arabic);font-weight:400;font-size:14px;color:var(--ws-n700)}
+.ws .ws-sizechip.ws-bump{animation:ws-bump .5s var(--ws-e)}
+.ws .ws-tint .ws-pill.ws-tour{align-self:flex-start;background:var(--ws-ink);color:var(--ws-white);border-color:var(--ws-ink)}
+.ws .ws-postwrap{position:relative;display:grid;place-items:center;align-content:center;min-height:560px}
+.ws .ws-typehint{position:absolute;inset-block-start:0;inset-inline-start:24px;z-index:3;background:var(--ws-v500);color:var(--ws-white);font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;box-shadow:0 4px 12px rgb(0 0 0 / .15);animation:ws-bob 1.6s ease-in-out infinite}
+.ws .ws-typehint[hidden]{display:none}
+.ws .ws-post{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:8px;border-radius:22px;padding:34px;box-shadow:0 12px 32px rgb(14 18 28 / .18);transition:width .6s var(--ws-e),height .6s var(--ws-e),padding .6s var(--ws-e),background .4s,color .4s}
+.ws .ws-post.ws-dark{background:var(--ws-ink);color:var(--ws-white)}
+.ws .ws-post.ws-lightpost{background:var(--ws-white);color:var(--ws-ink)}
+.ws .ws-ptag{position:relative;align-self:flex-start;font-family:var(--font-latin);font-size:13px;line-height:1.6;opacity:.75}
+.ws .ws-ptext{position:relative;font-family:var(--font-heading);font-weight:700;font-size:var(--ws-fs,34px);line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;outline:none;cursor:text;border-radius:8px;transition:font-size .6s var(--ws-e)}
+.ws .ws-ptext:focus-visible{outline:none;box-shadow:0 0 0 2px var(--ws-sky300)}
+.ws .ws-pfoot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;line-height:1.6}
+.ws .ws-pfoot svg{flex:none}
+.ws .ws-dots{display:flex;gap:7px;align-items:center}
+.ws .ws-dots i{width:4px;height:4px;border-radius:50%;background:var(--ws-sky300)}
+.ws .ws-dots svg{fill:var(--ws-sky300)}
+.ws .ws-short .ws-dots{display:none}
+.ws .ws-pat{position:absolute;inset:0;width:100%;height:100%;opacity:0;fill:var(--ws-sky300);transition:opacity .4s}
+.ws .ws-starred .ws-pat{opacity:.16}
+.ws .ws-strip{margin-block-start:48px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:center}
+.ws .ws-strip button{border:2px solid transparent;background:none;padding:6px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ws-ink);font-size:13px;line-height:1.6;min-width:44px;transition:border-color .3s,transform .3s var(--ws-e)}
+.ws .ws-strip button:hover{transform:translateY(-4px)}
+.ws .ws-strip button[aria-pressed="true"]{border-color:var(--ws-v500)}
+.ws .ws-th{border-radius:8px;background:var(--ws-ink);color:var(--ws-white);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:11px;line-height:1.5;overflow:hidden;padding:6px;text-align:center}
+.ws .ws-strip small{font-family:var(--font-latin);font-size:12px;color:var(--ws-n700)}
+
+/* for any identity */
+.ws .ws-trio{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:48px}
+.ws .ws-trio span{font-family:var(--font-heading);font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.5;padding:6px 26px;border-radius:999px;border:1px solid rgb(190 218 247 / .35)}
+.ws .ws-trio span:nth-child(2){background:var(--ws-sky200);color:var(--ws-ink)}
+.ws .ws-trio span:nth-child(3){background:var(--ws-v500)}
+.ws .ws-flow{margin-block-start:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ws .ws-flow .ws-card{min-height:300px;display:flex;flex-direction:column;gap:14px}
+.ws .ws-flow h3{font-size:28px;line-height:1.55}
+.ws .ws-flow p{color:var(--ws-n300);font-size:18px;line-height:1.75;flex:1}
+.ws .ws-vis{min-height:110px;border-radius:14px;background:var(--ws-ink3);padding:16px;display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ws .ws-vis i{border-radius:8px}
+.ws .ws-vis-a i:nth-child(1){background:var(--ws-ink);border:1px solid rgb(255 255 255 / .16)}
+.ws .ws-vis-a i:nth-child(2){background:var(--ws-white)}
+.ws .ws-vis-a i:nth-child(3){background:var(--ws-v500)}
+.ws .ws-vis-a i:nth-child(4){background:var(--ws-sky200)}
+.ws .ws-vis-b i:nth-child(odd){background:var(--ws-v800)}
+.ws .ws-vis-b i:nth-child(even){background:var(--ws-v500)}
+.ws .ws-vis-c{grid-template-columns:minmax(0,1fr)}
+.ws .ws-vis-c span{border-radius:8px;background:var(--ws-sky200);color:var(--ws-ink);display:flex;align-items:center;padding-inline:14px;font-weight:600;font-size:15px}
+.ws .ws-cta{margin-block-start:72px;padding:56px;border-radius:32px;background:linear-gradient(135deg,#1E243F,#4A5793);display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between}
+.ws .ws-cta h3{font-size:clamp(28px,3.4vw,40px);line-height:1.5;max-width:620px}
+
+/* links + next */
+.ws .ws-links,.ws .ws-learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-block-start:34px}
+.ws .ws-learn{margin-block-start:20px}
+.ws .ws-links a{display:block;text-decoration:none;color:var(--ws-white);padding:32px;border-radius:24px;background:var(--ws-ink2);border:1px solid rgb(255 255 255 / .08);transition:transform .3s var(--ws-e),border-color .3s,opacity .7s var(--ws-e)}
+.ws[data-ws-ready] .ws-links a:hover{transform:translateY(-4px);border-color:var(--ws-sky200)}
+.ws .ws-links h3{font-size:28px;line-height:1.55;margin-block:12px 6px}
+.ws .ws-links p{color:var(--ws-n300);font-size:17px;line-height:1.75}
+.ws .ws-u{display:block;direction:ltr;text-align:end;font-family:var(--font-latin);font-size:14px;color:var(--ws-sky300);margin-block-start:16px;overflow-wrap:anywhere}
+.ws .ws-learn h3{font-size:24px;line-height:1.6}
+.ws .ws-learn ul{margin-block-start:12px;padding-inline-start:22px;color:var(--ws-n300);font-size:18px;line-height:1.9;list-style:disc}
+.ws .ws-next{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:48px;border-block-start:1px solid rgb(255 255 255 / .1);margin-block-start:96px}
+.ws .ws-next > span{color:var(--ws-n400);font-size:15px}
+.ws .ws-next a{font-family:var(--font-heading);font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.5;color:var(--ws-white);text-decoration:none;display:flex;align-items:center;gap:16px}
+.ws .ws-next svg{fill:var(--ws-sky200);flex:none}
+.ws .ws-trail{position:fixed;top:0;left:0;width:10px;height:10px;z-index:70;pointer-events:none;fill:var(--ws-sky300);animation:ws-fade .8s forwards} /* rtl-check: ignore — follows pointer coordinates */
+
+@keyframes ws-draw{to{stroke-dashoffset:0}}
+@keyframes ws-fill{to{fill:#FFFFFF;stroke-width:0}}
+@keyframes ws-spin{to{transform:rotate(360deg)}}
+@keyframes ws-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes ws-rise{to{opacity:1;transform:none}}
+@keyframes ws-drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes ws-blink{50%{opacity:0}}
+@keyframes ws-bob{50%{transform:translateY(-6px)}}
+@keyframes ws-bump{40%{transform:scale(1.08);background:var(--ws-sky100)}}
+@keyframes ws-fade{from{opacity:.9}to{opacity:0}}
+@keyframes ws-pan{from{transform:translate(0,0)}to{transform:translate(30%,calc(-90% + var(--ws-h)))}} /* rtl-check: ignore — Arabic-only page, image anchored to the right */
+@keyframes ws-scroll{0%,8%{transform:translateY(0)}100%{transform:translateY(calc(-100% + var(--ws-h)))}}
+
+@media (max-width:900px){
+  .ws section{padding-block:88px}
+  .ws .ws-last{padding-block-start:24px}
+  .ws .ws-hero{padding-block:104px 72px}
+  .ws .ws-hero-grid,.ws .ws-lab,.ws .ws-bas,.ws .ws-flow,.ws .ws-links,.ws .ws-learn{grid-template-columns:minmax(0,1fr)}
+  .ws .ws-stage{max-width:320px;margin-inline:auto;order:-1;width:100%}
+  .ws .ws-scrollhint{display:none}
+  .ws .ws-bastage{padding:20px}
+  .ws .ws-figcanvas,.ws .ws-scrollshot{--ws-h:240px}
+  .ws .ws-scrollshot.ws-tall{--ws-h:380px}
+  .ws .ws-postwrap{min-height:0;padding-block-start:44px}
+  .ws .ws-cta{padding:32px}
+  .ws .ws-flow .ws-card{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .ws *,.ws *::before,.ws *::after{animation:none!important;transition:none!important}
+  .ws[data-ws-ready] :is(.ws-rv,.ws-title span,.ws-orbit),.ws .ws-bas li{opacity:1;transform:none}
+  .ws[data-ws-ready] .ws-herologo path{fill:#FFFFFF;stroke-width:0;stroke-dashoffset:0}
+}
+</style>

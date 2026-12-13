@@ -6,10 +6,10 @@
 import { getCollection } from "astro:content";
 import { localePath } from "../../lib/i18n";
 export async function getStaticPaths() {
-  const fixed = ["", "about", "contact", "cv", "services", "work", "work/rafiq", "work/masar", "work/wejdan-studio", "work/ittisaq"];
+  const fixed = ["", "about", "contact", "cv", "services", "work", "work/rafiq", "work/masar", "work/wejdan-studio"];
   const cases = (await getCollection("case-studies"))
     .map((e) => e.data.slug)
-    .filter((s) => !["rafiq", "masar", "wejdan-studio", "ittisaq"].includes(s))
+    .filter((s) => !["rafiq", "masar", "wejdan-studio"].includes(s))
     .map((s) => `work/${s}`);
   return [...fixed, ...cases].map((p) => ({ params: { slug: p || undefined }, props: { to: localePath("ar", p) } }));
 }
@@ -22,7 +22,7 @@ const abs = new URL(to, site).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>وجدان استديو</title>
+    <title>وجدان</title>
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href={abs} />
     <meta http-equiv="refresh" content={`0; url=${to}`} />
