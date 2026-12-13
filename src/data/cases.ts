@@ -4,7 +4,7 @@ type L = { ar: string; en: string };
 export interface CaseData {
   slug: string; index: string; title: L; lede: L; chips: L[]; status: L;
   facts: { k: L; v: L }[];
-  decisions: { t: L; d: L }[];
+  decisions: { t: L; d: L; img?: string; alt?: L }[];
   checked?: { t: L; d: L }[];
   grid: { built: L[]; draft: L[]; planned: L[]; draftLabel: L; builtLabel?: L };
   next: string;
@@ -35,11 +35,11 @@ export const CASES: Record<string, CaseData> = {
     ],
     decisionsTitle: { ar: "قرارات إعادة التصميم", en: "Redesign decisions" },
     decisions: [
-      { t: { ar: "التنقل أولًا", en: "Navigation first" }, d: { ar: "كان الشريط السفلي غير ثابت عند مشاركين في الاختبار، فجعلته شريطًا عائمًا ثابتًا في كل الشاشات.", en: "The bottom bar was not fixed for participants in the test, so I made it a floating bar that stays in place on every screen." } },
-      { t: { ar: "الإضافة بكلمة لا برمز", en: "A word instead of a symbol" }, d: { ar: "أيقونة «+» لم تُفهم عند مشاركين، فاستبدلتها بزر مكتوب عليه ما يفعله.", en: "The “+” icon was not understood by some participants, so I replaced it with a button that says what it does." } },
-      { t: { ar: "بحث واحد من الرئيسية", en: "One search from home" }, d: { ar: "البحث لم يكن ظاهرًا، فصار بحثًا واحدًا من الرئيسية يجمع الوصفات والمنتجات.", en: "Search was hard to find, so one search on home now covers recipes and products." } },
-      { t: { ar: "التحضير يُعدّ لك", en: "Brewing is set up for you" }, d: { ar: "الاستبيان ذكر صعوبة تحضير الشاي، فأضفت إعداد تحضير حسب عدد الأشخاص والقوة، ومؤقت نقع وفيديو مع كل وصفة.", en: "The survey named brewing as hard, so I added a brewing setup by group size and strength, with a steeping timer and a video for each recipe." } },
-      { t: { ar: "ألوانها الأصلية", en: "Its original colours" }, d: { ar: "حافظت على هوية 2024: أخضر مريمية وأخضر عميق على كريمي، وانزلاق للدفع.", en: "I kept the 2024 identity: sage and deep green on cream, and slide-to-pay." } },
+      { img: "rd-home", alt: { ar: "الشريط العائم في الرئيسية", en: "The floating bar on home" }, t: { ar: "التنقل أولًا", en: "Navigation first" }, d: { ar: "كان الشريط السفلي غير ثابت عند مشاركين في الاختبار، فجعلته شريطًا عائمًا ثابتًا في كل الشاشات.", en: "The bottom bar was not fixed for participants in the test, so I made it a floating bar that stays in place on every screen." } },
+      { img: "rd-community", alt: { ar: "شاشة المجتمع بزر الإضافة", en: "The community screen with the add button" }, t: { ar: "الإضافة بكلمة لا برمز", en: "A word instead of a symbol" }, d: { ar: "أيقونة «+» لم تُفهم عند مشاركين، فاستبدلتها بزر مكتوب عليه ما يفعله.", en: "The “+” icon was not understood by some participants, so I replaced it with a button that says what it does." } },
+      { img: "rd-search", alt: { ar: "شاشة البحث", en: "The search screen" }, t: { ar: "بحث واحد من الرئيسية", en: "One search from home" }, d: { ar: "البحث لم يكن ظاهرًا، فصار بحثًا واحدًا من الرئيسية يجمع الوصفات والمنتجات.", en: "Search was hard to find, so one search on home now covers recipes and products." } },
+      { img: "rd-brew", alt: { ar: "شاشة إعداد التحضير", en: "The brewing setup screen" }, t: { ar: "التحضير يُعدّ لك", en: "Brewing is set up for you" }, d: { ar: "الاستبيان ذكر صعوبة تحضير الشاي، فأضفت إعداد تحضير حسب عدد الأشخاص والقوة، ومؤقت نقع وفيديو مع كل وصفة.", en: "The survey named brewing as hard, so I added a brewing setup by group size and strength, with a steeping timer and a video for each recipe." } },
+      { img: "y24-ds-colors", alt: { ar: "ألوان هوية 2024", en: "The 2024 identity colours" }, t: { ar: "ألوانها الأصلية", en: "Its original colours" }, d: { ar: "حافظت على هوية 2024: أخضر مريمية وأخضر عميق على كريمي، وانزلاق للدفع.", en: "I kept the 2024 identity: sage and deep green on cream, and slide-to-pay." } },
     ],
     checkedTitle: { ar: "ما سجّله اختبار 2024", en: "What the 2024 test recorded" },
     checked: [

@@ -68,9 +68,12 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   <section class="case-band case-band-alt" aria-labelledby="dec-h">
     <div class="container-wide case-band-inner">
       <h2 id="dec-h" class="case-h2">{data.decisionsTitle ? L(data.decisionsTitle) : t.decisions}</h2>
-      <ol class="case-decisions" role="list">
+      <ol class={`case-decisions${data.decisions.some((d) => d.img) ? " has-img" : ""}`} role="list">
         {data.decisions.map((d, i) => (
-          <li><span class="num" dir="ltr">{String(i + 1).padStart(2, "0")}</span><p><strong>{L(d.t)}:</strong> {L(d.d)}</p></li>
+          <li>
+            {d.img && <img src={`/img/projects/${data.slug}/${d.img}.webp`} alt={d.alt ? L(d.alt) : ""} loading="lazy" decoding="async" />}
+            <span class="num" dir="ltr">{String(i + 1).padStart(2, "0")}</span><p><strong>{L(d.t)}:</strong> {L(d.d)}</p>
+          </li>
         ))}
       </ol>
     </div>
@@ -150,6 +153,9 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   .case-decisions li > :last-child { min-width: 0; }
   .case-decisions .num { font-family: var(--font-latin); font-weight: 600; color: var(--text-accent); }
   .case-decisions p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-secondary); }
+  .case-decisions.has-img { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-5); }
+  .case-decisions.has-img li { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: var(--space-2) var(--space-3); padding: var(--space-3); border-radius: var(--radius-20); background: var(--sheet); border: 1px solid var(--hairline); }
+  .case-decisions.has-img img { grid-column: 1 / -1; inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: var(--radius-12, 12px); background: var(--sheet-deep); }
   .case-decisions strong { color: var(--text-primary); }
   .case-checked { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .case-checked li { position: relative; overflow: hidden; padding: var(--space-5); padding-inline-start: calc(var(--space-5) + 6px); border-radius: var(--radius-20); background: var(--surface-subtle); border: 0; box-shadow: inset 6px 0 0 var(--brand-primary); display: flex; flex-direction: column; gap: var(--space-2); }
