@@ -5,9 +5,12 @@ import "@fontsource/ibm-plex-sans/latin-700.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
-// Heading fallbacks named by the identity guide (§04) for visitors without Thmanyah installed.
+// Heading fallbacks named by the identity guide (§04): shown until the embedded Thmanyah face loads,
+// and for any character the partial face lacks. Browsers fetch them only when a glyph needs them.
 import "@fontsource/source-serif-4/latin-700.css";
 import "@fontsource/noto-naskh-arabic/arabic-700.css";
+// Embedded partial Thmanyah heading face (scripts/heading-font-embed.py, CLAUDE.md §12.4).
+import { HEADING_FONT_CSS } from "../data/heading-font";
 // Weights 400/600/700 only: 500 falls back to the 400 file (CSS font matching),
 // which saves one download per script (~44 KB Arabic, ~22 KB Latin) on every page.
 // Preload the two faces that render first-viewport text, so a late swap doesn't shift the layout (CLS).
@@ -86,6 +89,9 @@ const canonical = urlFor(locale);
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={withBase("/favicon.ico")} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
     <link rel="manifest" href={withBase("/site.webmanifest")} />
+    <!-- Heading font: one cached stylesheet, loaded without blocking the first paint. -->
+    <link rel="preload" as="style" href={withBase(HEADING_FONT_CSS)} onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={withBase(HEADING_FONT_CSS)} /></noscript>
     {noindex ? (
       <meta name="robots" content="noindex" />
     ) : (

@@ -138,11 +138,11 @@ Two separate systems — do not assume the Latin hierarchy works unchanged for A
 
 | Role | Arabic | Latin |
 |---|---|---|
-| Body + Display | **IBM Plex Sans Arabic** | **IBM Plex Sans** (body) |
-| Display/Headings (Latin) | — | IBM Plex Sans (not Serif — see flag below) |
+| Body | **IBM Plex Sans Arabic** | **IBM Plex Sans** |
+| Headings (`--font-heading`) | **Thmanyah Serif Text Bold** (embedded partial face, see below) | **Thmanyah Serif Text Bold** (same face) |
 
-- **Do not use IBM Plex Serif**, and do not serve خط ثمانية. §12.4 is now resolved: the Thmanyah licence forbids web embedding that leaves the font extractable as a file, which is what any `@font-face url()` does. Headings use IBM Plex Sans in both languages' Latin runs.
-- **خط ثمانية is wired `local()`-only** (`src/styles/tokens.css`, family `"Thmanyah Local"`). No font file is served or committed; visitors who installed it see it, everyone else sees IBM Plex Sans Arabic. Metric overrides (`size-adjust: 92%`, `ascent 118%`, `descent 45.1%`) were measured in the browser on a shaped Arabic string so both render in identical space.
+- **Do not use IBM Plex Serif.** Headings (`--font-heading`) use **Thmanyah Serif Text Bold** for every visitor since 2026-12-14 (owner decision, §12.4): an installed copy first (`"Wejdan Heading Local"`, `local()`), then `"Wejdan Heading Embed"`, a partial face embedded as base64 in `public/fonts/heading-*.css`. Body text stays IBM Plex Sans / IBM Plex Sans Arabic.
+- **Never commit or serve a Thmanyah font file** (`.otf`/`.woff2`/`.ttf`), and never link one by URL. Regenerate the embedded CSS only with `scripts/heading-font-embed.py` (originals stay outside the repo, passed in `THMANYAH_DIR`), after `npm run build`, whenever new text adds a character the subset lacks; missing characters fall back to Noto Naskh Arabic / Source Serif 4.
   - Name the face anything other than the installed family — CSS family matching is case-insensitive, so a face called `"Thmanyah Sans"` is bypassed by the system font and the overrides are silently dropped.
   - Keep headline widths in `em`, not `ch`: the `ch` unit is the advance of "0" and differs 6.7% between the two faces, which changed the Arabic hero from three lines to two.
 - **Font stacks bind to the tokens** (`var(--font-body)` / `var(--font-arabic)` / `var(--font-display)`), never hardcoded families. They were hardcoded in `globals.css` and `Hero.astro` while the tokens sat unused.
@@ -297,7 +297,18 @@ Never invent statistics, companies, sources, competitors, UX research findings, 
 1. **The "chat-style HTML design" Hamdan liked.** He referenced a previously-seen chat-style HTML design he wants recreated in the brand colours above, built directly in code (explicitly skipping Figma for this one piece, overriding the usual design-first preference). It has not been identified among existing artifacts. **Ask him directly what this is/where it is** before attempting to build it from a guess.
 2. **PetCare's fate.** Its own source documentation recommends not featuring it prominently (weakest evidence base of the six, 8 open content gaps). Decide: cut from the main work grid, demote to a minor/early-exploration slot, or keep as-is. Don't decide this silently either way.
 3. **`Gradient/Depth` token.** Flagged CLASH against the new dark-mode ramp in the colour spec itself — its own documentation says: *"keep it off Dark boards, or re-stop it later to `#090C14 → #181C26 → #222630`."* This is explicitly left to the owner's call. Pick one before using that gradient anywhere in dark mode.
-4. **~~IBM Plex Serif / "thmanyah serif" licence.~~ RESOLVED 2026-10-03 — the Thmanyah font cannot be used on this site.**
+4. **Thmanyah licence — UPDATED 2026-12-14: headings embed a partial Thmanyah face (owner decision).**
+   The licence page as read on 2026-12-14 permits embedding the font in websites, web apps and
+   software only as part of a bundled, packaged or obfuscated product («فقط كجزء من منتج مُجمَّع أو
+   مُعبّأ أو مُعَمّى»), and forbids making it available in any way that lets end users or third
+   parties extract, download or reuse it as standalone font files. The owner chose to embed it on
+   that basis. How it is done (keep all of these): only the characters the site uses; Bold only;
+   base64 inside one CSS file, no font URL; originals never in the repo; name table (copyright and
+   licence text) unchanged. Open point: the licence does not say whether subsetting counts as the
+   modification it forbids, or whether base64 in CSS is "obfuscated" enough; written confirmation
+   from Ask@thmanyah.com is the way to settle it. The 2026-10-03 reading below is kept for history.
+
+   *2026-10-03 reading (superseded):* the Thmanyah font cannot be used on this site.
    Thmanyah released خط ثمانية publicly (font.thmanyah.com): three families
    (Serif Display, Serif Text, Sans), five weights each, free for personal and
    commercial use. But its licence is custom and proprietary, not OFL, and it
@@ -323,7 +334,7 @@ Never invent statistics, companies, sources, competitors, UX research findings, 
    No web licence or CDN is offered; exceptions go through Ask@thmanyah.com.
    So headings and body stay IBM Plex Sans / IBM Plex Sans Arabic (OFL, free to
    self-host) unless Wejdan obtains written web permission from Thmanyah.
-   Do not re-open this by guessing: the blocker is the licence, not taste.
+   (Superseded 2026-12-14, see above. The rule against committing font files still stands.)
 5. **W monogram SVG asset.** Lives in Figma (`pei6kBFtNKDcYAwPBG1gTN`, node `404:5855`, page 11, "Brand/Logo/W") — a GitHub-only session has no Figma access to export it. Someone with Figma access needs to export Ink-900 and White SVG variants into `public/brand/` before the real logo can render; use a plain text "W" placeholder in the correct weight/colour until then, not a fabricated substitute mark.
 
 ---
