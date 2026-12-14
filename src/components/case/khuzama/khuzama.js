@@ -378,15 +378,16 @@ function rain(){
   const WD=[...new Set(GP.flatMap(p=>p.inci?p.inci.split(', '):[]).concat(EX))];
   const BIN=5,hm=new Float32Array(Math.ceil(W/BIN)+2),N=Math.round(Math.min(260,Math.max(70,W*H/5500))),G=2600;
   const ws=[];
-  for(let i=0;i<N;i++){const t=WD[(Math.random()*WD.length)|0],fs=11+Math.random()*Math.random()*16;ctx.font=`600 ${fs}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;const w=ctx.measureText(t).width,x=0;ws.push({t,fs,w,x,y:-fs*2,v:0,d:Math.pow(i/N,.8)*1800,on:false,col:C[(Math.random()*2.3)|0],a:.45+Math.random()*.55,r:(Math.random()-.5)*.16})}
+  for(let i=0;i<N;i++){const t=WD[(Math.random()*WD.length)|0],fs=11+Math.random()*Math.random()*16;ctx.font=`600 ${fs}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;const w=ctx.measureText(t).width,x=0;ws.push({t,fs,w,x,y:-fs*2,v:0,d:Math.pow(i/N,.8)*1300,on:false,col:C[(Math.random()*2.3)|0],a:.45+Math.random()*.55,r:(Math.random()-.5)*.16})}
   let t0=null,raf=0,over=false;
   let last=0;const fr=ts=>{if(over)return;t0=t0||ts;const t=ts-t0,dt=Math.min(.05,last?(ts-last)/1000:1/60);last=ts;ctx.clearRect(0,0,W,H);
-    const fade=t<3400?1:Math.max(0,1-(t-3400)/850),drift=t<3400?0:(t-3400)*.05;
+    /* Shortened 2026-12-14 (4.3 s → 3.0 s): the game stays hidden until the intro ends, which put mobile LCP above 4 s. */
+    const fade=t<2400?1:Math.max(0,1-(t-2400)/600),drift=t<2400?0:(t-2400)*.05;
     for(const o of ws){if(t<o.d)continue;const h=o.fs*1.15;if(!o.st){o.st=1;let best=1e9;for(let k=0;k<4;k++){const x=Math.random()*Math.max(1,W-o.w),a=Math.floor(x/BIN),b=Math.ceil((x+o.w)/BIN);let m=0;for(let j=a;j<=b;j++)m=Math.max(m,hm[j]);if(m<best){best=m;o.x=x}}if(best>H*.5)o.dead=1}if(o.dead)continue;
       if(!o.on){o.v+=G*dt;o.y+=o.v*dt;const a=Math.floor(o.x/BIN),b=Math.ceil((o.x+o.w)/BIN);let m=0;for(let j=a;j<=b;j++)m=Math.max(m,hm[j]);const fl=H-m-h;if(o.y>=fl){o.on=true;if(o.y-fl<=h){o.y=fl;for(let j=a;j<=b;j++)hm[j]=Math.min(H*.6,H-o.y)}}}
       ctx.globalAlpha=o.a*fade;ctx.fillStyle=o.col;ctx.font=`600 ${o.fs}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;ctx.save();ctx.translate(o.x,o.y+o.fs*.9-drift*(o.fs/14));ctx.rotate(o.on?o.r:0);ctx.fillText(o.t,0,0);ctx.restore()}
-    if(t>1200)cap.classList.add('on');if(t>3400)R.classList.add('out');
-    if(t>=4300)return endRain();raf=requestAnimationFrame(fr)};
+    if(t>400)cap.classList.add('on');if(t>2400)R.classList.add('out');
+    if(t>=3000)return endRain();raf=requestAnimationFrame(fr)};
   raf=requestAnimationFrame(fr);
   const stop=e=>{if(e.type==='keydown'&&['Shift','Control','Alt','Meta'].includes(e.key))return;endRain()};
   endRain=()=>{if(over)return;over=true;cancelAnimationFrame(raf);R.hidden=true;M.classList.remove('wait');window.removeEventListener('keydown',stop,true);GAME.removeEventListener('pointerdown',stop);endRain=null};

@@ -5,7 +5,9 @@
  * Never edit raw hex values; bind semantic tokens in component code.
  */
 
-/* Headings use the installed Thmanyah Serif Text only; the font is not served. */
+/* Headings: Thmanyah Serif Text. An installed copy is used first (below); everyone else gets
+   "Wejdan Heading Embed", a partial Bold face embedded in /fonts/heading-*.css (owner decision
+   2026-12-14, CLAUDE.md §12.4; built by scripts/heading-font-embed.py, no font file is served). */
 @font-face {
   font-family: "Wejdan Heading Local";
   font-style: normal;
@@ -25,19 +27,19 @@
   --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", "Geeza Pro", system-ui, sans-serif;
   --font-body: var(--font-latin);
   --font-display: var(--font-latin);
-  /* Identity guide §04: display = Thmanyah Serif Text (local only, licence), previews fall back to Source Serif 4 / Noto Naskh Arabic. */
-  --font-heading: "Wejdan Heading Local", "Source Serif 4", Georgia, serif;
+  /* Identity guide §04: display = Thmanyah Serif Text (installed copy, then the embedded partial face); Source Serif 4 / Noto Naskh Arabic cover any missing character. */
+  --font-heading: "Wejdan Heading Local", "Wejdan Heading Embed", "Source Serif 4", Georgia, serif;
 }
 
 :root {
-  /* Headings: Thmanyah for visitors who installed it (local() only; its licence forbids serving the files,
-     CLAUDE.md §12.4), IBM Plex for everyone else. --font-serif is kept as an alias so existing call sites follow. */
+  /* Headings: Thmanyah for every visitor (installed copy first, then the embedded partial face,
+     CLAUDE.md §12.4). --font-serif is kept as an alias so existing call sites follow. */
   --font-serif: var(--font-heading);
 }
 :root[lang="ar"] {
   --font-body: var(--font-arabic);
   --font-display: var(--font-arabic);
-  --font-heading: "Wejdan Heading Local", "Noto Naskh Arabic", "Source Serif 4", Georgia, serif;
+  --font-heading: "Wejdan Heading Local", "Wejdan Heading Embed", "Noto Naskh Arabic", "Source Serif 4", Georgia, serif;
   --font-serif: var(--font-heading);
 }
 
