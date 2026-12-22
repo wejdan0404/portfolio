@@ -28,7 +28,7 @@
 html,body{height:100%}
 body{margin:0;font:17px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip;background:var(--ink)}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #0E121C;outline-offset:3px;box-shadow:0 0 0 3px #fff}
 h1,h2{font-family:'Noto Naskh Arabic',serif;font-weight:700;line-height:1.3;margin:0}
 h2:focus,h2:focus-visible{outline:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -155,7 +155,7 @@ h2:focus,h2:focus-visible{outline:none!important}
 #report h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:10px}
 #report h3{margin:0;font-size:20px;line-height:1.35}
 #report .lead{font-size:clamp(17px,1.7vw,20px);max-width:640px;margin:0 0 30px;opacity:.85}
-#report .k{font-size:14px;font-weight:700;color:#6172B5;margin-bottom:8px}
+#report .k{font-size:14px;font-weight:700;color:#4E5C96;margin-bottom:8px}
 #report .dk .k,#report .vi .k{color:#9BC4EE}
 .chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
@@ -339,7 +339,7 @@ $('orbit').onclick=e=>{const b=e.target.closest('button');if(b)ro(+b.dataset.i)}
 
 /* الرحلات */
 const Ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`,Dv=(n,d,who)=>`${Ic(n)}<span><span class="sr">${d} </span>${who}</span>`;
-const D={PP:[Dv('phone','جوال','الحاج'),'#9BC4EE','#0E121C'],PW:[Dv('watch','ساعة','الحاج'),'#6172B5','#fff'],LP:[Dv('phone','جوال','القائد'),'#7587CF','#fff'],LW:[Dv('watch','ساعة','القائد'),'#3D4877','#fff'],SV:[Ic('man')+'المشرف','#FFCD53','#0E121C']};
+const D={PP:[Dv('phone','جوال','الحاج'),'#9BC4EE','#0E121C'],PW:[Dv('watch','ساعة','الحاج'),'#6172B5','#fff'],LP:[Dv('phone','جوال','القائد'),'#7587CF','#0E121C'],LW:[Dv('watch','ساعة','القائد'),'#3D4877','#fff'],SV:[Ic('man')+'المشرف','#FFCD53','#0E121C']};
 const FW=[['تغيّر الموعد',['LP','SV','PP','PW']],['نداء الحضور',['LP','PP','PW','LW']],['الجاهزية',['LW','PP','PW','LP']],['الابتعاد عن المجموعة',['PW','PP','LP','SV']]];
 $('flows').innerHTML=FW.map(f=>`<div class="flow"><h3>${f[0]}</h3><ol>${f[1].map((k,i)=>`<li><span class="chip" style="--i:${i};background:${D[k][1]};color:${D[k][2]}">${D[k][0]}</span></li>`).join('')}</ol></div>`).join('');
 
