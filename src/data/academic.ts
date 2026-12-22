@@ -14,8 +14,8 @@ export const ACADEMIC = {
  },
  "practice": [
   {
-   "ar": "Fairmont Makkah Clock Royal Tower، تجربة الضيف والجودة، من مارس إلى أغسطس 2025: تحليل ملاحظات الضيوف في TrustYou، وخرائط رحلة الضيف، وتقييم سهولة استخدام الموقع، وتحويل ملاحظات LQA إلى توصيات، بالتعاون مع فرق مختلفة.",
-   "en": "Fairmont Makkah Clock Royal Tower, guest experience and quality, March to August 2025: analysing guest feedback in TrustYou, guest journey maps, a usability evaluation of the website, turning LQA feedback into recommendations, working with several teams."
+   "ar": "Fairmont Makkah Clock Royal Tower، تجربة الضيف والجودة، من مارس إلى يوليو 2025: تحليل ملاحظات الضيوف في TrustYou، وخرائط رحلة الضيف، وتقييم سهولة استخدام الموقع، وتحويل ملاحظات LQA إلى توصيات، بالتعاون مع فرق مختلفة.",
+   "en": "Fairmont Makkah Clock Royal Tower, guest experience and quality, March to July 2025: analysing guest feedback in TrustYou, guest journey maps, a usability evaluation of the website, turning LQA feedback into recommendations, working with several teams."
   },
   {
    "ar": "حلّلت آراء الضيوف، ورسمت رحلة الضيف، وقيّمت موقع الفندق بمعايير قابلية الاستخدام وإمكانية الوصول.",
@@ -101,5 +101,5 @@ export const CREDENTIAL = {
  // Document number as it appears in the project files. To hide it from the public footer, set it to "".
  "number": "FL-383639302",
  // Official platform that issues freelance documents in Saudi Arabia.
- "portal": { "url": "https://freelance.sa", "label": { "ar": "منصة العمل الحر", "en": "Freelance platform" } }
+ "portal": { "url": "https://freelance.qiwa.sa/ar/home", "label": { "ar": "منصة العمل الحر", "en": "Freelance platform" } }
 } as const;
