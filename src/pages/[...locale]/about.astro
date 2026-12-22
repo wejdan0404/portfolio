@@ -449,8 +449,6 @@ const desc = ar
   .ab-pj-n { margin: 0; color: inherit; font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.5; }
   .ab-pj-d { margin: 0; font-size: .9375rem; line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
   .ab-pj-go { align-self: end; display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; font-weight: 700; font-size: .9375rem; color: inherit; text-decoration: none; }
-  /* On the coloured cards the page ring (sky or violet) can match the card itself, so the ring takes the text colour. */
-  .ab-pj-go:focus-visible { outline-color: currentColor; }
   .ab-tl-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
   .ab-step-dark { color: var(--text-secondary); }
 
@@ -522,6 +520,8 @@ const desc = ar
   .ab-pr-b.is-on .ab-pr-mark i { display: none; }
   .ab-pr-b:hover { color: var(--text-primary); }
   .ab button:focus-visible, .ab a:focus-visible, .ab summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 8px; }
+  /* On the coloured cards the page ring (sky or violet) can match the card itself, so the ring takes the text colour. */
+  .ab .ab-pj-go:focus-visible { outline-color: currentColor; }
   .ab-folder-body button:focus-visible, .ab-folder-body a:focus-visible { outline-color: var(--id-ink); }
   .ab-cons-b:hover .ab-cons-star svg { transform: scale(1.12); }
   .ab-tl-b:hover .ab-tl-star svg { transform: scale(1.12); }

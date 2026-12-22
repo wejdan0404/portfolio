@@ -142,9 +142,10 @@ const run=async j=>{
     // press every button once: tabs, accordions, dialogs, chips
     if(j.w===1440||process.env.PRESS){
       await p.mouse.move(0,0);
-      const nb=await p.evaluate(()=>{let k=0;for(const e of document.querySelectorAll('main button,main summary,main [role="tab"],main input[type="radio"],main input[type="checkbox"]')){if(e.type==="submit"||e.closest("[data-theme-toggle]"))continue;e.setAttribute("data-pk",k++)}return k});acc.nb=nb;
+      const nb=await p.evaluate(()=>{let k=0;for(const e of document.querySelectorAll('main button,main summary,main [role="tab"],main input[type="radio"],main input[type="checkbox"]')){if((e.type==="submit"&&e.form)||e.closest("[data-theme-toggle]"))continue;e.setAttribute("data-pk",k++)}return k});acc.nb=nb;
       acc.state="press";
-      const lim=Date.now()+60000;
+      const lim=Date.now()+55000;
+      if(j.s==="work/siraj"&&j.l==="ar"){for(let i=0;i<9;i++){const ok=await p.evaluate(i=>{try{go(i);document.querySelector("#app").scrollIntoView();return true}catch{return false}},i).catch(()=>false);acc.scenes=(acc.scenes||0)+(ok?1:0);await p.waitForTimeout(700);acc.via="scene"+i;acc.scr=0;const n0=acc.fails.length;await scan(p,acc,seen,uiSeen);for(const x of acc.fails.slice(n0))x.via="scene"+i;await p.screenshot({path:`${OUT}/scene-${j.t}-${i}.jpg`,type:"jpeg",quality:55})}}
       for(let k=0;k<nb&&Date.now()<lim;k++){const el=p.locator(`[data-pk="${k}"]`);
         try{if(!(await el.isVisible()))continue;await el.evaluate(e=>{e.scrollIntoView({block:"center",behavior:"instant"});e.click()});await p.waitForTimeout(220);
           if(!p.url().startsWith(BASE+path))break;

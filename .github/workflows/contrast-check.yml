@@ -10,7 +10,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy: { matrix: { side: [before, after] } }
+    strategy: { matrix: { side: [after] } }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.side == 'before' && 'main' || github.sha }}" }
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        side: [before, after]
+        side: [after]
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
     steps:
       - uses: actions/checkout@v4

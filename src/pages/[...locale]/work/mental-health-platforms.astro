@@ -4,6 +4,7 @@ import { withBase } from "../../../lib/i18n";
 import NextProject from "../../../components/case/NextProject.astro";
 import { APPS, ORDER, renderEvaluation } from "../../../components/case/mental/evaluation";
 import "../../../components/case/mental/evaluation.css";
+import "../../../components/case/mental/dark.css";
 // Arabic-only dedicated page; the English route still uses the shared case-study template.
 export function getStaticPaths() { return [{ params: { locale: undefined } }]; }
 const IMG = withBase("/img/projects/mental-health/");
@@ -441,7 +442,7 @@ details.more[open]>.dc{animation:mh-open .45s cubic-bezier(.2,.8,.2,1)}
 /* picker & panel tint by app */
 .app[data-i="0"]{--ac:#2F7BEA}.app[data-i="1"]{--ac:#0E9F8A}.app[data-i="2"]{--ac:#7C5CE0}
 .app.on .ph{border-color:var(--ac);box-shadow:0 40px 60px -22px color-mix(in srgb,var(--ac) 60%,transparent)}
-.app h3{color:color-mix(in srgb,var(--ac) 70%,#0E121C)}
+.app h3{color:color-mix(in srgb,var(--ac) 62%,#0E121C)}
 .panel{transition:background .5s}
 .panel.a0{background:#E7F1FD;border-color:#CFE2FA}.panel.a1{background:#E2F6F2;border-color:#C5EBE3}.panel.a2{background:#F0EBFD;border-color:#DED4FA}
 .panel.a0 .pane h3 em{color:#255CAC}.panel.a1 .pane h3 em{color:#0E7569}.panel.a2 .pane h3 em{color:#5B46A5}
