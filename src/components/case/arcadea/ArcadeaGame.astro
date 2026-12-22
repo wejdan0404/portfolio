@@ -547,7 +547,7 @@ const S = {
       b.setAttribute("aria-expanded", String(!open));
       fix.hidden = open;
       if (b.dataset.done) return;
-      b.dataset.done = "1"; b.classList.add("fixed");
+      b.dataset.done = "1"; b.classList.add("is-solved");
       hp--; addXp(20); pop(b, "+20");
       $("[data-hp]").textContent = String(hp);
       hpBar.setAttribute("aria-valuenow", String(hp));
@@ -563,7 +563,7 @@ const S = {
       $$("[data-ach]").forEach((li) => { li.classList.remove("on"); li.querySelector("[data-ach-state]")!.textContent = tt("مقفل", "Locked"); });
       $("[data-end-line]").textContent = tt("افتح الإنجازات وأنت تتصفح الصفحة.", "Unlock achievements as you go through the page.");
       hp = 6; $("[data-hp]").textContent = "6"; hpBar.setAttribute("aria-valuenow", "6"); (hpBar.firstElementChild as HTMLElement).style.width = "100%";
-      $$<HTMLButtonElement>("[data-bug]").forEach((b) => { delete b.dataset.done; b.classList.remove("fixed"); b.setAttribute("aria-expanded", "false"); b.querySelector<HTMLElement>(".ag-bug-fix")!.hidden = true; });
+      $$<HTMLButtonElement>("[data-bug]").forEach((b) => { delete b.dataset.done; b.classList.remove("is-solved"); b.setAttribute("aria-expanded", "false"); b.querySelector<HTMLElement>(".ag-bug-fix")!.hidden = true; });
       hideResults();
       $$<HTMLDetailsElement>("[data-code]").forEach((d) => (d.open = false));
       seenFeat.clear(); seenFeat.add(0); seenFilter.clear(); seenFilter.add("library");
@@ -814,8 +814,8 @@ const S = {
   .ag-bug-t { font-size: 1.02rem; grid-column: 1 / -1; min-block-size: 2lh; }
   .ag-shot { position: relative; grid-column: 1 / -1; block-size: 104px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--ag-line); background: #0a0a0a; color: #fff; display: grid; place-items: center; align-content: center; gap: 8px; overflow: hidden; }
   .ag-shot img { display: block; inline-size: 100%; block-size: auto; }
-  .ag-shot .good, .ag-bug.fixed .ag-shot .bad { display: none; }
-  .ag-bug.fixed .ag-shot .good { display: grid; animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
+  .ag-shot .good, .ag-bug.is-solved .ag-shot .bad { display: none; }
+  .ag-bug.is-solved .ag-shot .good { display: grid; animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
   .ag-shot i, .ag-shot b { font-style: normal; }
   .ag-note { block-size: 32px; inline-size: min(170px, 80%); display: grid; font-size: 0.82rem; }
   .ag-note i { place-items: center; border-radius: 10px; }
@@ -842,14 +842,14 @@ const S = {
   .ag-bug-f .on { color: #ff8080; }
   .ag-bug-f .ag-ic:not(.on) { stroke-width: 1.6; }
   .ag-bug-tap { font-size: 22px; color: var(--ag-t2); stroke-width: 1.6; }
-  .ag-bug.fixed .ag-bug-tap { visibility: hidden; }
+  .ag-bug.is-solved .ag-bug-tap { visibility: hidden; }
   .ag-skip { margin-block-start: 22px; }
   .ag-skip[hidden] { display: none; }
   .ag-victory-h[hidden], .ag-victory > p[hidden] { display: none; }
   .ag-bug-fix { color: var(--ag-ok); grid-column: 1 / -1; }
   .ag-bug-fix[hidden] { display: none; }
-  .ag-bug.fixed { border-color: var(--ag-ok); background: var(--status-surface-success); }
-  .ag-bug.fixed .ag-bug-t { text-decoration: line-through; color: var(--ag-mut); }
+  .ag-bug.is-solved { border-color: var(--ag-ok); background: var(--status-surface-success); }
+  .ag-bug.is-solved .ag-bug-t { text-decoration: line-through; color: var(--ag-mut); }
   .ag-victory { margin-block-start: 18px; text-align: center; border-color: var(--ag-sky); background: radial-gradient(circle at 50% 20%, rgb(117 135 207 / 0.4), transparent 60%), var(--ag-s1); opacity: 0; transform: scale(0.96); transition: opacity 0.5s, transform 0.5s cubic-bezier(0, 0, 0, 1); }
   .ag-victory.in { opacity: 1; transform: none; }
   .ag-victory[hidden] { display: none; }
@@ -887,11 +887,11 @@ const S = {
   /* The game stays dark in light mode, except for revealed solutions. */
   :global([data-theme="light"]) .ag-lv-boss,
   :global([data-theme="light"]) .ag-hp-n,
-  :global([data-theme="light"]) .ag-bug:not(.fixed) .ag-hearts { color: #f78383; }
-  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-f .on { color: var(--status-error); }
-  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-id,
-  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-t,
-  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-f { color: var(--text-secondary); }
+  :global([data-theme="light"]) .ag-bug:not(.is-solved) .ag-hearts { color: #f78383; }
+  :global([data-theme="light"]) .ag-bug.is-solved .ag-bug-f .on { color: var(--status-error); }
+  :global([data-theme="light"]) .ag-bug.is-solved .ag-bug-id,
+  :global([data-theme="light"]) .ag-bug.is-solved .ag-bug-t,
+  :global([data-theme="light"]) .ag-bug.is-solved .ag-bug-f { color: var(--text-secondary); }
   .ag-marquee { inline-size: 100%; overflow: hidden; margin-block-start: 56px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .ag-track { display: flex; gap: 18px; inline-size: max-content; animation: ag-mq 70s linear infinite; }
   .ag-track img { inline-size: 150px; block-size: auto; border-radius: 22px; border: 1px solid var(--ag-line); }
