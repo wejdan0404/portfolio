@@ -146,8 +146,19 @@ function FileCard({ f, i, n, progress, reduce, rtl, labels, onTab, flat }) {
   );
 }
 
-export default function ArchiveStack({ files, labels, rtl, flat = false }) {
+export default function ArchiveStack({ files, labels, rtl, flat: flatProp = false }) {
   const ref = useRef(null);
+  // On a phone the files never stack: a stacked file covered the buttons of the one before it,
+  // and its lean pushed the page 14px wider than the screen.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 720px)");
+    const set = () => setNarrow(mq.matches);
+    set();
+    mq.addEventListener("change", set);
+    return () => mq.removeEventListener("change", set);
+  }, []);
+  const flat = flatProp || narrow;
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const onTab = (i) => {
