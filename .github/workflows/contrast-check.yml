@@ -3,7 +3,10 @@ on:
   push:
     branches: [contrast-check]
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: contrast-check
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,3 +38,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.shard }}", path: /tmp/pw/out, retention-days: 3 }
+  results:
+    needs: look
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "out-*", merge-multiple: true }
+      - run: |
+          cd out && ls | wc -l
+          git init -q -b contrast-results && git add -A && git -c user.name=check -c user.email=noreply@anthropic.com commit -qm "results for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" contrast-results
