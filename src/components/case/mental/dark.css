@@ -28,10 +28,11 @@
   & .stop .card { --t: color-mix(in srgb, var(--c) 24%, #181c26); background: var(--card); border-inline-color: var(--line); border-block-end-color: var(--line); box-shadow: none; }
   & .card :is(.num, .tl, .role, .pipe span) { color: color-mix(in srgb, var(--c) 42%, #fff); }
   & .card .rg span { background: var(--card); }
+  & .card .steps b { background: color-mix(in srgb, var(--c) 55%, #fff); }
   & .card .eye { --ink: var(--paper-ink); }
   & .card :is(.vs, .list i) { background: color-mix(in srgb, var(--c) 55%, #fff); }
   & .tasks4 .d i, & .flowrow .st u { background: #3fbf83; } & .tasks4 .d i.x { background: none; }
-  & .card .s1 { background: #a2a4a9; } & .card .s4 { background: #e8657a; }
+  & .card .vg { background: #3fbf83; }   & .card .s1 { background: #a2a4a9; } & .card .s4 { background: #e8657a; }
 
   /* platform picker and panel */
   & .app h3 { color: color-mix(in srgb, var(--ac) 48%, #fff); }
