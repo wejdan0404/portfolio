@@ -7,7 +7,8 @@ const OUT="out"; fs.mkdirSync(OUT,{recursive:true});
 const slugs=["","about","work","services","contact","cv","privacy","404","work/siraj","work/khuzama","work/arcadea","work/wejdan-studio","work/mental-health-platforms","work/mishkat","work/nusuk-accessibility","work/masar","work/vui","work/wraf"];
 const only=(process.env.ONLY||"").split(",").filter(Boolean);
 const jobs=[];
-for(const s of slugs) for(const l of ["ar","en"]) for(const w of [1440,390]) for(const t of ["dark","light"]) {
+for(const s of slugs) for(const l of ["ar","en"]) for(const w of [1440,390]) for(const t of ["dark","light","auto"]) {
+  if(t==="auto"&&(w!==1440||l!=="ar"))continue;
   if(only.length && !only.includes(s||"home")) continue;
   jobs.push({s,l,w,t});
 }
@@ -95,13 +96,14 @@ const b=await chromium.launch();
 const run=async j=>{
   const t0=Date.now();
   const path=j.s==="404"?(j.l==="ar"?"/404.html":"/en/404/"):(j.l==="ar"?"/":"/en/")+(j.s?j.s+"/":"");
-  const ctx=await b.newContext({viewport:{width:j.w,height:900},reducedMotion:"reduce",deviceScaleFactor:1,hasTouch:j.w<500});
+  const ctx=await b.newContext({viewport:{width:j.w,height:900},reducedMotion:"reduce",colorScheme:"light",deviceScaleFactor:1,hasTouch:j.w<500});
   await ctx.route(u=>!u.href.startsWith(BASE),r=>r.abort());
-  await ctx.addInitScript(t=>{try{localStorage.setItem("wj-theme",t)}catch{}},j.t);
-  const p=await ctx.newPage();const id=`${j.s||"home"}|${j.l}|${j.w}|${j.t}`;const acc={id,n:0,nui:0,fails:[],ui:[],foc:[],hov:[],state:"base",scr:0,err:[]};
-  try{
+  await ctx.addInitScript(t=>{if(t!=="auto")try{localStorage.setItem("wj-theme",t)}catch{}},j.t);
+  const p=await ctx.newPage();p.setDefaultTimeout(4000);const id=`${j.s||"home"}|${j.l}|${j.w}|${j.t}`;const acc={id,n:0,nui:0,fails:[],ui:[],foc:[],hov:[],state:"base",scr:0,err:[]};
+  const dead=new Promise(r=>setTimeout(()=>{acc.err.push("TIMEOUT "+acc.state+" "+acc.via);r()},100000));
+  const work=(async()=>{try{
     p.on("pageerror",e=>acc.err.push(String(e).slice(0,120)));
-    await p.goto(BASE+path,{waitUntil:"load"});await p.evaluate(INIT);
+    await p.goto(BASE+path,{waitUntil:"load",timeout:20000});await p.evaluate(INIT);
     await p.evaluate(()=>document.querySelectorAll("img").forEach(i=>{i.loading="eager"}));
     await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
     await p.addStyleTag({content:"html{scroll-behavior:auto!important}.wj-cursor{display:none!important}"});
@@ -151,9 +153,10 @@ const run=async j=>{
         }catch(e){acc.err.push("p "+k+" "+String(e).slice(0,60))}
       }
     }
-  }catch(e){acc.err.push("FATAL "+String(e).slice(0,200))}
-  await ctx.close();acc.ms=Date.now()-t0;fs.writeFileSync(`${OUT}/r-${id.replace(/[\/|]/g,"_")}.json`,JSON.stringify(acc));
+  }catch(e){acc.err.push("FATAL "+String(e).slice(0,200))}})();
+  await Promise.race([work,dead]);
+  await Promise.race([ctx.close(),new Promise(r=>setTimeout(r,5000))]);acc.ms=Date.now()-t0;fs.writeFileSync(`${OUT}/r-${id.replace(/[\/|]/g,"_")}.json`,JSON.stringify(acc));
   console.log(id,"texts",acc.n,"fails",acc.fails.length,"ui",acc.ui.length,"foc",acc.foc.length,"hov",acc.hov.length,"err",acc.err.length,acc.ms+"ms");
 };
 let q=[...mine];await Promise.all([0,1,2].map(async()=>{for(;q.length;)await run(q.shift())}));
-await b.close();
+await Promise.race([b.close(),new Promise(r=>setTimeout(r,4000))]);process.exit(0);
