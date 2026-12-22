@@ -116,8 +116,13 @@ const nav = [
       return true;
     }
     // The open menu covers the page, so it closes when the pointer or the keyboard moves past it (WCAG 2.4.11).
+    // Focus counts only when it came from the keyboard: a press also moves focus, and closing on press-down would
+    // shift the page before the finger lifts, so the link under it would miss its click.
+    var byKey = false;
+    document.addEventListener("keydown", function () { byKey = true; }, true);
+    document.addEventListener("pointerdown", function () { byKey = false; }, true);
     document.addEventListener("focusin", function (e) {
-      if (!e.target.closest("[data-mobile-menu], [data-menu-btn]")) closeMenu();
+      if (byKey && !e.target.closest("[data-mobile-menu], [data-menu-btn]")) closeMenu();
     });
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-menu-btn]");
