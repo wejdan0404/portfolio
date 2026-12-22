@@ -12,7 +12,11 @@ const ar = locale === "ar";
     <h1 class="ag-h1"><span lang="en" dir="ltr">Arcadea</span><span class="ag-h1-sub">{ar ? "تطبيق لمتابعة قائمة الألعاب" : "A game backlog tracker"}</span></h1>
     <div class="ag-demo">
       <a class="ag-demo-link" href="/demos/arcadea/">{ar ? "تجربة تطبيق Arcadea" : "Try the Arcadea app"}</a>
-      <p>{ar ? "نسخة Flutter الفعلية في المتصفح، بدون حساب. اللعبة التفاعلية أدناه جزء من دراسة الحالة." : "The actual Flutter app in your browser, no account required. The interactive game below is part of the case study."}</p>
+      <p class="sr-only">{ar ? "نسخة Flutter الفعلية في المتصفح، بدون حساب. اللعبة التفاعلية أدناه جزء من دراسة الحالة." : "The actual Flutter app in your browser, no account required. The interactive game below is part of the case study."}</p>
+      <ul class="ag-demo-notes" role="list" aria-hidden="true">
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></svg>{ar ? "في المتصفح" : "In the browser"}</li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M5 20c1-4 4-5 7-5s6 1 7 5M4 4l16 16" /></svg>{ar ? "بدون حساب" : "No account"}</li>
+      </ul>
     </div>
     <ArcadeaGame locale={locale} />
   </div>
@@ -25,5 +29,7 @@ const ar = locale === "ar";
   .ag-demo { margin-block-end: var(--space-6); }
   .ag-demo-link { display: inline-flex; align-items: center; min-block-size: 44px; max-inline-size: 100%; padding: 5px 14px; border: 1px solid currentColor; border-radius: 10px; color: var(--text-primary); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
   .ag-demo-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .ag-demo p { margin-block: .5rem 0; color: var(--text-muted); }
+  .ag-demo-notes { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--text-muted); }
+  .ag-demo-notes li { display: inline-flex; align-items: center; gap: 8px; }
+  .ag-demo-notes svg { inline-size: 22px; block-size: 22px; fill: none; stroke: var(--text-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

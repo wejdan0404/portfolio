@@ -51,7 +51,7 @@ h2:focus,h2:focus-visible{outline:none!important}
 @media(max-width:760px){.sh .wide{display:none}.sh details{display:block}.sh details nav{position:absolute;inset-inline:16px;top:100%;z-index:20;flex-direction:column;padding:10px;border-radius:20px;background:#181C26;border:1px solid #2B3358}.sh details nav a{min-height:48px}}
 .sintro .in{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px)}
 .sintro h1{font-size:clamp(46px,8vw,92px);line-height:1.2}
-.sintro .ld{margin:10px 0 24px;max-width:680px;font-size:clamp(18px,1.8vw,21px);line-height:1.8;color:#D1D2D5}
+.sintro .ld{margin:10px 0 12px;max-width:680px;font-size:clamp(18px,1.8vw,21px);line-height:1.8;color:#D1D2D5}
 .sintro dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;border-radius:20px;overflow:hidden;border:1px solid #2B3358;background:#2B3358}
 .sintro dl div{padding:16px 20px;background:#181C26}.sintro dt{font-size:14px;color:#BEDAF7;font-weight:600}.sintro dd{margin:4px 0 0;line-height:1.7}
 .sf .nextp{display:block;border-block:1px solid #2B3358;text-decoration:none}.sf .nextp:hover strong{text-decoration:underline;text-underline-offset:8px}
@@ -77,11 +77,39 @@ h2:focus,h2:focus-visible{outline:none!important}
 .ghost{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-size:14px;font-weight:600;opacity:.85;white-space:nowrap}@media(max-width:520px){.ghost{padding:0 10px;font-size:13px}.prog i{width:6px;height:6px}.prog i.cur{width:16px}.bar{padding-inline:12px;gap:8px}}
 .note{font-size:13px;opacity:.7;text-align:center;padding:0 16px 10px}
 </style>
+<style>
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.six,.did,.mon{list-style:none;margin:0;padding:0}
+.six span{display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%}
+.six li:last-child span{background:#F78383;color:#0E121C}
+.six.a{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 24px;color:#D1D2D5;font-size:17px}
+.six.a li{display:flex;align-items:center;gap:8px}
+.six.a span{width:30px;height:30px;font-size:19px;background:#2B3358;color:#BEDAF7}.six.a li:last-child span{background:#F78383;color:#0E121C}
+.six.b{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 4px;margin-top:22px;font-size:14px;font-weight:600}
+.six.b li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.six.b span{width:46px;height:46px;font-size:27px;background:#BEDAF7}.six.b li:last-child span{background:#F78383}
+.did{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}.did li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}.did .i{font-size:28px;color:#BEDAF7}
+.mon{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:10px;font-size:14px}.mon li{flex:1 1 104px;text-align:center}
+.mon b{display:flex;gap:5px;margin-bottom:6px}.mon b i{flex:1;height:22px;border-radius:6px;background:#9BC4EE}.mon li+li b i{background:#6172B5}
+.tri{display:flex;justify-content:space-around;gap:8px;margin-top:10px;font-size:15px;font-weight:600;text-align:center}.tri span{flex:0 1 78px}.tri img{display:block;width:100%;height:auto;margin-bottom:6px}
+.drag{display:block;width:min(340px,100%);height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}.drag .go,symbol .go{animation:slide 1.8s ease-in-out 2}
+.sv{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:12px;font-size:21px;font-weight:700}
+.sv svg{width:119px;height:92px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.sv svg.s0{width:58px}.sv svg.s3{width:166px;height:70px}
+.wv{animation:wave 1.8s ease-in-out 2}
+@keyframes slide{50%{transform:translateX(-5px)}}
+@media (max-width:1119px) and (min-width:761px){.six.b{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.six.a{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 2px;font-size:14px}.six.a li{flex-direction:column;gap:4px;text-align:center}.six.a span{width:36px;height:36px;font-size:22px}}
+@media (max-width:430px){.six.a{font-size:13px}.six.b{grid-template-columns:repeat(3,minmax(0,1fr))}#report .flow ol,#report .flow li{gap:4px}#report .flow li+li::before{width:6px}#report .flow .chip{padding:4px 7px;font-size:13px;gap:4px}#report .flow .chip .i{font-size:17px}}
+@media (max-width:340px){.six.a{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4M12 13v2.5l2 1"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 17v2.5M16 17v2.5M8.5 14h.1M15.5 14h.1"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V7M3 16h18M21 19v-5a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="12" r="1.9"/></symbol><symbol id="i-call" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4V6l-8 4zM18 9.5a4 4 0 0 1 0 5M8 14.5l1 5h2.5l-1-4"/></symbol><symbol id="i-srv" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol><symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V13M12 16.2h.1"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5l3 3L9 18zM14 7l3 3"/></symbol><symbol id="i-stack" viewBox="0 0 24 24"><rect x="4" y="7" width="9" height="13" rx="2"/><path d="M8 4h7.5a2 2 0 0 1 2 2v10"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.8 18h2.4"/></symbol><symbol id="i-watch" viewBox="0 0 24 24"><rect x="5.5" y="6" width="13" height="12" rx="4"/><path d="M8.5 6l1-3.5h5l1 3.5M8.5 18l1 3.5h5l1-3.5"/></symbol><symbol id="i-man" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.800 20.500c.7-4.600 3.300-6.800 7.200-6.800s6.500 2.200 7.200 6.800"/></symbol><symbol id="st0" viewBox="66 6 68 108"><path d="M81 26l4-17h30l4 17M81 94l4 17h30l4-17"/><rect x="68" y="26" width="64" height="68" rx="19"/><path d="M87 61l9 9l17-19"/></symbol><symbol id="st1" viewBox="30 6 140 108"><path d="M81 26l4-17h30l4 17M81 94l4 17h30l4-17"/><rect x="68" y="26" width="64" height="68" rx="19"/><g class="wv"><path d="M146 45q7 15 0 30M54 45q-7 15 0 30"/><path d="M158 37q12 23 0 46M42 37q-12 23 0 46"/></g><circle cx="91" cy="60" r="5" fill="currentColor"/><circle cx="109" cy="60" r="5" fill="currentColor"/></symbol><symbol id="st2" viewBox="30 6 140 108"><path d="M81 26l4-17h30l4 17M81 94l4 17h30l4-17"/><rect x="68" y="26" width="64" height="68" rx="19"/><g class="wv"><path d="M146 45q7 15 0 30M54 45q-7 15 0 30"/><path d="M158 37q12 23 0 46M42 37q-12 23 0 46"/></g><path d="M92 49v22M108 49v22"/></symbol><symbol id="st3" viewBox="10 22 180 76"><circle cx="162" cy="40" r="13"/><path d="M139 94c2-20 10-29 23-29s21 9 23 29"/><circle cx="38" cy="40" r="13"/><path d="M15 94c2-20 10-29 23-29s21 9 23 29"/><path class="go" d="M74 66h48M108 51l15 15l-15 15"/></symbol></defs></svg>
 <main id="content" tabindex="-1" style="outline:none">
 <div class="sintro"><div class="in">
 <h1>سِراج</h1>
-<p class="ld">رفيق الحاج وقائده على الجوال والساعة: الموعد والحافلة والسكن والنداء والخدمات والاستغاثة في رحلة واحدة. القصة التفاعلية أولًا، وبعدها تقرير المشروع.</p>
-<dl><div><dt>دوري</dt><dd>نفّذت المشروع كله: البحث، وإعادة التصميم، وتوثيق الشاشات</dd></div><div><dt>المدة</dt><dd>ثلاثة أشهر للبحث، وثلاثة أشهر لإعادة التصميم</dd></div><div><dt>الأدوات</dt><dd><bdi>Figma</bdi></dd></div><div><dt>الحجم</dt><dd>393 شاشة على خمس واجهات</dd></div></dl>
+<p class="ld">رفيق الحاج وقائده على الجوال والساعة.</p>
+<ul class="six a"><li><span><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span>الموعد</li><li><span><svg class="i" aria-hidden="true"><use href="#i-bus"/></svg></span>الحافلة</li><li><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg></span>السكن</li><li><span><svg class="i" aria-hidden="true"><use href="#i-call"/></svg></span>النداء</li><li><span><svg class="i" aria-hidden="true"><use href="#i-srv"/></svg></span>الخدمات</li><li><span><svg class="i" aria-hidden="true"><use href="#i-sos"/></svg></span>الاستغاثة</li></ul>
+<dl><div><dt>دوري</dt><dd><span class="sr">نفّذت المشروع كله:</span><ul class="did"><li><svg class="i" aria-hidden="true"><use href="#i-find"/></svg>البحث</li><li><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg>إعادة التصميم</li><li><svg class="i" aria-hidden="true"><use href="#i-stack"/></svg>توثيق الشاشات</li></ul></dd></div><div><dt>المدة</dt><dd><ul class="mon"><li><b aria-hidden="true"><i></i><i></i><i></i></b>3 أشهر للبحث</li><li><b aria-hidden="true"><i></i><i></i><i></i></b>3 أشهر لإعادة التصميم</li></ul></dd></div><div><dt>الأدوات</dt><dd><bdi>Figma</bdi></dd></div><div><dt>الحجم</dt><dd>393 شاشة على خمس واجهات</dd></div></dl>
 </div></div>
 <div id="app">
 <div class="bar">
@@ -167,8 +195,8 @@ h2:focus,h2:focus-visible{outline:none!important}
 <h2>من فكرة واحدة إلى منتج كامل</h2>
 <p class="lead">أخذتُ منطق «رفيق» وبنيتُ عليه رحلة كاملة.</p>
 <div class="ba">
-<article><div class="bf">رفيق: سوار بأربع حالات</div><div class="af">ساعة ذكية للحاج وللقائد<small>تهتز، تشير، وتستغيث</small></div></article>
-<article><div class="bf">رفيق: مشكلة التيه</div><div class="af">الرحلة كلها<small>الموعد، الحافلة، السكن، النداء، الخدمات، الاستغاثة</small></div></article>
+<article><div class="bf">رفيق: سوار بأربع حالات</div><div class="af">ساعة ذكية للحاج وللقائد<div class="tri"><span><img src="img/m-sep.webp" width="234" height="309" alt="" loading="lazy">تهتز</span><span><img src="img/m-dir.webp" width="234" height="309" alt="" loading="lazy">تشير</span><span><img src="img/m-hold.webp" width="234" height="309" alt="" loading="lazy">تستغيث</span></div></div></article>
+<article><div class="bf">رفيق: مشكلة التيه</div><div class="af">الرحلة كلها<ul class="six b"><li><span><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></span>الموعد</li><li><span><svg class="i" aria-hidden="true"><use href="#i-bus"/></svg></span>الحافلة</li><li><span><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg></span>السكن</li><li><span><svg class="i" aria-hidden="true"><use href="#i-call"/></svg></span>النداء</li><li><span><svg class="i" aria-hidden="true"><use href="#i-srv"/></svg></span>الخدمات</li><li><span><svg class="i" aria-hidden="true"><use href="#i-sos"/></svg></span>الاستغاثة</li></ul></div></article>
 <article><div class="bf">رفيق: 24 شاشة</div><div class="af">393 شاشة<div class="grow" aria-hidden="true"><i id="g1" style="background:#DCE0EF"></i><i id="g2" style="background:#6172B5"></i></div></div></article>
 </div>
 </div></section>
@@ -223,6 +251,7 @@ h2:focus,h2:focus-visible{outline:none!important}
 .flow ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:0}
 .flow li{display:flex;align-items:center;gap:6px}
 .flow li+li::before{content:'';width:14px;height:2px;background:#3D4877}
+.flow .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 12px 4px 14px}.flow .chip .i{font-size:20px;stroke-width:2.1}
 .flow .chip{animation:lit 4s infinite;animation-delay:calc(var(--i)*.8s)}
 @keyframes lit{0%,15%{box-shadow:0 0 0 3px #BEDAF7}25%,100%{box-shadow:none}}
 .rj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -309,14 +338,15 @@ const ro=i=>{press($('orbit'),$('orbit').querySelector(`[data-i="${i}"]`));$('rl
 $('orbit').onclick=e=>{const b=e.target.closest('button');if(b)ro(+b.dataset.i)};ro(0);
 
 /* الرحلات */
-const D={PP:['جوال الحاج','#9BC4EE','#0E121C'],PW:['ساعة الحاج','#6172B5','#fff'],LP:['جوال القائد','#7587CF','#fff'],LW:['ساعة القائد','#3D4877','#fff'],SV:['المشرف','#FFCD53','#0E121C']};
+const Ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`,Dv=(n,d,who)=>`${Ic(n)}<span><span class="sr">${d} </span>${who}</span>`;
+const D={PP:[Dv('phone','جوال','الحاج'),'#9BC4EE','#0E121C'],PW:[Dv('watch','ساعة','الحاج'),'#6172B5','#fff'],LP:[Dv('phone','جوال','القائد'),'#7587CF','#fff'],LW:[Dv('watch','ساعة','القائد'),'#3D4877','#fff'],SV:[Ic('man')+'المشرف','#FFCD53','#0E121C']};
 const FW=[['تغيّر الموعد',['LP','SV','PP','PW']],['نداء الحضور',['LP','PP','PW','LW']],['الجاهزية',['LW','PP','PW','LP']],['الابتعاد عن المجموعة',['PW','PP','LP','SV']]];
 $('flows').innerHTML=FW.map(f=>`<div class="flow"><h3>${f[0]}</h3><ol>${f[1].map((k,i)=>`<li><span class="chip" style="--i:${i};background:${D[k][1]};color:${D[k][2]}">${D[k][0]}</span></li>`).join('')}</ol></div>`).join('');
 
 /* الحالات */
-const ST=[[30,'طبيعي','#78E8AF','لا شيء. الحاج في عبادته.'],[80,'تنبيه','#FFCD53','نبضة خفيفة: «ابقَ قريبًا».'],[200,'خطر','#F7A35C','اهتزاز وأمر واحد: «توقف وانتظر».'],[999,'طوارئ','#F78383','المساعدة تأتيه: «لا تتحرك».']];
+const ST=[[30,'طبيعي','#78E8AF','لا شيء. الحاج في عبادته.',''],[80,'تنبيه','#FFCD53','نبضة خفيفة: «ابقَ قريبًا».','ابقَ قريبًا'],[200,'خطر','#F7A35C','اهتزاز وأمر واحد: «توقف وانتظر».','توقف وانتظر'],[999,'طوارئ','#F78383','المساعدة تأتيه: «لا تتحرك».','لا تتحرك']];
 $('tk').innerHTML=[0,30,80,200,250].map(v=>`<span style="position:absolute;inset-inline-start:${v/2.5}%;transform:translateX(50%)">${v}</span>`).join('');
-const dist=$('dist');const upd=()=>{const v=+dist.value;$('dv').textContent=v+' م';const s=ST.find(x=>v<x[0]);$('stbox').style.background=s[2];$('stbox').innerHTML=`<h3>${s[1]}</h3><p style="margin:10px 0 0;font-size:19px">${s[3]}</p>`};
+let stNow=-1;const dist=$('dist');const upd=()=>{const v=+dist.value;$('dv').textContent=v+' م';const n=ST.findIndex(x=>v<x[0]),s=ST[n];if(n===stNow)return;stNow=n;$('stbox').style.background=s[2];$('stbox').innerHTML=`<h3>${s[1]}</h3><p class="sr">${s[3]}</p><div class="sv" aria-hidden="true"><svg class="s${n}"><use href="#st${n}"/></svg>${s[4]}</div>`};
 dist.oninput=upd;upd();
 
 /* موثوق */
@@ -361,7 +391,7 @@ function drawMe(g,x,y,fill,col,ringc){g.innerHTML=(ringc?`<circle cx="${x}" cy="
 /* ---------- 1. ابقي مع مجموعتك ---------- */
 function s1(){
 frame(0,`<div class="txt"><span class="num">المشهد 1 من 8 · أنتِ وجدان</span><h2>ابقي مع مجموعتك</h2>
-<p>أنتِ في الطواف، وقائدكِ يرفع العلم أمامك. اسحبي نقطتك لتبقي قريبة منه. على لوحة المفاتيح: الأسهم.</p>
+<svg class="drag" viewBox="0 0 340 68" role="img" aria-label="أنتِ في الطواف، وقائدكِ يرفع العلم أمامك. اسحبي نقطتك لتبقي قريبة منه. على لوحة المفاتيح: الأسهم."><circle cx="320" cy="38" r="15" fill="#fff" stroke="#0E121C" stroke-width="3"/><path class="go" d="M294 38h-88M218 26l-12 12l12 12" stroke="#6172B5" stroke-width="3.5"/><circle cx="151" cy="33" r="8" fill="#7587CF"/><circle cx="180" cy="27" r="8" fill="#7587CF"/><circle cx="182" cy="45" r="8" fill="#7587CF"/><circle cx="160" cy="54" r="8" fill="#7587CF"/><circle cx="149" cy="47" r="8" fill="#7587CF"/><path d="M166 28V4" stroke="#6172B5" stroke-width="3.5"/><path d="M166 4l20 6.5l-20 6.5z" fill="#6172B5"/><circle cx="166" cy="38" r="11" fill="#6172B5" stroke="#fff" stroke-width="3"/><g transform="translate(66 18)"><rect x="-12.5" y="-12.5" width="25" height="25" rx="6" fill="#fff" stroke="#0E121C" stroke-width="2"/><path d="M0 5v-10M-4 -1l4-4l4 4" stroke="#0E121C" stroke-width="2"/></g><g transform="translate(66 46)"><rect x="-12.5" y="-12.5" width="25" height="25" rx="6" fill="#fff" stroke="#0E121C" stroke-width="2"/><path d="M0 -5v10M-4 1l4 4l4-4" stroke="#0E121C" stroke-width="2"/></g><g transform="translate(94 46)"><rect x="-12.5" y="-12.5" width="25" height="25" rx="6" fill="#fff" stroke="#0E121C" stroke-width="2"/><path d="M-5 0h10M1 -4l4 4l-4 4" stroke="#0E121C" stroke-width="2"/></g><g transform="translate(38 46)"><rect x="-12.5" y="-12.5" width="25" height="25" rx="6" fill="#fff" stroke="#0E121C" stroke-width="2"/><path d="M5 0h-10M-1 -4l-4 4l4 4" stroke="#0E121C" stroke-width="2"/></g></svg>
 <span class="task">المسي قرب العلم أو اسحبي «وجدان» إليه</span><p class="say" id="say1"></p><div id="n1"></div></div>
 <div class="stage">${mapSVG('m1')}</div>`);
 const svg=document.getElementById('m1'),cg=document.getElementById('m1-crowd'),gg=document.getElementById('m1-grp'),mg=document.getElementById('m1-me'),say=document.getElementById('say1');
