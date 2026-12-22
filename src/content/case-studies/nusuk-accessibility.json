@@ -51,7 +51,7 @@
     },
     {
       "kind": "metric",
-      "value": "32",
+      "value": "5",
       "label": {
         "en": "Missing field labels noted by Silktide",
         "ar": "حقل بدون تسمية حسب Silktide"

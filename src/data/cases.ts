@@ -227,7 +227,7 @@ export const CASES: Record<string, CaseData> = {
     checked: [
       { t: { ar: "حالة تباين منخفض في WAVE", en: "Low-contrast instances in WAVE" }, d: { ar: "85", en: "85" } },
       { t: { ar: "زر فارغ في تقرير WAVE", en: "Empty buttons in the WAVE report" }, d: { ar: "30", en: "30" } },
-      { t: { ar: "حقل بلا تسمية حسب Silktide", en: "Fields without a label per Silktide" }, d: { ar: "32", en: "32" } },
+      { t: { ar: "حقول بلا تسمية حسب Silktide", en: "Fields without a label per Silktide" }, d: { ar: "5", en: "5" } },
     ],
     decisionsTitle: { ar: "كيف قُرئت النتائج", en: "How the findings were read" },
     decisions: [

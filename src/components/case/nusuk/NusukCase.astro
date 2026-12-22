@@ -1,0 +1,388 @@
+---
+// Nusuk audit: one sketch of the page, looked at seven ways. Each station draws the check that was really done.
+// Counts: WAVE as reported; Silktide follows the tool's own screenshot (10 / 5 / 5 / 4). Six recommendations, as in the report.
+import { type Locale } from "../../../lib/i18n";
+import { focusRing, sketch, wave, SMALL, WIDE } from "./sketch";
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const t = (a: string, e: string) => (ar ? a : e);
+
+const say = {
+  reader: t("قارئ الشاشة", "Screen reader"),
+  sketch: t("رسم مبسّط للصفحة الرئيسية لنُسك", "A simplified sketch of the Nusuk home page"),
+};
+const tools = [
+  { name: "WAVE", n: [[85, t("تباين منخفض", "low contrast")], [30, t("زرًا فارغًا", "empty buttons")], [14, t("عنوانًا أول", "first-level headings")]] },
+  { name: "Silktide", n: [[10, t("تباين", "contrast")], [5, t("حقول بلا تسمية", "unlabelled fields")], [5, t("روابط", "links")], [4, t("صور بلا وصف", "images with no description")]] },
+  { name: "Accessibility Cloud Lite", n: [[1, t("خطأ", "error")], [1, t("خطأ محتمل", "potential error")]] },
+];
+// The Tab route, in the sketch's units (Arabic layout).
+const route = [[612, 30], [505, 30], [646, 194], [500, 206], [650, 288], [520, 288]].map(([x, y]) => [ar ? x : 676 - x, y]);
+const routePath = `M${route[0].join(" ")}` + route.slice(1).map(([x, y], i) => `Q${(x + route[i][0]) / 2} ${Math.max(y, route[i][1]) + 20} ${x} ${y}`).join("");
+const heard = [
+  { what: t("زر فارغ", "An empty button"), said: t("«زر»", "“button”"), kind: "one" },
+  { what: t("رابط تحميل التطبيق", "The app download link"), said: t("حرفًا حرفًا", "letter by letter"), kind: "spell" },
+  { what: t("نافذة ملفات الارتباط", "The cookie window"), said: t("لا إعلان", "nothing announced"), kind: "none" },
+] as const;
+const code = [
+  { c: "<h1> × 14", l: t("عنوان أول", "first level"), ok: false },
+  { c: "<h2> × 0", l: t("عنوان ثانٍ", "second level"), ok: false },
+  { c: "<button></button> × 30", l: t("بلا اسم", "no name"), ok: false },
+  { c: '<img alt="">', l: t("أزرار تحميل التطبيق", "app download buttons"), ok: false },
+  { c: 'lang="ar" / "en"', l: t("تتغيّر مع اللغة", "follows the language"), ok: true },
+];
+const criteria = [
+  { l: t("قابل للإدراك", "Perceivable"), n: 20 }, { l: t("قابل للتشغيل", "Operable"), n: 20 },
+  { l: t("قابل للفهم", "Understandable"), n: 13 }, { l: t("متين", "Robust"), n: 2 },
+];
+const fixes = [
+  t("تباين 4.5:1 على الأقل", "Contrast of at least 4.5:1"), t("اسم لكل زر ورابط", "A name for every button and link"), t("إطار تركيز واضح", "A visible focus ring"),
+  t("وصف للصور والروابط", "Descriptions for images and links"), t("نافذة يعلنها قارئ الشاشة", "A window the screen reader announces"), t("عناوين متدرّجة بلا تكرار", "Headings in order, none repeated"),
+];
+const stations = [
+  { h: t("ثلاث أدوات على صفحة واحدة", "Three tools on one page"), p: t("شغّلت كل أداة على الصفحة الرئيسية لنُسك، وقارنت ما رصدته.", "I ran each tool on the Nusuk home page and compared what it caught."), tag: t("فحص آلي", "Automated scan") },
+  { h: t("بلا فأرة", "Without a mouse"), p: t("تنقّلت في الصفحة بمفتاح Tab وحده.", "I moved through the page with the Tab key alone."), tag: t("لوحة المفاتيح", "Keyboard") },
+  { h: t("بلا شاشة", "Without a screen"), p: t("استمعت إلى الصفحة كما يقولها قارئ الشاشة.", "I listened to the page as a screen reader says it."), tag: say.reader },
+  { h: t("بعيون مختلفة", "Through other eyes"), p: t("كبّرت النص وباعدته، ثم أزلت الألوان.", "I enlarged the text, spaced it out, then took the colours away."), tag: t("تكبير وتباعد وتدرّج رمادي", "Zoom, spacing, grayscale") },
+  { h: t("داخل الكود", "Inside the code"), p: t("راجعت ما تقرؤه التقنيات المساندة خلف الشكل.", "I read what assistive technology reads behind the visuals."), tag: t("فحص الكود", "Code review") },
+  { h: t("55 معيارًا، واحدًا واحدًا", "55 criteria, one by one"), p: t("مررت على معايير WCAG 2.2 بمستويي A وAA، وكتبت الدليل لكل معيار.", "I went through the WCAG 2.2 A and AA criteria and wrote the evidence for each."), tag: "WCAG 2.2" },
+  { h: t("من المشاكل إلى الإصلاح", "From problems to fixes"), p: t("حوّلت ما وجدته إلى ست توصيات.", "I turned what I found into six recommendations."), tag: t("التوصيات", "Recommendations") },
+];
+const lines = [0, 13, 26, 39].map((y, i) => `<rect x="26" y="${30 + y}" width="${[46, 36, 46, 28][i]}" height="6" rx="3" class="s"/>`).join("");
+const icons = [
+  `${lines}<circle cx="42" cy="50" r="15" class="w l"/><path d="M53 61l10 10" class="l"/>`,
+  `<rect x="20" y="42" width="60" height="38" rx="11" class="f"/><g class="press"><rect x="20" y="34" width="60" height="38" rx="11" class="w l3"/><text x="50" y="59" text-anchor="middle" font-size="18" font-weight="700" fill="#0e121c">Tab</text></g>`,
+  `<path d="M45 32L31 43H21v18h10l14 11z" class="f"/><path d="M56 42a14 14 0 010 20M65 33a27 27 0 010 38" class="l n"/>`,
+  `<path d="M18 54c14-24 50-24 64 0-14 24-50 24-64 0z" class="w l"/><circle cx="50" cy="54" r="11" class="s"/><path d="M50 43a11 11 0 010 22z" fill="#0e121c"/>`,
+  `<rect x="18" y="28" width="64" height="50" rx="10" fill="#0e121c"/><path d="M41 44l-10 9 10 9M59 44l10 9-10 9" fill="none" stroke="#bedaf7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 41l-6 24" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
+  Array.from({ length: 9 }, (_, k) => `<rect x="${24 + 18 * (k % 3)}" y="${28 + 18 * Math.floor(k / 3)}" width="14" height="14" rx="4" class="${k % 2 ? "s" : "f"}"/>`).join(""),
+  `<rect x="24" y="24" width="52" height="58" rx="10" class="w l3"/>` + [39, 54, 69].map((y) => `<path d="M33 ${y}l4 4 7-8" class="l n"/><rect x="50" y="${y - 2}" width="17" height="5" rx="2.5" class="s"/>`).join(""),
+];
+// Measured from the reading edge, so the English page mirrors by itself. `small` moves a label into the part phones show.
+const pin = (x: number, y: number, small = x) => `--x:${((676 - x) / 6.76).toFixed(1)}%;--mx:${((676 - small) / 6.76).toFixed(1)}%;--y:${((y - 12) / 3.6).toFixed(1)}%`;
+const crop = (x: number, y: number, w: number, h: number) => `${ar ? x : 676 - x - w} ${y} ${w} ${h}`;
+const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5L7 9H4v6h3l4 4z" fill="currentColor"/><path d="M15 9a4 4 0 010 6M18 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+---
+<div class="nk" data-nk>
+  <svg class="nk-defs" aria-hidden="true" focusable="false">
+    <symbol id="nk-page" viewBox={`0 0 ${WIDE.w} ${WIDE.h}`}><Fragment set:html={sketch(locale, false)} /></symbol>
+    <symbol id="nk-page-s" viewBox={`0 0 ${SMALL.w} ${SMALL.h}`}><Fragment set:html={sketch(locale, false, true)} /></symbol>
+    <symbol id="nk-fixed" viewBox={`0 0 ${WIDE.w} ${WIDE.h}`}><Fragment set:html={sketch(locale, true) + focusRing(locale, 511, 186, 148, 62, 30)} /></symbol>
+    <symbol id="nk-fixed-s" viewBox={`0 0 ${SMALL.w} ${SMALL.h}`}><Fragment set:html={sketch(locale, true, true) + focusRing(locale, 260, 134, 102, 49, 24, true, 3.5)} /></symbol>
+  </svg>
+
+  <header class="nk-hero nk-wrap">
+    <div>
+      <p class="nk-k">{t("دراسة حالة · تدقيق إمكانية الوصول · 2024", "Case study · Accessibility audit · 2024")}</p>
+      <h1>{ar ? <>تدقيق إمكانية الوصول لموقع <em>نُسك</em></> : <>An accessibility audit of <em>Nusuk</em></>}</h1>
+      <p class="nk-lead">{t("في 2024 راجعت موقع نُسك وحدي في مقرر التصميم الشامل: فحصته بثلاث أدوات، ثم راجعته بقارئ الشاشة ولوحة المفاتيح، وكتبت توصيات إصلاحه.", "In 2024 I reviewed the Nusuk website on my own for an inclusive design course: I scanned it with three tools, went through it with a screen reader and the keyboard, then wrote recommendations to fix it.")}</p>
+    </div>
+    <figure class="nk-stage">
+      <svg class="wide" viewBox={`0 0 ${WIDE.w} ${WIDE.h}`} role="img" aria-label={say.sketch}><use href="#nk-page" /><g class="nk-hop" style={`--step:${ar ? 42 : -42}px`} set:html={focusRing(locale, 233, 279, 47, 46, 13)} /></svg>
+      <svg class="small" viewBox={`0 0 ${SMALL.w} ${SMALL.h}`} role="img" aria-label={say.sketch}><use href="#nk-page-s" /><g class="nk-hop" style={`--step:${ar ? 34.2 : -34.2}px`} set:html={focusRing(locale, 185, 235, 40, 37, 11, true, 3.5)} /></svg>
+      <p class="nk-heard"><span class="who"><Fragment set:html={speaker} />{say.reader}</span> <b>{t("«زر»", "“button”")}</b><Fragment set:html={wave("one")} /></p>
+      <span class="nk-chip c1" aria-hidden="true">{t("3 أدوات فحص", "3 scan tools")}</span>
+      <span class="nk-chip c2" aria-hidden="true">{t("لوحة المفاتيح", "Keyboard")}</span>
+      <span class="nk-chip c3" aria-hidden="true">{say.reader}</span>
+    </figure>
+  </header>
+
+  <section class="nk-wrap nk-about" aria-labelledby="nk-about">
+    <p class="nk-k">{t("زاوية الدراسة", "Case focus")}</p>
+    <h2 id="nk-about">{t("الإتاحة في نُسك", "Accessibility in Nusuk")}</h2>
+    <p class="nk-lead">{t("أعرض هنا أولويات المراجعة: أسماء واضحة للأزرار والحقول، وتباين يسهّل القراءة والتنقّل.", "This case presents the review’s priorities: clear names for buttons and fields, and contrast that makes reading and moving around easier.")}</p>
+  </section>
+
+  <section class="nk-journey" aria-labelledby="nk-journey">
+    <p class="nk-k">{t("ماذا فعلت", "What I did")}</p>
+    <h2 id="nk-journey">{t("صفحة واحدة، بسبع طرق", "One page, seven ways")}</h2>
+    <p class="nk-lead">{t("راجعت الصفحة الرئيسية لنُسك سبع مرات، وكل مرة أضافت شيئًا.", "I went over the Nusuk home page seven times, and each time added something.")}</p>
+    <div class="nk-track">
+      <svg class="nk-path" viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="base" d="M30 0C50 60 50 90 30 150S10 240 30 300 50 390 30 450 10 540 30 600 50 690 30 750 10 840 30 900 40 970 30 1000" />
+        <path class="walk" d="M30 0C50 60 50 90 30 150S10 240 30 300 50 390 30 450 10 540 30 600 50 690 30 750 10 840 30 900 40 970 30 1000" />
+      </svg>
+      <ol class="nk-stops" role="list">
+        {stations.map((s, i) => (
+          <li class={`nk-stop tone${i % 3}`} data-stop>
+            {i > 0 && <span class="nk-key" aria-hidden="true">Tab</span>}
+            <article class="nk-card">
+              <div class="nk-top">
+                <div class="nk-ico"><span class="num" aria-hidden="true">{`0${i + 1}`}</span><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" set:html={icons[i]} /></div>
+                <div><h3>{s.h}</h3><p>{s.p}</p><span class="nk-tag">{s.tag}</span></div>
+              </div>
+              <div class="nk-viz">
+                {i === 0 && (<>
+                  <div class="nk-view"><div class="nk-in">
+                    <svg viewBox="0 12 676 360" aria-hidden="true" focusable="false"><use href="#nk-page" width="676" height="568" /></svg>
+                    <span class="nk-pin" style={pin(585, 180)}><bdi dir="ltr">2.93:1</bdi></span>
+                    <span class="nk-pin" style={pin(300, 283, 420)}>{t("30 زرًا فارغًا", "30 empty buttons")}</span>
+                    <span class="nk-pin" style={pin(172, 116, ar ? 345 : 372)}>{t("بلا وصف", "No description")}</span>
+                  </div></div>
+                  {tools.map((tool) => (
+                    <div class="nk-tool"><strong lang="en" dir="ltr">{tool.name}</strong><ul role="list">{tool.n.map(([n, l]) => <li><b>{n}</b> {l}</li>)}</ul></div>
+                  ))}
+                  <p class="nk-note">{t("عدّ آلي لا اختبار مع أشخاص.", "An automated count, not a test with people.")}</p>
+                </>)}
+                {i === 1 && (<>
+                  <div class="nk-view"><div class="nk-in">
+                    <svg class="nk-route" viewBox="0 12 676 360" aria-hidden="true" focusable="false">
+                      <use href="#nk-page" width="676" height="568" />
+                      <path d={routePath} />
+                      {route.map(([x, y], k) => <g style={`--i:${k}`}><circle cx={x} cy={y} r="14" /><text x={x} y={y + 5.5} text-anchor="middle" font-size="16" font-weight="700">{k + 1}</text></g>)}
+                    </svg>
+                    <span class="nk-pin ask" style={pin(395, 335, 418)}>{t("أين أنا الآن؟", "Where am I now?")}</span>
+                  </div></div>
+                  <p class="nk-say">{t("ينتقل التركيز من عنصر إلى آخر، ولا إطار يدلّ على مكانه.", "Focus moves from one element to the next, and no ring shows where it is.")}</p>
+                </>)}
+                {i === 2 && <ul class="nk-voice" role="list">{heard.map((v) => <li class={v.kind}><span>{v.what}</span> <b>{v.said}</b><Fragment set:html={wave(v.kind)} /></li>)}</ul>}
+                {i === 3 && (
+                  <ul class="nk-lens" role="list">
+                    <li><svg viewBox={crop(470, 150, 206, 190)} aria-hidden="true" focusable="false"><use href="#nk-page" width="676" height="568" /></svg><p class="ok">{t("التكبير 200%: بقي المحتوى كاملًا", "200% zoom: all the content stayed")}</p></li>
+                    <li><svg viewBox="0 0 130 120" aria-hidden="true" focusable="false"><rect width="130" height="120" fill="#fff" /><g fill="#b9c4d8">{[1, 0.8, 1, 0.7].map((a, k) => <rect x={ar ? 118 - a * 106 : 12} y={16 + k * 25} width={a * 106} height={k === 3 ? 5 : 11} rx={k === 3 ? 2 : 5} />)}</g><path d="M12 96h106" stroke="#2b3358" stroke-width="2" stroke-dasharray="5 5" /></svg><p class="no">{t("تباعد النص: اختفى جزء منه", "Text spacing: part of it vanished")}</p></li>
+                    <li><svg class="gray" viewBox={crop(330, 70, 346, 319)} aria-hidden="true" focusable="false"><use href="#nk-page" width="676" height="568" /></svg><p class="ok">{t("التدرّج الرمادي: بقي المعنى واضحًا", "Grayscale: the meaning stayed clear")}</p></li>
+                  </ul>
+                )}
+                {i === 4 && (<>
+                  <ul class="nk-code" role="list">{code.map((c) => <li class={c.ok ? "ok" : "no"}><span class="sr-only">{c.ok ? t("سليم:", "Fine:") : t("مشكلة:", "Problem:")}</span> <span>{c.l}</span> <code dir="ltr">{c.c}</code></li>)}</ul>
+                  <div class="nk-target"><p><b>{t("22 بكسل", "22 pixels")}</b> {t("ارتفاع الرابط", "is the link’s height")}<br /><span>{t("والحد الأدنى 24", "The minimum is 24")}</span></p><span class="min" aria-hidden="true"><i>{t("رابط الخدمة", "Service link")}</i></span></div>
+                </>)}
+                {i === 5 && <ul class="nk-crit" role="list">{criteria.map((c) => <li><span>{c.l}</span> <span class="cells" aria-hidden="true">{Array.from({ length: c.n }, (_, k) => <i style={`--i:${k}`} />)}</span> <b>{c.n}</b></li>)}</ul>}
+                {i === 6 && (<>
+                  <ol class="nk-fixes" role="list">{fixes.map((f, k) => <li><b>{k + 1}</b> {f}</li>)}</ol>
+                  <p class="nk-note">{t("توصيات لم تُطبَّق ولم يُعَد الفحص بعدها، ولم يُجرَ اختبار مع مستخدمي قارئ الشاشة.", "The recommendations were not applied and the page was not scanned again, and no test with screen-reader users was run.")}</p>
+                </>)}
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="nk-wrap nk-after" aria-labelledby="nk-after" data-compare>
+    <p class="nk-k">{t("التوصيات على الصفحة", "The recommendations on the page")}</p>
+    <h2 id="nk-after">{t("الصفحة قبل التوصيات، ومعها", "The page before the fixes, and with them")}</h2>
+    <p class="nk-lead">{t("رسم مبسّط للصفحة، وليس لقطة من الموقع.", "A simplified sketch of the page, not a capture of the website.")}</p>
+    <div class="nk-switch" role="group" aria-labelledby="nk-after" hidden>
+      <button type="button" data-view="before" aria-pressed="false">{t("قبل", "Before")}</button>
+      <button type="button" data-view="with" aria-pressed="true">{t("مع التوصيات", "With the fixes")}</button>
+    </div>
+    <div class="nk-pair">
+      {[{ v: "before", id: "nk-page", cap: t("قبل", "Before"), alt: t("الصفحة قبل التوصيات: ثلاثون زرًا متشابهًا بلا أسماء، وزر حجز بتباين ضعيف، وصورة بلا وصف", "The page before: thirty identical buttons with no names, a low-contrast booking button and an image with no description"), said: t("لا إعلان", "nothing announced"), w: "none" as const },
+        { v: "with", id: "nk-fixed", cap: t("مع التوصيات", "With the fixes"), alt: t("الصفحة مع التوصيات: لكل زر اسم، وإطار تركيز حول زر الحجز الأغمق، ووصف للصورة، وعناوين مرقّمة بمستوياتها", "The page with the fixes: every button has a name, a focus ring surrounds the darker booking button, the image is described and headings carry their levels"), said: t("لكل عنصر اسم", "each one has a name"), w: "full" as const }].map((s) => (
+        <figure data-side={s.v}>
+          <figcaption>{s.cap}</figcaption>
+          <svg class="wide" viewBox={`0 0 ${WIDE.w} ${WIDE.h}`} role="img" aria-label={s.alt}><use href={`#${s.id}`} /></svg>
+          <svg class="small" viewBox={`0 0 ${SMALL.w} ${SMALL.h}`} role="img" aria-label={s.alt}><use href={`#${s.id}-s`} /></svg>
+          <p class="nk-heard"><span class="who"><Fragment set:html={speaker} />{say.reader}</span> <b>{s.said}</b><Fragment set:html={wave(s.w)} /></p>
+        </figure>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style is:global>
+/* Always light, like the mental-health page: the sketch is the audited page on paper. */
+.nk{--ink:#0e121c;--navy:#2b3358;--vio:#6172b5;--act:#4e5c96;--mut:#50545c;--line:#dbe2ee;--soft:#f2f7fe;--sky:#bedaf7;--sky2:#9bc4ee;--dir:1;color-scheme:light;background:linear-gradient(#e9f2fd,#fff 700px);color:var(--ink);line-height:1.75;overflow-x:clip;padding-block-end:clamp(3rem,7vw,5rem)}
+.nk:dir(ltr){--dir:-1}
+.nk *,.nk *::before,.nk *::after{box-sizing:border-box}
+.nk :where(h1,h2,h3,p,ul,ol,figure){margin:0;padding:0;color:inherit}
+.nk :where(ul,ol){list-style:none}
+.nk .nk-defs{position:absolute;inline-size:0;block-size:0}
+.nk svg{display:block;max-inline-size:none}
+.nk svg text{font-family:var(--font-body)}
+.nk :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.nk-wrap{inline-size:min(1120px,90vw);margin-inline:auto}
+.nk .nk-k{color:var(--act);font-size:.92rem;font-weight:600}
+.nk h1{font-size:clamp(2.2rem,1.3rem + 3.6vw,3.7rem);line-height:1.4;margin-block:.4rem .8rem}
+.nk:dir(ltr) h1{line-height:1.15}
+.nk h1 em{font-style:normal;color:var(--vio)}
+.nk h2{font-size:clamp(1.7rem,1.2rem + 2.1vw,2.75rem);line-height:1.4;margin-block:.15rem .4rem}
+.nk .nk-lead{color:var(--mut);font-size:clamp(1.02rem,.98rem + .25vw,1.13rem);line-height:1.85;max-inline-size:42rem}
+.nk .small{display:none}
+/* hero */
+.nk-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding-block:clamp(2.5rem,6vw,4.5rem) clamp(3rem,7vw,5.5rem)}
+.nk-stage{position:relative}
+.nk-stage>svg{inline-size:100%;block-size:auto}
+.nk-heard{display:flex;align-items:center;gap:.9rem;margin-block-start:.8rem;padding:.65rem 1.1rem;border-radius:99px;background:#161a24;color:#fff;font-size:.95rem}
+.nk-heard .who{display:inline-flex;align-items:center;gap:.4rem;color:#c3c7d0;font-size:.85rem;white-space:nowrap}
+.nk-heard .who svg{inline-size:1.25rem;block-size:1.25rem;color:var(--sky)}
+.nk-heard .nk-wave{flex:0 1 99px;min-inline-size:40px;margin-inline-start:auto;fill:var(--sky)}
+.nk-wave{inline-size:99px;block-size:30px;flex:none;fill:var(--vio)}
+.nk-chip{position:absolute;padding:.35rem 1.1rem;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:.88rem;font-weight:600;box-shadow:0 10px 24px -12px rgba(14,18,28,.35)}
+.nk-chip.c1{inset:-14px -28px auto auto}.nk-chip.c2{inset-block-start:32%;inset-inline-end:-34px}.nk-chip.c3{inset-block-start:66%;inset-inline-start:-34px}
+.nk-chip.c1{inset-inline:-28px auto}
+.nk-hop{animation:nk-hop 3.2s .6s steps(1,end) 1 both}
+@keyframes nk-hop{0%{transform:translateX(calc(var(--step)*4))}25%{transform:translateX(calc(var(--step)*3))}50%{transform:translateX(calc(var(--step)*2))}75%{transform:translateX(var(--step))}100%{transform:none}}
+/* journey */
+.nk-about{padding-block-end:clamp(2.5rem,6vw,4rem)}
+.nk-journey{inline-size:min(1200px,96vw);margin-inline:auto;padding:clamp(2rem,5vw,3.5rem) clamp(.7rem,4.4vw,3.4rem) clamp(2.5rem,5vw,4rem);border-radius:clamp(28px,4vw,44px);background:linear-gradient(#e8f1fd,#eeedfb)}
+.nk-journey>:is(p,h2){padding-inline:clamp(.4rem,1vw,.2rem)}
+.nk-track{position:relative;margin-block-start:clamp(3rem,6vw,4.5rem);--p:1}
+.nk-path{position:absolute;inset-block:-3rem 0;inset-inline-start:50%;inline-size:60px;block-size:calc(100% + 3rem);transform:translateX(calc(50%*var(--dir)))}
+.nk-path path{fill:none;stroke:var(--vio);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.nk-path .base{opacity:.22}
+.nk-path .walk{clip-path:inset(-10px -10px calc((1 - var(--p))*100%) -10px)}
+.nk-stops{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:76px;row-gap:22px}
+.nk-stop{position:relative;min-inline-size:0;align-self:start}
+.nk-stop:nth-child(odd){grid-column:1}.nk-stop:nth-child(even){grid-column:2}
+.nk-stop:nth-child(1){grid-row:1/span 2}.nk-stop:nth-child(2){grid-row:2/span 2}.nk-stop:nth-child(3){grid-row:3/span 2}.nk-stop:nth-child(4){grid-row:4/span 2}.nk-stop:nth-child(5){grid-row:5/span 2}.nk-stop:nth-child(6){grid-row:6/span 2}.nk-stop:nth-child(7){grid-row:7/span 2}
+.nk-stop.tone0{--c:#6172b5;--t:#e8ecf8;--n:#4e5c96}.nk-stop.tone1{--c:#3f8fdc;--t:#e4f0fc;--n:#2566a8}.nk-stop.tone2{--c:#2b3358;--t:#e7eaf3;--n:#2b3358}
+.nk-key{position:absolute;inset-block-start:44px;inline-size:58px;block-size:35px;display:grid;place-items:center;border:2px solid var(--vio);border-radius:10px;background:#fff;box-shadow:0 5px 0 var(--vio);font:700 14px/1 var(--font-body);z-index:1}
+.nk-stop:nth-child(even) .nk-key{inset-inline-start:-67px}.nk-stop:nth-child(odd) .nk-key{inset-inline-end:-67px}
+.nk-card{padding:24px 26px 22px;border:1px solid var(--line);border-block-start:5px solid var(--c);border-radius:26px;background:#fff;box-shadow:0 20px 40px -30px rgba(14,18,28,.4)}
+.nk-top{display:flex;gap:20px;align-items:flex-start}
+.nk-top>div:last-child{flex:1;min-inline-size:0}
+.nk-ico{position:relative;flex:none;inline-size:96px;block-size:96px;border-radius:24px;background:var(--t)}
+.nk-ico .num{position:absolute;inset-block-start:5px;inset-inline-start:10px;font-size:.78rem;font-weight:700;color:var(--navy)}
+.nk-ico svg{inline-size:100%;block-size:100%}
+.nk-ico .f{fill:var(--c)}.nk-ico .s{fill:var(--sky2)}.nk-ico .w{fill:#fff}
+.nk-ico .l,.nk-ico .l3{stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.nk-ico .l3{stroke-width:3}.nk-ico .n{fill:none}
+.nk h3{font-size:1.42rem;line-height:1.5}
+.nk-top p{color:var(--mut);font-size:.97rem;line-height:1.7}
+.nk-tag{display:inline-block;margin-block-start:.5rem;padding:.1rem .65rem;border-radius:6px;background:var(--t);color:var(--navy);font-size:.82rem;font-weight:600}
+.nk-viz{margin-block-start:18px;padding-block-start:16px;border-block-start:1px dashed var(--line)}
+.nk .nk-note{margin-block-start:.7rem;color:var(--mut);font-size:.86rem}
+.nk .nk-say{margin-block-start:.8rem;font-weight:600;font-size:.95rem}
+/* the page through each check */
+.nk-view{overflow:hidden;border:1.5px solid #cfd8e8;border-radius:14px;background:#fff}
+.nk-in{position:relative}
+.nk-in>svg{inline-size:100%;block-size:auto}
+.nk-pin{position:absolute;inset-inline-start:var(--x);inset-block-start:var(--y);transform:translate(calc(50%*var(--dir)),-50%);padding:.05rem .75rem;border:2px solid #fff;border-radius:99px;background:var(--ink);color:#fff;font-size:.83rem;font-weight:700;white-space:nowrap;transition:opacity .4s .5s,scale .4s .5s cubic-bezier(.3,1.5,.5,1)}
+.nk-route path{fill:none;stroke:var(--vio);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:7 9}
+.nk-route circle{fill:var(--act);stroke:#fff;stroke-width:3}.nk-route text{fill:#fff}
+.nk-route g{transition:opacity .25s calc(.4s + var(--i)*.35s)}
+.nk-pin.ask{transition-delay:2.6s}
+.nk-tool{padding-block:.6rem .35rem;border-block-end:1px solid var(--line)}
+.nk-view+.nk-tool{margin-block-start:.5rem}
+.nk-tool strong{display:block;font-size:.9rem;color:var(--navy);text-align:start}
+.nk:dir(rtl) .nk-tool strong{text-align:right}
+.nk-tool ul{display:flex;flex-wrap:wrap;gap:0 1.1rem;font-size:.88rem}
+.nk-tool b{font-size:1.12rem;color:var(--n)}
+.nk-voice{display:grid;gap:.6rem}
+.nk-voice li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.65rem .95rem;border-radius:14px;background:var(--soft);font-size:.88rem;color:var(--mut)}
+.nk-voice b{font-size:.95rem;font-weight:600;color:var(--ink)}
+.nk-voice .none .nk-wave{fill:#8a96b5}
+.nk-lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.nk-lens svg{inline-size:100%;block-size:auto;border:1.5px solid #cfd8e8;border-radius:14px;background:#fff}
+.nk-lens .gray{filter:grayscale(1)}
+.nk-lens p{position:relative;margin-block-start:.6rem;padding-inline-start:1.75rem;font-size:.87rem;line-height:1.6}
+.nk-lens p::before,.nk-code li::before{content:"";background:center/12px no-repeat var(--act);border-radius:50%;inline-size:20px;block-size:20px;flex:none}
+.nk-lens p::before{position:absolute;inset-block-start:.1rem;inset-inline-start:0}
+.nk .ok::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.500l2.500 2.500L10 3'/%3E%3C/svg%3E")}
+.nk .no::before{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 3l6 6M9 3L3 9'/%3E%3C/svg%3E")}
+.nk-code{padding:.45rem 1rem;border-radius:14px;background:var(--ink);color:#d9dbe0}
+.nk-code li{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .65rem;padding-block:.5rem;font-size:.87rem}
+.nk-code li+li{border-block-start:1px solid #2a3040}
+.nk-code .no::before{background-color:#3a4260}
+.nk-code code{margin-inline-start:auto;font:600 .87rem/1.6 var(--font-body);color:var(--sky);background:none;padding:0}
+.nk-target{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-block-start:.9rem;font-size:.92rem;line-height:1.7}
+.nk-target p span{color:var(--mut)}
+.nk-target .min{display:flex;align-items:end;inline-size:168px;block-size:48px;border:2px dashed var(--navy);border-radius:10px}
+.nk-target .min i{display:grid;place-items:center;inline-size:100%;block-size:44px;border-radius:8px;background:#efe6d8;color:#6b4f2c;font-style:normal;font-weight:600}
+.nk-crit{display:grid;gap:.7rem}
+.nk-crit li{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 1.6rem;gap:.7rem;align-items:center;font-size:.9rem}
+.nk-crit .cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.nk-crit i{block-size:16px;border-radius:4px;background:var(--b);transition:opacity .2s calc(.3s + var(--i)*40ms)}
+.nk-crit li:nth-child(1){--b:#6172b5}.nk-crit li:nth-child(2){--b:#3f8fdc}.nk-crit li:nth-child(3){--b:#2b3358}.nk-crit li:nth-child(4){--b:#7587cf}
+.nk-crit b{text-align:end}
+.nk:dir(ltr) .nk-crit li{grid-template-columns:7.2rem minmax(0,1fr) 1.6rem}
+.nk-fixes{display:flex;flex-wrap:wrap;gap:.55rem}
+.nk-fixes li{display:flex;align-items:center;gap:.55rem;padding:.3rem .95rem .3rem .4rem;border-radius:22px;background:var(--soft);font-size:.92rem;font-weight:600;line-height:1.5}
+.nk:dir(rtl) .nk-fixes li{padding:.3rem .4rem .3rem .95rem}
+.nk-fixes b{flex:none;display:grid;place-items:center;inline-size:24px;block-size:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.8rem}
+/* before / with */
+.nk-after{padding-block-start:clamp(3rem,7vw,5.5rem)}
+.nk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.5rem);margin-block-start:2rem}
+.nk-pair figure{min-inline-size:0}
+.nk-pair svg:not(.nk-wave,.who svg){inline-size:100%;block-size:auto}
+.nk-pair figcaption{display:inline-block;margin-block-end:.8rem;padding:.2rem 1.2rem;border-radius:99px;background:#e4e8f0;color:#3f434b;font-weight:600}
+.nk-pair [data-side="with"] figcaption{background:var(--act);color:#fff}
+.nk-switch{display:none}
+/* arrival, only with script and only for cards still below the screen */
+.nk-stop .nk-card{transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1)}
+.nk-stop.wait .nk-card{opacity:0;translate:0 40px}
+.nk-stop.wait .nk-pin{opacity:0;scale:.6}
+.nk-stop.wait :is(.nk-route g,.nk-crit i){opacity:0}
+.nk-stop:not(.wait) .press{animation:nk-press .5s .9s 2 both}
+@keyframes nk-press{50%{transform:translateY(6px)}}
+@media (max-width:900px){
+  .nk .small{display:block}.nk .wide,.nk-chip{display:none}
+  .nk-hero{grid-template-columns:minmax(0,1fr);padding-block-start:1.8rem}
+  .nk-stage,.nk-pair{inline-size:100%;max-inline-size:460px;margin-inline:auto}
+  .nk-track{margin-block-start:3rem}
+  .nk-stops{grid-template-columns:minmax(0,1fr);row-gap:66px}
+  .nk-stops .nk-stop{grid-area:auto}
+  .nk-stops .nk-stop .nk-key{inset-block-start:-54px;inset-inline:calc(50% - 29px) auto}
+  .nk-card{padding:20px 18px}
+  .nk-pair{grid-template-columns:minmax(0,1fr)}
+  .nk-switch:not([hidden]){display:grid;grid-template-columns:1fr 1fr;max-inline-size:460px;margin:1.4rem auto 0;padding:5px;border-radius:99px;background:#e4e8f0}
+  .nk-switch button{min-block-size:44px;border:0;border-radius:99px;background:none;color:#3f434b;font:inherit;font-weight:600;cursor:pointer}
+  .nk-switch button[aria-pressed="true"]{background:var(--act);color:#fff}
+  .nk-switch:not([hidden])+.nk-pair{margin-block-start:1.2rem}
+  .nk-switch:not([hidden])+.nk-pair figcaption{display:none}
+  .nk-after[data-view="before"] [data-side="with"],.nk-after[data-view="with"] [data-side="before"]{display:none}
+}
+@media (max-width:600px){
+  .nk-in{inline-size:166%}
+  .nk-pin{inset-inline-start:var(--mx)}
+  .nk-lens{grid-template-columns:minmax(0,1fr)}
+  .nk-lens li{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:.9rem;align-items:center}
+  .nk-lens p{margin:0}
+}
+@media (max-width:420px){
+  .nk-top{gap:14px}.nk-ico{inline-size:76px;block-size:76px;border-radius:20px}
+  .nk-ico .num{inset-block-start:2px;inset-inline-start:7px}
+  .nk-voice li{grid-template-columns:minmax(0,1fr) auto}.nk-voice .nk-wave{grid-column:2;grid-row:1/span 2}
+  .nk-voice li{gap:.1rem .8rem}
+  .nk-crit li{grid-template-columns:5.4rem minmax(0,1fr) 1.4rem;gap:.5rem}
+  .nk-heard{gap:.6rem;padding-inline:.9rem}
+  .nk-crit .cells{gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.nk *,.nk *::before,.nk *::after{animation:none!important;transition:none!important}}
+@media print{.nk-stop.wait :is(.nk-card,.nk-pin,.nk-route g,.nk-crit i){opacity:1;translate:none;scale:none}}
+</style>
+
+<script>
+  let stop: AbortController | undefined;
+  function initNusuk() {
+    stop?.abort();
+    const root = document.querySelector<HTMLElement>("[data-nk]");
+    if (!root) return;
+    const { signal } = (stop = new AbortController());
+    // before / with: one at a time on narrow screens, side by side on wide ones
+    const compare = root.querySelector<HTMLElement>("[data-compare]")!;
+    const buttons = [...compare.querySelectorAll<HTMLButtonElement>("[data-view]")];
+    const show = (view: string) => {
+      compare.dataset.view = view;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    };
+    compare.querySelector<HTMLElement>(".nk-switch")!.hidden = false;
+    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.view!), { signal }));
+    show("with");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // stations arrive as they are reached
+    const io = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    root.querySelectorAll("[data-stop]").forEach((s) => {
+      if (s.getBoundingClientRect().top > innerHeight) { s.classList.add("wait"); io.observe(s); }
+    });
+    // the path walks with the scroll
+    const track = root.querySelector<HTMLElement>(".nk-track")!;
+    let asked = 0;
+    const walk = () => {
+      asked = 0;
+      const r = track.getBoundingClientRect();
+      track.style.setProperty("--p", Math.max(0, Math.min(1, (innerHeight * 0.65 - r.top + 48) / (r.height + 48))).toFixed(4));
+    };
+    const ask = () => { asked ||= requestAnimationFrame(walk); };
+    addEventListener("scroll", ask, { passive: true, signal });
+    addEventListener("resize", ask, { signal });
+    signal.addEventListener("abort", () => io.disconnect());
+    walk();
+  }
+  document.addEventListener("astro:page-load", initNusuk);
+</script>
