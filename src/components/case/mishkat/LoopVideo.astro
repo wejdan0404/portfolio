@@ -32,7 +32,7 @@ const t = ar ? { pause: "إيقاف المقطع", play: "تشغيل المقط�
   .lv-btn { position: absolute; inset-block-end: 16px; inset-inline-end: 16px; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 50%;
     border: 1px solid rgb(255 255 255 / .35); background: rgb(14 18 28 / .72); color: #fff; cursor: pointer;
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-  .lv-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .lv-btn:focus-visible { outline: 3px solid var(--id-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--id-white); } /* two tones: it sits on video, light or dark */
   .lv-btn .lv-i-pause { display: none; }
   .lv[data-playing] .lv-btn .lv-i-pause { display: block; }
   .lv[data-playing] .lv-btn .lv-i-play { display: none; }

@@ -520,6 +520,8 @@ const desc = ar
   .ab-pr-b.is-on .ab-pr-mark i { display: none; }
   .ab-pr-b:hover { color: var(--text-primary); }
   .ab button:focus-visible, .ab a:focus-visible, .ab summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 8px; }
+  /* On the coloured cards the page ring (sky or violet) can match the card itself, so the ring takes the text colour. */
+  .ab .ab-pj-go:focus-visible { outline-color: currentColor; }
   .ab-folder-body button:focus-visible, .ab-folder-body a:focus-visible { outline-color: var(--id-ink); }
   .ab-cons-b:hover .ab-cons-star svg { transform: scale(1.12); }
   .ab-tl-b:hover .ab-tl-star svg { transform: scale(1.12); }
@@ -531,7 +533,7 @@ const desc = ar
   .ab-studied summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 56px; cursor: pointer; list-style: none; font-family: var(--font-heading); font-weight: 700; font-size: 1.375rem; }
   .ab-studied summary::-webkit-details-marker { display: none; }
   .ab-studied-more { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; color: var(--text-accent); }
-  .ab-studied[open] .ab-studied-more { opacity: .6; }
+  .ab-studied[open] .ab-studied-more { color: var(--text-muted); }
   .ab-studied-body { display: grid; gap: var(--space-5); padding-block: 4px var(--space-6); }
   .ab-studied-lede { margin: 0; max-inline-size: 52em; color: var(--text-secondary); font-size: var(--fs-body); line-height: 1.85; }
   .ab-studied-cols { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }

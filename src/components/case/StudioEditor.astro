@@ -81,7 +81,7 @@ const t = {
   /* WCAG 1.4.11: on white, the sky fill (#bedaf7) is 1.44:1, too faint to show which option is pressed. */
   :global(:root[data-theme="light"]) .se-seg button[aria-pressed="true"] { background: var(--action-default); color: var(--text-inverse); }
   .se-warn { margin: 0; padding: 12px 16px; border-radius: var(--radius-12); border: 1px solid color-mix(in oklab, var(--status-warning) 50%, transparent);
-    background: color-mix(in oklab, var(--status-warning) 10%, transparent); color: var(--status-warning); font-size: var(--fs-small); }
+    background: color-mix(in oklab, var(--status-warning) 10%, transparent); color: color-mix(in oklab, var(--status-warning) 84%, var(--text-primary)); font-size: var(--fs-small); }
   .se-warn[hidden] { display: none; }
   .se-note { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
 
@@ -91,10 +91,11 @@ const t = {
   .se-bar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-inline: 12px; padding-inline: 10px; height: 24px; display: flex; align-items: center; border-radius: var(--radius-s); background: var(--surface-default); font-family: var(--font-latin); font-size: 12px; color: var(--text-muted); }
   .se-stage { padding: clamp(16px, 3vw, 32px); display: flex; justify-content: center; }
   .se-card { width: 360px; flex: 0 0 auto; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 28px; border-radius: var(--radius-32); display: flex; flex-direction: column; gap: 12px; }
-  .se-card[data-mode="dark"] { background: var(--aurora); color: #fff; --se-sub: #d1d2d5; --halo-c: var(--halo-dark); --star-a: #fff; }
+  .se-card[data-mode="dark"] { background: var(--aurora), #2b3358; color: #fff; --se-sub: #d1d2d5; --halo-c: var(--halo-dark); --star-a: #fff; }
   .se-card[data-mode="light"] { background: #fff; color: #0e121c; outline: 16px solid rgb(190 218 247 / .15); --se-sub: #50545c; --halo-c: var(--halo-light); --star-a: #6172b5; }
   .se-head, .se-sig { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--se-sub); }
   .se-sig { font-size: 11px; font-family: var(--font-latin); }
+  .se-card[data-mode="dark"] .se-sig { color: #fff; } /* the aurora is at its lightest behind this line */
   .se-body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
   .se-halo { width: 112px; aspect-ratio: 1; flex: 0 0 auto; border-radius: var(--radius-pill); background: var(--halo-c); display: grid; place-items: center; }
   .se-halo :global(.wj-star) { width: 48%; height: 48%; }
