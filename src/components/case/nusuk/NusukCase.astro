@@ -184,7 +184,7 @@ const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
 </div>
 
 <style is:global>
-/* Always light, like the mental-health page: the sketch is the audited page on paper. */
+/* The sketch is the audited page on paper, so it stays light in both themes; everything around it follows the theme (dark rules at the end). */
 .nk{--ink:#0e121c;--navy:#2b3358;--vio:#6172b5;--act:#4e5c96;--mut:#50545c;--line:#dbe2ee;--soft:#f2f7fe;--sky:#bedaf7;--sky2:#9bc4ee;--dir:1;color-scheme:light;background:linear-gradient(#e9f2fd,#fff 700px);color:var(--ink);line-height:1.75;overflow-x:clip;padding-block-end:clamp(3rem,7vw,5rem)}
 .nk:dir(ltr){--dir:-1}
 .nk *,.nk *::before,.nk *::after{box-sizing:border-box}
@@ -344,6 +344,27 @@ const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
   .nk-crit li{grid-template-columns:5.4rem minmax(0,1fr) 1.4rem;gap:.5rem}
   .nk-heard{gap:.6rem;padding-inline:.9rem}
   .nk-crit .cells{gap:2px}
+}
+/* dark theme (the site default, D013) */
+:root:not([data-theme="light"]) .nk{color-scheme:dark;--mut:#b7bac3;--line:#363b49;--soft:#232836;background:linear-gradient(#18213a,#0e121c 700px);color:#fff;
+  & :is(.nk-k,h1 em){color:#bedaf7}
+  & .nk-chip{background:#222630;box-shadow:none}
+  & .nk-heard,& .nk-code{border:1px solid var(--line)}
+  & .nk-journey{background:linear-gradient(#151d30,#1b1a30)}
+  & .nk-path path{stroke:#7587cf}
+  & .nk-key{background:#222630;border-color:#7587cf;box-shadow:0 5px 0 #7587cf}
+  & .nk-card{background:#181c26;box-shadow:none}
+  & .nk-stop.tone0{--n:#aebaf0}& .nk-stop.tone1{--n:#8cc2ff}& .nk-stop.tone2{--n:#bedaf7}
+  & .nk-stop.tone2 .nk-card{border-block-start-color:#7587cf}
+  & .nk-tool strong{color:#d1d2d5}
+  & .nk-voice b{color:#fff}
+  & .nk-wave{fill:#7587cf}& .nk-heard .nk-wave{fill:var(--sky)}
+  & :is(.nk-lens p,.nk-code li).no::before{background-color:#5b6796}
+  & .nk-target .min{border-color:#9bc4ee}
+  & .nk-crit li:nth-child(1){--b:#7587cf}& .nk-crit li:nth-child(3){--b:#bedaf7}& .nk-crit li:nth-child(4){--b:#98a6e0}
+  & .nk-fixes b{background:var(--act)}
+  & [data-side="before"] figcaption,& .nk-switch{background:#232836;color:#d1d2d5}
+  & .nk-switch button:not([aria-pressed="true"]){color:#d1d2d5}
 }
 @media (prefers-reduced-motion:reduce){.nk *,.nk *::before,.nk *::after{animation:none!important;transition:none!important}}
 @media print{.nk-stop.wait :is(.nk-card,.nk-card>*,.nk-pin,.nk-route g,.nk-crit i){opacity:1;translate:none;scale:none}}
