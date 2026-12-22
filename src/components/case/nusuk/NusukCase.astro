@@ -277,7 +277,8 @@ const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
 .nk-code li{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .65rem;padding-block:.5rem;font-size:.87rem}
 .nk-code li+li{border-block-start:1px solid #2a3040}
 .nk-code .no::before{background-color:#3a4260}
-.nk-code code{margin-inline-start:auto;font:600 .87rem/1.6 var(--font-body);color:var(--sky);background:none;padding:0}
+.nk-code li>:nth-child(2){margin-inline-end:auto}
+.nk-code code{font:600 .87rem/1.6 var(--font-body);color:var(--sky);background:none;padding:0}
 .nk-target{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-block-start:.9rem;font-size:.92rem;line-height:1.7}
 .nk-target p span{color:var(--mut)}
 .nk-target .min{display:flex;align-items:end;inline-size:168px;block-size:48px;border:2px dashed var(--navy);border-radius:10px}
@@ -317,6 +318,9 @@ const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
   .nk-stops .nk-stop{grid-area:auto}
   .nk-stops .nk-stop .nk-key{inset-block-start:-54px;inset-inline:calc(50% - 29px) auto}
   .nk-card{padding:20px 18px}
+  /* one column: the path runs behind the cards, so they stay solid and only their content fades in */
+  .nk-card>*{transition:opacity .7s}
+  .nk-stop.wait .nk-card{opacity:1}.nk-stop.wait .nk-card>*{opacity:0}
   .nk-pair{grid-template-columns:minmax(0,1fr)}
   .nk-switch:not([hidden]){display:grid;grid-template-columns:1fr 1fr;max-inline-size:460px;margin:1.4rem auto 0;padding:5px;border-radius:99px;background:#e4e8f0}
   .nk-switch button{min-block-size:44px;border:0;border-radius:99px;background:none;color:#3f434b;font:inherit;font-weight:600;cursor:pointer}
@@ -342,7 +346,7 @@ const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
   .nk-crit .cells{gap:2px}
 }
 @media (prefers-reduced-motion:reduce){.nk *,.nk *::before,.nk *::after{animation:none!important;transition:none!important}}
-@media print{.nk-stop.wait :is(.nk-card,.nk-pin,.nk-route g,.nk-crit i){opacity:1;translate:none;scale:none}}
+@media print{.nk-stop.wait :is(.nk-card,.nk-card>*,.nk-pin,.nk-route g,.nk-crit i){opacity:1;translate:none;scale:none}}
 </style>
 
 <script>
