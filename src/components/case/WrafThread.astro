@@ -1,0 +1,389 @@
+---
+// The WRAF process as one thread: 24 people join, split into three ideas, get drawn, tangle in the test,
+// then run straight into the 2026 screens. Copy comes from the project's 2024 record; geometry from lib/wraf-thread.
+import type { Locale } from "../../lib/i18n";
+import { withBase } from "../../lib/i18n";
+import { D, M, desktop, lasso, phone, type Canvas } from "../../lib/wraf-thread";
+const { locale } = Astro.props as { locale: Locale };
+const ar = locale === "ar";
+const t = (a: string, e: string) => (ar ? a : e);
+const img = (f: string) => withBase(`/img/projects/wraf/${f}.webp`);
+const layers: { key: "d" | "m"; c: Canvas }[] = [{ key: "d", c: desktop() }, { key: "m", c: phone() }];
+
+/** Place a block on both canvases: [x, y, width] measured from the left of the right-to-left drawing. */
+type Box = [number, number, number];
+const at = (d: Box, m: Box) => `--dx:${1440 - d[0] - d[2]};--dy:${d[1]};--dw:${d[2]};--mx:${390 - m[0] - m[2]};--my:${m[1]};--mw:${m[2]}`;
+
+const heard = [
+  [t("أكثر من النصف في الاستبيان", "Over half the survey"), t("وجدوا تحضير الشاي صعبًا", "found brewing tea hard")],
+  [t("3 من 4 تقريبًا في الاستبيان", "About 3 in 4"), t("أرادوا فيديو يشرح التحضير", "wanted a video that shows how to brew")],
+  [t("وفي مجموعة التركيز", "And in the focus group"), t("طلبوا تتبّع ما يشربونه", "they asked to track what they drink")],
+];
+const ideas = [
+  [t("أسئلة شائعة", "FAQ"), t("إجابة سريعة تقلّل الحيرة", "Quick answers, less confusion")],
+  [t("محتوى الناس", "People’s content"), t("وصفات وتجارب حقيقية يشاركونها", "Real recipes and experiences")],
+  [t("الولاء", "Loyalty"), t("نقاط وعروض مخصصة", "Points and personal offers")],
+];
+const ideaM: Box[] = [[96, M.ideas[0][1], 270], [24, M.ideas[1][1], 270], [66, M.ideas[2][1], 270]];
+const drafts = [
+  { f: "y24-lofi-store-1", w: 253, h: 753, k: t("رسم أولي", "Sketch"), a: t("رسم أولي لشاشة المتجر بمربعات مكان الصور", "A sketch of the store screen with boxes in place of photos"), d: [690, D.y3 + 116, 196] as Box },
+  { f: "y24-mid-recipe-1", w: 251, h: 593, k: t("نموذج متوسط", "Mid-fidelity"), a: t("نموذج متوسط لصفحة وصفة لاتيه الشاي الأزرق بالصور والألوان", "A mid-fidelity recipe page for the blue tea latte, with photos and colour"), d: [400, D.y3 + 78, 220] as Box },
+  { f: "tea-store", w: 428, h: 958, k: t("شاشة نهائية", "Final screen"), a: t("شاشة المتجر النهائية في 2024 بالمنتجات والأسعار", "The final 2024 store screen with products and prices"), d: [80, D.y3 + 14, 256] as Box },
+];
+// pos: which part of the 428×926 screen the small card shows, top to bottom
+const knots = [
+  { n: 4, issue: t("التنقّل صعب", "Navigation was hard"), fix: t("شريط ثابت في كل الشاشات", "A bar fixed on every screen"), f: "rd-home", pos: "100%", loop: lasso(6, 808, 424, 906), a: t("الرئيسية في 2026، وحول شريط التنقّل دائرة", "The 2026 home screen, with the navigation bar circled") },
+  { n: 2, issue: t("علامة «+» غير واضحة", "The “+” sign was unclear"), fix: t("زر مكتوب عليه «منشور جديد»", "A button that says “New post”"), f: "rd-community", pos: "0%", loop: lasso(4, -3, 172, 60), a: t("المجتمع في 2026، وحول زر «منشور جديد» دائرة", "The 2026 community screen, with the new post button circled") },
+  { n: 1, issue: t("زر البحث غير ظاهر", "Search was hard to spot"), fix: t("بحث واحد من الرئيسية", "One search from home"), f: "rd-search", pos: "0%", loop: lasso(210, -2, 432, 64), a: t("البحث في 2026، وحول خانة البحث دائرة", "The 2026 search screen, with the search field circled") },
+  { n: 1, issue: t("السعر بعيد عن الكمية", "Price sat far from quantity"), fix: t("السعر بجانب الكمية", "Price next to quantity"), f: "rd-cart", pos: "7%", loop: lasso(12, 56, 336, 206), a: t("السلة في 2026، وحول السعر وعدّاد الكمية دائرة", "The 2026 cart, with the price and the quantity stepper circled") },
+];
+const asked = [
+  { f: "rd-setup", pos: "30%", k: t("تحضير حسب عدد الأشخاص والأداة", "Brewing set by people and pot"), s: t("لمن وجد التحضير صعبًا", "For those who found brewing hard"), a: t("إعداد التحضير: عدد الأشخاص، وأكواب أو دورق", "Brew setup: number of people, cups or a pot") },
+  { f: "rd-video", pos: "10%", k: t("فيديو مع كل وصفة", "A video with every recipe"), s: t("لمن أراد أن يرى قبل أن يحضّر", "For those who wanted to see it first"), a: t("صفحة وصفة لاتيه الشاي الأزرق المثلّج", "The iced blue tea latte recipe page") },
+  { f: "rd-journal", pos: "29%", k: t("سجلّ يحفظ كل كوب", "A journal that keeps every cup"), s: t("لمن أراد تتبّع ما يشربه", "For those who wanted to track it"), a: t("سجلّ التحضير: الأكواب السابقة وتقييمها", "The brew journal: past cups and their ratings") },
+];
+const count = (n: number) => t(`${n} من 7`, `${n} of 7`);
+---
+<section class="wt" aria-labelledby="wt-h" data-wt>
+  <div class="wt-stage" style={`--dh:${layers[0].c.h};--mh:${layers[1].c.h}`}>
+    <div class="wt-band" style={`--dy:${D.b0};--db:${D.b1 - D.b0};--my:${M.b0};--mb:${M.b1 - M.b0}`}></div>
+    {layers.map(({ key, c }) => (
+      <svg class={`wt-svg wt-${key}`} viewBox={`0 0 ${c.w} ${c.h}`} aria-hidden="true" focusable="false">
+        {c.strokes.filter((s) => s.dotted).map((s, i) => (
+          <mask id={`wt-${key}-mask-${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={c.w} height={c.h}>
+            <path d={s.d} class="wt-line" fill="none" stroke="#fff" stroke-width={s.w * 4} pathLength="1" data-from={s.from} data-to={s.to} />
+          </mask>
+        ))}
+        {c.strokes.filter((s) => s.dotted).map((s, i) => (
+          <g mask={`url(#wt-${key}-mask-${i})`}><path d={s.d} class="wt-s violet" stroke-width={s.w} stroke-dasharray={key === "d" ? "1 13" : "1 11"} /></g>
+        ))}
+        {c.strokes.filter((s) => !s.dotted).map((s) => <path d={s.d} class={`wt-s wt-line ${s.tone}`} stroke-width={s.w} pathLength="1" data-from={s.from} data-to={s.to} />)}
+        {c.dots.map((p) => <circle class={`wt-dot ${p.group ? "group" : "survey"}`} cx={p.x} cy={p.y} r={p.r} data-at={p.at} />)}
+        {c.knots.map((k, i) => (
+          <g class="wt-knot" data-wt-knot={i} data-from={k.from} data-to={k.to}>
+            <path class="wt-s band wt-straight" d={k.straight} stroke-width={key === "d" ? 5 : 4} />
+            <g class="wt-tangle">
+              {k.steps.map((s) => (
+                <g class="wt-step">
+                  {s.cut && <path class="wt-s cut" d={s.cut} stroke-width={key === "d" ? 13 : 9} />}
+                  <path class="wt-s band" d={s.d} stroke-width={key === "d" ? 5 : 3.6} />
+                </g>
+              ))}
+            </g>
+          </g>
+        ))}
+      </svg>
+    ))}
+
+    <header class="wt-b wt-head" style={at([510, 96, 800], [24, 44, 342])}>
+      <h2 id="wt-h">{t("كيف وصلت إلى هذا التصميم", "How I got to this design")}</h2>
+      <p>{t("خيط واحد من أول سؤال إلى آخر شاشة: يتفرّق، ثم يتعقّد، ثم يستقيم.", "One thread from the first question to the last screen: it branches, it tangles, then it runs straight.")}</p>
+    </header>
+
+    <div class="wt-b" style={at([790, 344, 520], [24, M.y1, 342])}>
+      <h3>{t("سألت 24 شخصًا", "I asked 24 people")}</h3>
+      <p>{t("4 في مجموعة تركيز، و20 في استبيان سريع على الإنترنت.", "4 in a focus group, and 20 in a quick online survey.")}</p>
+    </div>
+    <ul class="wt-b wt-key" role="list" style={at([110, 806, 186], [210, M.y1 + 388, 156])}>
+      <li class="group">{t("مجموعة التركيز", "Focus group")}</li>
+      <li class="survey">{t("الاستبيان", "Survey")}</li>
+    </ul>
+    <div class="wt-b wt-heard" style={at([790, 502, 520], [60, M.y1 + 516, 306])}>
+      <ul role="list">{heard.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ul>
+      <button type="button" class="wt-more" data-wt-open="wr-dlg-research" aria-haspopup="dialog">{t("كل نتائج البحث", "All the research results")}</button>
+    </div>
+
+    <div class="wt-b" style={at([720, 930, 590], [24, M.y2 + 24, 342])}><h3>{t("خرجت بثلاث أفكار", "Three ideas came out")}</h3></div>
+    {ideas.map(([a, b], i) => <div class="wt-b wt-idea" style={at([D.ideas[i][0] - 150, D.ideas[i][1] - 52, 300], ideaM[i])}><b>{a}</b><span>{b}</span></div>)}
+    <div class="wt-b" style={at([130, 1430, 420], [24, M.y2 + 592, 336])}>
+      <p>{t("ثم اخترت لكل صفحة ما يشجّع على استخدامها: 30 أسلوب إقناع على 12 صفحة.", "Then I gave every page a reason to be used: 30 persuasive techniques across 12 pages.")}</p>
+      <button type="button" class="wt-more" data-wt-open="wr-dlg-persuasion" aria-haspopup="dialog">{t("الأساليب صفحةً صفحة", "The techniques, page by page")}</button>
+    </div>
+
+    <div class="wt-b wt-drawn" style={at([660, D.y3, 650], [24, M.y3, 336])}>
+      <h3>{t("رسمت المتجر والوصفات ثلاث مرات", "Drawn three times")}</h3>
+      <p>{t("كل مرة أقرب إلى التطبيق: أرتّب الشاشة أولًا، ثم ألوّنها، ثم أوحّد أزرارها وخطوطها.", "The store and recipes, closer each time: layout first, then colour, then shared buttons and type.")}</p>
+      <button type="button" class="wt-more" data-wt-open="wr-dlg-system" aria-haspopup="dialog">{t("نظام التصميم كاملًا", "The full design system")}</button>
+    </div>
+    <ul class="wt-b wt-drafts" role="list" tabindex="0" aria-label={t("مراحل التصميم الثلاث", "The three design stages")} data-wt-drafts style={at([0, 0, 0], [0, M.rowY - 24, 390])}>
+      {drafts.map((s) => (
+        <li style={at(s.d, [0, 0, 214])}>
+          <figure><figcaption>{s.k}</figcaption><img src={img(s.f)} width={s.w} height={s.h} alt={s.a} loading="lazy" decoding="async" /></figure>
+        </li>
+      ))}
+    </ul>
+    <div class="wt-b wt-slide" style={at([0, 0, 0], [30, M.sliderY - 22, 332])}>
+      <input type="range" min="0" max="2" step="1" value="0" data-wt-slide aria-label={t("مرحلة الرسم", "Drawing stage")} aria-valuetext={drafts[0].k} data-names={drafts.map((s) => s.k).join("|")} />
+      <div aria-hidden="true">{drafts.map((s) => <span>{s.k}</span>)}</div>
+    </div>
+
+    <div class="wt-b wt-onband" style={at([770, D.b0 + 76, 540], [24, M.b0 + 48, 342])}>
+      <h3>{t("هنا تعقّد الخيط", "Then it tangled")}</h3>
+      <p>{t("استخدم 7 مشاركين النموذج. حلّلت ملاحظاتهم، فظهرت أربع عُقد. كلما كبرت العُقدة، تعثّر فيها عدد أكبر، ولمسة عليها تفكّها.", "7 participants tried the prototype. I analysed their notes and four knots appeared. The bigger the knot, the more people it caught. Press one to untie it.")}</p>
+    </div>
+    <figure class="wt-b wt-onband wt-quote" style={at([130, D.b0 + 92, 440], [50, M.b1 - 168, 316])}>
+      <blockquote><p>{t("«ضعتُ قليلًا لأن الشريط السفلي غير مثبّت، واضطررت للتمرير.»", "“Got a bit lost because the footer is not fixed — I had to scroll down.”")}</p></blockquote>
+      <figcaption>{t("مشارك في مهمة التنقّل", "A participant, navigation task")}</figcaption>
+      <button type="button" class="wt-more" data-wt-open="wr-dlg-test" aria-haspopup="dialog">{t("نتائج الاختبار كاملة", "The full test results")}</button>
+    </figure>
+    {knots.map((k, i) => (
+      <button type="button" class="wt-b wt-press" data-wt-press={i} aria-expanded="false" style={at([D.knotX[i] - 140, D.knotY - 130, 280], [24, M.knotY[i] - 60, 342])}>
+        <span class="wt-card" aria-hidden="true"><img src={img(k.f)} width="428" height="926" alt="" style={`object-position:50% ${k.pos}`} loading="lazy" decoding="async" /></span>
+        <span class="wt-lab"><b>{count(k.n)}</b><span class="issue">{k.issue}</span><span class="fix" hidden>{k.fix}</span></span>
+      </button>
+    ))}
+
+    <div class="wt-b" style={at([610, D.b1 + 84, 700], [34, M.b1 + 48, 332])}>
+      <h3>{t("فككت العُقد واحدة واحدة", "Untied, one by one")}</h3>
+      <p>{t("في 2026 أعدت تصميم ورف وبنيته كاملًا بنفسي، ولكل عُقدة حل تراه في الشاشة.", "In 2026 I redesigned and built WRAF entirely on my own, and every knot has a fix you can see on screen.")}</p>
+      <a class="wt-more" href="#wr-top">{t("مقارنة 2024 و2026", "2024 and 2026, side by side")}</a>
+    </div>
+    {knots.map((k, i) => (
+      <figure class="wt-b wt-phone" style={at([D.knotX[i] - D.phoneW / 2, D.phoneY, D.phoneW], [M.phoneX[i % 2] - M.phoneW / 2, M.phoneY[i < 2 ? 0 : 1], M.phoneW])}>
+        <div class="frame">
+          <img src={img(k.f)} width="428" height="926" alt={k.a} loading="lazy" decoding="async" />
+          <svg viewBox="0 0 428 926" aria-hidden="true" focusable="false"><path class="wt-s violet wt-line" d={k.loop} stroke-width="8" pathLength="1" data-loop={i} /></svg>
+        </div>
+        <figcaption>{k.fix}</figcaption>
+      </figure>
+    ))}
+
+    <div class="wt-b wt-asked-h" style={at([510, D.tileY - 92, 800], [34, M.ask, 332])}><h3>{t("وما طلبوه في البحث صار في التطبيق", "What people asked for is now in the app")}</h3></div>
+    {asked.map((s, i) => (
+      <figure class="wt-b wt-tile" style={at([1310 - 372 - i * 404, D.tileY, 372], [28, M.ask + 112 + i * 172, 338])}>
+        <img src={img(s.f)} width="428" height="926" alt={s.a} style={`object-position:50% ${s.pos}`} loading="lazy" decoding="async" />
+        <figcaption><b>{s.k}</b><span>{s.s}</span></figcaption>
+      </figure>
+    ))}
+
+    <a class="wt-b wt-go" href="#wr-try" data-wt-go style={at([330, D.end + 52, 232], [24, M.end, 342])}>{t("جرّب المشروع", "Try the project")}</a>
+    <p class="wt-b wt-end" style={at([610, D.end + 112, 700], [34, M.end + 78, 322])}>{t("النسخة الجديدة لم تُختبر مع الناس بعد. خطوتي القادمة أن أعيد عليها المهام نفسها.", "The new version has not been tested with people yet. My next step is to run the same tasks on it.")}</p>
+  </div>
+</section>
+
+<script>
+  function initThread() {
+    document.querySelectorAll<HTMLElement>("[data-wt]:not([data-ready])").forEach((root) => {
+      root.setAttribute("data-ready", "");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stage = root.querySelector<HTMLElement>(".wt-stage")!;
+
+      // full 2024 results open over the page
+      root.querySelectorAll<HTMLButtonElement>("[data-wt-open]").forEach((b) => b.addEventListener("click", () => {
+        const dlg = document.getElementById(b.dataset.wtOpen!);
+        if (dlg instanceof HTMLDialogElement) dlg.showModal();
+      }));
+
+      // a pressed knot unties and shows its answer
+      root.querySelectorAll<HTMLButtonElement>("[data-wt-press]").forEach((b) => b.addEventListener("click", () => {
+        const open = b.getAttribute("aria-expanded") !== "true";
+        b.setAttribute("aria-expanded", String(open));
+        b.querySelector<HTMLElement>(".issue")!.hidden = open;
+        b.querySelector<HTMLElement>(".fix")!.hidden = !open;
+        root.querySelectorAll(`[data-wt-knot="${b.dataset.wtPress}"]`).forEach((k) => k.classList.toggle("untied", open));
+      }));
+
+      // phone: the thread is a slider that moves through the three drafts
+      const row = root.querySelector<HTMLElement>("[data-wt-drafts]")!;
+      const slide = root.querySelector<HTMLInputElement>("[data-wt-slide]")!;
+      const items = Array.from(row.children) as HTMLElement[];
+      const names = (slide.dataset.names ?? "").split("|");
+      const off = (el: HTMLElement) => { const a = el.getBoundingClientRect(), b = row.getBoundingClientRect(); return a.left + a.width / 2 - (b.left + b.width / 2); };
+      const name = () => slide.setAttribute("aria-valuetext", names[Number(slide.value)] ?? "");
+      slide.addEventListener("input", () => { row.scrollBy({ left: off(items[Number(slide.value)]), behavior: still ? "auto" : "smooth" }); name(); });
+      let settle = 0;
+      row.addEventListener("scroll", () => {
+        clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          const near = items.reduce((best, el, i) => (Math.abs(off(el)) < Math.abs(off(items[best])) ? i : best), 0);
+          slide.value = String(near); name();
+        }, 90);
+      }, { passive: true });
+
+      if (still) return;
+
+      // the thread draws itself as the page scrolls; without this script everything is simply visible
+      root.classList.add("wt-live");
+      const go = root.querySelector<HTMLElement>("[data-wt-go]")!;
+      const layers = Array.from(stage.querySelectorAll<SVGSVGElement>(".wt-svg")).map((svg) => ({
+        svg,
+        w: svg.viewBox.baseVal.width,
+        lines: Array.from(svg.querySelectorAll<SVGPathElement>(".wt-line")).map((el) => ({ el, a: Number(el.dataset.from), b: Number(el.dataset.to) })),
+        dots: Array.from(svg.querySelectorAll<SVGCircleElement>(".wt-dot")).map((el) => ({ el, a: Number(el.dataset.at) })),
+        knots: Array.from(svg.querySelectorAll<SVGGElement>(".wt-knot")).map((g) => ({ steps: Array.from(g.querySelectorAll<SVGGElement>(".wt-step")), a: Number(g.dataset.from), b: Number(g.dataset.to) })),
+      }));
+      const loops = Array.from(root.querySelectorAll<SVGPathElement>("[data-loop]"));
+      const part = (v: number, a: number, b: number) => Math.max(0, Math.min(1, (v - a) / Math.max(1, b - a)));
+      const draw = (el: SVGPathElement, p: number) => { el.style.strokeDashoffset = String(1 - p); el.style.opacity = p > 0 ? "" : "0"; };
+      let reached = -1, queued = false;
+      const paint = () => {
+        queued = false;
+        const box = stage.getBoundingClientRect();
+        const px = innerHeight * 0.74 - box.top;
+        if (px <= reached) return; // the thread never goes backwards
+        reached = px;
+        const layer = layers.find((l) => l.svg.getBoundingClientRect().width > 0);
+        if (!layer) return;
+        const y = px / (box.width / layer.w);
+        layer.lines.forEach((l) => draw(l.el, part(y, l.a, l.b)));
+        layer.dots.forEach((d) => d.el.classList.toggle("in", y > d.a));
+        layer.knots.forEach((k) => { const p = part(y, k.a, k.b) * k.steps.length; k.steps.forEach((s, i) => s.classList.toggle("in", i < p)); });
+        loops.forEach((el) => { const f = el.closest("figure")!.getBoundingClientRect(); if (f.top + f.height * 0.55 < innerHeight * 0.8) el.classList.add("in"); });
+        go.classList.toggle("in", go.getBoundingClientRect().top < innerHeight * 0.74);
+      };
+      const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+      addEventListener("scroll", ask, { passive: true });
+      addEventListener("resize", () => { reached = -1; ask(); }, { passive: true });
+      paint();
+    });
+  }
+  document.addEventListener("astro:page-load", initThread);
+  initThread();
+</script>
+
+<style>
+  .wt { container-type: inline-size; overflow-x: clip; font-family: var(--font-body); --band: var(--surface-inverse); --on-band: #fff; --on-band-soft: var(--id-sky); --frame: var(--id-ink); }
+  :global(:root:not([data-theme="light"])) .wt { --band: var(--surface-subtle); --frame: var(--border-subtle); }
+  .wt-stage { --u: calc(min(100cqi, 480px) / 390); position: relative; margin-inline: auto; inline-size: calc(390 * var(--u)); block-size: calc(var(--mh) * var(--u)); }
+  .wt-b { position: absolute; margin: 0; inset-inline-start: calc(var(--mx) * var(--u)); inset-block-start: calc(var(--my) * var(--u)); inline-size: calc(var(--mw) * var(--u)); min-inline-size: 0; }
+  .wt-band { position: absolute; inset-inline: 0; inset-block-start: calc(var(--my) * var(--u)); block-size: calc(var(--mb) * var(--u)); background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+  .wt-svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; }
+  :global([dir="ltr"]) .wt-svg { transform: scaleX(-1); }
+  .wt-svg.wt-d { display: none; }
+
+  .wt-s { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .violet { stroke: var(--brand-primary); }
+  .sky { stroke: var(--brand-secondary); }
+  .band { stroke: #9bc4ee; }
+  .cut { stroke: var(--band); stroke-linecap: butt; }
+  .wt-dot.group { fill: var(--brand-primary); }
+  .wt-dot.survey { fill: var(--id-sky); }
+  .wt-straight { opacity: 0; transition: opacity .35s .15s; }
+  .wt-tangle { transform-box: fill-box; transform-origin: center; transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .untied .wt-straight { opacity: 1; }
+  .untied .wt-tangle { opacity: 0; transform: scale(1.08, .1); }
+
+  h2, h3 { margin: 0; font-family: var(--font-heading); font-weight: 700; color: var(--text-primary); text-wrap: balance; }
+  h2 { font-size: calc(36 * var(--u)); line-height: 1.4; }
+  h3 { font-size: calc(31 * var(--u)); line-height: 1.4; }
+  .wt p { margin: calc(8 * var(--u)) 0 0; color: var(--text-secondary); font-size: calc(17 * var(--u)); line-height: 1.7; }
+  .wt-more { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: calc(16 * var(--u)); font-weight: 600; color: var(--text-accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .42em; cursor: pointer; }
+  .wt-more:hover { text-decoration-thickness: 2.5px; }
+  .wt-more:focus-visible, .wt-go:focus-visible, .wt-press:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 8px; }
+
+  .wt ul { list-style: none; margin: 0; padding: 0; }
+  .wt-key li { display: flex; align-items: center; gap: calc(8 * var(--u)); color: var(--text-secondary); font-size: calc(14 * var(--u)); line-height: 2; }
+  .wt-key li::before { content: ""; flex: none; inline-size: calc(12 * var(--u)); block-size: calc(12 * var(--u)); border-radius: 50%; background: var(--id-sky); }
+  .wt-key li.group::before { background: var(--brand-primary); }
+  .wt-heard li { display: grid; margin-block-end: calc(12 * var(--u)); }
+  .wt-heard b { font-weight: 600; font-size: calc(20 * var(--u)); line-height: 1.55; color: var(--text-primary); }
+  .wt-heard span { font-size: calc(16.5 * var(--u)); line-height: 1.6; color: var(--text-secondary); }
+  .wt-idea { display: grid; align-content: center; justify-items: center; text-align: center; block-size: calc(88 * var(--u)); padding-inline: calc(14 * var(--u)); border-radius: 999px; border: 2px solid var(--brand-secondary); background: var(--surface-default); }
+  .wt-idea b { font-size: calc(20 * var(--u)); font-weight: 600; line-height: 1.5; color: var(--text-primary); }
+  .wt-idea span { font-size: calc(15 * var(--u)); line-height: 1.5; color: var(--text-secondary); }
+
+  .wt-drafts { display: flex; align-items: center; gap: calc(24 * var(--u)); block-size: calc(560 * var(--u)); padding-inline: calc(88 * var(--u)) !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .wt-drafts::-webkit-scrollbar { display: none; }
+  .wt-drafts:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .wt-drafts li { flex: none; inline-size: calc(214 * var(--u)); scroll-snap-align: center; }
+  .wt-drafts figure { margin: 0; }
+  .wt-drafts figcaption { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .wt-drafts img { display: block; inline-size: 100%; block-size: auto; max-block-size: calc(510 * var(--u)); object-fit: cover; object-position: top; border: calc(4 * var(--u)) solid var(--border-subtle); border-radius: calc(20 * var(--u)); background: #fff; box-shadow: 0 18px 34px rgb(14 18 28 / .16); }
+  .wt-drafts li:last-child img { border-color: var(--frame); }
+  .wt-slide input { display: block; inline-size: 100%; block-size: 44px; margin: 0; appearance: none; background: none; cursor: grab; }
+  .wt-slide input::-webkit-slider-runnable-track { background: none; }
+  .wt-slide input::-moz-range-track { background: none; }
+  .wt-slide input::-webkit-slider-thumb { appearance: none; inline-size: 30px; block-size: 30px; border: 0; border-radius: 50%; background: var(--action-default); }
+  .wt-slide input::-moz-range-thumb { inline-size: 30px; block-size: 30px; border: 0; border-radius: 50%; background: var(--action-default); }
+  .wt-slide input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 22px; }
+  .wt-slide div { display: flex; justify-content: space-between; font-size: calc(15 * var(--u)); color: var(--text-secondary); }
+
+  .wt-onband h3 { color: var(--on-band); }
+  .wt-onband p, .wt-onband figcaption { color: var(--on-band-soft); }
+  .wt-onband .wt-more { color: var(--on-band-soft); }
+  .wt-quote blockquote { margin: 0; }
+  .wt-quote blockquote p { margin: 0; color: var(--on-band); font-size: calc(18 * var(--u)); font-weight: 500; }
+  .wt-quote figcaption { margin-block-start: calc(4 * var(--u)); font-size: calc(14.5 * var(--u)); }
+  .wt-press { display: grid; grid-template-columns: calc(132 * var(--u)) minmax(0, 1fr); gap: calc(18 * var(--u)); align-items: center; block-size: calc(120 * var(--u)); padding: 0; border: 0; background: none; font: inherit; text-align: start; color: var(--on-band); cursor: pointer; }
+  .wt-lab { display: grid; }
+  .wt-lab b { font-size: calc(26 * var(--u)); font-weight: 600; line-height: 1.4; }
+  .wt-lab span { font-size: calc(16.5 * var(--u)); line-height: 1.55; color: var(--on-band-soft); }
+  .wt-lab span[hidden] { display: none; }
+  .wt-press:hover .issue { text-decoration: underline; text-underline-offset: .35em; }
+  .wt-card { display: block; border-radius: calc(12 * var(--u)); overflow: hidden; background: #fff; opacity: 0; transform: translateY(8px) scale(.94); transition: opacity .35s .15s, transform .5s .1s cubic-bezier(.2, .8, .2, 1); }
+  .wt-card img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+  .wt-press[aria-expanded="true"] .wt-card { opacity: 1; transform: none; }
+
+  .wt-phone .frame { position: relative; padding: calc(3.5 * var(--u)); border-radius: calc(15 * var(--u)); background: var(--frame); box-shadow: 0 18px 40px rgb(14 18 28 / .18); }
+  .wt-phone img { display: block; inline-size: 100%; block-size: auto; border-radius: calc(12 * var(--u)); }
+  .wt-phone svg { position: absolute; inset: calc(3.5 * var(--u)); inline-size: calc(100% - 7 * var(--u)); block-size: calc(100% - 7 * var(--u)); overflow: visible; }
+  .wt-phone .violet { stroke: #6172b5; }
+  .wt-phone figcaption { margin-block-start: calc(18 * var(--u)); text-align: center; text-wrap: balance; font-size: calc(16.5 * var(--u)); font-weight: 600; line-height: 1.55; color: var(--text-primary); }
+  .wt-asked-h h3 { font-size: calc(27 * var(--u)); }
+  .wt-tile { display: grid; grid-template-columns: calc(172 * var(--u)) minmax(0, 1fr); gap: calc(14 * var(--u)); align-items: center; }
+  .wt-tile img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 428 / 330; object-fit: cover; border-radius: calc(16 * var(--u)); border: 1px solid var(--border-subtle); }
+  .wt-tile figcaption { display: grid; }
+  .wt-tile b { font-size: calc(17 * var(--u)); font-weight: 600; line-height: 1.5; color: var(--text-primary); }
+  .wt-tile span { font-size: calc(14.5 * var(--u)); line-height: 1.6; color: var(--text-secondary); }
+  .wt-go { display: grid; place-items: center; block-size: calc(60 * var(--u)); border-radius: 999px; border: 2px solid var(--action-default); background: var(--action-default); color: var(--text-inverse); font-size: calc(19 * var(--u)); font-weight: 600; text-decoration: none; transition: background .5s, color .5s; }
+  .wt-live .wt-go:not(.in):not(:hover):not(:focus-visible) { background: var(--surface-default); color: var(--text-accent); }
+  .wt p.wt-end { margin: 0; text-align: center; font-size: calc(15.5 * var(--u)); }
+
+  .wt-live .wt-line { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  .wt-live [data-loop] { transition: stroke-dashoffset .9s cubic-bezier(.4, 0, .2, 1); }
+  .wt-live [data-loop]:not(.in) { opacity: 0; }
+  .wt-live [data-loop].in { stroke-dashoffset: 0; }
+  .wt-live .wt-dot { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .45s cubic-bezier(.2, .9, .3, 1); }
+  .wt-live .wt-dot.in { transform: none; }
+  .wt-live .wt-step { opacity: 0; }
+  .wt-live .wt-step.in { opacity: 1; }
+
+  @media (min-width: 62rem) {
+    .wt-stage { --u: calc(min(100cqi, 1440px) / 1440); inline-size: calc(1440 * var(--u)); block-size: calc(var(--dh) * var(--u)); }
+    .wt-b { inset-inline-start: calc(var(--dx) * var(--u)); inset-block-start: calc(var(--dy) * var(--u)); inline-size: calc(var(--dw) * var(--u)); }
+    .wt-band { inset-block-start: calc(var(--dy) * var(--u)); block-size: calc(var(--db) * var(--u)); }
+    .wt-svg.wt-m, .wt-slide { display: none; }
+    .wt-svg.wt-d { display: block; }
+    h2 { font-size: calc(62 * var(--u)); line-height: 1.3; }
+    h3 { font-size: calc(46 * var(--u)); line-height: 1.35; }
+    .wt p { margin-block-start: calc(16 * var(--u)); font-size: calc(20 * var(--u)); line-height: 1.75; }
+    .wt-head p { max-inline-size: calc(620 * var(--u)); font-size: calc(22 * var(--u)); }
+    .wt-more { font-size: calc(17 * var(--u)); margin-block-start: calc(4 * var(--u)); }
+    .wt-key li { font-size: calc(16 * var(--u)); }
+    .wt-key li::before { inline-size: calc(16 * var(--u)); block-size: calc(16 * var(--u)); }
+    .wt-heard b { font-size: calc(25 * var(--u)); line-height: 1.45; }
+    .wt-heard span { font-size: calc(19 * var(--u)); line-height: 1.6; }
+    .wt-heard li { margin-block-end: calc(16 * var(--u)); }
+    .wt-idea { block-size: calc(108 * var(--u)); }
+    .wt-idea b { font-size: calc(25 * var(--u)); }
+    .wt-idea span { font-size: calc(16.5 * var(--u)); }
+    .wt-drawn p { max-inline-size: calc(390 * var(--u)); }
+    .wt-drafts { display: contents; }
+    .wt-drafts li { position: absolute; inset-inline-start: calc(var(--dx) * var(--u)); inset-block-start: calc(var(--dy) * var(--u)); inline-size: calc(var(--dw) * var(--u)); }
+    .wt-drafts figcaption { position: static; inline-size: auto; block-size: auto; clip-path: none; margin-block-end: calc(12 * var(--u)); text-align: center; font-size: calc(17 * var(--u)); font-weight: 600; line-height: 1.75; color: var(--text-secondary); }
+    .wt-drafts img { max-block-size: none; border-width: calc(5 * var(--u)); }
+    .wt-onband h3 { font-size: calc(52 * var(--u)); }
+    .wt-quote blockquote p { font-size: calc(24 * var(--u)); line-height: 1.7; }
+    .wt-quote figcaption { font-size: calc(16 * var(--u)); }
+    .wt-press { display: block; block-size: calc(360 * var(--u)); }
+    .wt-card { position: absolute; inset-inline: calc(22 * var(--u)); inset-block-start: calc(134 * var(--u)); }
+    .wt-lab { position: absolute; inset-inline: 0; inset-block-start: calc(268 * var(--u)); text-align: center; }
+    .wt-lab b { font-size: calc(32 * var(--u)); }
+    .wt-lab span { font-size: calc(18 * var(--u)); }
+    .wt-phone .frame { padding: calc(5 * var(--u)); border-radius: calc(23 * var(--u)); }
+    .wt-phone img { border-radius: calc(18 * var(--u)); }
+    .wt-phone svg { inset: calc(5 * var(--u)); inline-size: calc(100% - 10 * var(--u)); block-size: calc(100% - 10 * var(--u)); }
+    .wt-phone figcaption { margin-block-start: calc(32 * var(--u)); font-size: calc(20 * var(--u)); }
+    .wt-asked-h h3 { font-size: calc(34 * var(--u)); }
+    .wt-tile { display: block; }
+    .wt-tile img { border-radius: calc(26 * var(--u)); }
+    .wt-tile figcaption { margin-block-start: calc(14 * var(--u)); }
+    .wt-tile b { font-size: calc(20 * var(--u)); }
+    .wt-tile span { font-size: calc(17 * var(--u)); }
+    .wt-go { block-size: calc(72 * var(--u)); font-size: calc(22 * var(--u)); }
+    .wt p.wt-end { text-align: start; font-size: calc(18 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wt-card, .wt-tangle, .wt-straight, .wt-go { transition: none; }
+  }
+</style>
