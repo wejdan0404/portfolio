@@ -3,22 +3,25 @@
    Every claim traces to the VUI report (portfolio/case-studies/vui.md and
    portfolio/vui-case-extraction-and-story-2026-12-12.md in the claude.ai Project).
    No prices or totals are shown: the report's totals do not match its own price list. */
-import { type Locale, localePath } from "../../lib/i18n";
+import { type Locale, localePath, withBase } from "../../lib/i18n";
+import VuiTiles from "./VuiTiles.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 const L = (a: string, e: string) => (ar ? a : e);
+const img = (f: string) => withBase(`/img/projects/vui/${f}.webp`);
+type Tile = [mark: string, label: string];
 
-const steps = [
-  { t: L("قراءة الموقف", "Reading the situation"), d: L("بدأت من نافذة الطلب في مكة وقت الحج والعمرة: طابور طويل، وضجيج حول السيارة، وسائق يداه على المقود.", "I started at the ordering window in Makkah during Hajj and Umrah: a long queue, noise around the car, and a driver with both hands on the wheel.") },
-  { t: L("حدود المنتج", "Drawing the product's edges"), d: L("حددت أين يعمل المساعد وماذا يقدّم: جهاز طلب صوتي في مسار السيارات، وقائمة من خمسة أصناف بأحجامها وخيارات تخصيصها.", "I set where the assistant lives and what it offers: a voice kiosk in the drive-thru lane and a five-item menu with sizes and customisations.") },
-  { t: L("شخصية المساعد", "The assistant's personality"), d: L("منحته صوتًا ودودًا ومبادرًا بلمسة مرح خفيفة، وقررت أن يكون بلا شاشة ولا وجه.", "I gave it a friendly, proactive voice with a light touch of humour, and decided it would have no screen and no face."), go: "vui-meet" },
-  { t: L("كتابة المحادثة", "Writing the conversation"), d: L("كتبت حوار الطلب كاملًا: الترحيب، والتخصيص، والمراجعة، حتى نافذة الدفع.", "I wrote the whole ordering dialogue: greeting, customisation and review, through to the payment window.") },
-  { t: L("قاعدة التأكيد", "The confirmation rule"), d: L("ربطت نوع التأكيد باحتمال الخطأ: صريح للطلب المعدّل والدفع، وضمني للطلب البسيط.", "I tied the type of confirmation to the risk of error: explicit for customised orders and payment, implicit for simple ones."), go: "vui-order" },
-  { t: L("ردود التعثر", "Repair responses"), d: L("صنّفت سوء الفهم إلى ثلاثة أنواع، وصممت لكل نوع ردًا يناسبه.", "I sorted misunderstandings into three kinds and designed a fitting response for each."), go: "vui-confuse" },
-  { t: L("إيقاع الكلام", "The rhythm of speech"), d: L("اخترت محرك التعرّف على الكلام، وحددت المفردات والمقاطعة وثلاث مهلات زمنية.", "I chose the speech-recognition engine and set the vocabulary, barge-in and three timeouts."), go: "vui-turns" },
-  { t: L("الوصول للجميع", "Access for everyone"), d: L("كتبت سيناريوهات تضمن طلبًا كاملًا بالصوت لسائق ضعيف البصر ولسائق محدود الحركة.", "I wrote scenarios that guarantee a full order by voice for a driver with low vision and a driver with limited mobility."), go: "vui-access" },
-  { t: L("خطة الاختبار", "The test plan"), d: L("خططت لاختبار «ساحر أوز» بثلاثة أدوار وأهداف قابلة للقياس، قبل بناء أي نظام.", "I planned a Wizard-of-Oz test with three roles and measurable targets, before anything is built."), go: "vui-oz" },
+const steps: { t: string; k: Tile[]; flow?: boolean; go?: string }[] = [
+  { t: L("قراءة الموقف", "Reading the situation"), k: [["queue", L("طابور", "Queue")], ["noise", L("ضجيج", "Noise")], ["wheel", L("مقود", "Wheel")]] },
+  { t: L("حدود المنتج", "Drawing the product's edges"), k: [["5", L("أصناف", "Items")], ["sizes", L("أحجام", "Sizes")], ["adjust", L("تخصيص", "Changes")]] },
+  { t: L("شخصية المساعد", "The assistant's personality"), k: [["smile", L("ودود", "Friendly")], ["bulb", L("مبادر", "Proactive")], ["noScreen", L("بلا شاشة", "No screen")]], go: "vui-meet" },
+  { t: L("كتابة المحادثة", "Writing the conversation"), k: [["speech", L("ترحيب", "Greet")], ["adjust", L("تخصيص", "Change")], ["list", L("مراجعة", "Review")], ["card", L("دفع", "Pay")]], flow: true },
+  { t: L("قاعدة التأكيد", "The confirmation rule"), k: [["check", L("معدّل: يتأكد", "Customised: asks")], ["plus", L("بسيط: يضيف", "Simple: adds")]], go: "vui-order" },
+  { t: L("ردود التعثر", "Repair responses"), k: [["none", L("لم يصل", "Nothing")], ["half", L("نصفه", "Half")], ["full", L("كله", "All of it")]], go: "vui-confuse" },
+  { t: L("إيقاع الكلام", "The rhythm of speech"), k: [["1.5", L("ث", "sec")], ["7", L("ث", "sec")], ["10", L("ث", "sec")]], go: "vui-turns" },
+  { t: L("الوصول للجميع", "Access for everyone"), k: [["noSight", L("ضعف البصر", "Low vision")], ["noHand", L("محدودية الحركة", "Limited mobility")]], go: "vui-access" },
+  { t: L("خطة الاختبار", "The test plan"), k: [["people", L("3 أدوار", "3 roles")], ["target", L("أهداف تُقاس", "Measurable targets")]], go: "vui-oz" },
 ];
 
 const D = {
@@ -102,7 +105,7 @@ const workHref = localePath(locale, "/work");
     <div class="v-w v-hgrid">
       <div class="v-htext">
         <h1>{L("مساعد صوتي يأخذ الطلب والسائق على المقود", "A voice assistant that takes the order while hands stay on the wheel")}</h1>
-        <p class="v-lede">{L("صمّمت منطق المحادثة لطلب الوجبات من نافذة السيارة في مكة وقت الحج والعمرة: متى يتأكد المساعد، وكيف يصلح سوء الفهم، ومتى يترك الكلمة للسائق.", "I designed the conversation logic for drive-thru ordering in Makkah during Hajj and Umrah: when the assistant confirms, how it repairs a misunderstanding, and when it gives the driver the turn.")}</p>
+        <p class="v-lede">{L("صمّمت منطق المحادثة: متى يتأكد، وكيف يصلح سوء الفهم، ومتى يسكت.", "I designed the conversation logic: when it confirms, how it repairs a misunderstanding, and when it stays quiet.")}</p>
         <ul class="v-meta">
           <li>{L("تصميم محادثة", "Conversation design")}</li>
           <li>{L("طبقة التعرّف على الكلام", "Speech-recognition layer")}</li>
@@ -141,7 +144,7 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec" id="vui-work">
     <div class="v-w">
       <div class="v-whead">
-        <div><h2>{L("رحلة التصميم", "The design journey")}</h2><p class="v-lead v-lead-tight">{L("تسع محطات، من قراءة الموقف حتى خطة الاختبار. المحطات الملونة لها تجربة تفاعلية في هذه الصفحة.", "Nine stops, from reading the situation to the test plan. The filled stops have an interactive demo on this page.")}</p></div>
+        <div><h2>{L("رحلة التصميم", "The design journey")}</h2><p class="v-lead v-lead-tight">{L("تسع محطات. الملوّنة لها تجربة في هذه الصفحة.", "Nine stops. The filled ones have a demo on this page.")}</p></div>
         <div class="v-out"><span class="v-num">22</span><span>{L("صفحة مواصفة تصميم", "pages of design specification")}<br />{L("من السيناريو حتى خطة الاختبار", "from scenarios to the test plan")}</span></div>
       </div>
       <div class="v-lane">
@@ -150,7 +153,7 @@ const workHref = localePath(locale, "/work");
         <ol class="v-steps">
           {steps.map((s, i) => (
             <li class={s.go ? "is-try" : ""} data-n={i + 1}>
-              <b>{s.t}</b><p>{s.d}</p>
+              <b>{s.t}</b><VuiTiles items={s.k} flow={s.flow} />
               {s.go && <a href={`#${s.go}`}>{L("إلى التجربة", "To the demo")}</a>}
             </li>
           ))}
@@ -163,11 +166,11 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-subtle">
     <div class="v-w">
       <h2>{L("كل قرار يبدأ من مقعد السائق", "Every decision starts in the driver's seat")}</h2>
-      <p class="v-lead">{L("لحظة الطلب قصيرة، والصوت هو الواجهة الوحيدة بين السائق والمطعم.", "The ordering moment is short, and voice is the only interface between driver and restaurant.")}</p>
+      <p class="v-lead">{L("الصوت هو الواجهة الوحيدة بين السائق والمطعم.", "Voice is the only interface between driver and restaurant.")}</p>
       <div class="v-conds">
-        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="22" class="c-stroke"/><path d="M8 29h42M29 29v22" class="c-stroke"/><circle cx="29" cy="29" r="6" class="c-fill2"/></svg><div><b>{L("اليدان على المقود", "Hands on the wheel")}</b><span>{L("الطلب كله بالصوت، بلا ضغط على شاشة.", "The whole order happens by voice, with no screen to tap.")}</span></div></div>
-        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><g class="c-fill"><rect x="6" y="22" width="6" height="14" rx="3"/><rect x="16" y="12" width="6" height="34" rx="3"/><rect x="26" y="6" width="6" height="46" rx="3"/><rect x="36" y="16" width="6" height="26" rx="3"/><rect x="46" y="24" width="6" height="10" rx="3"/></g></svg><div><b>{L("ضجيج حول السيارة", "Noise around the car")}</b><span>{L("المحرك والطريق يصعّبان التقاط الكلام.", "Engines and traffic make speech harder to catch.")}</span></div></div>
-        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><g class="c-fill2"><rect x="2" y="30" width="16" height="12" rx="5"/><rect x="21" y="30" width="16" height="12" rx="5"/></g><rect x="40" y="26" width="16" height="16" rx="5" class="c-fill"/></svg><div><b>{L("طابور المواسم", "Seasonal queues")}</b><span>{L("زوار الحج والعمرة يرفعون الضغط على نافذة الطلب.", "Hajj and Umrah visitors add pressure at the ordering window.")}</span></div></div>
+        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="22" class="c-stroke"/><path d="M8 29h42M29 29v22" class="c-stroke"/><circle cx="29" cy="29" r="6" class="c-fill2"/></svg><div><b>{L("اليدان على المقود", "Hands on the wheel")}</b></div><img class="v-pic" src={img("voice")} alt={L("الطلب كله بالصوت، بلا ضغط على شاشة.", "The whole order happens by voice, with no screen to tap.")} width="726" height="225" loading="lazy" decoding="async" /></div>
+        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><g class="c-fill"><rect x="6" y="22" width="6" height="14" rx="3"/><rect x="16" y="12" width="6" height="34" rx="3"/><rect x="26" y="6" width="6" height="46" rx="3"/><rect x="36" y="16" width="6" height="26" rx="3"/><rect x="46" y="24" width="6" height="10" rx="3"/></g></svg><div><b>{L("ضجيج حول السيارة", "Noise around the car")}</b></div><img class="v-pic" src={img("noise")} alt={L("المحرك والطريق يصعّبان التقاط الكلام.", "Engines and traffic make speech harder to catch.")} width="726" height="240" loading="lazy" decoding="async" /></div>
+        <div class="v-cond"><svg viewBox="0 0 58 58" aria-hidden="true"><g class="c-fill2"><rect x="2" y="30" width="16" height="12" rx="5"/><rect x="21" y="30" width="16" height="12" rx="5"/></g><rect x="40" y="26" width="16" height="16" rx="5" class="c-fill"/></svg><div><b>{L("طابور المواسم", "Seasonal queues")}</b></div><svg class="v-queue" viewBox="0 0 300 46" role="img" aria-label={L("زوار الحج والعمرة يرفعون الضغط على نافذة الطلب.", "Hajj and Umrah visitors add pressure at the ordering window.")}>{[0, 61, 122, 183, 244].map((x) => <g transform={`translate(${x} 8)`}><path d="M3 22 C3 14 8 11 14 10 L19 4 C21 2 23 2 26 2 L36 2 C39 2 41 3 43 6 L46 10 C50 11 52 14 52 22 Z" class="m-body"/><rect x="21" y="5" width="8" height="5" rx="1.5" class="m-glass"/><rect x="31" y="5" width="9" height="5" rx="1.5" class="m-glass"/><circle cx="14" cy="23" r="5" class="m-tyre"/><circle cx="42" cy="23" r="5" class="m-tyre"/></g>)}</svg></div>
       </div>
     </div>
   </section>
@@ -176,7 +179,7 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-stage" id="vui-meet">
     <div class="v-w">
       <h2>{L("تعرّف على المساعد", "Meet the assistant")}</h2>
-      <p class="v-lead">{L("بلا شاشة ولا وجه: صوته هو كل شخصيته. لذلك صمّمت شخصيته بعناية، من طريقة الترحيب حتى طريقة الاقتراح.", "No screen and no face: its voice is its whole personality, so I designed that personality with care, from how it greets to how it suggests.")}</p>
+      <p class="v-lead">{L("بلا شاشة ولا وجه: صوته هو كل شخصيته.", "No screen and no face: its voice is its whole personality.")}</p>
       <div class="v-mgrid">
         <div class="v-orbwrap" data-orbw>
           <span class="v-orbcap">{L("لكل صفة جملة بأسلوبها", "Each trait has a line in its own voice")}</span>
@@ -198,15 +201,15 @@ const workHref = localePath(locale, "/work");
 
       <h3 class="v-sub3">{L("لمن يتكلم؟", "Who it talks to")}</h3>
       <div class="v-two">
-        <div class="v-dcard"><b>{L("العائلات والشباب", "Families and young people")}</b><span>{L("يبحثون عن تجربة سريعة وسهلة، ويناسبهم الترحيب الودود واللمسة المرحة.", "Looking for a quick, easy experience; the warm greeting and light humour suit them.")}</span></div>
-        <div class="v-dcard"><b>{L("المستعجلون", "People in a hurry")}</b><span>{L("يريدون طلبًا سريعًا ودقيقًا بلا وقت ضائع، فيناسبهم الوضوح والاحتراف.", "They want a fast, accurate order with no wasted time; clarity and professionalism suit them.")}</span></div>
+        <div class="v-dcard"><b>{L("العائلات والشباب", "Families and young people")}</b><VuiTiles items={[["fast", L("سريع", "Quick")], ["easy", L("سهل", "Easy")], ["smile", L("ودود", "Friendly")]]} /></div>
+        <div class="v-dcard"><b>{L("المستعجلون", "People in a hurry")}</b><VuiTiles items={[["fast", L("سريع", "Fast")], ["target", L("دقيق", "Accurate")], ["check", L("واضح", "Clear")]]} /></div>
       </div>
 
       <h3 class="v-sub3">{L("لماذا بلا شاشة ولا وجه؟", "Why no screen and no face?")}</h3>
       <div class="v-three">
-        <div class="v-dcard"><b>{L("اليدان على المقود", "Hands on the wheel")}</b><span>{L("اللمس غير عملي لسائق داخل سيارته، والقناة الصوتية تكفيه.", "Touch is impractical from the driver's seat; the voice channel is enough.")}</span></div>
-        <div class="v-dcard"><b>{L("أقل تشتيت", "Fewer distractions")}</b><span>{L("أكثر من طريقة إدخال تعقّد الطلب في مكان سريع مثل نافذة الطلب.", "Several input methods would complicate ordering in a fast setting like the drive-thru.")}</span></div>
-        <div class="v-dcard"><b>{L("صورة رمزية لا تضيف شيئًا", "An avatar adds nothing")}</b><span>{L("الهدف طلب أسرع، والأفاتار لا يخدم هذا الهدف. التأكيد الشفهي يعوّض عن أي عنصر مرئي.", "The goal is a faster order and an avatar doesn't serve it; spoken confirmation replaces any visual cue.")}</span></div>
+        <div class="v-dcard"><b>{L("اليدان على المقود", "Hands on the wheel")}</b><VuiTiles items={[["noHand", L("بلا لمس", "No touch")], ["voice", L("صوت يكفي", "Voice is enough")]]} /></div>
+        <div class="v-dcard"><b>{L("أقل تشتيت", "Fewer distractions")}</b><VuiTiles items={[["mic", L("مدخل واحد", "One input")]]} /></div>
+        <div class="v-dcard"><b>{L("صورة رمزية لا تضيف شيئًا", "An avatar adds nothing")}</b><VuiTiles items={[["noFace", L("بلا صورة", "No avatar")], ["voice", L("تأكيد شفهي", "Spoken confirmation")]]} /></div>
       </div>
 
       <h3 class="v-sub3">{L("مواصفات المساعد", "Assistant specification")}</h3>
@@ -227,7 +230,10 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec" id="vui-order">
     <div class="v-w">
       <h2>{L("لعبة الطلب: متى يتأكد المساعد؟", "The ordering game: when does it confirm?")}</h2>
-      <p class="v-lead">{L("التأكيد بعد كل جملة يبطّئ الطابور، وتركه يزيد الأخطاء. قررت أن يشتد التأكيد كلما زاد احتمال الخطأ. كل صنف من القائمة يحرّك المؤشر.", "Confirming every sentence slows the queue; skipping it adds errors. I made confirmation tighten as the chance of error grows. Each menu item moves the meter.")}</p>
+      <div class="v-pair">
+        <figure><img class="v-pic is-dir" src={img("confirm-implicit")} alt="" width="733" height="246" loading="lazy" decoding="async" /><figcaption>{L("خطأ قليل: يضيف ويكمل", "Low risk: adds and moves on")}</figcaption></figure>
+        <figure><img class="v-pic is-dir" src={img("confirm-explicit")} alt="" width="1099" height="440" loading="lazy" decoding="async" /><figcaption>{L("خطأ محتمل: يقف ويتأكد", "Likely error: stops and checks")}</figcaption></figure>
+      </div>
       <div class="v-game">
         <div>
           <div class="v-menu" data-menu>
@@ -248,14 +254,14 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-subtle" id="vui-confuse">
     <div class="v-w">
       <h2>{L("جمل تربك المساعد", "Sentences that trip the assistant")}</h2>
-      <p class="v-lead">{L("بدل رسالة «لم أفهم» واحدة لكل مشكلة، صنّفت التعثر بحسب كم فهم المساعد فعلًا. كل جملة تكشف ردها عند الضغط عليها.", "Instead of one “I didn't understand” for every problem, I classified breakdowns by how much the assistant actually understood. Each sentence reveals its response when opened.")}</p>
+      <p class="v-lead">{L("لكل تعثر رد، بحسب كم وصل من الجملة.", "Each breakdown gets its own response, by how much of the sentence came through.")}</p>
       <div class="v-picks" data-picks>
         {D.picks.map((p, i) => (
           <button type="button" class="v-pick" aria-expanded="false" data-i={i}>
             <span class="v-ring" aria-hidden="true"><svg viewBox="0 0 86 86"><circle class="r-bg" cx="43" cy="43" r="36"/><circle class="r-fg" cx="43" cy="43" r="36"/></svg><b>?</b></span>
             <span class="v-q">{p.u}</span>
             <span class="v-hint">{D.pickHint}</span>
-            <span class="v-ans"><span class="v-h3">{p.h}</span><span class="v-say v-say-dark">{p.a}</span><span class="v-why">{p.w}</span></span>
+            <span class="v-ans"><span class="v-h3">{p.h}</span><span class="v-say v-say-dark">{p.a}</span><img class="v-pic v-got is-dir" src={img(["heard-none", "heard-half", "heard-changed"][i])} alt={p.w} width="726" height={[245, 223, 225][i]} loading="lazy" decoding="async" /></span>
           </button>
         ))}
       </div>
@@ -266,7 +272,11 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-stage" id="vui-turns">
     <div class="v-w">
       <h2>{L("ضغطة للكلام: من يملك الدور؟", "Hold to talk: who holds the turn?")}</h2>
-      <p class="v-lead">{L("حددت ثلاث مهلات تضبط إيقاع المحادثة. الضغط المطوّل على الزر يمثّل كلام السائق، والإفلات يمثّل سكوته. وبلا أي ضغط، يبادر المساعد بعد عشر ثوانٍ.", "I set three timeouts that pace the conversation. Holding the button stands for the driver speaking; letting go is silence. With no press at all, the assistant follows up after ten seconds.")}</p>
+      <ol class="v-times" role="list">
+        <li style="--w:15%"><b><bdi>1.5</bdi> {L("ث", "s")}</b><i aria-hidden="true"></i><span>{L("سكت، فيبدأ الرد", "Silence, so the reply starts")}</span></li>
+        <li style="--w:70%"><b><bdi>7</bdi> {L("ث", "s")}</b><i aria-hidden="true"></i><span>{L("أطول كلام متواصل", "Longest unbroken speech")}</span></li>
+        <li style="--w:100%"><b><bdi>10</bdi> {L("ث", "s")}</b><i aria-hidden="true"></i><span>{L("لا كلام، فيبادر المساعد", "No speech, so it follows up")}</span></li>
+      </ol>
       <div class="v-lab2">
         <div><button type="button" class="v-mic" data-mic aria-describedby="vui-miclab">{D.ev.idleBtn}</button><p class="v-miclab" id="vui-miclab">{L("بالماوس أو اللمس أو مفتاح المسافة", "Mouse, touch or the space bar")}</p></div>
         <div>
@@ -283,7 +293,7 @@ const workHref = localePath(locale, "/work");
       <div class="v-barge">
         <div>
           <h3 class="v-sub3 v-sub3-flush">{L("المقاطعة مفعّلة", "Barge-in is on")}</h3>
-          <p class="v-lead v-lead-tight">{L("السائق لا ينتظر حتى ينهي المساعد جملته. إطفاء المقاطعة يكشف الفرق.", "The driver doesn't wait for the assistant to finish. Turning barge-in off shows the difference.")}</p>
+          <img class="v-pic v-cut is-dir" src={img("barge-in")} alt={L("كلام المساعد يتوقف لحظة يبدأ السائق.", "The assistant's speech stops the moment the driver starts.")} width="1094" height="228" loading="lazy" decoding="async" />
           <button type="button" class="v-sw" data-sw role="switch" aria-checked="true"><i aria-hidden="true"></i>{L("السماح بالمقاطعة", "Allow barge-in")}</button>
           <div class="v-bctl"><button type="button" class="v-btn v-btn-on-dark" data-bplay>{L("تشغيل السؤال", "Play the question")}</button><button type="button" class="v-btn v-btn-solid-dark" data-bcut>{L("مقاطعة: «غيّر المشروب لسبرايت»", "Cut in: “Change the drink to a Sprite”")}</button></div>
         </div>
@@ -296,10 +306,10 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec" id="vui-access">
     <div class="v-w">
       <h2>{L("سائقون لا يعتمدون على الرؤية أو الحركة", "Drivers who can't rely on sight or reach")}</h2>
-      <p class="v-lead">{L("كتبت سيناريوهات تضمن أن الطلب يكتمل بالصوت وحده، من أول جملة حتى التأكيد.", "I wrote scenarios that make sure an order can be completed by voice alone, from the first sentence to confirmation.")}</p>
+      <p class="v-lead">{L("الطلب كله بالصوت، من أول جملة حتى التأكيد.", "The whole order by voice, from the first sentence to confirmation.")}</p>
       <div class="v-two">
-        <div class="v-person"><b>{L("سائق ضعيف البصر", "A driver with low vision")}</b><span>{L("لا يرى لوحة القائمة. المساعد يعيد الطلب كاملًا بصوته، ويعرض خيارات التخصيص شفهيًا.", "Can't read the menu board. The assistant reads the whole order back and offers customisations out loud.")}</span><span class="v-say v-say-dark">{L("«أضفت وجبة بيق ماك مع بطاطس كبيرة وسبرايت. هل تريد إزالة المخلل أو إضافة جبنة؟»", "“I've added a Big Mac meal with large fries and a Sprite. Would you like to remove the pickles or add cheddar?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="v-person"><b>{L("سائق محدود الحركة", "A driver with limited mobility")}</b><span>{L("يقود سيارة مهيأة لاحتياجه، ولا يستطيع الوصول إلى جهاز الطلب. يكمل الطلب والتعديل والتأكيد بصوته.", "Drives an adapted vehicle and can't reach the kiosk. Ordering, changes and confirmation all happen by voice.")}</span><span class="v-say v-say-dark">{L("«أهلًا بك، سأجعل طلبك سهلًا قدر الإمكان. ماذا تحب أن تطلب اليوم؟»", "“Welcome! I'm here to make your ordering experience as easy as possible. What would you like to order today?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="v-person"><b>{L("سائق ضعيف البصر", "A driver with low vision")}</b><VuiTiles items={[["noSight", L("لا يرى القائمة", "Can't see the menu")], ["voice", L("يسمع طلبه كاملًا", "Hears the full order")]]} /><span class="v-say v-say-dark">{L("«أضفت وجبة بيق ماك مع بطاطس كبيرة وسبرايت. هل تريد إزالة المخلل أو إضافة جبنة؟»", "“I've added a Big Mac meal with large fries and a Sprite. Would you like to remove the pickles or add cheddar?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="v-person"><b>{L("سائق محدود الحركة", "A driver with limited mobility")}</b><VuiTiles items={[["noHand", L("لا يصل إلى الجهاز", "Can't reach the kiosk")], ["mic", L("يطلب ويؤكد بصوته", "Orders and confirms by voice")]]} /><span class="v-say v-say-dark">{L("«أهلًا بك، سأجعل طلبك سهلًا قدر الإمكان. ماذا تحب أن تطلب اليوم؟»", "“Welcome! I'm here to make your ordering experience as easy as possible. What would you like to order today?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       </div>
     </div>
   </section>
@@ -308,7 +318,7 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-subtle" id="vui-oz">
     <div class="v-w">
       <h2>{L("من خلف الستارة؟", "Who's behind the curtain?")}</h2>
-      <p class="v-lead">{L("خطّطت لاختبار «ساحر أوز»: شخص يؤدي دور المساعد من خلف ستار، فنختبر المحادثة قبل بناء أي نظام.", "I planned a Wizard-of-Oz test: a person plays the assistant from behind a curtain, so the conversation is tested before anything is built.")}</p>
+      <p class="v-lead">{L("إنسان يؤدي دور المساعد، قبل بناء أي نظام.", "A person plays the assistant, before anything is built.")}</p>
       <div class="v-ozg">
         <div>
           <div class="v-stage2" data-st2 id="vui-st2">
@@ -323,7 +333,7 @@ const workHref = localePath(locale, "/work");
         </div>
         <div class="v-goal">
           <span class="v-ring v-ring-lg" aria-hidden="true"><svg viewBox="0 0 86 86"><circle class="r-bg" cx="43" cy="43" r="36"/><circle class="r-fg" data-goal cx="43" cy="43" r="36"/></svg><b>90%</b></span>
-          <div><span class="v-pill">{L("هدف الخطة، لا نتيجة", "A target in the plan, not a result")}</span><p>{L("من السيناريوهات تمضي دون التباس. ويكشف الاختبار المفردات الناقصة، ومدى نجاح ردود التعثر.", "of scenarios should progress without confusion. The test also finds missing vocabulary and checks whether repair responses work.")}</p></div>
+          <div><span class="v-pill">{L("هدف الخطة، لا نتيجة", "A target in the plan, not a result")}</span><p>{L("من السيناريوهات دون التباس", "of scenarios without confusion")}</p><VuiTiles items={[["page", L("مفردات ناقصة", "Missing words")], ["speech", L("ردود التعثر", "Repair responses")]]} /></div>
         </div>
       </div>
     </div>
@@ -333,8 +343,8 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-close">
     <div class="v-w">
       <div class="v-cg">
-        <div><h2 class="v-h2s">{L("ما يميّز هذا التصميم", "What sets this design apart")}</h2><ul><li>{L("التأكيد يشتد ويخف بحسب احتمال الخطأ، فلا يتباطأ الطابور.", "Confirmation tightens and relaxes with error risk, so the queue keeps moving.")}</li><li>{L("لكل نوع من سوء الفهم رد مختلف، بدل رسالة خطأ واحدة.", "Each kind of misunderstanding has its own response, not one error message.")}</li><li>{L("أرقام واضحة لإيقاع المحادثة، لكل رقم سبب.", "Clear numbers set the conversation's rhythm, each with a reason.")}</li></ul></div>
-        <div><h2 class="v-h2s">{L("ما أطوّره في النسخة القادمة", "What I'd develop next")}</h2><ul><li>{L("كتابة الحوارات بالعربية وبلهجات زوار مكة، واختبار المفردات عليها.", "Writing the dialogues in Arabic and in the dialects of Makkah's visitors, and testing the vocabulary on them.")}</li><li>{L("تنفيذ اختبار «ساحر أوز» مع سائقين حقيقيين.", "Running the Wizard-of-Oz test with real drivers.")}</li><li>{L("حسم بديل للسائق الذي لا يسمع جيدًا.", "Settling an alternative for drivers who don't hear well.")}</li></ul></div>
+        <div><h2 class="v-h2s">{L("ما يميّز هذا التصميم", "What sets this design apart")}</h2><ul><li>{L("تأكيد بقدر احتمال الخطأ", "Confirmation that matches the risk")}</li><li>{L("رد مختلف لكل سوء فهم", "A different response for each misunderstanding")}</li><li>{L("مهلة واضحة لكل دور", "A clear timeout for every turn")}</li></ul></div>
+        <div><h2 class="v-h2s">{L("ما أطوّره في النسخة القادمة", "What I'd develop next")}</h2><ul><li>{L("حوارات بلهجات زوار مكة", "Dialogues in the dialects of Makkah's visitors")}</li><li>{L("اختبار مع سائقين حقيقيين", "A test with real drivers")}</li><li>{L("بديل للسائق الذي لا يسمع جيدًا", "An alternative for drivers who don't hear well")}</li></ul></div>
       </div>
       <div class="v-foot"><span>{L("تصوّر أكاديمي، غير مرتبط بأي علامة تجارية.", "An academic concept, not affiliated with any brand.")}</span><a class="v-btn v-btn-light" href={workHref}>{L("كل المشاريع", "All projects")}</a></div>
     </div>
@@ -536,12 +546,11 @@ const workHref = localePath(locale, "/work");
   .v-steps li::before { content: attr(data-n); position: absolute; inset-block-start: 16px; inset-inline-start: 0; inline-size: 42px; block-size: 42px; border-radius: 50%; background: var(--surface-default); border: 3px solid var(--brand-primary); display: grid; place-items: center; font: 600 16px var(--font-latin); color: var(--text-primary); }
   .v-steps li.is-try::before { background: var(--brand-primary); color: var(--v-white); }
   .v-steps b { display: block; font-family: var(--font-heading); font-size: 21px; margin-block-end: 4px; }
-  .v-steps p { color: var(--text-secondary); font-size: 15px; line-height: 1.65; margin: 0; }
   .v-steps a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: 14px; color: var(--text-accent); text-decoration: underline; text-underline-offset: 4px; }
 
   /* setting */
   .v-conds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .v-cond { background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 26px; padding: 26px; display: flex; gap: 16px; align-items: flex-start; }
+  .v-cond { flex-wrap: wrap; background: var(--surface-elevated); border: 1px solid var(--border-subtle); border-radius: 26px; padding: 26px; display: flex; gap: 16px; align-items: center; }
   .v-cond svg { flex: none; inline-size: 58px; block-size: 58px; animation: v-bob 3s ease-in-out infinite; }
   .v-cond:nth-child(2) svg { animation-delay: .5s; } .v-cond:nth-child(3) svg { animation-delay: 1s; }
   @keyframes v-bob { 50% { transform: translateY(-4px); } }
@@ -627,10 +636,9 @@ const workHref = localePath(locale, "/work");
   .v-q { font-size: 20px; font-weight: 600; }
   .v-hint { font-size: 14px; color: var(--text-accent); }
   .v-ans { display: flex; flex-direction: column; gap: 6px; max-block-size: 0; overflow: hidden; opacity: 0; transition: max-block-size .5s, opacity .4s; }
-  .v-pick[aria-expanded="true"] .v-ans { max-block-size: 320px; opacity: 1; }
+  .v-pick[aria-expanded="true"] .v-ans { max-block-size: 460px; opacity: 1; }
   .v-h3 { font-size: 22px; }
   .v-ans .v-say { background: var(--surface-inverse); color: var(--text-inverse); font-size: 16px; align-self: flex-start; }
-  .v-why { font-size: 15px; color: var(--text-secondary); }
 
   /* turn-taking */
   .v-lab2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center; }
@@ -701,6 +709,33 @@ const workHref = localePath(locale, "/work");
   .v-cg li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: 9px; inline-size: 12px; block-size: 12px; background: var(--v-sky); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
   .v-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-block-start: 64px; padding-block-start: 28px; border-block-start: 1px solid color-mix(in oklab, var(--v-sky) 30%, transparent); font-size: 14px; color: var(--v-ondark3); }
 
+  /* short words and drawings in place of the long paragraphs */
+  .vui .v-tiles { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 12px 0 8px; }
+  .vui .v-tiles.is-flow { gap: 6px; }
+  .vui .v-tiles li { display: grid; justify-items: center; gap: 4px; min-inline-size: 82px; margin: 0; padding: 12px 12px 9px; border-radius: 18px; background: linear-gradient(var(--v-white), color-mix(in oklab, var(--v-sky) 28%, var(--v-white))); box-shadow: 0 5px 0 color-mix(in oklab, var(--v-sky) 82%, var(--v-white)), 0 0 0 1px color-mix(in oklab, var(--v-sky) 62%, var(--v-white)); color: var(--v-ink); font-size: 15px; font-weight: 600; line-height: 1.5; text-align: center; }
+  .vui .v-tiles.is-flow li { min-inline-size: 66px; padding-inline: 8px; }
+  .vui .v-tiles li::before { content: none; }
+  .vui .v-tiles span { color: inherit; font-size: inherit; }
+  .vui .v-tiles svg { inline-size: 32px; block-size: 32px; fill: none; stroke: var(--v-violet); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .vui .v-tiles b { display: block; margin: 0; font: 600 25px/32px var(--font-latin); color: var(--v-violet); }
+  .vui .v-dcard .v-tiles li { background: color-mix(in oklab, var(--v-white) 12%, var(--v-stage)); box-shadow: 0 5px 0 color-mix(in oklab, var(--v-ink) 62%, var(--v-stage)); color: var(--v-ondark); }
+  .vui .v-dcard .v-tiles svg { stroke: var(--v-sky); }
+  .v-pic { display: block; inline-size: 100%; block-size: auto; }
+  /* the pictures read from the start side; the Arabic order is the drawn one */
+  [dir="ltr"] .vui .v-pic.is-dir, [dir="rtl"] .vui .v-tiles svg.is-dir { transform: scaleX(-1); }
+  .v-cond > .v-pic { margin-block-start: 6px; }
+  .v-cond > svg.v-queue { flex: 0 0 100%; inline-size: 100%; block-size: auto; align-self: center; padding-inline: 6px; animation: none; }
+  .v-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: end; max-inline-size: 760px; margin-block: 18px 38px; }
+  .v-pair figure { margin: 0; }
+  .v-pair figcaption { margin-block-start: 8px; text-align: center; font-size: 18px; font-weight: 600; }
+  .v-got { margin-block-start: 12px; }
+  .v-cut { margin-block: 12px 4px; }
+  .v-times { list-style: none; display: grid; gap: 14px; max-inline-size: 760px; padding: 0; margin: 22px 0 48px; }
+  .v-times li { display: grid; grid-template-columns: 86px minmax(0, 1fr) 230px; gap: 18px; align-items: center; }
+  .v-times b { font-size: 27px; font-weight: 600; }
+  .v-times i { inline-size: var(--w); block-size: 18px; border-radius: 9px; background: linear-gradient(var(--v-sky), color-mix(in oklab, var(--v-violet) 28%, var(--v-sky))); box-shadow: 0 5px 0 var(--v-violet); }
+  .v-times span { font-size: 18px; }
+
   @media (max-width: 820px) {
     .v-hgrid, .v-mgrid, .v-game, .v-lab2, .v-barge, .v-ozg, .v-cg, .v-two, .v-three, .v-picks, .v-conds { grid-template-columns: minmax(0, 1fr); }
     .v-htext { padding-block-end: 10px; }
@@ -715,6 +750,19 @@ const workHref = localePath(locale, "/work");
     .v-mic { inline-size: 140px; block-size: 140px; }
     .v-d { inline-size: 62px; block-size: 62px; font-size: 18px; }
     .v-chat { block-size: 380px; }
+    .v-cond { padding: 18px; }
+    .v-goal { padding: 22px; gap: 16px; }
+    .v-goal > div { min-inline-size: 0; }
+    .v-cond svg { inline-size: 44px; block-size: 44px; }
+    .vui .v-tiles { gap: 9px 8px; margin-block: 8px 6px; }
+    .vui .v-tiles li, .vui .v-tiles.is-flow li { display: flex; align-items: center; gap: 7px; min-inline-size: 0; padding: 7px 11px; border-radius: 14px; }
+    .vui .v-tiles svg { inline-size: 23px; block-size: 23px; }
+    .vui .v-tiles b { font-size: 19px; line-height: 1.3; }
+    .v-pair { gap: 14px; }
+    .v-pair figcaption { font-size: 15px; }
+    .v-times li { grid-template-columns: 70px minmax(0, 1fr); gap: 6px 18px; }
+    .v-times span { grid-column: 2; font-size: 16px; }
+    .v-times b { font-size: 23px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .vui *, .vui *::before, .vui *::after { animation: none !important; transition: none !important; }
