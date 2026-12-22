@@ -50,7 +50,7 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 :root[data-theme="light"] .cf-chip input:checked + span { color: #fff; }
 .cf-chip input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
-.cf-hp { position: absolute; inset-inline-start: -9999px; inline-size: 1px; block-size: 1px; overflow: hidden; }
+.cf-hp { display: none; }
 .cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 .cf-submit, .cf-ghost { display: inline-flex; align-items: center; justify-content: center; min-block-size: 52px; padding-inline: 28px; border-radius: var(--radius-pill);
   font: inherit; font-weight: 600; cursor: pointer; }
@@ -61,6 +61,8 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 .cf-submit:active { transform: scale(.97); }
 .cf-submit:focus-visible, .cf-ghost:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .cf-note { margin: 0; color: var(--text-muted); font-size: .875rem; }
+.cf-privacy { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--text-accent); font-weight: 600; text-underline-offset: 4px; }
+.cf-privacy:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
 .cf-fail { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--status-surface-error); color: var(--status-error); }
 .cf-fail a { color: inherit; font-weight: 600; }
 
@@ -76,7 +78,7 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 .cf-preview { margin: 0; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--status-warning); background: var(--status-surface-warning); color: var(--text-primary); outline: none; }
 .cf-preview b { color: var(--status-warning); }
 .cf-topics .cf-field { margin-block-start: var(--space-3); }
-.cf-topics[aria-invalid="true"] .cf-chip span { border-color: var(--status-error); }
+.cf-topics[data-invalid] .cf-chip span { border-color: var(--status-error); }
 .cf input[type="tel"] { inline-size: 100%; min-block-size: 52px; padding: 12px 16px; border-radius: 14px; font: inherit; font-size: 1rem;
   color: var(--text-primary); background: var(--surface-default); border: 1px solid var(--border-strong); }
 .cf input[type="tel"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

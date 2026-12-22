@@ -14,27 +14,37 @@ const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const t = ar ? {
   locale: "ar", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.ar })),
-  serviceLabel: "نوع الخدمة", ideaLabel: "فكرة المشروع", ideaHint: "جملتان أو ثلاث تكفي: ما المشروع، وما المطلوب مني.",
-  ideaPh: "مثال: تطبيق حجز مواعيد، والمستخدمون يتعثرون عند خطوة الدفع.",
+  kindLabel: "موضوع الرسالة", kinds: [{ id: "job", label: "وظيفة" }, { id: "project", label: "مشروع" }, { id: "question", label: "سؤال" }],
+  serviceLabel: "نوع الخدمة", nameLabel: "الاسم",
+  message: {
+    job: { label: "عن الوظيفة", hint: "الجهة، والمسمّى الوظيفي، ومكان العمل، ورابط الإعلان إن وُجد." },
+    project: { label: "فكرة المشروع", hint: "جملتان أو ثلاث تكفي: ما المشروع، وما المطلوب مني." },
+    question: { label: "الرسالة", hint: "جملة أو جملتان تكفي." },
+  },
   methodLabel: "طريقة التواصل", methodEmail: "البريد الإلكتروني", methodWhatsapp: "واتساب", email: "البريد الإلكتروني", phone: "رقم واتساب",
-  required: "كل الحقول مطلوبة.", send: "إرسال الطلب", sending: "جارٍ الإرسال…",
-  note: "الطلب يوصلني مباشرة وأرد عليه بنفسي. لا شي يُدفع من الموقع.",
-  errService: "نوع الخدمة مطلوب.", errIdea: "الفكرة قصيرة، وجملتان تساعدان في فهم المطلوب.",
+  required: "كل الحقول مطلوبة.", send: "إرسال الرسالة", sending: "جارٍ الإرسال…",
+  note: "الرسالة توصلني مباشرة، وأستخدم بياناتها للرد فقط.", privacy: "الخصوصية",
+  errKind: "موضوع الرسالة مطلوب.", errService: "نوع الخدمة مطلوب.", errName: "الاسم مطلوب.", errIdea: "الرسالة قصيرة، وجملة أو جملتان تساعدان في فهم المطلوب.",
   errEmail: "البريد الإلكتروني غير مكتمل، مثل name@example.com.", errPhone: "رقم واتساب غير صالح، مثل +966 5X XXX XXXX.",
-  sentTitle: "وصل طلبك", sentBody: "أرد عليك عبر وسيلة التواصل التي أدخلتها.", another: "طلب آخر",
-  failed: "تعذّر إرسال الطلب، والبيانات باقية في النموذج للمحاولة مرة ثانية. البريد المباشر:", subjectPrefix: "طلب خدمة",
+  sentTitle: "وصلت رسالتك", sentBody: "أرد عليك عبر وسيلة التواصل التي أدخلتها.", another: "رسالة أخرى",
+  failed: "تعذّر إرسال الرسالة، والبيانات باقية في النموذج للمحاولة مرة ثانية. البريد المباشر:", subjectPrefix: "رسالة من الموقع",
   previewBadge: "معاينة فقط", previewText: "الإرسال غير مفعّل في هذه النسخة، ولن يُرسل شي.", previewSent: "لم يُرسل شي. الإرسال غير مفعّل بعد.",
 } : {
   locale: "en", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.en })),
-  serviceLabel: "Type of service", ideaLabel: "Project idea", ideaHint: "Two or three sentences are enough: what the project is, and what you need from me.",
-  ideaPh: "Example: a booking app where users get stuck at the payment step.",
+  kindLabel: "What is this about?", kinds: [{ id: "job", label: "A role" }, { id: "project", label: "A project" }, { id: "question", label: "A question" }],
+  serviceLabel: "Type of service", nameLabel: "Name",
+  message: {
+    job: { label: "About the role", hint: "The company, the job title, where it is based, and a link to the posting if there is one." },
+    project: { label: "Project idea", hint: "Two or three sentences are enough: what the project is, and what you need from me." },
+    question: { label: "Message", hint: "A sentence or two is enough." },
+  },
   methodLabel: "How to reach you", methodEmail: "Email", methodWhatsapp: "WhatsApp", email: "Email address", phone: "WhatsApp number",
-  required: "All fields are required.", send: "Send request", sending: "Sending…",
-  note: "The request reaches me directly and I reply myself. Nothing is paid on this site.",
-  errService: "Please pick a type of service.", errIdea: "That is a little short; two sentences help me understand the request.",
+  required: "All fields are required.", send: "Send message", sending: "Sending…",
+  note: "Your message reaches me directly, and I use these details only to reply.", privacy: "Privacy",
+  errKind: "Please choose what this is about.", errService: "Please pick a type of service.", errName: "Please add a name.", errIdea: "That is a little short; a sentence or two helps me understand.",
   errEmail: "That email address looks incomplete, for example name@example.com.", errPhone: "That WhatsApp number looks invalid, for example +966 5X XXX XXXX.",
-  sentTitle: "Request received", sentBody: "I’ll reply using the contact method you gave.", another: "Send another",
-  failed: "The request couldn’t be sent, and your answers are still in the form so you can try again. Direct email:", subjectPrefix: "Service request",
+  sentTitle: "Message received", sentBody: "I’ll reply using the contact method you gave.", another: "Send another",
+  failed: "The message couldn’t be sent, and your answers are still in the form so you can try again. Direct email:", subjectPrefix: "Website message",
   previewBadge: "Preview only", previewText: "Sending is not switched on in this version, so nothing will be sent.", previewSent: "Nothing was sent. Sending is not switched on yet.",
 };
 const direct = [
@@ -45,7 +55,7 @@ const direct = [
   { i: "github", k: "GitHub", v: SITE_CONTACT.github.handle, href: SITE_CONTACT.github.url, ext: true },
 ];
 ---
-<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير لطلب خدمة يوصلني مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
+<Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير يوصلني مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
   <div class="container-wide ct">
     <header class="ct-head">
       <p class="sec-k"><span class="sec-num" dir="ltr">✦</span>{ar ? "تواصل" : "Contact"}</p>
@@ -56,7 +66,7 @@ const direct = [
 
     <div class="ct-grid">
       <section class="ct-form" id="request" aria-label={ar ? "نموذج التواصل" : "Contact form"}>
-        <ContactForm client:visible t={t} email={SITE_CONTACT.email} formKey={SITE_CONTACT.formKey} />
+        <ContactForm client:visible t={t} email={SITE_CONTACT.email} formKey={SITE_CONTACT.formKey} privacyHref={localePath(locale, "privacy")} />
       </section>
       <aside class="ct-direct" aria-labelledby="ct-direct-h">
         <h2 id="ct-direct-h" class="ct-direct-h">{ar ? "أو مباشرة" : "Or directly"}</h2>
