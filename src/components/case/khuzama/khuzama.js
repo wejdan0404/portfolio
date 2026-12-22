@@ -185,7 +185,7 @@ const rich=s=>String(s).split(/([A-Za-z][A-Za-z0-9\/%.\-]*(?: [A-Za-z][A-Za-z0-9
 const nP=n=>n===0?'لا منتجات':n===1?'منتج واحد':n===2?'منتجان':n<=10?`${n} منتجات`:`${n} منتجًا`;
 const nF=n=>n===1?'نتيجة واحدة':n===2?'نتيجتان':n<=10?`${n} نتائج`:`${n} نتيجة`;
 const say=t=>{const s=$('#gsr');s.textContent='';setTimeout(()=>s.textContent=t,60)};
-const st={scene:0,skin:null,removed:new Map(),kept:new Set(),scanned:false,badges:false,flip:null,txt:false,ret:false,flips:0};
+const st={scene:0,guess:[],skin:null,removed:new Map(),kept:new Set(),scanned:false,badges:false,flip:null,txt:false,ret:false};
 const FIT={
 oily:{p:['hc'],ti:'كريم مغذٍّ بالزيوت، وبشرة دهنية',bo:'قوامه ثقيل وفيه زبدة وزيوت، وقد يكون أثقل مما تحتاجه البشرة الدهنية.'},
 combo:{p:['hc'],ti:'كريم مغذٍّ بالزيوت، وبشرة مختلطة',bo:'قد يكون ثقيلًا على المناطق الدهنية من الوجه.'},
@@ -218,25 +218,58 @@ function pflags(){
 const per=()=>innerWidth>=861?11:innerWidth>=340?8:6;
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس'];
 function rows(){
-  if(st.scene===5){const L=ORDER.filter(id=>!st.removed.has(id)),n=per(),R=[];[['الوجه','f'],['الشعر','h'],['الجسم','b']].forEach(([nm,c])=>{const ids=L.filter(id=>BY[id].cat===c);for(let i=0;i<ids.length;i+=n)R.push([i?nm+'، تكملة':nm,ids.slice(i,i+n)])});return R}
-  const n=per(),R=[];for(let i=0;i<ORDER.length;i+=n)R.push(['الرف '+ORD[R.length],ORDER.slice(i,i+n).filter(id=>!st.removed.has(id))]);return R;
+  /* every product keeps its place; a removed one leaves an outline, so the shelf shows what was decided */
+  const n=per(),R=[];for(let i=0;i<ORDER.length;i+=n)R.push(['الرف '+ORD[R.length],ORDER.slice(i,i+n)]);return R;
 }
+const shape=p=>`--c:${p.c};--cc:${p.cc};--w:${p.w};--h:${p.h}`;
 function prod(id,fl){
   const p=BY[id];
+  if(st.removed.has(id))return `<li class="gone"><span class="gp k-${p.k}" style="${shape(p)}"><span class="sh" aria-hidden="true"><span class="cp"></span><span class="bd"></span></span><span class="tg"><span class="sr">أُزيل من الرف: </span>${rich(p.n)}</span></span></li>`;
   const lab=`${p.n}، ${KN[p.k]}${fl.length?'. '+fl.map(t=>TY[t]).join('، '):''}`;
-  return `<li><button class="gp k-${p.k}${st.flip===id?' flip':''}" data-id="${id}" aria-label="${esc(lab)}" aria-controls="inci" style="--c:${p.c};--cc:${p.cc};--w:${p.w};--h:${p.h}"><span class="sh" aria-hidden="true"><span class="cp"></span><span class="bd"><span class="fr"></span><span class="bk">${esc(p.inci||'—')}</span></span>${fl.length?`<span class="bdg">${fl.map(t=>`<i class="b t-${t}${st.badges?' on':''}">${ICON[t]}</i>`).join('')}</span>`:''}</span><span class="tg" aria-hidden="true">${rich(p.n)}<span class="kd"> · ${KN[p.k]}</span></span><span class="chp" aria-hidden="true">${fl.map(t=>`<span class="c-${t}">${TY[t]}</span>`).join('')}</span></button></li>`;
+  return `<li><button class="gp k-${p.k}${st.flip===id?' flip':''}${st.scene===1&&st.guess.includes(id)?' pick':''}" data-id="${id}" aria-label="${esc(lab)}" aria-controls="inci" ${st.scene===1?` aria-pressed="${st.guess.includes(id)}"`:""} style="${shape(p)}"><span class="sh" aria-hidden="true"><span class="cp"></span><span class="bd"><span class="fr"></span><span class="bk">${esc(p.inci||'—')}</span></span>${fl.length?`<span class="bdg">${fl.map(t=>`<i class="b t-${t}${st.badges?' on':''}">${ICON[t]}</i>`).join('')}</span>`:''}</span><span class="tg" aria-hidden="true">${rich(p.n)}<span class="kd"> · ${KN[p.k]}</span></span><span class="chp" aria-hidden="true">${fl.map(t=>`<span class="c-${t}">${TY[t]}</span>`).join('')}</span></button></li>`;
 }
 function render(){
-  const fl=pflags(),vis=st.scene===5||st.txt||mq.matches;SHV.classList.toggle('s5',st.scene===5);
+  const fl=pflags(),vis=st.txt||mq.matches;
   SHV.innerHTML=rows().map(([n,ids],i)=>`<div class="shl"><h3 class="${vis?'':'sr'}" id="gsh${i}">${esc(n)}</h3><ul aria-labelledby="gsh${i}">${ids.map(id=>prod(id,fl[id]||[])).join('')}</ul></div>`).join('');
-  SHV.querySelectorAll('.gp').forEach(b=>{b.onclick=()=>flip(b);b.onkeydown=e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;const bs=[...b.closest('ul').querySelectorAll('.gp')],i=bs.indexOf(b),n=bs[i+d];if(n){e.preventDefault();n.focus()}}});
+  SHV.querySelectorAll('.gp').forEach(b=>{b.onclick=()=>{if(st.scene===1)pick(b);else flip(b)};b.onkeydown=e=>{const d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;const bs=[...b.closest('ul').querySelectorAll('.gp')],i=bs.indexOf(b),n=bs[i+d];if(n){e.preventDefault();n.focus()}}});
 }
 function flip(b){
   const id=b.dataset.id,p=BY[id],was=st.flip===id;
   SHV.querySelectorAll('.gp.flip').forEach(x=>x.classList.remove('flip'));
   st.flip=was?null:id;if(!was)b.classList.add('flip');
   $('#inci').innerHTML=`<b>مكوّنات ${rich(p.n)}</b>`+(p.inci?`<span class="lt" lang="en">${esc(p.inci)}</span>`:'<span>ما عندنا قائمة مكوّنات لهذا المنتج.</span>');
-  if(st.scene===1&&++st.flips===2)$('#ip').textContent='أسماء علمية بالإنجليزي، وأغلب الناس ما يعرفون وش تسوي. وهنا يجي دور خُزامى.';
+}
+/* the purpose: guess two products that clash, then reach a shelf with no clash and no duplicate */
+const GUESS_HINT='اختيار منتجين يضعهما في الخانتين، ومكوّناتهما تظهر تحت الرف.';
+const GUESS_FULL='أسماء علمية بالإنجليزي، وأغلب الناس ما يعرفون وش تسوي. خُزامى تكشف الجواب بعد سؤال واحد.';
+function pick(b){
+  const id=b.dataset.id,i=st.guess.indexOf(id);
+  if(i>=0){st.guess.splice(i,1);if(st.flip===id)flip(b)}
+  else{if(st.guess.length===2)st.guess.pop();st.guess.push(id);if(st.flip!==id)flip(b)}
+  SHV.querySelectorAll('.gp[data-id]').forEach(x=>{const on=st.guess.includes(x.dataset.id);x.classList.toggle('pick',on);x.setAttribute('aria-pressed',on)});
+  const full=st.guess.length===2;
+  $('#ip').textContent=full?GUESS_FULL:GUESS_HINT;guessBox();
+  say(full?`التخمين: ${st.guess.map(g=>BY[g].n).join(' و')}. ${GUESS_FULL}`:st.guess.length?`في التخمين: ${BY[st.guess[0]].n}. يبقى منتج واحد.`:'التخمين فارغ.');
+}
+function verdict(){
+  if(st.guess.length<2)return null;
+  const has=t=>finds().find(f=>f.t===t&&f.p.length===2&&f.p.every(p=>st.guess.includes(p))),c=has('c'),d=has('d');
+  if(c)return{k:'c',h:'صح، هذي ما تجتمع مع بعض',b:c.bo,s:c.src};
+  if(d)return{k:'d',h:'قريب: هذي مكررة، مو متعارضة',b:d.bo,s:d.src};
+  return{k:'',h:'التعارض في منتجات ثانية',b:'ما طلع بين هذين المنتجين تعارض في قواعد خُزامى. المتعارضة عليها العلامة الصفراء.',s:''};
+}
+function guessBox(){
+  const G=$('#gguess'),v=st.scene===4?verdict():null;
+  G.hidden=!(st.scene===1||v);if(G.hidden){G.innerHTML='';return}
+  const slot=id=>{const p=BY[id];return p?`<span class="slot on"><span class="gp k-${p.k}" style="${shape(p)}"><span class="sh"><span class="cp"></span><span class="bd"><span class="fr"></span></span></span></span><small>${rich(p.n)}</small></span>`:'<span class="slot"><b>؟</b><small>منتج</small></span>'};
+  G.className='gguess'+(v?' v v-'+(v.k||'n'):'');
+  G.innerHTML=`<div class="slots" aria-hidden="true">${slot(st.guess[0])}<i>+</i>${slot(st.guess[1])}</div>`+(v?`<div class="gwhy"><p class="sr">التخمين: ${st.guess.map(g=>BY[g].n).join(' و')}.</p><p><b>${rich(v.b)}</b></p>${v.s?`<p><small>المصدر: ${rich(v.s)}</small></p>`:''}</div>`:'');
+}
+function goalBox(){
+  const row=t=>finds().filter(f=>f.t===t).map(f=>st.scanned?fstat(f).s:'open');
+  const chip=(t,name)=>{const a=row(t).sort((x,y)=>(x==='open')-(y==='open')||(x==='kept')-(y==='kept')),ok=a.filter(x=>x==='rm'||x==='auto').length,kept=a.filter(x=>x==='kept').length;
+    return `<li class="g-${t}${ok===a.length?' full':''}"><i class="b on t-${t}" aria-hidden="true">${ICON[t]}</i><b>${name}</b><span class="dots" aria-hidden="true">${a.map(x=>`<i class="${x==='open'?'':x==='kept'?'k':'y'}"></i>`).join('')}</span><span class="sr">: انحلّ ${ok} من ${a.length}${kept?`، و${kept} باقٍ بعلمك`:''}</span></li>`};
+  $('#ggoal').innerHTML=`<p>الهدف: رفّ بلا تعارض ولا تكرار</p><ul>${chip('c','تعارض')}${chip('d','مكرر')}</ul>`;
 }
 const mq=matchMedia('(max-width:340px)');
 const applyTxt=()=>{GST.classList.toggle('txt',st.txt||mq.matches);$('#gtxt').setAttribute('aria-pressed',st.txt);render();};
@@ -250,18 +283,18 @@ function head(n,h,p,focus){
   $('#ih').textContent=h;$('#ip').innerHTML=p;if(focus)$('#ih').focus({preventScroll:false});
 }
 function go(n,focus=true){
-  st.scene=n;const C=$('#gctl');const live=ORDER.filter(id=>!st.removed.has(id)).length;
-  if(n===1){head(1,`${nP(live)} على الرف. كم منها تحتاجه البشرة فعلًا؟`,'الضغط على أي منتج يقلبه ويعرض مكوّناته تحت الرف.',focus);
+  st.scene=n;const C=$('#gctl');render();guessBox();goalBox();
+  if(n===1){head(1,'على الرف منتجات ما تجتمع مع بعض. أي اثنين؟',st.guess.length===2?GUESS_FULL:GUESS_HINT,focus);
     C.innerHTML='<div class="gact"><button class="btn p" id="gn1">التالي: سؤال واحد ←</button></div>';$('#gn1').onclick=()=>go(2)}
   if(n===2){head(2,'سؤال واحد، مثل أسئلة خُزامى','كيف البشرة؟ الجواب يساعد على الحكم وش يناسب. و«ما أدري» جواب مقبول.',focus);
     C.innerHTML=`<div class="qs" role="group" aria-label="نوع البشرة">${Object.entries(SKIN).map(([k,v])=>`<button data-k="${k}" aria-pressed="${st.skin===k}">${v}</button>`).join('')}</div><p class="qn">الجواب يبقى في هذه الصفحة فقط، وما يُحفظ.</p><div class="gact"><button class="btn" id="gb1">→ رجوع</button></div>`;
-    C.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{st.skin=b.dataset.k;if(st.ret){st.ret=false;st.kept.delete('f7');render();go(4)}else go(3)});
+    C.querySelectorAll('.qs button').forEach(b=>b.onclick=()=>{st.skin=b.dataset.k;if(st.ret){st.ret=false;st.kept.delete('f7');go(4)}else go(3)});
     $('#gb1').onclick=()=>{if(st.ret){st.ret=false;go(4)}else go(1)}}
   if(n===3){head(3,'وقت الفحص',`خُزامى تقرأ مكوّنات كل منتج، وتقارنها ببعض وبجواب «${SKIN[st.skin]}».`,focus);
     C.innerHTML='<div class="gact"><button class="btn" id="gb2">→ رجوع</button><button class="btn p" id="gscan">فحص الرف</button></div>';$('#gscan').onclick=scan;$('#gb2').onclick=()=>go(2)}
-  if(n===4){const F=finds();head(4,`على الرف ${nF(F.length)}`,'كل نتيجة معها سببها. الضغط على النتيجة يوضّح المنتجات المعنيّة على الرف، والقرار لك: إزالة أو إبقاء.',focus);
-    C.innerHTML=flist(F);bindF();render()}
-  if(n===5){render();summary(focus)}
+  if(n===4){const F=finds(),v=verdict();head(4,v?v.h:`على الرف ${nF(F.length)}`,`${v?`على الرف ${nF(F.length)}، و`:'كل نتيجة معها سببها. '}الضغط على أي نتيجة يوضّح ${v?'سببها و':''}منتجاتها على الرف. القرار لك: إزالة أو إبقاء.`,focus);
+    C.innerHTML=flist(F);bindF()}
+  if(n===5)summary(focus)
 }
 function scan(){
   const btn=$('#gscan');if(btn.getAttribute('aria-disabled'))return;btn.setAttribute('aria-disabled','true');
@@ -338,23 +371,26 @@ function decide(fid,a){
   const pid=a.slice(3),el=SHV.querySelector(`.gp[data-id="${pid}"]`);
   closeSheet(()=>{
     const done=()=>{st.removed.set(pid,fid);if(st.flip===pid)st.flip=null;go(4,false);focusF(fid);const n=ORDER.filter(id=>!st.removed.has(id)).length;say(`أُزيل ${BY[pid].n} من الرف. على الرف الآن ${nP(n)}.`)};
-    if(el&&!calm()&&!GST.classList.contains('txt')){el.classList.add('out');setTimeout(done,480)}else done();
+    if(el&&!calm()&&!GST.classList.contains('txt')){el.classList.add('out');setTimeout(done,680)}else done();
   });
 }
 $('#kscrim').onclick=()=>closeSheet();
 on(window,'keydown',e=>{if(e.key==='Escape'&&$('#ksheet').classList.contains('on'))closeSheet()});
 
+/* the three app screens behind the three steps: [label, index in FE, image, vertical crop %] */
+const SAME=[['السؤال',0,'f-question',21],['السبب',1,'f-result',23],['التنبيه',6,'f-conflict',46]];
 function summary(focus){
   const live=ORDER.filter(id=>!st.removed.has(id)).length,F=finds();
   const save=[...st.removed].reduce((s,[p,f])=>s+(F.find(x=>x.id===f)?.price?BY[p].pr:0),0);
   const kept=F.filter(f=>f.t==='c'&&fstat(f).s==='kept').length,open=F.filter(f=>fstat(f).s==='open').length;
   const p=st.removed.size?'كل منتج أُزيل كان له سبب مكتوب، وكل منتج بقي، بقي بقرارك.':'ما أُزيل شيء، والقرار لك. خُزامى تعطي السبب، وما تفرض.';
-  head(5,'الرف بعد خُزامى',p,focus);
-  $('#gctl').innerHTML=`<div class="sum"><div><b>${live}</b><span>على الرف الآن (كان 22)</span></div><div><b>${save} ريال</b><span>توفير من المكرر (أسعار توضيحية)</span></div><div><b>${kept}</b><span>${kept===1?'تعارض باقٍ بعلمك':kept===2?'تعارضان باقيان بعلمك':'تعارضات باقية بعلمك'}</span></div>${open?`<div><b>${open}</b><span>${open===1?'نتيجة بدون قرار':open===2?'نتيجتان بدون قرار':'نتائج بدون قرار'}</span></div>`:''}</div>
+  head(5,st.removed.size?`22 صارت ${live}، وكل منتج راح له سبب`:'الرف بعد خُزامى',p,focus);
+  $('#gctl').innerHTML=`<div class="sum">${save?`<div><b>${save} ريال</b><span>توفير من المكرر (أسعار توضيحية)</span></div>`:''}${kept?`<div><b>${kept}</b><span>${kept===1?'تعارض باقٍ بعلمك':kept===2?'تعارضان باقيان بعلمك':'تعارضات باقية بعلمك'}</span></div>`:''}${open?`<div><b>${open}</b><span>${open===1?'نتيجة بدون قرار':open===2?'نتيجتان بدون قرار':'نتائج بدون قرار'}</span></div>`:''}</div>
+  <div class="same"><h3>نفس الخطوات داخل التطبيق</h3><ul>${SAME.map(([t,i,img,y])=>`<li><a href="#tour" data-f="${i}"><img src="${IMG}/${img}.webp" alt="" width="720" height="1627" loading="lazy" decoding="async" style="object-position:0 ${y}%"><b>${t}</b></a></li>`).join('')}</ul></div>
   <div class="gact"><button class="btn" id="gb4">→ رجوع للنتائج</button><button class="btn" id="gre">إعادة التجربة</button><button class="btn p" id="gbl">هذا خُزامى ←</button></div>`;
-  $('#gb4').onclick=()=>go(4);$('#gre').onclick=restart;$('#gbl').onclick=bloom;
+  $$('#gctl .same a').forEach(a=>a.onclick=()=>{const t=$('#ftabs-'+a.dataset.f);t&&t.click()});$('#gb4').onclick=()=>go(4);$('#gre').onclick=restart;$('#gbl').onclick=bloom;
 }
-function restart(){Object.assign(st,{skin:null,scanned:false,badges:false,flip:null,ret:false,flips:0});st.removed.clear();st.kept.clear();$('#inci').innerHTML='<span>مكوّنات أي منتج تظهر هنا عند الضغط عليه.</span>';render();go(1)}
+function restart(){Object.assign(st,{guess:[],skin:null,scanned:false,badges:false,flip:null,ret:false});st.removed.clear();st.kept.clear();$('#inci').innerHTML='<span>مكوّنات أي منتج تظهر هنا عند الضغط عليه.</span>';go(1)}
 function bloom(){
   const b=$('#bloom'),h=$('#hero .ht');
   if(calm()){h.scrollIntoView();h.focus({preventScroll:true});return}
