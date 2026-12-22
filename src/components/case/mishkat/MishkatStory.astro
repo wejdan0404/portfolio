@@ -53,12 +53,12 @@ const t = ar ? {
 const app = ar ? {
   mood: "كيف مزاجك الآن؟", breath: "أطفئ الضغط", round: "الجولة {n} من 4", phases: ["شهيق", "حبس", "زفير"], pause: "إيقاف مؤقت", resume: "متابعة",
   feel: "افهم شعورك", steps: ["مكانه", "شدّته", "احتياجك"], where: "وين تحس أثره في جسمك؟", parts: ["الرأس", "الحلق", "الكتفين", "الصدر", "البطن", "اليدين", "ما أدري"],
-  strong: "قد إيش الشعور قوي؟", scale: "1 يعني خفيف، 5 يعني قوي.", of5: "{n} من 5", need: "وش تحتاج الآن؟", sum: "يظهر في: {p}، والقوة {n} من 5", needs: ["أهدأ شوي", "آخذ بريك", "أكلم شخص", "أكمل يومي"], next: "التالي", done: "إتمام التمرين",
+  strong: "قد إيش الشعور قوي؟", scale: "1 يعني خفيف، 5 يعني قوي.", of5: "{n} من 5", need: "وش تحتاج الآن؟", sum: "يظهر في: {p}، والقوة {n} من 5", sumx: "مكانه غير واضح، والقوة {n} من 5", needs: ["أهدأ شوي", "آخذ بريك", "أكلم شخص", "أكمل يومي"], next: "التالي", done: "إتمام التمرين",
   faces: { yellow: "وجه مبتسم", red: "وجه غاضب", green: "وجه مشمئز", orange: "وجه متفاجئ", blue: "وجه حزين", purple: "وجه خائف" },
 } : {
   mood: "How is your mood now?", breath: "Release the pressure", round: "Round {n} of 4", phases: ["Breathe in", "Hold", "Breathe out"], pause: "Pause", resume: "Resume",
   feel: "Understand your feeling", steps: ["Where", "Strength", "Your need"], where: "Where do you feel it?", parts: ["Head", "Throat", "Shoulders", "Chest", "Stomach", "Hands", "I don’t know"],
-  strong: "How strong is it?", scale: "1 is light, 5 is strong.", of5: "{n} of 5", need: "What do you need now?", sum: "Felt in: {p}. Strength {n} of 5", needs: ["Calm down a little", "Take a break", "Talk to someone", "Carry on with my day"], next: "Next", done: "Finish",
+  strong: "How strong is it?", scale: "1 is light, 5 is strong.", of5: "{n} of 5", need: "What do you need now?", sum: "Felt in: {p}. Strength {n} of 5", sumx: "Not sure where. Strength {n} of 5", needs: ["Calm down a little", "Take a break", "Talk to someone", "Carry on with my day"], next: "Next", done: "Finish",
   faces: { yellow: "Smiling face", red: "Angry face", green: "Disgusted face", orange: "Surprised face", blue: "Sad face", purple: "Scared face" },
 };
 const subjects = ar ? ["رياضيات", "فيزياء", "مراجعة", "", "كيمياء", "الاختبار"] : ["Maths", "Physics", "Revision", "", "Chemistry", "Exam"];
@@ -147,7 +147,7 @@ const data = { ar, moods, app, rounds: t.rounds, won: t.won, ask: t.h3, img: wit
 </section>
 <noscript><style>
   .ms .ms-track{position:static}.ms .ms-stage{position:relative;height:auto;padding:calc(var(--header-h) + 60px) 24px 40px}.ms .ms-words{position:static;display:grid;width:auto;max-width:640px;margin:0 auto;gap:48px}
-  .ms .ms-say{grid-area:auto;opacity:1;visibility:visible;translate:none}.ms .ms-world,.ms .ms-nav,.ms .ms-step,.ms .ms-skip,.ms .ms-appnote,.ms button,.ms .ms-dots{display:none}.ms .ms-stage{--ink:#fff;--soft:#c9cfdd;--fact:#bedaf7}
+  .ms .ms-say{grid-area:auto;opacity:1;visibility:visible;translate:none}.ms .ms-world,.ms .ms-nav,.ms .ms-step,.ms .ms-skip,.ms .ms-appnote,.ms button.ms-go,.ms button.ms-ghost,.ms .ms-dots{display:none}.ms .ms-stage{--ink:#fff;--soft:#c9cfdd;--fact:#bedaf7}
 </style></noscript>
 <script>
   import { initStory } from "./story";

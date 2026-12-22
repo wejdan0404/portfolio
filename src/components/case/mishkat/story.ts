@@ -1,6 +1,6 @@
 /** Logic of the Mishkat opening story (MishkatStory.astro): six scenes that follow the scroll, all acting on the same 15 papers. */
 type Mood = [key: string, name: string, colour: string, activity: string];
-type App = { round: string; phases: string[]; pause: string; resume: string; steps: string[]; where: string; parts: string[]; strong: string; scale: string; of5: string; need: string; sum: string; needs: string[]; next: string; done: string; faces: Record<string, string> };
+type App = { round: string; phases: string[]; pause: string; resume: string; steps: string[]; where: string; parts: string[]; strong: string; scale: string; of5: string; need: string; sum: string; sumx: string; needs: string[]; next: string; done: string; faces: Record<string, string> };
 type Data = { ar: boolean; moods: Mood[]; app: App; rounds: string; won: string; ask: string; img: string };
 
 const NIGHT = "#0e121c", DAY = "#eef4fc", N = 15, LAST = 5;
@@ -47,6 +47,8 @@ export function initStory() {
       T(0, 60, -520, 0, 0, 0, .7), T(m ? side * 48 : side * 165, 0, 30, 4, side * (m ? -7 : -17), side, 1), T(side * (m ? 150 : 225), m ? -40 : -60, -90, 4, side * -24, side * 2, m ? .56 : .74),
     ][scene];
     phone.style.opacity = scene === 3 ? "0" : "1";
+    /* Safari can ignore the depth and paint in page order, so the order is also said plainly: a paper goes over the phone only where it should. */
+    phone.style.zIndex = scene === LAST ? "0" : "2"; book.style.zIndex = "1";
     sheets.forEach((e, i) => {
       const r = rnd[i], a = i / N * Math.PI * 2; let t = "", o = 1;
       if (scene === 0) { const R = (m ? 200 : 330) + r(5) * (m ? 50 : 90); t = T(side * Math.cos(a) * R, (m ? -30 : -70) + Math.sin(a) * (m ? 165 : 255) + r(6) * 40, -140 + r(7) * 330, r(8) * 70 - 35, side * (r(9) * 90 - 45), side * (r(10) * 70 - 35), m ? .74 : .86); }
@@ -56,7 +58,7 @@ export function initStory() {
       if (scene === 4) { let c = 0, n = i; while (n > c) { n -= c + 1; c++; } const lit = c < level; t = T(side * ((m ? -188 : -392) + c * (m ? 23 : 75)), (m ? 170 : 195) - n * (m ? 30 : 95), lit ? 30 : -50, 0, side * 14, 0, m ? .17 : .57); o = lit ? 1 : .35; }
       if (scene === LAST) { const h = 8 + i * 7; t = T(side * (m ? -60 : -70), (m ? 95 : 205) - h * .89, h * .45, 63, 0, -16 + (r(3) * 5 - 2.5), m ? 1 : 1.24); }
       const tied = scene === 2 && breathing;
-      e.style.transform = t; e.style.opacity = String(o);
+      e.style.transform = t; e.style.opacity = String(o); e.style.zIndex = scene === 1 || scene === 2 || (!scene && r(7) < .25) ? "1" : "3";
       e.style.transitionDuration = tied ? `${breathing}s` : ""; e.style.transitionTimingFunction = tied ? "ease-in-out" : ""; e.style.transitionDelay = tied || still() ? "0s" : `${i * 28}ms`;
     });
   }
@@ -156,7 +158,7 @@ export function initStory() {
     const unsure = part === 6;
     if (fs === 0) card.innerHTML = `<p class="ms-t">${app.where}</p><div class="ms-where"><div class="ms-opts">${app.parts.map((p, i) => press("p", i, i === part, p)).join("")}</div><svg viewBox="0 0 100 190" fill="#dcd8f2" aria-hidden="true">${body}<circle cx="${SPOT[part][0]}" cy="${SPOT[part][1]}" r="${unsure ? 46 : 17}" fill="#8279c255" stroke="#5a5299" stroke-width="2.5"${unsure ? ' stroke-dasharray="5 6"' : ""}/></svg></div>`;
     if (fs === 1) card.innerHTML = `<p class="ms-t">${app.strong}</p><p class="ms-p">${app.scale}</p><div class="ms-num" aria-hidden="true" style="scale:${.72 + level * .07}">${level}</div><div class="ms-lvl">${[1, 2, 3, 4, 5].map((n) => press("l", n, n === level, String(n), app.of5.replace("{n}", String(n)))).join("")}</div>`;
-    if (fs === 2) card.innerHTML = `<p class="ms-t">${app.need}</p><p class="ms-p">${app.sum.replace("{p}", app.parts[part]).replace("{n}", String(level))}</p><div class="ms-opts big">${app.needs.map((n, i) => press("n", i, i === need, n)).join("")}</div>`;
+    if (fs === 2) card.innerHTML = `<p class="ms-t">${app.need}</p><p class="ms-p">${(unsure ? app.sumx : app.sum).replace("{p}", app.parts[part]).replace("{n}", String(level))}</p><div class="ms-opts big">${app.needs.map((n, i) => press("n", i, i === need, n)).join("")}</div>`;
     $("fbtn").textContent = fs < 2 ? app.next : app.done;
   }
   card.addEventListener("click", (e) => {
@@ -179,7 +181,7 @@ export function initStory() {
   function show(i: number) {
     if (i === scene) return;
     scene = i;
-    root!.classList.toggle("chaos", i < 2); root!.classList.toggle("play", i === 3); root!.classList.remove("turn");
+    root!.classList.toggle("chaos", i < 2); root!.classList.toggle("play", i === 3); root!.classList.toggle("end", i === LAST); root!.classList.remove("turn");
     says.forEach((e) => e.classList.toggle("on", Number(e.dataset.s) === i));
     all(".ms-app").forEach((e) => e.classList.toggle("on", (e.dataset.app || "").split(" ").includes(String(i))));
     all("[data-g]").forEach((b, k) => k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
@@ -196,12 +198,12 @@ export function initStory() {
     const w = stage.clientWidth, h = stage.clientHeight, head = parseFloat(getComputedStyle(root!).getPropertyValue("--header-h")) || 64;
     let x: number, y: number, k: number;
     if (small) {
-      const say = says[Math.max(0, scene)], top = (say.offsetParent as HTMLElement | null ?? stage).offsetTop + say.offsetTop + say.offsetHeight + 14, room = h - top - 8;
-      k = Math.min(w / (scene === 4 ? 420 : scene === 3 ? 330 : 390), room / [630, 550, 630, 560, 540, 420][Math.max(0, scene)]); x = w / 2; y = top + room / 2;
+      const say = says[Math.max(0, scene)], top = (say.offsetParent as HTMLElement | null ?? stage).offsetTop + say.offsetTop + say.offsetHeight + 14, room = h - top - (d.ar ? 8 : 28);
+      k = Math.min(w / (scene === LAST ? 520 : scene === 4 ? 420 : scene === 3 ? 330 : 390), room / [630, 550, 630, 560, 540, 420][Math.max(0, scene)]); x = w / 2; y = top + room / 2;
       if (room < 235) k = 0; // no space left under the words: words alone
     } else {
       const words = root!.querySelector<HTMLElement>(".ms-words")!.offsetWidth, edge = Math.max(24, w / 2 - 620), room = w - edge - words - 70;
-      k = Math.min(room / 950, (h - head) / (h < 560 ? [720, 550, 640, 600, 540, 660][Math.max(0, scene)] : 720)); x = d.ar ? 70 + room / 2 : w - 70 - room / 2; y = head + (h - head) / 2;
+      k = Math.min(room / 950, (h - head) / (h < 560 ? [720, 550, 770, 600, 540, 700][Math.max(0, scene)] : 720)); x = d.ar ? 70 + room / 2 : w - 70 - room / 2; y = head + (h - head) / 2;
     }
     for (const [n, v] of [["--wx", `${x}px`], ["--fx", `${x}px`], ["--wy", `${y}px`], ["--k", String(k)]]) stage.style.setProperty(n, v);
   }

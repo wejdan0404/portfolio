@@ -197,7 +197,7 @@ html[dir="ltr"] .ms .ms-two svg { rotate: 180deg; }
   .ms .ms-facts strong { font-size: 26px; }
   .ms .ms-facts .ms-two { font-size: 22px; }
   .ms .ms-skip { inset-block-end: 4px; inset-inline: auto 20px; }
-  .ms .ms-say[data-s="5"] > p { display: none; }
+  .ms .ms-say[data-s="5"] > p, .ms.end .ms-skip { display: none; }
   .ms details { margin-block-end: 4px; }
   .ms .ms-phone { --ph: 520px; }
   .ms .ms-mood .ms-t { padding: 22px 0 14px; }
