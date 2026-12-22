@@ -17,7 +17,8 @@ export interface Props {
   variant?: "inline" | "stacked";
 }
 const { required, locale, variant = "inline" } = Astro.props;
-const items = (required ?? []).filter(Boolean);
+// Internal gap ids never ship in the public HTML; they render only on the local dev server.
+const items = import.meta.env.DEV ? (required ?? []).filter(Boolean) : [];
 ---
 
 {items.length > 0 && (

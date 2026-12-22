@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import ArcadeaGame from "../../../components/case/arcadea/ArcadeaGame.astro";
+import NextProject from "../../../components/case/NextProject.astro";
 import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
@@ -15,6 +16,7 @@ const ar = locale === "ar";
     </div>
     <ArcadeaGame locale={locale} />
   </div>
+  <NextProject locale={locale} slug="arcadea" />
 </Base>
 <style>
   .ag-page { max-inline-size: 1280px; margin-inline: auto; padding: var(--space-6) clamp(12px, 3vw, 32px) var(--space-9); }

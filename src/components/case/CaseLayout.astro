@@ -1,10 +1,10 @@
 ---
 // Shared DSN-02 case-study shell: aurora hero sheet, facts row, demo slot, decisions, checks, status grid, contribution, next.
-import { CASES, CONTRIBUTION_SLOT, type CaseData } from "../../data/cases";
-import { FEATURED } from "../../data/featured";
+import { CONTRIBUTION_SLOT, type CaseData } from "../../data/cases";
 import { type Locale, localePath, withBase } from "../../lib/i18n";
 import CaseJourney from "./CaseJourney.astro";
 import Reflection from "./Reflection.astro";
+import NextProject from "./NextProject.astro";
 
 export interface Props { locale: Locale; data: CaseData; demoTitle: { ar: string; en: string }; }
 const { locale, data, demoTitle } = Astro.props;
@@ -20,14 +20,11 @@ const t = {
   all: locale === "ar" ? "كل الأعمال" : "All work",
   decisions: locale === "ar" ? "القرارات" : "Decisions",
   checked: locale === "ar" ? "ما فُحص فعلًا" : "What was checked",
-  status: locale === "ar" ? "ما المنفّذ وما المخطط" : "Built, draft, planned",
+  status: locale === "ar" ? "المنجز والخطوة التالية" : "What is done and what is next",
   built: locale === "ar" ? "منفّذ" : "Built",
   planned: locale === "ar" ? "مخطط" : "Planned",
   mine: locale === "ar" ? "مساهمتي" : "My contribution",
-  next: locale === "ar" ? "المشروع التالي" : "Next project",
 };
-const next = FEATURED.find((f) => f.slug === data.next);
-const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${data.next}`) : localePath(locale, "work");
 ---
 <article class="case">
   <section class="container-wide case-top">
@@ -112,11 +109,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
 
   <Reflection locale={locale} slug={data.slug} />
 
-  {next && (
-    <a class="case-next" href={nextHref}>
-      <span class="container-wide case-next-inner"><span>{t.next}</span><strong>{next.title[locale]}</strong></span>
-    </a>
-  )}
+  <NextProject locale={locale} slug={data.slug} />
 </article>
 
 <style>
@@ -169,10 +162,5 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
   :global(:root[data-theme="light"]) .cell .ok { color: #1b6c42; } /* #207f4d is 4.41:1 on the sheet tint */ .cell .warn { color: var(--status-warning); } .cell .plan { color: var(--text-accent); }
   .cell ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: var(--space-2); color: var(--text-secondary); font-size: var(--fs-small); line-height: var(--lh-small); }
   .case-owner { margin: 0; max-width: 52em; padding: var(--space-5); border-radius: var(--radius-m); border: 1px dashed color-mix(in oklab, var(--star-b) 45%, transparent); color: var(--text-accent); font-size: var(--fs-body); line-height: var(--lh-body); }
-  .case-next { position: relative; display: block; overflow: hidden; background: var(--surface-subtle); border-radius: var(--radius-16); color: var(--text-primary); text-decoration: none; }
-  .case-next-inner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
-  .case-next-inner strong { font-family: var(--font-serif); font-size: var(--fs-h1); color: var(--text-primary); }
-  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
-  @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }
   @media (min-width: 800px) { .case-grid.case-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

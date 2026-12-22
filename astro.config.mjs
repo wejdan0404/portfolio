@@ -35,7 +35,7 @@ export default defineConfig({
       // pages and the 404 page stay out.
       filter: (page) => {
         const p = new URL(page).pathname.slice(BASE_PATH.replace(/\/$/, "").length);
-        return !p.startsWith("/ar/") && !p.includes("404") && p !== "/work/rafiq/" && p !== "/en/work/siraj/";
+        return !p.startsWith("/ar/") && !p.includes("404") && !p.endsWith("/work/rafiq/");
       },
     }),
   ],

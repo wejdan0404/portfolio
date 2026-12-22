@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import VuiCase from "../../../components/case/VuiCase.astro";
+import NextProject from "../../../components/case/NextProject.astro";
 import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
@@ -15,4 +16,5 @@ const ar = locale === "ar";
   path="/work/vui"
 >
   <VuiCase locale={locale} />
+  <NextProject locale={locale} slug="vui" />
 </Base>

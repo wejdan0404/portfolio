@@ -1,6 +1,13 @@
 ---
-// /en/work/siraj/ mirrors the Arabic URL /work/siraj/ and returned 404.
-// Siraj’s English page lives at /en/work/rafiq/, so this stub forwards there (same pattern as the Arabic /work/rafiq/ stub).
-const to = "/en/work/rafiq/";
+// English Siraj page. The Arabic interactive story is the static file public/work/siraj/index.html.
+import Base from "../../../layouts/Base.astro";
+import CaseLayout from "../../../components/case/CaseLayout.astro";
+import RafiqRoles from "../../../components/case/RafiqRoles.astro";
+import { CASES } from "../../../data/cases";
+const data = CASES.rafiq;
 ---
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${to}`}><link rel="canonical" href={`https://wejdan.info${to}`}><meta name="robots" content="noindex"><title>Siraj</title></head><body><a href={to}>Siraj</a></body></html>
+<Base locale="en" title="Siraj: a Hajj and Umrah companion on phone and watch" description={data.lede.en} path="/work/siraj">
+  <CaseLayout locale="en" data={data} demoTitle={{ ar: "لحظة واحدة، ثلاث شاشات", en: "One moment, three screens" }}>
+    <RafiqRoles locale="en" />
+  </CaseLayout>
+</Base>

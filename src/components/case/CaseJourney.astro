@@ -39,7 +39,7 @@ const id = `cj-${slug}-h`;
               <EvidenceDot status={s.lvl} locale={locale} small />
             </header>
             <p><b>{t.did}:</b> <span set:html={s.did[locale]} /></p>
-            <p class="cj-meta cj-src"><b>{t.src}:</b> <span set:html={s.src[locale]} /></p>
+            {import.meta.env.DEV && <p class="cj-meta cj-src"><b>{t.src}:</b> <span set:html={s.src[locale]} /></p>}
             <p class="cj-meta cj-lim"><b>{t.limit}:</b> <span set:html={s.limit[locale]} /></p>
           </li>
         ))}

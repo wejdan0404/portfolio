@@ -45,7 +45,7 @@ export const ARCHIVE: ArchiveFile[] = [
   { slug: "khuzama", tone: "violet", img: "/img/projects/khuzama/onboarding.webp", w: 786, h: 1704, kind: "phone", more: [{ img: "/img/projects/khuzama/welcome.webp", w: 393, h: 852, alt: { ar: "خُزامى: شاشة البداية وروتين يهتم بك", en: "Khuzama: the welcome screen" } }, { img: "/img/projects/khuzama/choose-area.webp", w: 393, h: 852, alt: { ar: "خُزامى: اختيار القسم المراد ترتيبه", en: "Khuzama: choosing which area to plan" } }],
     cat: { ar: "تطبيق عناية شخصية منشور", en: "Live self-care app" },
     title: { ar: "خُزامى", en: "Khuzama" },
-    role: { ar: "بحثت وصمّمت وبنيت التطبيق: روتين مبني على أسئلة قصيرة، مع سبب لكل خطوة، وتصميم تنبيه لتعارض المنتجات.", en: "I researched, designed and built the app: a routine built from short questions, a reason for every step, and a design for product-conflict alerts." },
+    role: { ar: "بحثت وصمّمت وبنيت التطبيق: روتين مبني على أسئلة قصيرة، مع سبب لكل خطوة، وتنبيه قبل إضافة منتجين قد يتعارضان.", en: "I researched, designed and built the app: a routine built from short questions, a reason for every step, and an alert before adding two products that may conflict." },
     proof: { ar: "منشور ويعمل · ضمن هاكاثون نمكّن", en: "Live · built for the Nmakkin hackathon" },
     live: "https://wejdan0404.github.io/Khuzama/",
     alt: { ar: "خُزامى: اختيار الوجه والشعر والجسم في البداية", en: "Khuzama: choosing face, hair and body at the start" } },
@@ -53,7 +53,7 @@ export const ARCHIVE: ArchiveFile[] = [
     cat: { ar: "تطبيق جوال وساعة · iOS", en: "Phone + watch · iOS" },
     title: { ar: "سِراج", en: "Siraj" },
     role: { ar: "صمّمت سِراج للحج والعمرة على الجوال والساعة: تجربة الحاج وقائد المجموعة، في 393 شاشة موثّقة لتطبيقَي الجوال والساعة.", en: "I designed Siraj for Hajj and Umrah on phone and watch: the pilgrim and group-leader journeys, in 393 documented screens across the phone and watch apps." },
-    proof: { ar: "دراسة تصميم في Figma", en: "Figma design study" },
+    proof: { ar: "393 شاشة موثّقة", en: "393 documented screens" },
     alt: { ar: "سِراج: الرئيسية للحاج", en: "Siraj: pilgrim home" } },
 ];
 /** What the public showcase (home glimpse + work page) may show: no held material. */

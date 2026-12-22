@@ -1,0 +1,62 @@
+---
+// English summary of the Arabic interactive page: the same three platforms, seven methods and figures.
+import { withBase } from "../../lib/i18n";
+const IMG = withBase("/img/projects/mental-health/");
+const methods = [
+  ["Expert review", "Every screen against Nielsen’s ten heuristics, with a severity for each issue."],
+  ["Step by step with “Sara”", "A cognitive walkthrough with a fictional first-time user, four questions at each step."],
+  ["A theoretical stopwatch", "A KLM estimate of how many seconds each route to the goal takes."],
+  ["Say what is on your mind", "Real participants using the platform and thinking aloud."],
+  ["How satisfied were they?", "The SUS questionnaire: ten standard questions, a score out of 100."],
+  ["Where does the eye go?", "Webcam eye tracking on Labayh, from the first look to the booking button."],
+  ["From notes to themes", "Session notes tagged and grouped into an affinity map."],
+];
+const rows = [
+  { name: "Labayh", kind: "Website", issues: 8, sev: "1 critical, 5 major, 2 moderate", mine: "7 of 8", sessions: "5, in person" },
+  { name: "Tetamman", kind: "App", issues: 8, sev: "4 major, 3 moderate, 1 minor", mine: "4 of 8", sessions: "5, remote" },
+  { name: "Estenarh", kind: "App", issues: 7, sev: "3 major, 4 moderate", mine: "7 of 7", sessions: "5, in person" },
+];
+const shots = [
+  { f: "labayh-heat-aoi.webp", cap: "Labayh: gaze heat map on the booking page" },
+  { f: "tetamman-session.webp", cap: "Tetamman: the progress line with no labels" },
+  { f: "estenarh-slots.webp", cap: "Estenarh: ticks on times that are already booked" },
+];
+---
+<div class="mhs">
+  <div class="mhs-scroll" tabindex="0" role="region" aria-label="Results by platform">
+    <table>
+      <thead><tr><th scope="col">Platform</th><th scope="col">Issues found</th><th scope="col">Severity</th><th scope="col">Found by me</th><th scope="col">Participants</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><th scope="row">{r.name}<small>{r.kind}</small></th><td>{r.issues}</td><td>{r.sev}</td><td>{r.mine}</td><td>{r.sessions}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="mhs-note">Mean SUS score: 83 for Labayh and 87 for Tetamman. The commonly used reference average is 68.</p>
+  <ul class="mhs-shots" role="list">
+    {shots.map((s) => <li><figure><img src={IMG + s.f} alt={s.cap} loading="lazy" decoding="async" /><figcaption>{s.cap}</figcaption></figure></li>)}
+  </ul>
+  <h3>The seven methods</h3>
+  <ol class="mhs-methods" role="list">
+    {methods.map(([h, d], i) => <li><span aria-hidden="true">{i + 1}</span><div><strong>{h}</strong><p>{d}</p></div></li>)}
+  </ol>
+</div>
+<style>
+  .mhs { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  .mhs-scroll { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-16); background: var(--surface-default); }
+  .mhs-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  table { inline-size: 100%; min-inline-size: 640px; border-collapse: collapse; text-align: start; }
+  th, td { padding: 14px 18px; text-align: start; border-block-end: 1px solid var(--border-subtle); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  tbody tr:last-child > * { border-block-end: 0; }
+  th { color: var(--text-primary); font-weight: 600; }
+  th small { display: block; color: var(--text-muted); font-weight: 400; }
+  .mhs-note { margin: 0; color: var(--text-muted); font-size: var(--fs-small); }
+  .mhs-shots { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .mhs-shots figure { margin: 0; display: grid; gap: 10px; }
+  .mhs-shots img { inline-size: 100%; block-size: 320px; object-fit: contain; border-radius: var(--radius-16); background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
+  .mhs-shots figcaption { color: var(--text-muted); font-size: var(--fs-small); }
+  .mhs h3 { margin: 0; font-size: var(--fs-h3); }
+  .mhs-methods { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .mhs-methods li { display: flex; gap: 12px; padding: 16px 18px; border: 1px solid var(--border-subtle); border-radius: var(--radius-16); background: var(--surface-default); }
+  .mhs-methods span { color: var(--text-accent); font-weight: 600; }
+  .mhs-methods p { margin: 4px 0 0; color: var(--text-secondary); }
+</style>

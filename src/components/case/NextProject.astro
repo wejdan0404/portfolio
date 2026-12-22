@@ -1,0 +1,19 @@
+---
+// The closing link of every case page. Order lives in src/data/project-order.ts.
+import { type Locale, localePath } from "../../lib/i18n";
+import { nextProject } from "../../data/project-order";
+export interface Props { locale: Locale; slug: string; }
+const { locale, slug } = Astro.props;
+const next = nextProject(slug, locale);
+---
+<a class="case-next" href={localePath(locale, `work/${next.slug}`)}>
+  <span class="container-wide case-next-inner"><span>{locale === "ar" ? "المشروع التالي" : "Next project"}</span><strong>{next.title}</strong></span>
+</a>
+<style>
+  .case-next { position: relative; display: block; overflow: hidden; background: var(--surface-subtle); border-radius: var(--radius-16); color: var(--text-primary); text-decoration: none; }
+  .case-next:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
+  .case-next-inner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
+  .case-next-inner strong { font-family: var(--font-serif); font-size: var(--fs-h1); color: var(--text-primary); }
+  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
+  @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }
+</style>

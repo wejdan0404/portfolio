@@ -36,7 +36,7 @@ const SITE = Astro.site ?? new URL("https://wejdan.info");
 const person = { "@type": "Person", name: locale === "ar" ? "وجدان" : "Wejdan", url: new URL(localePath(locale), SITE).toString(),
   jobTitle: locale === "ar" ? "مصممة تجربة مستخدم وواجهات" : "UI & UX designer",
   alumniOf: { "@type": "CollegeOrUniversity", name: locale === "ar" ? "جامعة أم القرى" : "Umm Al-Qura University" } };
-const caseMatch = path.match(/^\/work\/(wejdan-studio|rafiq|masar)$/);
+const caseMatch = path.match(/^\/work\/(wejdan-studio|siraj|masar)$/);
 const jsonLd = noindex ? null
   : path === "" ? { "@context": "https://schema.org", "@graph": [
       { "@type": "WebSite", name: pick(strings.siteTitle, locale), alternateName: pick(strings.siteTitle, locale === "ar" ? "en" : "ar"), url: new URL(localePath(locale), SITE).toString(), inLanguage: locale },
@@ -45,8 +45,6 @@ const jsonLd = noindex ? null
   : caseMatch ? { "@context": "https://schema.org", "@type": "CreativeWork", name: title, description, inLanguage: locale, author: person, url: new URL(localePath(locale, path), SITE).toString() }
   : null;
 const dir = dirOf(locale);
-// Siraj’s English summary and Arabic interactive report are not translations.
-const hasTranslation = path !== "/work/rafiq";
 const pageTitle = path === "" && !noindex
   ? pick(strings.homeTitle, locale)
   : title
@@ -91,13 +89,9 @@ const canonical = urlFor(locale);
     ) : (
       <>
         <link rel="canonical" href={canonical} />
-        {hasTranslation && (
-          <>
-            <link rel="alternate" hreflang="ar" href={urlFor("ar")} />
-            <link rel="alternate" hreflang="en" href={urlFor("en")} />
-            <link rel="alternate" hreflang="x-default" href={urlFor("ar")} />
-          </>
-        )}
+        <link rel="alternate" hreflang="ar" href={urlFor("ar")} />
+        <link rel="alternate" hreflang="en" href={urlFor("en")} />
+        <link rel="alternate" hreflang="x-default" href={urlFor("ar")} />
       </>
     )}
     <meta property="og:title" content={pageTitle} />
@@ -110,7 +104,7 @@ const canonical = urlFor(locale);
     <meta property="og:image:alt" content={locale === "ar" ? "علامة وجدان W على خلفية متدرجة داكنة" : "Wejdan’s W mark on a dark gradient"} />
     <meta property="og:site_name" content={pick(strings.siteTitle, locale)} />
     <meta property="og:locale" content={locale === "ar" ? "ar_SA" : "en_US"} />
-    {hasTranslation && <meta property="og:locale:alternate" content={locale === "ar" ? "en_US" : "ar_SA"} />}
+    <meta property="og:locale:alternate" content={locale === "ar" ? "en_US" : "ar_SA"} />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {locale === "ar" && path === "" && (
