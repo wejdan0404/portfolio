@@ -1,0 +1,37 @@
+name: Contrast check
+on:
+  push:
+    branches: [contrast-check]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: npm }
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: dist, retention-days: 1 }
+  look:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/download-artifact@v4
+        with: { name: site, path: dist }
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright sharp && npx playwright install --with-deps chromium
+      - run: |
+          cp .check/*.mjs /tmp/pw/
+          (python3 -m http.server 4321 -d dist >/dev/null 2>&1 &) ; sleep 2
+          cd /tmp/pw && ONLY="$(cat $GITHUB_WORKSPACE/.check/only.txt 2>/dev/null)" node audit.mjs ${{ matrix.shard }} 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.shard }}", path: /tmp/pw/out, retention-days: 3 }
