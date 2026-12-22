@@ -155,3 +155,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .mh .deep .ev-next button, .mh .shelf .app .ev-state { transition: none; } }
 .mh .deep p.hint { margin: 10px 0 0; font-size: 13px; }
+
+/* The name field capture is a thin strip, so cropping it to fill leaves it blank */
+.mh .deep .shots2 img[src$="name-field.webp"] { object-fit: contain; object-position: center; background: #F6F6FA; }
+.mh .deep .ev-mini img[src$="name-field.webp"] { object-fit: contain; object-position: center; background: #F6F6FA; }
