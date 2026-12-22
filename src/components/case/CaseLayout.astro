@@ -26,6 +26,8 @@ const t = {
   mine: locale === "ar" ? "مساهمتي" : "My contribution",
   next: locale === "ar" ? "المشروع التالي" : "Next project",
 };
+// A page that tells its own process in the "story" slot replaces the generic decisions, journey, results and status bands.
+const story = Astro.slots.has("story");
 const next = FEATURED.find((f) => f.slug === data.next);
 const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${data.next}`) : localePath(locale, "work");
 ---
@@ -65,6 +67,9 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
     </div>
   </section>
 
+  <slot name="story" />
+
+  {!story && <>
   <section class="case-band case-band-alt" aria-labelledby="dec-h">
     <div class="container-wide case-band-inner">
       <h2 id="dec-h" class="case-h2">{data.decisionsTitle ? L(data.decisionsTitle) : t.decisions}</h2>
@@ -79,7 +84,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
     </div>
   </section>
 
-  {<CaseJourney locale={locale} slug={data.slug} variant="band" />}
+  <CaseJourney locale={locale} slug={data.slug} variant="band" />
 
   {data.checked && (
     <section class="case-band" aria-labelledby="chk-h">
@@ -102,6 +107,7 @@ const nextHref = next?.hasPage || CASES[data.next] ? localePath(locale, `work/${
       </div>
     </div>
   </section>
+  </>}
 
   {publicText(contribution) && <section class="case-band" aria-labelledby="mine-h">
     <div class="container-wide case-band-inner">

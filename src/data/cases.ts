@@ -29,7 +29,7 @@ export const CASES: Record<string, CaseData> = {
     live: "/projects/wraf-app/",
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "قسم التفاعل بين الإنسان والحاسب، جامعة أم القرى · مشروع عبر أربعة مقررات", en: "Department of Human-Computer Interaction, Umm Al-Qura University · a project across four courses" } },
-      { k: { ar: "دوري في 2024", en: "My role in 2024" }, v: { ar: "بحث المستخدم (مجموعة تركيز واستبيان)، ومقدمة تقرير الاختبار كاملة، و50% من عرض النتائج وتحليلها، و25% من كل مستوى نماذج", en: "User research (a focus group and a survey), the whole introduction of the test report, 50% of presenting and analysing the results, and 25% of each prototype level" } },
+      { k: { ar: "دوري في 2024", en: "My role in 2024" }, v: { ar: "بحث المستخدم، وتصميم المتجر والوصفات بثلاث درجات من الدقة، وتحليل ملاحظات الاختبار وكتابة مقدمة تقريره", en: "User research, designing the store and recipes at three fidelity levels, analysing the test notes and writing the test report’s introduction" } },
       { k: { ar: "دوري في 2026", en: "My role in 2026" }, v: { ar: "إعادة تصميم التطبيق وبناؤه كاملًا وحدي، من الشاشات إلى الكود", en: "Redesigning and building the app entirely on my own, from the screens to the code" } },
       { k: { ar: "الأدوات", en: "Tools" }, v: { ar: "Figma · React · Vite", en: "Figma · React · Vite" } },
     ],
