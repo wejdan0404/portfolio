@@ -105,7 +105,7 @@ const count = (n: number) => t(`${n} من 7`, `${n} of 7`);
       <p>{t("كل مرة أقرب إلى التطبيق: أرتّب الشاشة أولًا، ثم ألوّنها، ثم أوحّد أزرارها وخطوطها.", "The store and recipes, closer each time: layout first, then colour, then shared buttons and type.")}</p>
       <button type="button" class="wt-more" data-wt-open="wr-dlg-system" aria-haspopup="dialog">{t("نظام التصميم كاملًا", "The full design system")}</button>
     </div>
-    <ul class="wt-b wt-drafts" role="list" tabindex="0" aria-label={t("مراحل التصميم الثلاث", "The three design stages")} data-wt-drafts style={at([0, 0, 0], [0, M.rowY - 24, 390])}>
+    <ul class="wt-b wt-drafts" role="list" tabindex="0" aria-label={t("مراحل الرسم", "Drawing stages")} data-wt-drafts style={at([0, 0, 0], [0, M.rowY - 24, 390])}>
       {drafts.map((s) => (
         <li style={at(s.d, [0, 0, 214])}>
           <figure><figcaption>{s.k}</figcaption><img src={img(s.f)} width={s.w} height={s.h} alt={s.a} loading="lazy" decoding="async" /></figure>
@@ -269,7 +269,7 @@ const count = (n: number) => t(`${n} من 7`, `${n} of 7`);
   .wt p { margin: calc(8 * var(--u)) 0 0; color: var(--text-secondary); font-size: calc(17 * var(--u)); line-height: 1.7; }
   .wt-more { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: calc(16 * var(--u)); font-weight: 600; color: var(--text-accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .42em; cursor: pointer; }
   .wt-more:hover { text-decoration-thickness: 2.5px; }
-  .wt-more:focus-visible, .wt-go:focus-visible, .wt-press:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 8px; }
+  .wt-drafts:focus-visible, .wt-more:focus-visible, .wt-go:focus-visible, .wt-press:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 8px; }
 
   .wt ul { list-style: none; margin: 0; padding: 0; }
   .wt-key li { display: flex; align-items: center; gap: calc(8 * var(--u)); color: var(--text-secondary); font-size: calc(14 * var(--u)); line-height: 2; }
@@ -284,7 +284,6 @@ const count = (n: number) => t(`${n} من 7`, `${n} of 7`);
 
   .wt-drafts { display: flex; align-items: center; gap: calc(24 * var(--u)); block-size: calc(560 * var(--u)); padding-inline: calc(88 * var(--u)) !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .wt-drafts::-webkit-scrollbar { display: none; }
-  .wt-drafts:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   .wt-drafts li { flex: none; inline-size: calc(214 * var(--u)); scroll-snap-align: center; }
   .wt-drafts figure { margin: 0; }
   .wt-drafts figcaption { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
