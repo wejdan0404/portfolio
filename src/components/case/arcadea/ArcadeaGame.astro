@@ -1,6 +1,7 @@
 ---
 /* Arcadea case study as a small game: the visitor sorts the library, picks powers,
    tries the filter, opens code cards and fixes the six usability bugs.
+   Long sentences are drawn instead of written; the full sentence stays for screen readers.
    Every number on this page comes from the Arcadea report (portfolio/arcadea-case-extraction).
    The phone screens are Figma design frames, labelled as such. */
 import "@fontsource/press-start-2p/latin-400.css";
@@ -12,6 +13,9 @@ const ar = locale === "ar";
 const t = (a: string, e: string) => (ar ? a : e);
 const img = (n: string) => withBase(`/img/projects/arcadea/play/${n}.webp`);
 const cover = (n: string) => withBase(`/img/projects/arcadea/play/covers/${n}.webp`);
+// Close-ups cut from the same Figma frames, and the game covers they show.
+const cut = (n: string) => withBase(`/img/projects/arcadea/play/cuts/${n}.webp`);
+const big = (id: string) => cut(`cover-${id}`);
 
 const games = [
   { id: "ff7", name: "FFVII Remake", st: "prog" },
@@ -26,6 +30,17 @@ const games = [
 ];
 // A fixed shuffle, so the pool never starts in the answer order.
 const pool = ["p5r", "ff16", "re8", "ff7", "sh2", "nier", "fatalfury", "re4", "fatalframe"].map((id) => games.find((g) => g.id === id)!);
+const loop = [
+  { t: t("يشتري", "Buys"), ic: "bag" },
+  { t: t("يبدأ", "Starts"), ic: "play" },
+  { t: t("يوقف", "Pauses"), ic: "pause" },
+  { t: t("يرجع بعد أسابيع", "Comes back weeks later"), ic: "cal" },
+];
+const stores = [
+  { n: "PS5", g: ["ff16", "p5r"] },
+  { n: "Switch", g: ["fatalframe"] },
+  { n: "PC", g: ["sh2", "nier"] },
+];
 const cols = [
   { st: "want", label: t("أبي ألعبها", "Want to play") },
   { st: "prog", label: t("ألعبها الحين", "In progress") },
@@ -45,11 +60,12 @@ const feats = [
   { n: "06", t: t("يضيف ويحذف بأمان", "Add and delete safely"), d: t("الحذف يطلب تأكيدًا ثانيًا.", "Deleting asks for a second confirmation."), s: "add-game", solves: "" },
   { n: "07", t: t("يبدأ بدون حساب", "Start without an account"), d: t("يدخل كضيف ويجرّب فورًا.", "Continue as a guest and try it at once."), s: "welcome", solves: "" },
 ];
+const of = (st: string) => games.filter((g) => g.st === st).map((g) => g.id);
 const filters = [
-  { k: "library", l: "All", n: 9, c: "var(--ag-sky)" },
-  { k: "filter-want", l: "Want to play", n: 4, c: "var(--ag-want)" },
-  { k: "filter-progress", l: "In progress", n: 1, c: "var(--ag-prog)" },
-  { k: "filter-completed", l: "Completed", n: 4, c: "var(--ag-done)" },
+  { k: "library", l: "All", n: 9, c: "var(--ag-sky)", g: games.map((g) => g.id) },
+  { k: "filter-want", l: "Want to play", n: 4, c: "var(--ag-want)", g: of("want") },
+  { k: "filter-progress", l: "In progress", n: 1, c: "var(--ag-prog)", g: of("prog") },
+  { k: "filter-completed", l: "Completed", n: 4, c: "var(--ag-done)", g: of("done") },
 ];
 const swatches = [["Background", "#0A0A0A"], ["Surface", "#1A1A1A"], ["Elevated", "#242424"], ["Brand", "#6366F1"], ["Brand dark", "#4F46E5"], ["Want", "#3B82F6"], ["Progress", "#F59E0B"], ["Done", "#10B981"]];
 const codes = [
@@ -59,12 +75,12 @@ const codes = [
   { t: t("ما فيه صورة مكسورة", "No broken images"), d: t("الغلاف الناقص يصير تدرّجًا بحرفين.", "A missing cover becomes a gradient with two letters."), c: "Image.asset(game.coverImage,\n  errorBuilder: (_, __, ___) => fallback)" },
 ];
 const bugs = [
-  { id: "I2", t: t("ما فيه تأكيد بعد حفظ التعديل", "No confirmation after saving an edit"), sev: 2, f: t("3 من 5", "3 of 5"), fix: t("رسالة «تم حفظ التغييرات».", "A “Changes saved” message.") },
-  { id: "I1", t: t("الوسوم تتطلب فواصل بدون توضيح", "Tags need commas, with no hint"), sev: 2, f: t("2 من 5", "2 of 5"), fix: t("تلميح تحت الحقل، وتحويل المسافات لفواصل.", "A hint under the field, and spaces turned into commas.") },
-  { id: "I6", t: t("تسجيل الخروج صعب الوصول", "Log out is hard to find"), sev: 2, f: t("2 من 5", "2 of 5"), fix: t("أيقونة إعدادات أو تلميح في الملف الشخصي.", "A settings icon or a hint on the profile.") },
-  { id: "I4", t: t("الحالة الفارغة فُهمت كفشل تحميل", "An empty state read as a loading failure"), sev: 2, f: t("1 من 5", "1 of 5"), fix: t("صياغة أوضح للحالة الفارغة.", "Clearer copy for the empty state.") },
-  { id: "I5", t: t("أيقونة إظهار كلمة المرور صغيرة", "The show-password icon is too small"), sev: 1, f: t("2 من 5", "2 of 5"), fix: t("منطقة لمس 44×44 على الأقل.", "A touch target of at least 44×44.") },
-  { id: "I3", t: t("أيقونتان متشابهتان في رأس الشاشة", "Two look-alike icons in the header"), sev: 1, f: t("1 من 5", "1 of 5"), fix: t("إزالة أيقونة الفلترة الثانية أو إعادة تسميتها.", "Remove or rename the second filter icon.") },
+  { id: "I2", t: t("ما فيه تأكيد بعد حفظ التعديل", "No confirmation after saving an edit"), sev: 2, n: 3, fix: t("رسالة «تم حفظ التغييرات».", "A “Changes saved” message.") },
+  { id: "I1", t: t("الوسوم تتطلب فواصل بدون توضيح", "Tags need commas, with no hint"), sev: 2, n: 2, fix: t("تلميح تحت الحقل، وتحويل المسافات لفواصل.", "A hint under the field, and spaces turned into commas.") },
+  { id: "I6", t: t("تسجيل الخروج صعب الوصول", "Log out is hard to find"), sev: 2, n: 2, fix: t("أيقونة إعدادات أو تلميح في الملف الشخصي.", "A settings icon or a hint on the profile.") },
+  { id: "I4", t: t("الحالة الفارغة فُهمت كفشل تحميل", "An empty state read as a loading failure"), sev: 2, n: 1, fix: t("صياغة أوضح للحالة الفارغة.", "Clearer copy for the empty state.") },
+  { id: "I5", t: t("أيقونة إظهار كلمة المرور صغيرة", "The show-password icon is too small"), sev: 1, n: 2, fix: t("منطقة لمس 44×44 على الأقل.", "A touch target of at least 44×44.") },
+  { id: "I3", t: t("أيقونتان متشابهتان في رأس الشاشة", "Two look-alike icons in the header"), sev: 1, n: 1, fix: t("إزالة أيقونة الفلترة الثانية أو إعادة تسميتها.", "Remove or rename the second filter icon.") },
 ];
 const sus = [85, 80, 82.5, 72.5, 77.5];
 const achievements = [
@@ -88,6 +104,18 @@ const S = {
 };
 ---
 <div class="ag" data-ag data-locale={locale}>
+  <svg class="ag-sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="ag-i-person" viewBox="0 0 20 20"><circle cx="10" cy="5.5" r="4.2"/><path d="M2.5 19c.5-5 3.5-7 7.5-7s7 2 7.5 7z"/></symbol>
+    <symbol id="ag-i-check" viewBox="0 0 24 24"><path d="M5 12.5l5 5L20 7"/></symbol>
+    <symbol id="ag-i-bug" viewBox="0 0 24 24"><path d="M8 7a4 4 0 0 1 8 0"/><rect x="6" y="7" width="12" height="12" rx="6"/><path d="M12 9v10M3 11h3M18 11h3M3 17h3M18 17h3M5 5l2 2M19 5l-2 2"/></symbol>
+    <symbol id="ag-i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+    <symbol id="ag-i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+    <symbol id="ag-i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="ag-i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="ag-i-tap" viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v6l5 1.2c1.200.3 1.8 1.2 1.6 2.4l-.8 4.4h-7L6.5 14.5c-.8-1.200.8-2.5 1.9-1.5z"/></symbol>
+    <symbol id="ag-i-arrow" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="ag-i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+  </svg>
   <div class="ag-xp" aria-label={t("تقدّمك في الصفحة", "Your progress on this page")}>
     <span class="ag-px ag-xp-n" data-xp-label>0</span>
     <span class="ag-xp-unit">{S.xp}</span>
@@ -100,7 +128,21 @@ const S = {
   <header class="ag-hero">
     <div class="ag-hero-copy">
       <span class="ag-tag">{t("تطبيق جوال · Flutter", "Mobile app · Flutter")}</span>
-      <p class="ag-hero-line">{t("يرتّب ألعابك في ثلاث حالات، ويذكّرك وين وقفت. صمّمته في Figma، وبنيته بـFlutter، واختبرته مع خمسة مستخدمين.", "It sorts your games into three statuses and reminds you where you stopped. I designed it in Figma, built it in Flutter and tested it with five users.")}</p>
+      <p class="ag-hero-line">{t("يرتّب ألعابك، ويذكّرك وين وقفت", "It sorts your games and reminds you where you stopped")}</p>
+      <ol class="ag-made" role="list" data-draw>
+        <li>
+          <span class="ag-made-art ag-sel" aria-hidden="true"><img src={cut("power-1")} alt="" width="382" height="208" /></span>
+          <span class="ag-made-t"><b>{t("صمّمته في", "Designed in")}</b> <span lang="en">Figma</span></span>
+        </li>
+        <li>
+          <span class="ag-made-art ag-made-code" aria-hidden="true" lang="en" dir="ltr"><code>_filter = status;</code><code>notifyListeners();</code><i><i></i><i></i><i></i></i></span>
+          <span class="ag-made-t"><b>{t("بنيته بـ", "Built in")}</b> <span lang="en">Flutter</span></span>
+        </li>
+        <li>
+          <span class="ag-made-art ag-made-test" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <span><svg class="ag-ic ag-ic-f"><use href="#ag-i-person" /></svg><svg class="ag-ic ag-ic-ok"><use href="#ag-i-check" /></svg></span>)}</span>
+          <span class="ag-made-t"><b>{t("اختبرته مع", "Tested with")}</b> <span>{t("5 مستخدمين", "5 users")}</span></span>
+        </li>
+      </ol>
       <ul class="ag-status" role="list">
         <li style="--c:var(--ag-want)">{cols[0].label}</li>
         <li style="--c:var(--ag-prog)">{cols[1].label}</li>
@@ -120,22 +162,34 @@ const S = {
   <section class="ag-sec" id="ag-l1" aria-labelledby="ag-l1-h">
     <span class="ag-lv">{lvl("01")}</span>
     <h2 id="ag-l1-h">{t("المشكلة: ألعاب كثيرة، وذاكرة ما تلحق", "The problem: too many games, too little memory")}</h2>
-    <p class="ag-lead">{t("يشتري، ويبدأ، ويوقف، ويرجع بعد أسابيع. وما فيه مكان واحد يرتّب مكتبته.", "Buy, start, pause, come back weeks later. Nothing keeps the library in order.")}</p>
+    <ol class="ag-loop" role="list" data-draw>
+      {loop.map((l, i) => <li style={`--g:${[0, 0, 0.55, 0.95][i]};--i:${i}`}><span class="ag-loop-art" aria-hidden="true"><img src={big("ff7")} alt="" width="146" height="175" /><svg class={`ag-ic ag-ic-${l.ic}`}><use href={`#ag-i-${l.ic}`} /></svg></span><span>{l.t}</span></li>)}
+    </ol>
+    <p class="sr-only">{t("وما فيه مكان واحد يرتّب مكتبته.", "Nothing keeps the library in order.")}</p>
     <ul class="ag-pains" role="list">
-      {pains.map((p, i) => <li class="ag-card ag-lift"><span class="ag-q ag-bob" style={`--d:${-i * 1.3}s`} aria-hidden="true">?</span><h3>{p.q}</h3><p>{p.d}</p></li>)}
+      {pains.map((p, i) => <li class="ag-card ag-lift"><span class="ag-q ag-bob" style={`--d:${-i * 1.3}s`} aria-hidden="true">?</span><h3>{p.q}</h3><p class="sr-only">{p.d}</p>
+        <div class={`ag-scene ag-scene-${i}`} aria-hidden="true" data-draw>
+          {i === 0 && <Fragment><img class="ag-cov" src={big("ff7")} alt="" width="146" height="175" loading="lazy" /><span class="ag-stop"><span class="ag-stop-bar"><i></i><svg class="ag-ic"><use href="#ag-i-pause" /></svg></span><span class="ag-stop-dots"><i></i><i></i><i></i><i></i><b class="ag-px">?</b></span></span></Fragment>}
+          {i === 1 && stores.map((s) => <span class="ag-store"><span>{s.g.map((g) => <img class="ag-cov" src={big(g)} alt="" width="148" height="177" loading="lazy" />)}</span><small lang="en">{s.n}</small></span>)}
+          {i === 2 && <Fragment><span class="ag-shelf">{games.map((g) => <img class="ag-cov" src={big(g.id)} alt="" width="148" height="177" loading="lazy" />)}</span><b class="ag-px">?<small>/9</small></b></Fragment>}
+        </div>
+      </li>)}
     </ul>
 
     <div class="ag-panel ag-sort" data-sort>
       <div class="ag-sort-top">
         <div>
           <h3 class="ag-mini">{t("رتّب المكتبة بنفسك", "Sort the library yourself")}</h3>
-          <p class="ag-hint" id="ag-sort-hint">{t("كل لعبة تُسحب لعمود حالتها، أو تُختار اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
+          <div class="ag-how">
+          <span class="ag-gesture" aria-hidden="true"><img src={cover("nier")} alt="" width="92" height="92" /><svg class="ag-ic"><use href="#ag-i-tap" /></svg><i style="--c:var(--ag-want)"></i><i style="--c:var(--ag-prog)"></i><i style="--c:var(--ag-done)"></i></span>
+          <p class="ag-hint" id="ag-sort-hint" role="status">{t("كل لعبة تُسحب لعمود حالتها، أو تُختار اللعبة ثم العمود.", "Drag each game to its column, or pick a game and then a column.")}</p>
+          </div>
         </div>
         <div class="ag-score"><span class="ag-px" data-sort-count>0/9</span><span>{t("رتّبت", "sorted")}</span></div>
       </div>
       <ul class="ag-pool" role="list" data-pool>
         {pool.map((g) => (
-          <li><button type="button" class="ag-chip" draggable="true" data-game={g.id} data-st={g.st} aria-pressed="false" aria-describedby="ag-sort-hint"><img src={cover(g.id)} alt="" width="30" height="30" /><span lang="en">{g.name}</span></button></li>
+          <li><button type="button" class="ag-chip" draggable="true" data-game={g.id} data-st={g.st} aria-pressed="false" aria-describedby="ag-sort-hint"><img src={big(g.id)} alt="" width="148" height="177" /><span lang="en">{g.name}</span></button></li>
         ))}
       </ul>
       <div class="ag-cols">
@@ -149,7 +203,7 @@ const S = {
       <div class="ag-clear" data-clear hidden>
         <div class="ag-stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
         <p class="ag-clear-h"><span class={ar ? "" : "ag-px"}>{t("خلصت المرحلة!", "LEVEL CLEAR!")}</span></p>
-        <p>{t("هذا بالضبط اللي يسويه Arcadea، بس تلقائيًا.", "That is exactly what Arcadea does, only automatically.")}</p>
+        <p>{t("هذا بالضبط اللي يسويه Arcadea لمكتبتك.", "That is exactly what Arcadea does for your library.")}</p>
         <div class="ag-row">
           <a class="ag-btn" href="#ag-l2">{t("المرحلة الجاية", "Next level")}</a>
           <button type="button" class="ag-btn ag-btn-ghost" data-sort-reset>{t("العب مرة ثانية", "Play again")}</button>
@@ -168,7 +222,8 @@ const S = {
         {feats.map((f, i) => (
           <button type="button" class="ag-feat ag-lift" aria-pressed={i === 0 ? "true" : "false"} data-feat={i} data-screen={f.s} data-solves={f.solves}>
             <span class="ag-feat-n ag-px">{f.n}</span>
-            <span><b>{f.t}</b><small>{f.d}</small></span>
+            <span class="ag-feat-t"><b>{f.t}</b><small class="sr-only">{f.d}</small></span>
+            <img class="ag-feat-shot" src={cut(`power-${i + 1}`)} alt="" width="382" height="208" loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -186,7 +241,7 @@ const S = {
     <p class="ag-lead">{t("كل شريحة تحوّل الرئيسية إلى نتيجتها.", "Tap a chip and the home screen turns into its result.")}</p>
     <div class="ag-filter">
       <div class="ag-fchips" role="group" aria-label={t("فلترة المكتبة", "Filter the library")} lang="en" dir="ltr">
-        {filters.map((f, i) => <button type="button" class="ag-fchip" style={`--c:${f.c}`} aria-pressed={i === 0 ? "true" : "false"} data-filter={f.k}>{f.l} <span>· {f.n}</span></button>)}
+        {filters.map((f, i) => <div class="ag-frow" style={`--c:${f.c};--n:${f.n}`}><button type="button" class="ag-fchip" aria-pressed={i === 0 ? "true" : "false"} data-filter={f.k}>{f.l} <span>· {f.n}</span></button><span class="ag-fcovers" aria-hidden="true">{f.g.map((g) => <img class="ag-cov" src={big(g)} alt="" width="148" height="177" loading="lazy" />)}</span></div>)}
       </div>
       <img class="ag-device-img" data-filter-img src={img("library")} alt={t("الرئيسية: كل الألعاب", "Home: all games")} width="402" height="874" />
     </div>
@@ -196,7 +251,12 @@ const S = {
   <section class="ag-sec" id="ag-l4" aria-labelledby="ag-l4-h">
     <span class="ag-lv">{lvl("04")}</span>
     <h2 id="ag-l4-h">{t("الصنعة: من Figma إلى Flutter", "The craft: from Figma to Flutter")}</h2>
-    <p class="ag-lead">{t("صندوق الأدوات: كل لون وكل مكوّن له نسخة مطابقة في الكود.", "The toolbox: every colour and component has a twin in the code.")}</p>
+    <p class="sr-only">{t("صندوق الأدوات: كل لون وكل مكوّن له نسخة مطابقة في الكود.", "The toolbox: every colour and component has a twin in the code.")}</p>
+    <div class="ag-panel ag-twin" aria-hidden="true" data-draw>
+      <div><b>{t("في Figma", "In Figma")}</b><span class="ag-sel"><img src={cut("figma-chips")} alt="" width="300" height="56" loading="lazy" /></span></div>
+      <span class="ag-eq">=</span>
+      <div><b>{t("في Flutter", "In Flutter")}</b><pre dir="ltr" lang="en"><code>{codes[0].c}</code></pre></div>
+    </div>
     <ul class="ag-slots" role="list" lang="en" dir="ltr">
       {swatches.map(([n, h]) => <li class="ag-lift"><i style={`background:${h}`}></i><span>{n}</span><code>{h}</code></li>)}
     </ul>
@@ -215,7 +275,13 @@ const S = {
   <section class="ag-sec" id="ag-boss" aria-labelledby="ag-boss-h">
     <span class="ag-lv ag-lv-boss">{t("مرحلة الزعيم", "BOSS LEVEL")}</span>
     <h2 id="ag-boss-h">{t("اهزم زعيم الأخطاء", "Defeat the bug boss")}</h2>
-    <p class="ag-lead">{t("اختبرت التطبيق مع خمسة مستخدمين في عشر مهام، وطلعت ست مشاكل. كل خطأ يكشف حلّه عند الضغط عليه.", "I tested the app with five users across ten tasks, and six problems came up. Press each bug to see its fix.")}</p>
+    <p class="sr-only">{t("اختبرت التطبيق مع خمسة مستخدمين في عشر مهام، وطلعت ست مشاكل. كل خطأ يكشف حلّه عند الضغط عليه.", "I tested the app with five users across ten tasks, and six problems came up. Press each bug to see its fix.")}</p>
+    <div class="ag-panel ag-tested" aria-hidden="true" data-draw>
+      <div class="ag-grid50">{[0, 1, 2, 3, 4].map((p) => <span><svg class="ag-ic ag-ic-f"><use href="#ag-i-person" /></svg>{Array.from({ length: 10 }, (_, j) => <i style={`--i:${p * 2 + j}`}><svg class="ag-ic"><use href="#ag-i-check" /></svg></i>)}</span>)}</div>
+      <p class="ag-tested-t">{t("5 مستخدمين", "5 users")}<br />{t("10 مهام", "10 tasks")}<small>{t("كلها كملت", "All completed")}</small></p>
+      <svg class="ag-ic ag-tested-arrow"><use href="#ag-i-arrow" /></svg>
+      <div class="ag-six"><span>{[1, 2, 3, 4, 5, 6].map(() => <i><svg class="ag-ic"><use href="#ag-i-bug" /></svg></i>)}</span><small>{t("وطلعت 6 مشاكل", "And 6 problems came up")}</small></div>
+    </div>
     <div class="ag-panel ag-bossbar">
       <span class="ag-bossicon" aria-hidden="true">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 7a4 4 0 0 1 8 0"/><rect x="6" y="7" width="12" height="12" rx="6"/><path d="M12 9v10M3 11h3M18 11h3M3 17h3M18 17h3M5 5l2 2M19 5l-2 2"/></svg>
@@ -230,17 +296,27 @@ const S = {
         <li>
           <button type="button" class="ag-bug" aria-expanded="false" data-bug={b.id}>
             <span class="ag-px ag-bug-id">{b.id}</span>
+            <span class="ag-hearts" role="img" aria-label={t(`الخطورة ${b.sev} من 4`, `Severity ${b.sev} of 4`)}>{"♥".repeat(b.sev)}{"♡".repeat(4 - b.sev)}</span>
+            <span class="ag-shot" aria-hidden="true">
+              {b.id === "I2" && <Fragment><span class="ag-note"><i class="bad ag-px">?</i><i class="good">{t("تم حفظ التغييرات", "Changes saved")}</i></span><img src={cut("bug-save")} alt="" width="174" height="62" style="inline-size:min(130px,60%)" /></Fragment>}
+              {b.id === "I1" && <span class="ag-spot"><img src={cut("bug-tags")} alt="" width="362" height="58" /><i class="bad" style="--x:16.9%;--y:55%"></i><i class="bad" style="--x:29.6%;--y:55%"></i><small class="good">{t("افصل الوسوم بفاصلة", "Separate tags with commas")}</small></span>}
+              {b.id === "I6" && <span class="ag-spot"><img src={cut("bug-profile")} alt="" width="358" height="122" /><b class="bad ag-lens ag-px">?</b><b class="good ag-gear"><svg class="ag-ic"><use href="#ag-i-gear" /></svg></b></span>}
+              {b.id === "I4" && <span class="ag-empty"><i></i><i></i><i></i><b class="bad ag-px">!</b><b class="good">{t("مكتبتك فاضية للحين", "Your library is empty for now")}</b></span>}
+              {b.id === "I5" && <span class="ag-spot"><img src={cut("bug-eye")} alt="" width="328" height="54" /><i class="bad" style="--x:91.5%;--y:50%"></i><i class="good ag-44" style="--x:91.5%;--y:50%"></i></span>}
+              {b.id === "I3" && <span class="ag-spot ag-two"><img src={cut("bug-icons")} alt="" width="106" height="56" /><i class="bad" style="--x:26%;--y:50%"></i><i class="bad" style="--x:75%;--y:50%"></i><i class="good ag-cover"></i></span>}
+            </span>
             <span class="ag-bug-t">{b.t}</span>
-            <span class="ag-hearts" aria-label={t(`الخطورة ${b.sev} من 4`, `Severity ${b.sev} of 4`)}>{"♥".repeat(b.sev)}{"♡".repeat(4 - b.sev)}</span>
-            <span class="ag-bug-f">{b.f}</span>
-            <span class="ag-bug-fix" hidden>✓ {b.fix}</span>
+            <span class="ag-bug-f" role="img" aria-label={t(`${b.n} من 5 مستخدمين`, `${b.n} of 5 users`)}>{[1, 2, 3, 4, 5].map((i) => <svg class={`ag-ic ${i <= b.n ? "ag-ic-f on" : ""}`} aria-hidden="true"><use href="#ag-i-person" /></svg>)}</span>
+            <svg class="ag-ic ag-bug-tap" aria-hidden="true"><use href="#ag-i-tap" /></svg>
+            <span class="ag-bug-fix" hidden>{t("الحل المقترح: ", "Proposed fix: ")}{b.fix}</span>
           </button>
         </li>
       ))}
     </ul>
-    <div class="ag-panel ag-victory" data-victory hidden>
-      <p class="ag-victory-h"><span class={ar ? "" : "ag-px"}>{t("سقط الزعيم!", "BOSS DEFEATED!")}</span></p>
-      <p>{t("مكافأتك: نتائج الاختبار", "Your reward: the test results")}</p>
+    <div class="ag-row ag-row-c ag-skip"><button type="button" class="ag-btn ag-btn-ghost" data-results aria-expanded="false" aria-controls="ag-results">{t("نتائج الاختبار بدون لعب", "Test results without playing")}</button></div>
+    <div class="ag-panel ag-victory" id="ag-results" data-victory hidden tabindex="-1">
+      <p class="ag-victory-h" data-win><span class={ar ? "" : "ag-px"}>{t("سقط الزعيم!", "BOSS DEFEATED!")}</span></p>
+      <p data-win>{t("مكافأتك: نتائج الاختبار", "Your reward: the test results")}</p>
       <ul class="ag-rewards" role="list">
         <li><span aria-hidden="true">★</span><b lang="en">79.5</b><small>{t("متوسط SUS", "Mean SUS")}</small></li>
         <li><span aria-hidden="true">★</span><b lang="en">100%</b><small>{t("نجاح في المهام", "Task success")}</small></li>
@@ -289,6 +365,12 @@ const S = {
     const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const $$ = <T extends Element = HTMLElement>(s: string) => Array.from(root.querySelectorAll<T>(s));
     const base = (root.querySelector<HTMLImageElement>("[data-feat-img]")!.getAttribute("src") || "").replace(/library\.webp$/, "");
+
+    // ---------- Drawings play once as they come into view ----------
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.3 });
+      $$("[data-draw]").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight * 0.8) { el.classList.add("wait"); io.observe(el); } });
+    }
 
     // ---------- XP and achievements ----------
     let xp = 0;
@@ -340,6 +422,8 @@ const S = {
     let sorted = 0;
     const hint = $("#ag-sort-hint");
     const hintBase = hint.textContent || "";
+    // The drawn gesture explains the game; the line shows only when it has something to say.
+    function say(msg: string) { hint.textContent = msg; hint.classList.toggle("show", msg !== hintBase); }
     function pick(b: HTMLButtonElement | null) {
       $$<HTMLButtonElement>(".ag-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
       picked = b;
@@ -348,7 +432,7 @@ const S = {
       if (chip.dataset.placed) return;
       if (chip.dataset.st !== st) {
         chip.classList.remove("shake"); void chip.offsetWidth; chip.classList.add("shake");
-        hint.textContent = tt("مو هنا! جرّب عمود ثاني.", "Not this one. Try another column.");
+        say(tt("مو هنا! جرّب عمود ثاني.", "Not this one. Try another column."));
         return;
       }
       chip.dataset.placed = "1";
@@ -361,7 +445,7 @@ const S = {
       cnt.textContent = String(Number(cnt.textContent) + 1);
       sorted++;
       $("[data-sort-count]").textContent = `${sorted}/9`;
-      hint.textContent = hintBase;
+      say(hintBase);
       addXp(10); pop(chip, "+10");
       picked = null;
       if (sorted === 9) { $("[data-clear]").hidden = false; unlock("sort", 50); }
@@ -371,7 +455,7 @@ const S = {
       if (b && !b.dataset.placed) pick(picked === b ? null : b);
     });
     $$<HTMLButtonElement>("[data-drop]").forEach((btn) => {
-      btn.addEventListener("click", () => { if (picked) place(picked, btn.dataset.drop!); else hint.textContent = tt("اختر لعبة أول.", "Pick a game first."); });
+      btn.addEventListener("click", () => { if (picked) place(picked, btn.dataset.drop!); else say(tt("اختر لعبة أول.", "Pick a game first.")); });
     });
     root.addEventListener("dragstart", (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>(".ag-chip");
@@ -399,6 +483,7 @@ const S = {
       const order = ["p5r", "ff16", "re8", "ff7", "sh2", "nier", "fatalfury", "re4", "fatalframe"];
       order.forEach((id) => pool.appendChild(root!.querySelector(`.ag-chip[data-game="${id}"]`)!.parentElement!));
       $$("[data-col-count]").forEach((c) => (c.textContent = "0"));
+      say(hintBase);
       sorted = 0; $("[data-sort-count]").textContent = "0/9"; $("[data-clear]").hidden = true; pick(null);
     }
     $("[data-sort-reset]").addEventListener("click", () => { resetSort(); (pool.querySelector(".ag-chip") as HTMLElement)?.focus(); });
@@ -439,6 +524,21 @@ const S = {
     }));
 
     // ---------- Boss ----------
+    const resBtn = $<HTMLButtonElement>("[data-results]");
+    function showResults(won: boolean) {
+      const v = $("[data-victory]");
+      $$("[data-win]").forEach((p) => (p.hidden = !won));
+      v.hidden = false; requestAnimationFrame(() => v.classList.add("in"));
+      resBtn.setAttribute("aria-expanded", "true");
+      resBtn.parentElement!.hidden = won;
+    }
+    function hideResults() {
+      const v = $("[data-victory]"); v.hidden = true; v.classList.remove("in");
+      resBtn.setAttribute("aria-expanded", "false"); resBtn.parentElement!.hidden = false;
+    }
+    resBtn.addEventListener("click", () => {
+      if (resBtn.getAttribute("aria-expanded") === "true") hideResults(); else showResults(false);
+    });
     let hp = 6;
     const hpBar = $("[data-hp-bar]");
     $$<HTMLButtonElement>("[data-bug]").forEach((b) => b.addEventListener("click", () => {
@@ -453,7 +553,7 @@ const S = {
       hpBar.setAttribute("aria-valuenow", String(hp));
       (hpBar.firstElementChild as HTMLElement).style.width = (hp / 6) * 100 + "%";
       const icon = $(".ag-bossicon"); icon.classList.remove("hit"); void icon.offsetWidth; icon.classList.add("hit");
-      if (hp === 0) { const v = $("[data-victory]"); v.hidden = false; requestAnimationFrame(() => v.classList.add("in")); unlock("boss", 60); }
+      if (hp === 0) { showResults(true); unlock("boss", 60); }
     }));
 
     // ---------- Replay ----------
@@ -464,7 +564,7 @@ const S = {
       $("[data-end-line]").textContent = tt("افتح الإنجازات وأنت تتصفح الصفحة.", "Unlock achievements as you go through the page.");
       hp = 6; $("[data-hp]").textContent = "6"; hpBar.setAttribute("aria-valuenow", "6"); (hpBar.firstElementChild as HTMLElement).style.width = "100%";
       $$<HTMLButtonElement>("[data-bug]").forEach((b) => { delete b.dataset.done; b.classList.remove("fixed"); b.setAttribute("aria-expanded", "false"); b.querySelector<HTMLElement>(".ag-bug-fix")!.hidden = true; });
-      const v = $("[data-victory]"); v.hidden = true; v.classList.remove("in");
+      hideResults();
       $$<HTMLDetailsElement>("[data-code]").forEach((d) => (d.open = false));
       seenFeat.clear(); seenFeat.add(0); seenFilter.clear(); seenFilter.add("library");
       document.getElementById("ag-l1")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -519,7 +619,7 @@ const S = {
   .ag-hero { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(24px, 5vw, 64px); padding-block-start: 12px; }
   .ag-hero-copy { flex: 1 1 380px; display: grid; gap: 20px; justify-items: start; }
   .ag-tag { color: var(--ag-sky); border: 1px solid var(--ag-line2); border-radius: var(--radius-pill); padding: 6px 14px; font-size: 0.9rem; }
-  .ag-hero-line { font-size: clamp(1.15rem, 2.2vw, 1.45rem); color: var(--ag-t2); margin: 0; max-width: 24em; line-height: 1.7; }
+  .ag-hero-line { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 500; color: var(--ag-white); margin: 0; max-width: 24em; line-height: 1.7; }
   .ag-status { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .ag-status li { color: var(--c); border: 1px solid var(--c); border-radius: var(--radius-pill); padding: 6px 14px; font-size: 0.95rem; }
   .ag-status li::before { content: "●"; margin-inline-end: 6px; font-size: 0.7em; }
@@ -532,21 +632,88 @@ const S = {
   .ag-spark { position: absolute; inset-block-start: var(--y); inset-inline-start: var(--x); color: var(--ag-sky); font-size: 24px; animation: ag-tw 2.6s ease-in-out infinite; }
   .ag-spark-s { font-size: 16px; animation-delay: -1.2s; color: var(--brand-primary); }
 
+  /* Shared drawing parts */
+  .ag-sprite { position: absolute; }
+  .ag-ic { inline-size: 1em; block-size: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; overflow: visible; }
+  .ag-ic-f { fill: currentColor; stroke-width: 1; }
+  .ag-ic-ok { color: var(--ag-done); stroke-width: 3.4; }
+  .ag-cov { object-fit: cover; border-radius: 8px; border: 1px solid rgb(255 255 255 / 0.22); box-shadow: 0 5px 0 #05070c; }
+  .ag-card, .ag-panel, .ag-bug, .ag-feat, .ag-made li { background: linear-gradient(165deg, #20263a, var(--ag-s1) 60%); box-shadow: 0 5px 0 #080b12; }
+  .ag-sel { position: relative; display: block; outline: 1.5px solid #5b8dff; --k: linear-gradient(#fff 0 0); }
+  .ag-sel::before { content: ""; position: absolute; inset: -5px; z-index: 1; background: var(--k) 0 0 / 8px 8px no-repeat, var(--k) 100% 0 / 8px 8px no-repeat, var(--k) 0 100% / 8px 8px no-repeat, var(--k) 100% 100% / 8px 8px no-repeat; }
+  .ag-sel img { display: block; inline-size: 100%; block-size: auto; }
+
+  /* Hero: designed, built, tested */
+  .ag-made { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; inline-size: 100%; max-inline-size: 520px; }
+  .ag-made li { border: 1px solid var(--ag-line); border-radius: 16px; padding: 14px; display: grid; grid-template-rows: 1fr auto; gap: 14px; }
+  .ag-made-art { align-self: center; min-inline-size: 0; }
+  .ag-made-code { display: grid; gap: 7px; overflow: hidden; }
+  .ag-made-code code { font-size: clamp(0.56rem, 1.6vw, 0.72rem); color: var(--ag-sky); white-space: nowrap; }
+  .ag-made-code > i { display: flex; gap: 6px; }
+  .ag-made-code > i i { block-size: 7px; border-radius: 4px; background: #6366f1; flex: 3; }
+  .ag-made-code > i i:nth-child(2) { background: var(--ag-done); flex: 2; }
+  .ag-made-code > i i:nth-child(3) { background: var(--ag-prog); flex: 2; }
+  .ag-made-test { display: flex; justify-content: space-between; }
+  .ag-made-test > span { display: grid; gap: 10px; justify-items: center; font-size: clamp(14px, 3.4vw, 20px); color: var(--ag-sky); }
+  .ag-made-t { font-size: 0.92rem; line-height: 1.4; color: var(--ag-mut); }
+  .ag-made-t b { color: var(--ag-white); }
+
   /* Level 1 */
+  .ag-loop { list-style: none; margin: 18px 0 52px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-inline-size: 900px; }
+  .ag-loop li { position: relative; display: flex; align-items: center; gap: 20px; font-weight: 600; line-height: 1.35; }
+  .ag-loop li:last-child { color: var(--ag-sky); }
+  .ag-loop-art { position: relative; flex: none; }
+  .ag-loop-art img { display: block; inline-size: 48px; block-size: 58px; object-fit: cover; border-radius: 8px; border: 1px solid rgb(255 255 255 / 0.22); filter: grayscale(var(--g)) brightness(calc(1 - var(--g) * 0.45)); }
+  .ag-loop-art .ag-ic { position: absolute; inset-block-end: -8px; inset-inline-end: -14px; box-sizing: content-box; padding: 6px; font-size: 14px; border-radius: 50%; background: var(--ag-ink); border: 1.5px solid; color: var(--ag-sky); stroke-width: 2.4; }
+  .ag-loop-art .ag-ic-play { color: var(--ag-done); }
+  .ag-loop-art .ag-ic-pause { color: var(--ag-prog); }
+  .ag-scene { block-size: 138px; margin-block-start: 14px; }
+  .ag-scene-0 { display: flex; align-items: center; gap: 22px; }
+  .ag-scene-0 > img { inline-size: 98px; block-size: 120px; filter: saturate(0.75) brightness(0.9); }
+  .ag-stop { flex: 1; display: grid; gap: 22px; }
+  .ag-stop-bar { position: relative; block-size: 12px; border-radius: 6px; background: #0b0f19; border: 1px solid var(--ag-line); }
+  .ag-stop-bar i { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 38%; border-radius: inherit; background: var(--ag-prog); }
+  .ag-stop-bar .ag-ic { position: absolute; inset-inline-start: calc(38% - 19px); inset-block-start: -14px; box-sizing: border-box; inline-size: 38px; block-size: 38px; padding: 8px; border-radius: 50%; background: #2b2414; border: 2px solid; color: var(--ag-prog); stroke-width: 2.8; }
+  .ag-stop-dots { display: flex; justify-content: flex-end; align-items: center; gap: 12px; color: var(--ag-sky); }
+  .ag-stop-dots i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--ag-line2); }
+  .ag-stop-dots i:nth-child(even) { transform: translateY(8px); }
+  .ag-stop-dots b { font-size: 20px; margin-inline-start: 6px; }
+  .ag-scene-1 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ag-store { border: 1.5px dashed var(--ag-line2); border-radius: 14px; background: var(--ag-ink); display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 14px 4px 6px; }
+  .ag-store > span { display: flex; }
+  .ag-store img { inline-size: 52px; block-size: 63px; transform: rotate(7deg); }
+  .ag-store img:first-child:not(:last-child) { transform: rotate(-7deg); margin-inline-end: -26px; }
+  .ag-store small { font: 600 0.85rem var(--font-latin); color: var(--ag-t2); }
+  .ag-scene-2 { display: flex; align-items: center; gap: 18px; }
+  .ag-shelf { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 8px; }
+  .ag-shelf img { inline-size: 100%; block-size: 54px; filter: grayscale(1) brightness(0.62); }
+  .ag-scene-2 > b { font-size: 28px; color: var(--ag-sky); display: grid; justify-items: center; gap: 12px; }
+  .ag-scene-2 > b small { direction: ltr; font-size: 13px; color: var(--ag-mut); }
   .ag-pains { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
   .ag-pains h3 { font-family: var(--font-heading); font-size: 1.35rem; margin-block-end: 8px; }
   .ag-pains p { margin: 0; color: var(--ag-mut); }
   .ag-q { position: absolute; inset-block-start: -20px; inset-inline-end: 20px; inline-size: 42px; block-size: 42px; border-radius: 12px; background: var(--brand-primary); color: var(--ag-white); display: grid; place-items: center; font-family: var(--ag-px); font-size: 14px; animation-delay: var(--d); }
   .ag-sort-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-block-end: 16px; }
   .ag-mini { font-size: 1.3rem; }
-  .ag-hint { margin: 6px 0 0; color: var(--ag-mut); min-height: 1.6em; }
+  .ag-how { display: grid; align-items: center; min-block-size: 40px; margin-block-start: 8px; }
+  .ag-how > * { grid-area: 1 / 1; }
+  .ag-hint { margin: 0; color: var(--ag-white); }
+  .ag-hint:not(.show) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ag-how:has(.show) .ag-gesture { visibility: hidden; }
+  .ag-gesture { position: relative; display: flex; align-items: center; gap: 8px; }
+  .ag-gesture img { inline-size: 30px; block-size: 30px; border-radius: 8px; margin-inline-end: 42px; animation: ag-drag 2.8s ease-in-out infinite; }
+  .ag-gesture .ag-ic { position: absolute; inset-inline-start: 14px; inset-block-start: 14px; font-size: 24px; fill: var(--ag-white); stroke: var(--ag-ink); stroke-width: 1.4; animation: ag-drag 2.8s ease-in-out infinite; }
+  .ag-gesture i { inline-size: 28px; block-size: 28px; border-radius: 8px; border: 2px dashed var(--c); }
   .ag-score { display: grid; justify-items: center; color: var(--ag-mut); font-size: 0.85rem; }
   .ag-score .ag-px { color: var(--ag-gold); font-size: 1.2rem; }
   .ag-pool { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; }
   .ag-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; background: var(--ag-s2); border: 1px solid var(--ag-line); border-radius: 12px; padding: 6px 12px 6px 6px; color: var(--ag-white); font: 500 0.9rem var(--font-latin); cursor: grab; direction: ltr; }
-  .ag-chip img { inline-size: 30px; block-size: 30px; border-radius: 8px; }
+  .ag-chip img { inline-size: 34px; block-size: 34px; object-fit: cover; object-position: 50% 35%; border-radius: 8px; }
   .ag-chip[aria-pressed="true"] { border-color: var(--ag-sky); box-shadow: 0 0 0 3px rgb(190 218 247 / 0.3); transform: translateY(-3px); }
   .ag-chip.dragging { opacity: 0.5; }
+  .ag-chip.placed { padding: 0; border-width: 2px; border-radius: 10px; overflow: hidden; }
+  .ag-chip.placed img { inline-size: 78px; block-size: 94px; border-radius: 0; }
+  .ag-chip.placed span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
   .ag-chip.placed { cursor: default; border-color: var(--c); animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
   .ag-chip.placed:disabled { opacity: 1; }
   .ag-chip.shake { animation: ag-shake 0.4s; border-color: var(--ag-red); }
@@ -556,7 +723,7 @@ const S = {
   .ag-col-btn { min-height: 44px; display: flex; justify-content: space-between; align-items: center; background: transparent; border: 0; color: var(--c); font: 700 1.02rem var(--font-body); cursor: pointer; padding: 4px 6px; border-radius: 10px; }
   .ag-col-btn:hover { background: color-mix(in srgb, var(--c) 10%, transparent); }
   .ag-col-btn .ag-px { font-size: 0.7rem; }
-  .ag-col-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .ag-col-list { list-style: none; margin: 0; padding: 0 6px 6px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
   .ag-clear { position: absolute; inset: 0; border-radius: inherit; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 20px; background: radial-gradient(circle, rgb(117 135 207 / 0.45), rgb(14 18 28 / 0.88) 70%); animation: ag-fade 0.5s both; }
   .ag-clear[hidden] { display: none; }
   .ag-clear p { margin: 0; color: var(--ag-t2); }
@@ -568,11 +735,11 @@ const S = {
   .ag-stars span:nth-child(3) { animation-delay: 0.24s; }
 
   /* Level 2 */
-  .ag-split { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: center; }
+  .ag-split { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); align-items: flex-start; }
   .ag-feats { flex: 999 1 520px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .ag-feat { text-align: start; display: flex; gap: 14px; align-items: flex-start; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 18px; padding: 16px 18px; color: var(--ag-white); cursor: pointer; font: inherit; }
+  .ag-feat { text-align: start; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; border: 1px solid var(--ag-line); border-radius: 18px; padding: 14px 14px 18px; color: var(--ag-white); cursor: pointer; font: inherit; }
   .ag-feat b { display: block; font-size: 1.05rem; }
-  .ag-feat small { display: block; color: var(--ag-mut); font-size: 0.9rem; margin-block-start: 2px; }
+  .ag-feat-shot { grid-column: 1 / -1; inline-size: 100%; block-size: auto; border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 5px 0 #05070c; }
   .ag-feat-n { flex: none; inline-size: 38px; block-size: 38px; border-radius: 11px; background: var(--ag-s2); color: var(--ag-sky); display: grid; place-items: center; font-size: 0.62rem; }
   .ag-feat[aria-pressed="true"] { background: #2b3358; border-color: var(--ag-sky); }
   .ag-feat[aria-pressed="true"] .ag-feat-n { background: var(--ag-sky); color: var(--ag-ink); }
@@ -589,11 +756,23 @@ const S = {
   .ag-fchips { display: flex; flex-direction: column; gap: 12px; }
   .ag-fchip { min-width: 210px; min-height: 52px; border-radius: var(--radius-pill); border: 1px solid var(--c); background: transparent; color: var(--c); font: 600 1rem var(--font-latin); padding: 0 22px; text-align: start; cursor: pointer; transition: background 0.2s, color 0.2s; }
   .ag-fchip span { opacity: 0.8; }
+  .ag-frow { display: flex; align-items: center; gap: 24px; min-block-size: 86px; }
+  .ag-fcovers { display: flex; gap: 12px; }
+  .ag-fcovers img { inline-size: 62px; block-size: 75px; filter: brightness(0.7); transition: filter 0.3s, transform 0.3s; }
+  .ag-frow:first-child .ag-fcovers { gap: 0; }
+  .ag-frow:first-child .ag-fcovers img { inline-size: 54px; block-size: 65px; margin-inline-end: -18px; }
+  .ag-fchip[aria-pressed="true"] + .ag-fcovers img { filter: none; transform: translateY(-4px); }
   .ag-fchip[aria-pressed="true"] { background: var(--c); color: var(--ag-ink); }
 
   /* Level 4 */
+  .ag-twin { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; margin-block: 20px 28px; }
+  .ag-twin > div { display: grid; gap: 18px; }
+  .ag-twin b { color: var(--ag-sky); font-size: 1.05rem; }
+  .ag-twin .ag-sel { margin: 6px; }
+  .ag-twin pre { margin: 0; background: #0b0f19; border: 1px solid var(--ag-line); border-radius: 12px; padding: 14px 16px; color: var(--ag-t2); font-size: 0.85rem; line-height: 1.65; white-space: pre-wrap; }
+  .ag-eq { inline-size: 48px; block-size: 48px; border-radius: 50%; background: #6366f1; display: grid; place-items: center; font: 700 1.6rem/1 var(--font-latin); }
   .ag-slots { list-style: none; margin: 0 0 28px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .ag-slots li { inline-size: 102px; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 14px; padding: 8px; display: grid; gap: 4px; font-size: 0.78rem; color: var(--ag-t2); }
+  .ag-slots li { flex: 1 1 102px; box-shadow: 0 5px 0 #080b12; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 14px; padding: 8px; display: grid; gap: 4px; font-size: 0.78rem; color: var(--ag-t2); }
   .ag-slots i { block-size: 52px; border-radius: 9px; border: 1px solid var(--ag-line); }
   .ag-slots code { color: var(--ag-mut); font-size: 0.74rem; }
   .ag-codes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
@@ -605,6 +784,20 @@ const S = {
   .ag-code pre { margin: 0 0 12px; background: var(--ag-ink); border-radius: 12px; padding: 14px; color: var(--ag-sky); font-size: 0.8rem; line-height: 1.7; white-space: pre-wrap; text-align: start; animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
   .ag-code p { margin: 0 0 18px; color: var(--ag-mut); }
 
+  /* Boss: what happened in the test */
+  .ag-tested { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 32px; margin-block: 20px 28px; }
+  .ag-grid50 { display: grid; gap: 7px; flex: 0 1 500px; }
+  .ag-grid50 > span { display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: var(--ag-sky); }
+  .ag-grid50 i { inline-size: 22px; block-size: 20px; border-radius: 6px; background: rgb(16 185 129 / 0.18); color: var(--ag-done); display: grid; place-items: center; font-size: 14px; }
+  .ag-grid50 i .ag-ic { stroke-width: 3.6; }
+  .ag-tested-t { margin: 0; font: 700 1.35rem/1.5 var(--font-heading); }
+  .ag-tested-t small { display: block; font: 600 1.05rem/1.6 var(--font-body); color: var(--ag-done); }
+  .ag-tested-arrow { font-size: 32px; color: var(--ag-sky); }
+  :global([dir="ltr"]) .ag-tested-arrow { transform: scaleX(-1); }
+  .ag-six > span { display: grid; grid-template-columns: repeat(3, 48px); gap: 10px; }
+  .ag-six i { block-size: 48px; border-radius: 13px; color: #ff8080; background: rgb(255 128 128 / 0.18); border: 1.5px solid; display: grid; place-items: center; font-size: 28px; }
+  .ag-six small { display: block; margin-block-start: 10px; color: #ff8080; font-weight: 600; font-size: 1rem; }
+
   /* Boss */
   .ag-bossbar { display: flex; gap: 22px; align-items: center; margin-block-end: 16px; }
   .ag-bossicon { flex: none; inline-size: 96px; block-size: 96px; border-radius: 24px; background: color-mix(in srgb, var(--ag-red) 18%, transparent); border: 2px solid var(--ag-red); color: var(--ag-red); display: grid; place-items: center; }
@@ -615,12 +808,44 @@ const S = {
   .ag-hp { display: block; block-size: 18px; border-radius: 9px; border: 2px solid var(--ag-red); background: color-mix(in srgb, var(--ag-red) 10%, transparent); overflow: hidden; }
   .ag-hp i { display: block; block-size: 100%; inline-size: 100%; background: var(--ag-red); transition: inline-size 0.5s cubic-bezier(0.2, 0, 0, 1); }
   .ag-bugs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-  .ag-bug { inline-size: 100%; min-height: 128px; text-align: start; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-content: start; background: var(--ag-s1); border: 1px solid var(--ag-line); border-radius: 18px; padding: 16px; color: var(--ag-white); font: inherit; cursor: pointer; transition: border-color 0.3s, background 0.3s; }
+  .ag-bug { inline-size: 100%; block-size: 100%; text-align: start; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-content: start; align-items: center; border: 1px solid var(--ag-line); border-radius: 18px; padding: 16px; color: var(--ag-white); font: inherit; cursor: pointer; transition: border-color 0.3s, background 0.3s; }
   .ag-bug:hover { border-color: var(--ag-line2); }
-  .ag-bug-id { font-size: 0.62rem; color: var(--ag-sky); grid-column: 1 / -1; }
-  .ag-bug-t { font-size: 1.02rem; }
+  .ag-bug-id { font-size: 0.62rem; color: var(--ag-sky); }
+  .ag-bug-t { font-size: 1.02rem; grid-column: 1 / -1; min-block-size: 2lh; }
+  .ag-shot { position: relative; grid-column: 1 / -1; block-size: 104px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--ag-line); background: #0a0a0a; color: #fff; display: grid; place-items: center; align-content: center; gap: 8px; overflow: hidden; }
+  .ag-shot img { display: block; inline-size: 100%; block-size: auto; }
+  .ag-shot .good, .ag-bug.fixed .ag-shot .bad { display: none; }
+  .ag-bug.fixed .ag-shot .good { display: grid; animation: ag-pop 0.4s cubic-bezier(0, 0, 0, 1); }
+  .ag-shot i, .ag-shot b { font-style: normal; }
+  .ag-note { block-size: 32px; inline-size: min(170px, 80%); display: grid; font-size: 0.82rem; }
+  .ag-note i { place-items: center; border-radius: 10px; }
+  .ag-note .bad { display: grid; border: 1.5px dashed #ff8080; color: #ff8080; }
+  .ag-note .good { background: var(--ag-done); color: var(--ag-ink); font-weight: 700; }
+  .ag-spot { position: relative; inline-size: 100%; }
+  .ag-spot > i { position: absolute; inset-block-start: var(--y); left: var(--x); inline-size: 24px; block-size: 24px; margin: -12px; border-radius: 50%; border: 2.5px dashed #ff8080; }
+  .ag-spot > small { margin-block-start: 6px; font-size: 0.82rem; color: #6ee7b7; }
+  .ag-spot > .ag-44 { inline-size: 44px; block-size: 44px; margin: -22px; border: 2.5px solid #6ee7b7; }
+  .ag-two { inline-size: 132px; direction: ltr; }
+  .ag-two > i { inline-size: 58px; block-size: 58px; margin: -29px; }
+  .ag-two > .ag-cover { left: 50%; right: 0; inset-block: 0; margin: 0; inline-size: 50%; block-size: 100%; border-radius: 0; border: 0; background: #0a0a0a; }
+  .ag-lens, .ag-gear { position: absolute; inset-block-start: 8px; right: 18px; inline-size: 44px; block-size: 44px; border-radius: 50%; place-items: center; background: rgb(14 18 28 / 0.86); }
+  .ag-lens { display: grid; border: 3px solid #ff8080; color: #ff8080; font-size: 14px; }
+  .ag-lens::after { content: ""; position: absolute; left: 82%; top: 82%; inline-size: 18px; block-size: 5px; border-radius: 3px; background: #ff8080; rotate: 45deg; transform-origin: 0 50%; }
+  .ag-gear { border: 2.5px solid #6ee7b7; color: #6ee7b7; font-size: 24px; }
+  .ag-empty { position: relative; display: flex; gap: 8px; }
+  .ag-empty i { inline-size: 50px; block-size: 64px; border-radius: 8px; border: 1.5px dashed var(--ag-line2); }
+  .ag-empty b { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; place-items: center; }
+  .ag-empty .bad { display: grid; inline-size: 40px; block-size: 40px; border-radius: 50%; background: #3d2b33; border: 2px solid #ff8080; color: #ff8080; font-size: 14px; }
+  .ag-empty .good { inline-size: max-content; padding: 6px 12px; border-radius: 10px; background: #0a0a0a; font-size: 0.9rem; color: #6ee7b7; }
   .ag-hearts { color: var(--ag-red); letter-spacing: 2px; direction: ltr; }
-  .ag-bug-f { color: var(--ag-mut); font-size: 0.85rem; grid-column: 1 / -1; }
+  .ag-bug-f { display: flex; gap: 6px; font-size: 19px; color: var(--ag-line2); }
+  .ag-bug-f .on { color: #ff8080; }
+  .ag-bug-f .ag-ic:not(.on) { stroke-width: 1.6; }
+  .ag-bug-tap { font-size: 22px; color: var(--ag-t2); stroke-width: 1.6; }
+  .ag-bug.fixed .ag-bug-tap { visibility: hidden; }
+  .ag-skip { margin-block-start: 22px; }
+  .ag-skip[hidden] { display: none; }
+  .ag-victory-h[hidden], .ag-victory > p[hidden] { display: none; }
   .ag-bug-fix { color: var(--ag-ok); grid-column: 1 / -1; }
   .ag-bug-fix[hidden] { display: none; }
   .ag-bug.fixed { border-color: var(--ag-ok); background: var(--status-surface-success); }
@@ -663,6 +888,7 @@ const S = {
   :global([data-theme="light"]) .ag-lv-boss,
   :global([data-theme="light"]) .ag-hp-n,
   :global([data-theme="light"]) .ag-bug:not(.fixed) .ag-hearts { color: #f78383; }
+  :global([data-theme="light"]) .ag-bug.fixed .ag-bug-f .on { color: var(--status-error); }
   :global([data-theme="light"]) .ag-bug.fixed .ag-bug-id,
   :global([data-theme="light"]) .ag-bug.fixed .ag-bug-t,
   :global([data-theme="light"]) .ag-bug.fixed .ag-bug-f { color: var(--text-secondary); }
@@ -687,7 +913,46 @@ const S = {
   :global([dir="rtl"]) .ag-track { animation-name: ag-mq-rtl; }
   @keyframes ag-mq-rtl { to { transform: translateX(50%); } }
 
+  /* Drawn once on scroll. Without script or with reduced motion everything is already in place. */
+  .wait .ag-stop-bar i { inline-size: 0; }
+  .wait .ag-stop-bar .ag-ic { inset-inline-start: -19px; }
+  .wait .ag-cov, .wait.ag-loop li, .wait.ag-made li, .wait .ag-grid50 i, .wait .ag-six i, .wait .ag-eq { opacity: 0; transform: translateY(12px) scale(0.92); }
+  .ag-stop-bar i, .ag-stop-bar .ag-ic { transition: inline-size 0.9s cubic-bezier(0.2, 0, 0, 1), inset-inline-start 0.9s cubic-bezier(0.2, 0, 0, 1); }
+  .in .ag-cov, .in.ag-loop li, .in.ag-made li, .in .ag-grid50 i, .in .ag-six i, .in .ag-eq { opacity: 1; animation: ag-rise 0.45s cubic-bezier(0.2, 0, 0, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+  .wait.in .ag-stop-bar i { inline-size: 38%; }
+  .wait.in .ag-stop-bar .ag-ic { inset-inline-start: calc(38% - 19px); }
+  .wait.in .ag-cov, .wait.in.ag-loop li, .wait.in.ag-made li, .wait.in .ag-grid50 i, .wait.in .ag-six i, .wait.in .ag-eq { transform: none; }
+  .wait.in .ag-store img { transform: rotate(7deg); }
+  .wait.in .ag-store img:first-child:not(:last-child) { transform: rotate(-7deg); }
+  .in :is(.ag-cov, .ag-store, .ag-six i):nth-child(2), .in.ag-made li:nth-child(2) { --i: 2; }
+  .in :is(.ag-cov, .ag-store, .ag-six i):nth-child(3), .in.ag-made li:nth-child(3) { --i: 4; }
+  .in :is(.ag-cov, .ag-six i):nth-child(4) { --i: 5; }
+  .in :is(.ag-cov, .ag-six i):nth-child(5) { --i: 6; }
+  .in :is(.ag-cov, .ag-six i):nth-child(n + 6) { --i: 7; }
+  .in.ag-loop li { animation-delay: calc(var(--i) * 160ms); }
+  @keyframes ag-rise { from { opacity: 0; translate: 0 12px; } }
+  @keyframes ag-drag { 0%, 25% { translate: 0; } 65%, 90% { translate: var(--dx, -44px) 0; } }
+  :global([dir="ltr"]) .ag-gesture { --dx: 44px; }
+
   @media (max-width: 720px) {
+    .ag-loop { gap: 6px; }
+    .ag-loop li { flex-direction: column; align-items: flex-start; gap: 14px; font-size: 0.92rem; }
+    .ag-loop-art img { inline-size: 44px; block-size: 53px; }
+    .ag-made { gap: 8px; }
+    .ag-made li { padding: 10px; }
+    .ag-made-t { font-size: 0.8rem; }
+    .ag-fchips { inline-size: 100%; gap: 10px; }
+    .ag-frow { gap: 14px; min-block-size: 64px; }
+    .ag-fchip { min-width: 0; flex: 1 1 128px; padding: 0 14px; font-size: 0.92rem; }
+    .ag-fcovers { flex: 0 0 176px; gap: 5px; }
+    .ag-fcovers img { inline-size: 40px; block-size: 48px; }
+    .ag-frow:first-child .ag-fcovers img { inline-size: 40px; block-size: 48px; margin-inline-end: -23px; }
+    .ag-twin { grid-template-columns: minmax(0, 1fr); }
+    .ag-eq { justify-self: center; inline-size: 40px; block-size: 40px; }
+    .ag-tested { justify-content: center; text-align: center; }
+    .ag-tested-arrow { rotate: -90deg; font-size: 26px; flex-basis: 100%; }
+    .ag-six > span { justify-content: center; }
+    .ag-bug-t { min-block-size: 0; }
     .ag-cols { grid-template-columns: 1fr; }
     .ag-col { min-height: 120px; }
     .ag-sort-top { flex-direction: column; }
