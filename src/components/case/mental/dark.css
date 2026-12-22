@@ -1,0 +1,64 @@
+/* Dark theme for the mental-health page: same layout and pictures, the site's own dark surfaces behind them.
+   App screens and the small drawn screens stay light, because they show the real light interfaces.
+   Loaded for :root without an explicit light choice (dark is the site default, D013). */
+:root:not([data-theme="light"]) .mh {
+  --ink: #fff; --mut: #b7bac3; --line: #363b49; --soft: #232836; --vio: #a99ff2; --vio2: #2b2a4d; --fail: #f78383;
+  --card: #181c26; --paper-ink: #14151c;
+  background: linear-gradient(180deg, #18213a 0, #0e121c 700px); color: #fff; color-scheme: dark;
+
+  & :is(h1, h2, h3, h4) { color: #fff; }
+  & :focus-visible { outline-color: #bedaf7; }
+  & h1 em { color: #bedaf7; }
+  & .k { color: #bedaf7; }
+  & .blob { opacity: .16; }
+  & :is(.dev, .app .ph) { border-color: #3d4356; }
+  & .app.on .ph { border-color: var(--ac); }
+  & .chip { background: #222630; box-shadow: none; }
+
+  /* platforms and reasons */
+  & .plat:nth-child(1) { background: #17253d; border-color: #2a4470; } & .plat:nth-child(1) .ty { color: #9cc3ff; }
+  & .plat:nth-child(2) { background: #122b2a; border-color: #1f514b; } & .plat:nth-child(2) .ty { color: #7fdccb; }
+  & .plat:nth-child(3) { background: #231d3f; border-color: #43377a; } & .plat:nth-child(3) .ty { color: #c3b3fb; }
+  & .why div:nth-child(1) { background: #2b2514; } & .why div:nth-child(2) { background: #122b2a; }
+  & .why div:nth-child(3) { background: #17253d; } & .why div:nth-child(4) { background: #331d29; }
+
+  /* journey */
+  & .journey { background: linear-gradient(160deg, #141b2c 0%, #1c1932 50%, #12241f 100%); }
+  & .svgpath path { stroke: #a99ff2; }
+  & .stop .card { --t: color-mix(in srgb, var(--c) 24%, #181c26); background: var(--card); border-inline-color: var(--line); border-block-end-color: var(--line); box-shadow: none; }
+  & .card :is(.num, .tl, .role, .pipe span) { color: color-mix(in srgb, var(--c) 42%, #fff); }
+  & .card .rg span { background: var(--card); }
+  & .card .steps b { background: color-mix(in srgb, var(--c) 55%, #fff); }
+  & .card .eye { --ink: var(--paper-ink); }
+  & .card :is(.vs, .list i) { background: color-mix(in srgb, var(--c) 55%, #fff); }
+  & .tasks4 .d i, & .flowrow .st u { background: #3fbf83; } & .tasks4 .d i.x { background: none; }
+  & .card .vg { background: #3fbf83; }   & .card .s1 { background: #a2a4a9; } & .card .s4 { background: #e8657a; }
+
+  /* platform picker and panel */
+  & .app h3 { color: color-mix(in srgb, var(--ac) 48%, #fff); }
+  & .app .shadow { opacity: 0; }
+  & :is(.app, .deep, .ev-bar button, .ev-next button) { --act: color-mix(in srgb, var(--ac) 48%, #fff) !important; --at: color-mix(in srgb, var(--ac) 22%, #181c26) !important; }
+  & .shelf .app .ev-state { background: none; }
+  & :is(.shelf .app.on .ev-state, .ev-bar button[aria-current="true"], .deep .flt button.on, .deep .persona2 .av, .deep .ev-prio b, .deep .ev-next i) { background: var(--act); border-color: var(--act); color: #0e121c; }
+  & .deep .ev-prio.line b { background: var(--at); color: var(--act); }
+  & .ev-bar { background: #222630; }
+  & .ev-bar button[aria-current="true"]::before { background: #0e121c; }
+  & .panel.a0 { background: #131e33; border-color: #2a4470; } & .panel.a1 { background: #102423; border-color: #1f514b; } & .panel.a2 { background: #1c1833; border-color: #43377a; }
+  & .panel.a0 .pane h3 em { color: #9cc3ff; } & .panel.a1 .pane h3 em { color: #7fdccb; } & .panel.a2 .pane h3 em { color: #c3b3fb; }
+  & .go { background: #fff; color: var(--paper-ink); }
+  & :is(.morph, .face) { --ink: var(--paper-ink); --mut: #5e6170; --line: #e4e6ee; --soft: #f5f7fb; --vio: #5b4fd6; color: var(--paper-ink); }
+
+  /* full evaluation */
+  & details.dz { background: var(--card); border-color: color-mix(in srgb, var(--ac) 40%, #181c26); box-shadow: none; }
+  & .flt button { background: none; border-color: #6e7179; }
+  & .shots2 figure { background: #222630; }
+  & .deep :is(.ev-ic, .ev-stp) { background: #222630; box-shadow: none; }
+  & .deep .ev-next button { background: var(--card); } & .deep .ev-next img { border-color: #3d4356; }
+  & .deep :is(.ev-tx small, .ev-task small) { color: var(--mut); }
+  & .deep .ev-side .lbl.p { color: #f9a0a0; }
+  & .deep :is(.ev-side .lbl.f, .ev-fix.ev-fix, .ev-race em) { color: #78e8af; }
+  & .deep .ev-task q { background: #222630; } & .deep .ev-pct { background: #0e121c; }
+  & .deep .ev-ppl i { color: #7d818d; }
+  & .deep .ev-scr { --ink: var(--paper-ink); --mut: #5e6170; color: var(--paper-ink); }
+  & .deep[data-app="l"] .ev-scr { --at: #e7f1fd; --act: #255cac; } & .deep[data-app="t"] .ev-scr { --at: #e2f6f2; --act: #0e7569; } & .deep[data-app="e"] .ev-scr { --at: #f0ebfd; --act: #5b46a5; }
+}

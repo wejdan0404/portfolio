@@ -4,6 +4,7 @@ import { withBase } from "../../../lib/i18n";
 import NextProject from "../../../components/case/NextProject.astro";
 import { APPS, ORDER, renderEvaluation } from "../../../components/case/mental/evaluation";
 import "../../../components/case/mental/evaluation.css";
+import "../../../components/case/mental/dark.css";
 // Arabic-only dedicated page; the English route still uses the shared case-study template.
 export function getStaticPaths() { return [{ params: { locale: undefined } }]; }
 const IMG = withBase("/img/projects/mental-health/");

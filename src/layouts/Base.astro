@@ -69,10 +69,11 @@ const pageDescription = fitDesc(description ?? pick(strings.siteDescription, loc
 const SITE_URL = Astro.site ?? new URL("https://wejdan.info");
 const urlFor = (l: Locale) => new URL(localePath(l, path), SITE_URL).toString();
 const canonical = urlFor(locale);
+// Dark is the default (D013). The attribute sits in the markup so every [data-theme="dark"] rule applies on a first visit,
+// also when the visitor's device is set to light.
 ---
 
 <!doctype html>
-<!-- Dark is the default (D013). Saying so in the markup keeps every [data-theme="dark"] rule on for first-time visitors, also when their device is set to light. -->
 <html lang={locale} dir={dir} data-theme="dark">
   <head>
     {locale !== "ar" && <link rel="preload" as="font" type="font/woff2" href={plexLatin400} crossorigin />}
