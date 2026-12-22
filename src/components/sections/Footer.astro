@@ -45,10 +45,10 @@ const L = (o: { ar: string; en: string }) => o[locale];
               <Icon name="mail" size={18} />{pick(f.email, locale)}
             </a>
             <a class="btn btn-ghost" href={SITE_CONTACT.whatsapp.url} target="_blank" rel="noopener noreferrer">
-              <Icon name="chat" size={18} />{pick(f.whatsapp, locale)}
+              <Icon name="chat" size={18} />{pick(f.whatsapp, locale)}<span class="sr-only">{pick(f.newTab, locale)}</span>
             </a>
             <button type="button" class="btn btn-ghost" data-copy-email={SITE_CONTACT.email}
-              data-label={pick(f.copyEmail, locale)} data-done={pick(f.copied, locale)}>
+              data-label={pick(f.copyEmail, locale)} data-done={pick(f.copied, locale)} data-failed={pick(f.copyFailed, locale)}>
               <Icon name="copy" size={18} /><span data-copy-text>{pick(f.copyEmail, locale)}</span>
             </button>
           </div>
@@ -88,7 +88,7 @@ const L = (o: { ar: string; en: string }) => o[locale];
           <li>
             <a class="link social" href={s.href}
               {...(s.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              aria-label={`${L(s.label)}: ${s.text}`}>
+              aria-label={`${L(s.label)}: ${s.text}${s.ext ? pick(f.newTab, locale) : ""}`}>
               <span class="ico"><Icon name={s.icon} size={18} /></span>
               <span class="soc-text">
                 <span class="soc-name">{L(s.label)}</span>
@@ -119,7 +119,7 @@ const L = (o: { ar: string; en: string }) => o[locale];
           </span>
         )}
         <a class="link portal" href={CREDENTIAL.portal.url} target="_blank" rel="noopener noreferrer">
-          {CREDENTIAL.portal.label[locale]}<Icon name="external" size={15} dir />
+          {CREDENTIAL.portal.label[locale]}<span class="sr-only">{pick(f.newTab, locale)}</span><Icon name="external" size={15} dir />
         </a>
       </div>
     </aside>
@@ -334,9 +334,10 @@ const L = (o: { ar: string; en: string }) => o[locale];
           try { ok = document.execCommand("copy"); } catch { ok = false; }
           ta.remove();
         }
-        if (!ok) return;
         const label = copy.querySelector<HTMLElement>("[data-copy-text]");
         const status = copy.closest(".panel-copy")?.querySelector<HTMLElement>("[data-copy-status]");
+        // WCAG 4.1.3: a failed copy is announced too, with the address so it is still usable.
+        if (!ok) { if (status) status.textContent = `${copy.dataset.failed ?? ""} ${value}`; return; }
         if (label) label.textContent = copy.dataset.done ?? "";
         if (status) status.textContent = copy.dataset.done ?? "";
         window.setTimeout(() => {

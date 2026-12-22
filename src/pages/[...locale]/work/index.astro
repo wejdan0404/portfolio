@@ -70,8 +70,8 @@ const t = ar ? {
                 <span class="mini-tab" aria-hidden="true"><b dir="ltr">{String(g.start + i).padStart(2, "0")}</b></span>
                 <span class="mini-sheet" aria-hidden="true"></span>
                 <span class="mini-body">
-                  <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span>
-                  <h3 class="mini-title">{p.title[locale]}</h3>
+                  <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span><span class="sr-only">&nbsp;</span>
+                  <h3 class="mini-title">{p.title[locale]}</h3><span class="sr-only">&nbsp;</span>
                   <span class="mini-sub" set:html={p.sub[locale]} />
                   <span class="mini-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span>
                 </span>

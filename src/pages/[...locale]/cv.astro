@@ -70,9 +70,9 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
         <p class="cv-role">{T.role}</p>
       </div>
       <ul class="cv-links" role="list">
-        <li><a href={`mailto:${C.email}`} dir="ltr">{C.email}</a></li>
-        <li><a href={C.linkedin.url} dir="ltr">{C.linkedin.handle}</a></li>
-        <li><a href={C.github.url} dir="ltr">{C.github.handle}</a></li>
+        <li><a href={`mailto:${C.email}`} dir="ltr" lang="en">{C.email}</a></li>
+        <li><a href={C.linkedin.url} dir="ltr" lang="en">{C.linkedin.handle}</a></li>
+        <li><a href={C.github.url} dir="ltr" lang="en">{C.github.handle}</a></li>
         <li><a href="https://wejdan.info" dir="ltr">wejdan.info</a></li>
       </ul>
     </header>
@@ -92,7 +92,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
       <div class="row"><div><h3>{course.t}</h3><p class="meta">{course.p}</p><p>{course.n}</p></div><p class="date">{course.d}</p></div>
     </section>
     <section aria-labelledby="cv-proj"><h2 id="cv-proj">{T.projects}</h2>
-      <ul class="proj" role="list">{projects.map(([t, d, h]) => <li><h3><a href={h.startsWith("http") ? h : localePath(locale, h)} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{t}</a></h3><p>{d}</p></li>)}</ul>
+      <ul class="proj" role="list">{projects.map(([t, d, h]) => <li><h3><a href={h.startsWith("http") ? h : localePath(locale, h)} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{t}{h.startsWith("http") && <span class="sr-only">{ar ? "، يفتح في نافذة جديدة" : ", opens in a new tab"}</span>}</a></h3><p>{d}</p></li>)}</ul>
     </section>
     <section aria-labelledby="cv-skills"><h2 id="cv-skills">{T.skills}</h2>
       <dl class="skills">{skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

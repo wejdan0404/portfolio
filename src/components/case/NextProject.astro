@@ -7,7 +7,7 @@ const { locale, slug } = Astro.props;
 const next = nextProject(slug, locale);
 ---
 <a class="case-next" href={localePath(locale, `work/${next.slug}`)}>
-  <span class="container-wide case-next-inner"><span>{locale === "ar" ? "المشروع التالي" : "Next project"}</span><strong>{next.title}</strong></span>
+  <span class="container-wide case-next-inner"><span>{locale === "ar" ? "المشروع التالي" : "Next project"}</span><span class="sr-only">&nbsp;</span><strong>{next.title}</strong></span>
 </a>
 <style>
   .case-next { position: relative; display: block; overflow: hidden; background: var(--surface-subtle); border-radius: var(--radius-16); color: var(--text-primary); text-decoration: none; }

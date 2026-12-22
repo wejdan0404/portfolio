@@ -25,6 +25,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
   const lock = useRef(false);
   const formRef = useRef(null);
   const statusRef = useRef(null);
+  const liveRef = useRef(null);
 
   // Arriving from a service button (?service=<id>): it is a project, with that service preselected. Both stay editable.
   useEffect(() => {
@@ -48,6 +49,14 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     if (!first) return false;
     const el = first === "kind" || first === "service" ? formRef.current.querySelector(`input[name="${first}"]`) : formRef.current.elements[first === "value" ? "contactValue" : first === "name" ? "visitorName" : "idea"];
     el?.focus();
+    // Focus reads only the first field's own error. When more than one needs fixing, a polite live region
+    // lists them all, queued after the focus announcement.
+    const bad = order.filter((k) => e[k]);
+    if (liveRef.current) {
+      liveRef.current.textContent = "";
+      const names = { kind: t.kindLabel, service: t.serviceLabel, name: t.nameLabel, idea: t.message[kind || "question"].label, value: method === "email" ? t.email : t.phone };
+      if (bad.length > 1) setTimeout(() => { if (liveRef.current) liveRef.current.textContent = `${t.errSummary} ${bad.map((k) => names[k]).join(t.listSep)}.`; }, 250);
+    }
     return true;
   };
 
@@ -107,7 +116,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
         </svg>
         <h2 className="cf-done-h">{t.sentTitle}</h2>
         <p className="cf-done-p">{t.sentBody}</p>
-        <button type="button" className="cf-ghost" onClick={() => setState("idle")}>{t.another}</button>
+        <button type="button" className="cf-ghost" onClick={() => { setState("idle"); requestAnimationFrame(() => formRef.current?.querySelector('input[name="kind"]')?.focus()); }}>{t.another}</button>
       </div>
     );
   }
@@ -122,13 +131,14 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     <form ref={formRef} className="cf" noValidate onSubmit={onSubmit} aria-describedby="cf-req">
       {preview && <p className="cf-preview" role="note"><b>{t.previewBadge}</b> {t.previewText}</p>}
       <p className="cf-note" id="cf-req">{t.required}</p>
+      <p className="sr-only" aria-live="polite" ref={liveRef}></p>
 
       <fieldset className="cf-topics" aria-describedby={describe("kind")} data-invalid={errors.kind ? "" : undefined}>
         <legend>{t.kindLabel}</legend>
         <div className="cf-chips">
           {t.kinds.map((k) => (
             <label key={k.id} className="cf-chip">
-              <input type="radio" name="kind" value={k.id} required checked={kind === k.id} onChange={() => { setKind(k.id); setErrors((p) => ({ ...p, kind: undefined, service: undefined })); }} />
+              <input type="radio" name="kind" value={k.id} required aria-invalid={errors.kind ? "true" : undefined} checked={kind === k.id} onChange={() => { setKind(k.id); setErrors((p) => ({ ...p, kind: undefined, service: undefined })); }} />
               <span>{k.label}</span>
             </label>
           ))}
@@ -141,7 +151,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
         <div className="cf-chips">
           {t.services.map((s) => (
             <label key={s.id} className="cf-chip">
-              <input type="radio" name="service" value={s.id} checked={service === s.id} onChange={() => { setService(s.id); clear("service"); }} />
+              <input type="radio" name="service" value={s.id} required aria-invalid={errors.service ? "true" : undefined} checked={service === s.id} onChange={() => { setService(s.id); clear("service"); }} />
               <span>{s.label}</span>
             </label>
           ))}
@@ -200,7 +210,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
 
       {state === "failed" && (
         <p className="cf-fail" role="alert" tabIndex={-1} ref={statusRef}>
-          {t.failed} <a href={`mailto:${email}`} dir="ltr">{email}</a>
+          {t.failed} <a href={`mailto:${email}`} dir="ltr" lang="en">{email}</a>
         </p>
       )}
       {state === "previewed" && (

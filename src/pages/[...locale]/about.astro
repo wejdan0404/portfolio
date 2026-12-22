@@ -68,7 +68,7 @@ const desc = ar
     <!-- 1 · who I am -->
     <section class="container-wide ab-hero" aria-labelledby="ab-h1">
       <div class="ab-hero-copy">
-        <h1 id="ab-h1" class="ab-h1"><span class="l1">{t(HERO.h1a)}<span class="ab-hero-star" aria-hidden="true"><Star size={40} /></span></span><span class="l2">{t(HERO.h1b)}</span></h1>
+        <h1 id="ab-h1" class="ab-h1"><span class="l1">{t(HERO.h1a)}<span class="ab-hero-star" aria-hidden="true"><Star size={40} /></span></span><span class="sr-only">&nbsp;</span><span class="l2">{t(HERO.h1b)}</span></h1>
         <p class="ab-lede" set:html={t(HERO.lede)} />
         <nav class="ab-chapters" aria-label={t(HERO.chapters)}>
           <a href="#think"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg>{t(THINK.title).replace(".", "")}</a>
@@ -94,7 +94,7 @@ const desc = ar
           <ul class="ab-pr" role="list" aria-label={t(THINK.nav)}>
             {THINK.items.map((p, k) => (
               <li>
-                <button type="button" class:list={["ab-pr-b", { "is-on": k === 0 }]} data-pr={k} aria-expanded={k === 0 ? "true" : "false"} aria-controls={`pr-m-${k}`}>
+                <button type="button" class:list={["ab-pr-b", { "is-on": k === 0 }]} data-pr={k} aria-expanded={k === 0 ? "true" : "false"} aria-controls={`pr-m-${k} pr-d-${k}`}>
                   <span class="ab-pr-mark" aria-hidden="true"><svg class="s" viewBox="0 0 24 24"><path d={S} /></svg><i></i></span>
                   <span>{t(p.t)}</span>
                 </button>
@@ -109,7 +109,7 @@ const desc = ar
             <span class="ab-stack-b b1" aria-hidden="true"></span>
             <span class="ab-stack-b b2" aria-hidden="true"></span>
             {THINK.items.map((p, k) => (
-              <div class="ab-paper" data-pr-d={k} hidden={k !== 0}>
+              <div class="ab-paper" id={`pr-d-${k}`} data-pr-d={k} hidden={k !== 0}>
                 <p class="ab-paper-d">{t(p.d)}</p>
                 {p.x && <p class="ab-paper-x">{t(p.x)}</p>}
                 <p class="ab-paper-n"><span class="ab-dots" aria-hidden="true">{THINK.items.map((_, j) => <svg class:list={{ on: j === k }} viewBox="0 0 24 24"><path d={S} /></svg>)}</span><span>{of(k + 1, THINK.items.length, t(THINK.of))}</span></p>
@@ -136,7 +136,7 @@ const desc = ar
               <ol class="ab-cons-list" role="list" style={`--n:${capN}`}>
                 {caps.map((x, k) => (
                   <li style={`--y:${capY[k] ?? 0}`}>
-                    <button type="button" class:list={["ab-cons-b", { "is-on": k === 0 }]} data-cap={k} aria-pressed={k === 0 ? "true" : "false"} aria-label={x.t[locale]}>
+                    <button type="button" class:list={["ab-cons-b", { "is-on": k === 0 }]} data-cap={k} aria-pressed={k === 0 ? "true" : "false"} aria-controls={`cap-p-${k}`} aria-label={x.t[locale]}>
                       <span class="ab-cons-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={S} /></svg></span>
                       <span class="ab-cons-t">{x.t[locale]}</span>
                     </button>
@@ -145,7 +145,7 @@ const desc = ar
               </ol>
             </div>
             {caps.map((x, k) => (
-              <div class="ab-cap" data-cap-panel={k} hidden={k !== 0}>
+              <div class="ab-cap" id={`cap-p-${k}`} data-cap-panel={k} hidden={k !== 0}>
                 <div class="ab-cap-main">
                   <p class="ab-cap-k">{x.t[locale]}</p>
                   <h3 class="ab-cap-s">{x.s[locale]}</h3>
@@ -189,11 +189,11 @@ const desc = ar
           <ol class="ab-tl-list" role="list" aria-label={t(PATH.stations)}>
             {stations.map((p, k) => (
               <li class:list={[k % 2 ? "dn" : "up", { "is-done": k < ON, "is-on": k === ON, "is-now": p.now }]} style={`--y:${pathY[k]}`} data-st-li={k}>
-                <button type="button" class="ab-tl-b" data-st={k} aria-expanded={k === ON ? "true" : "false"}>
+                <button type="button" class="ab-tl-b" data-st={k} aria-expanded={k === ON ? "true" : "false"} aria-controls={`st-m-${k} st-d-${k}`}>
                   <span class="ab-tl-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={S} /></svg></span>
-                  <span class="ab-tl-l">{p.now && <span class="ab-tl-nowtag">{t(PATH.now)}</span>}<span class="ab-tl-w">{p.when[locale]}</span><span class="ab-tl-t" set:html={bdi(p.t[locale])} /></span>
+                  <span class="ab-tl-l">{p.now && <span class="ab-tl-nowtag">{t(PATH.now)}</span>}{p.now && <span class="sr-only">&nbsp;</span>}<span class="ab-tl-w">{p.when[locale]}</span><span class="sr-only">&nbsp;</span><span class="ab-tl-t" set:html={bdi(p.t[locale])} /></span>
                 </button>
-                <div class="ab-st-m" data-st-m={k} hidden={k !== ON}>
+                <div class="ab-st-m" id={`st-m-${k}`} data-st-m={k} hidden={k !== ON}>
                   {p.proj ? (
                     <ul class="ab-pj ab-pj-m" role="list" aria-label={t(PATH.works)}>
                       {projects.map((q) => (
@@ -218,7 +218,7 @@ const desc = ar
           </ol>
           <div class="ab-pj-wrap">
             {stations.map((p, k) => (
-              <div class="ab-st-d" data-st-d={k} hidden={k !== ON}>
+              <div class="ab-st-d" id={`st-d-${k}`} data-st-d={k} hidden={k !== ON}>
                 <div class="ab-pj-head">
                   <div><p class="ab-tl-w">{p.when[locale]}</p><h3 class="ab-tl-h" set:html={bdi(p.t[locale])} /></div>
                   <div class="ab-step ab-step-dark">
@@ -278,14 +278,14 @@ const desc = ar
         <div class="ab-head"><svg class="ab-node" viewBox="0 0 24 24" aria-hidden="true"><path d={S} /></svg><h2 id="next-h">{t(NEXT.title)}</h2></div>
         <ul class="ab-next-list" role="list">
           {NEXT.items.map((n) => (
-            <li><a href={localePath(locale, n.href)}><span class="ab-next-t">{n.t[locale]}<span class="ab-next-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span></span><span class="ab-next-d">{n.d[locale]}</span></a></li>
+            <li><a href={localePath(locale, n.href)}><span class="ab-next-t">{n.t[locale]}<span class="ab-next-go" aria-hidden="true"><Icon name="arrow" size={18} dir /></span></span><span class="sr-only">&nbsp;</span><span class="ab-next-d">{n.d[locale]}</span></a></li>
           ))}
         </ul>
         <ul class="ab-links" role="list">
-          <li><a href={`mailto:${c.email}`} dir="ltr"><Icon name="mail" size={16} />{c.email}</a></li>
-          <li><a href={c.linkedin.url} rel="noopener" dir="ltr"><Icon name="linkedin" size={16} />{c.linkedin.handle}</a></li>
-          <li><a href={c.x.url} rel="noopener" dir="ltr"><Icon name="x" size={16} />{c.x.handle}</a></li>
-          <li><a href={c.github.url} rel="noopener" dir="ltr"><Icon name="github" size={16} />{c.github.handle}</a></li>
+          <li><a href={`mailto:${c.email}`} dir="ltr" lang="en"><Icon name="mail" size={16} />{c.email}</a></li>
+          <li><a href={c.linkedin.url} rel="noopener" dir="ltr" lang="en"><Icon name="linkedin" size={16} />{c.linkedin.handle}</a></li>
+          <li><a href={c.x.url} rel="noopener" dir="ltr" lang="en"><Icon name="x" size={16} />{c.x.handle}</a></li>
+          <li><a href={c.github.url} rel="noopener" dir="ltr" lang="en"><Icon name="github" size={16} />{c.github.handle}</a></li>
         </ul>
         <svg class="ab-thread ab-thread-end" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="th5" x1="1" x2="0"><stop offset="0" stop-color="var(--id-sky)" /><stop offset="1" stop-color="var(--id-violet)" stop-opacity="0" /></linearGradient></defs><path d="M 1187 4 C 900 110, 420 -20, 40 60" stroke="url(#th5)" /></svg>
       </div>

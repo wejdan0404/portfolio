@@ -9,12 +9,13 @@ import "../../styles/archive.css";
 import ArchiveStack from "./ArchiveStack.jsx";
 import { type Locale, localePath, withBase } from "../../lib/i18n";
 import { SHOWCASE, type ArchiveFile } from "../../data/archive";
+import { srcsetFor } from "../../lib/srcset";
 export interface Props { locale: Locale; files?: ArchiveFile[]; flat?: boolean; }
 const { locale, files = SHOWCASE, flat = false } = Astro.props;
 const ar = locale === "ar";
 const items = files.map((f) => ({
   slug: f.slug, tone: f.tone, kind: f.kind, w: f.w, h: f.h,
-  shots: [{ img: f.img, w: f.w, h: f.h, alt: f.alt }, ...f.more].map((x) => ({ img: withBase(x.img), w: x.w, h: x.h, alt: x.alt[locale] })),
+  shots: [{ img: f.img, w: f.w, h: f.h, alt: f.alt }, ...f.more].map((x) => ({ img: withBase(x.img), set: srcsetFor(x.img, x.w), w: x.w, h: x.h, alt: x.alt[locale] })),
   alt: f.alt[locale], cat: f.cat[locale], title: f.title[locale],
   role: f.role[locale], proof: f.proof[locale], live: f.live ?? null,
   href: f.page === false ? null : localePath(locale, `work/${f.slug}`),
@@ -22,7 +23,7 @@ const items = files.map((f) => ({
 const labels = {
   more: ar ? "استكشف دراسة الحالة" : "Explore the case study",
   live: ar ? "جرّب المشروع" : "Try the project",
-  newTab: ar ? " (يفتح في نافذة جديدة)" : " (opens in a new tab)",
+  newTab: ar ? "، يفتح في نافذة جديدة" : ", opens in a new tab",
   arrow: ar ? "←" : "→",
 };
 ---

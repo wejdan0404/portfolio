@@ -13,6 +13,8 @@ import { motion, useScroll, useTransform, useReducedMotion, useMotionValue, useS
 import { iconSvg } from "../../lib/icons";
 
 const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
+// Rendered width of a paper (see --pw in archive.css), so phones get the small copy of each screenshot.
+const SIZES = { phone: "(max-width: 720px) calc((100vw - 48px) * .28), 200px", browser: "(max-width: 720px) calc((100vw - 48px) * .29), 360px" };
 const SPRING = { type: "spring", stiffness: 240, damping: 22 };
 
 function Paper({ shot, k, enter, open, reduce, live, rtl, kind, dx }) {
@@ -40,7 +42,7 @@ function Paper({ shot, k, enter, open, reduce, live, rtl, kind, dx }) {
             <path d="M7 14V8a5 5 0 0 1 10 0v38a7 7 0 0 1-14 0V16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
           </svg>
         ) : null}
-        <img src={shot.img} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" decoding="async" />
+        <img src={shot.img} srcSet={shot.set} sizes={shot.set ? SIZES[kind] : undefined} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" decoding="async" />
       </motion.figure>
     </motion.div>
   );

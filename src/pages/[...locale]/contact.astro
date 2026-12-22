@@ -22,7 +22,7 @@ const t = ar ? {
     question: { label: "الرسالة", hint: "جملة أو جملتان تكفي." },
   },
   methodLabel: "طريقة التواصل", methodEmail: "البريد الإلكتروني", methodWhatsapp: "واتساب", email: "البريد الإلكتروني", phone: "رقم واتساب",
-  required: "كل الحقول مطلوبة.", send: "إرسال الرسالة", sending: "جارٍ الإرسال…",
+  required: "كل الحقول مطلوبة.", errSummary: "حقول تحتاج تصحيح:", listSep: "، ", send: "إرسال الرسالة", sending: "جارٍ الإرسال…",
   note: "الرسالة توصلني مباشرة، وأستخدم بياناتها للرد فقط.", privacy: "الخصوصية",
   errKind: "موضوع الرسالة مطلوب.", errService: "نوع الخدمة مطلوب.", errName: "الاسم مطلوب.", errIdea: "الرسالة قصيرة، وجملة أو جملتان تساعدان في فهم المطلوب.",
   errEmail: "البريد الإلكتروني غير مكتمل، مثل name@example.com.", errPhone: "رقم واتساب غير صالح، مثل +966 5X XXX XXXX.",
@@ -39,7 +39,7 @@ const t = ar ? {
     question: { label: "Message", hint: "A sentence or two is enough." },
   },
   methodLabel: "How to reach you", methodEmail: "Email", methodWhatsapp: "WhatsApp", email: "Email address", phone: "WhatsApp number",
-  required: "All fields are required.", send: "Send message", sending: "Sending…",
+  required: "All fields are required.", errSummary: "Fields to fix:", listSep: ", ", send: "Send message", sending: "Sending…",
   note: "Your message reaches me directly, and I use these details only to reply.", privacy: "Privacy",
   errKind: "Please choose what this is about.", errService: "Please pick a type of service.", errName: "Please add a name.", errIdea: "That is a little short; a sentence or two helps me understand.",
   errEmail: "That email address looks incomplete, for example name@example.com.", errPhone: "That WhatsApp number looks invalid, for example +966 5X XXX XXXX.",
@@ -58,7 +58,7 @@ const direct = [
 <Base locale={locale} path="/contact" title={ar ? "تواصل" : "Contact"} description={ar ? "وظيفة أو مشروع تصميم واجهات وتجربة مستخدم أو سؤال؟ نموذج قصير يوصلني مباشرة، مع إجابات الأسئلة الشائعة." : "A role, a UI and UX design project, or a question? A short form that reaches my inbox, plus answers to common questions."}>
   <div class="container-wide ct">
     <header class="ct-head">
-      <p class="sec-k"><span class="sec-num" dir="ltr">✦</span>{ar ? "تواصل" : "Contact"}</p>
+      <p class="sec-k"><span class="sec-num" dir="ltr" aria-hidden="true">✦</span>{ar ? "تواصل" : "Contact"}</p>
       <h1 class="ct-h">{ar ? "تواصل معي" : "Get in touch"}</h1>
       <p class="ct-lede">{ar ? "وظيفة، أو مشروع، أو سؤال؟ الرسالة توصلني مباشرة وأرد عليها بنفسي." : "A role, a project or a question? Your message comes straight to me, and I answer it myself."}
         <a class="ct-jump" href="#faq">{ar ? "الأسئلة الشائعة" : "Common questions"}</a></p>
@@ -73,7 +73,7 @@ const direct = [
         <ul role="list">
           {direct.map((d) => (
             <li><span class="ct-ic"><Icon name={d.i} size={20} /></span><span class="ct-k">{d.k}</span>
-              <a href={d.href} dir="ltr" {...(d.ext ? { target: "_blank", rel: "noopener noreferrer me" } : {})}>{d.v}</a></li>
+              <a href={d.href} dir="ltr" lang="en" {...(d.ext ? { target: "_blank", rel: "noopener noreferrer me" } : {})}>{d.v}{d.ext && <span class="sr-only" lang={locale}>{ar ? "، يفتح في نافذة جديدة" : ", opens in a new tab"}</span>}</a></li>
           ))}
         </ul>
         <a class="ct-cv" href={localePath(locale, "cv")}><Icon name="file" size={18} />{ar ? "السيرة الذاتية" : "CV"}</a>

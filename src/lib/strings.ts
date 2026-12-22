@@ -159,6 +159,8 @@ export const strings = {
     whatsapp: t("WhatsApp", "واتساب"),
     copyEmail: t("Copy email", "نسخ البريد"),
     copied: t("Copied", "تم النسخ"),
+    copyFailed: t("Copying didn’t work. The address is:", "تعذّر النسخ. العنوان:"),
+    newTab: t(", opens in a new tab", "، يفتح في نافذة جديدة"),
     siteTitle: t("On the site", "في الموقع"),
     elsewhereTitle: t("Elsewhere", "حساباتي"),
     credTitle: t("Registration", "التوثيق"),

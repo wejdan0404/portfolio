@@ -6,7 +6,7 @@ const { items, cols = 4 } = Astro.props;
 <ul class={`pc pc-${cols}`} role="list">
   {items.map((x) => (
     <li class="pc-card">
-      {x.href ? <a class="pc-link" href={x.href}><span class="pc-k" dir="ltr">{x.k}</span><span class="pc-t">{x.t}</span><span class="pc-d">{x.d}</span></a>
+      {x.href ? <a class="pc-link" href={x.href}><span class="pc-k" dir="ltr">{x.k}</span><span class="sr-only">&nbsp;</span><span class="pc-t">{x.t}</span><span class="sr-only">&nbsp;</span><span class="pc-d">{x.d}</span></a>
         : <><span class="pc-k" dir="ltr">{x.k}</span><h3 class="pc-t">{x.t}</h3><p class="pc-d">{x.d}</p></>}
     </li>
   ))}

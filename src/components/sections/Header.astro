@@ -107,9 +107,21 @@ const nav = [
     // ClientRouter re-runs inline scripts on each navigation, so bind once.
     if (window.__wjMenuBound) return;
     window.__wjMenuBound = true;
+    function closeMenu() {
+      var menu = document.querySelector("[data-mobile-menu]");
+      var btn = document.querySelector("[data-menu-btn]");
+      if (!menu || menu.hasAttribute("hidden")) return false;
+      menu.setAttribute("hidden", "");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      return true;
+    }
+    // The open menu covers the page, so it closes when the pointer or the keyboard moves past it (WCAG 2.4.11).
+    document.addEventListener("focusin", function (e) {
+      if (!e.target.closest("[data-mobile-menu], [data-menu-btn]")) closeMenu();
+    });
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-menu-btn]");
-      if (!btn) return;
+      if (!btn) { if (!e.target.closest("[data-mobile-menu]")) closeMenu(); return; }
       var menu = document.querySelector("[data-mobile-menu]");
       if (!menu) return;
       var opened = !menu.hasAttribute("hidden");
@@ -118,9 +130,7 @@ const nav = [
     });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      var menu = document.querySelector("[data-mobile-menu]");
-      var btn = document.querySelector("[data-menu-btn]");
-      if (menu && !menu.hasAttribute("hidden")) { menu.setAttribute("hidden", ""); if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); } }
+      if (closeMenu()) { var btn = document.querySelector("[data-menu-btn]"); if (btn) btn.focus(); }
     });
     function onScroll() {
       var h = document.querySelector(".site-header");
