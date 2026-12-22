@@ -79,7 +79,7 @@ const page = Array.from({ length: 8 }, (_, k) => ln(44 + k * 28, k % 4 === 3 ? 1
 const data = { ar, moods, app, rounds: t.rounds, won: t.won, ask: t.h3, img: withBase("/img/projects/mishkat/story/") };
 ---
 <section class="ms" data-ms aria-label={t.label}>
-  <div class="ms-stage" data-ms-stage>
+  <div class="ms-track"><div class="ms-stage" data-ms-stage>
     <div class="ms-flood" data-ms-flood></div>
     <a class="ms-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{back}</a>
 
@@ -135,18 +135,18 @@ const data = { ar, moods, app, rounds: t.rounds, won: t.won, ask: t.h3, img: wit
           <div class="ms-app ms-feel" data-app="4"><p class="ms-t">{app.feel}</p><div class="ms-bar" data-ms-fbar></div><div class="ms-card" data-ms-fcard></div><button class="ms-pbtn" type="button" data-ms-fbtn>{app.next}</button></div>
         </div></div>
       </div>
-      {Array.from({ length: 15 }, (_, i) => <div class="ms-obj ms-sheet" data-ms-sheet role="button" tabindex="-1" aria-hidden="true"><span class="ms-fl"><span class="ms-f"><svg viewBox="0 0 120 154" aria-hidden="true" set:html={notes[i % 6]} /></span><span class="ms-b"><img alt="" width="106" height="106" /></span></span></div>)}
+      {Array.from({ length: 15 }, (_, i) => <div class="ms-obj ms-sheet" data-ms-sheet role="button" tabindex="-1" aria-hidden="true"><span class="ms-fl"><span class="ms-f"><svg width="120" height="154" viewBox="0 0 120 154" aria-hidden="true" set:html={notes[i % 6]} /></span><span class="ms-b"><img alt="" width="106" height="106" /></span></span></div>)}
     </div></div>
 
     {t.appNote && <p class="ms-appnote" data-ms-appnote>{t.appNote}</p>}
     <a class="ms-skip" href="#mk-made-h" data-ms-skip>{t.skip}</a>
     <nav class="ms-nav" data-ms-nav aria-label={t.scenes}>{t.names.map((n, i) => <button type="button" data-g={i} aria-label={n} title={n}><i></i></button>)}</nav>
-  </div>
+  </div></div>
   {t.names.map(() => <div class="ms-step" data-ms-step></div>)}
   <script type="application/json" data-ms-data set:html={JSON.stringify(data)} />
 </section>
 <noscript><style>
-  .ms .ms-stage{position:relative;height:auto;margin-block-end:0;padding:calc(var(--header-h) + 60px) 24px 40px}.ms .ms-words{position:static;display:grid;width:auto;max-width:640px;margin:0 auto;gap:48px}
+  .ms .ms-track{position:static}.ms .ms-stage{position:relative;height:auto;padding:calc(var(--header-h) + 60px) 24px 40px}.ms .ms-words{position:static;display:grid;width:auto;max-width:640px;margin:0 auto;gap:48px}
   .ms .ms-say{grid-area:auto;opacity:1;visibility:visible;translate:none}.ms .ms-world,.ms .ms-nav,.ms .ms-step,.ms .ms-skip,.ms .ms-appnote,.ms button,.ms .ms-dots{display:none}.ms .ms-stage{--ink:#fff;--soft:#c9cfdd;--fact:#bedaf7}
 </style></noscript>
 <script>

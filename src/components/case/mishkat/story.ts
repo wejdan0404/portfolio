@@ -44,13 +44,13 @@ export function initStory() {
     book.style.opacity = atBook ? "1" : "0";
     phone.style.transform = [
       T(0, m ? -20 : -45, -60, 6, side * (m ? -14 : -20), side * 3, m ? .74 : .8), T(0, 0, 40, 4, side * (m ? -6 : -16), side), T(0, 0, 0, 3, side * (m ? -5 : -12), 0, .92),
-      T(0, 60, -520, 0, 0, 0, .7), T(m ? side * 62 : side * 165, 0, 30, 4, side * (m ? -7 : -17), side, 1), T(side * (m ? 150 : 225), m ? -40 : -60, -90, 4, side * -24, side * 2, m ? .56 : .74),
+      T(0, 60, -520, 0, 0, 0, .7), T(m ? side * 48 : side * 165, 0, 30, 4, side * (m ? -7 : -17), side, 1), T(side * (m ? 150 : 225), m ? -40 : -60, -90, 4, side * -24, side * 2, m ? .56 : .74),
     ][scene];
     phone.style.opacity = scene === 3 ? "0" : "1";
     sheets.forEach((e, i) => {
       const r = rnd[i], a = i / N * Math.PI * 2; let t = "", o = 1;
-      if (scene === 0) { const R = (m ? 200 : 330) + r(5) * (m ? 50 : 90); t = T(Math.cos(a) * R, -70 + Math.sin(a) * (m ? 200 : 255) + r(6) * 40, -140 + r(7) * 330, r(8) * 70 - 35, r(9) * 90 - 45, r(10) * 70 - 35, m ? .74 : .86); }
-      if (scene === 1) { const R = m ? 225 : 370; t = T(Math.cos(a) * R, Math.sin(a) * (m ? 240 : 300), -220 + r(7) * 120, r(8) * 30 - 15, r(9) * 40 - 20, r(10) * 40 - 20, .78); }
+      if (scene === 0) { const R = (m ? 200 : 330) + r(5) * (m ? 50 : 90); t = T(side * Math.cos(a) * R, (m ? -30 : -70) + Math.sin(a) * (m ? 165 : 255) + r(6) * 40, -140 + r(7) * 330, r(8) * 70 - 35, side * (r(9) * 90 - 45), side * (r(10) * 70 - 35), m ? .74 : .86); }
+      if (scene === 1) { const R = m ? 225 : 370; t = T(side * Math.cos(a) * R, Math.sin(a) * (m ? 240 : 300), -220 + r(7) * 120, r(8) * 30 - 15, side * (r(9) * 40 - 20), side * (r(10) * 40 - 20), .78); }
       if (scene === 2) { const R = (m ? 180 : 225) + inhale * (m ? 35 : 135); t = T(Math.cos(a - 1.57) * R * (m ? .95 : 1.08), Math.sin(a - 1.57) * R * (m ? 1.3 : 1), -40, 0, 0, a * 57.3, m ? .5 : .62 + inhale * .12); }
       if (scene === 3) { const c = m ? 3 : 5, w = m ? 112 : 146, h = m ? 108 : 184; t = T((i % c - (c - 1) / 2) * w, (Math.floor(i / c) - (N / c - 1) / 2) * h, 60, 0, 180, 0, m ? .67 : 1.16); }
       if (scene === 4) { let c = 0, n = i; while (n > c) { n -= c + 1; c++; } const lit = c < level; t = T(side * ((m ? -188 : -392) + c * (m ? 23 : 75)), (m ? 170 : 195) - n * (m ? 30 : 95), lit ? 30 : -50, 0, side * 14, 0, m ? .17 : .57); o = lit ? 1 : .35; }
@@ -140,8 +140,9 @@ export function initStory() {
     lock = true;
     setTimeout(() => {
       if (scene !== 3) { lock = false; return; }
+      root!.classList.add("turn");
       sheets.forEach((q, k) => { q.style.transitionDuration = ".45s"; q.style.transitionDelay = still() ? "0s" : `${k * 12}ms`; q.style.transform = q.style.transform.replace("rotateY(180deg)", "rotateY(0deg)"); });
-      setTimeout(() => { lock = false; if (scene === 3) { deal(); place(); } }, still() ? 20 : 680);
+      setTimeout(() => { lock = false; root!.classList.remove("turn"); if (scene === 3) { deal(); place(); } }, still() ? 20 : 680);
     }, still() ? 200 : 800);
   }
   $("again").addEventListener("click", () => { won = 0; score(); deal(); place(); }, on);
@@ -178,7 +179,7 @@ export function initStory() {
   function show(i: number) {
     if (i === scene) return;
     scene = i;
-    root!.classList.toggle("chaos", i < 2); root!.classList.toggle("play", i === 3);
+    root!.classList.toggle("chaos", i < 2); root!.classList.toggle("play", i === 3); root!.classList.remove("turn");
     says.forEach((e) => e.classList.toggle("on", Number(e.dataset.s) === i));
     all(".ms-app").forEach((e) => e.classList.toggle("on", (e.dataset.app || "").split(" ").includes(String(i))));
     all("[data-g]").forEach((b, k) => k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
@@ -195,11 +196,12 @@ export function initStory() {
     const w = stage.clientWidth, h = stage.clientHeight, head = parseFloat(getComputedStyle(root!).getPropertyValue("--header-h")) || 64;
     let x: number, y: number, k: number;
     if (small) {
-      const say = says[Math.max(0, scene)], top = Math.min(h - 230, (say.offsetParent as HTMLElement | null ?? stage).offsetTop + say.offsetTop + say.offsetHeight + 14), room = h - top - 8;
-      k = Math.min(w / (scene === 4 ? 400 : scene === 3 ? 330 : 390), room / [500, 520, 520, 550, 520, 420][Math.max(0, scene)]); x = w / 2; y = top + room / 2;
+      const say = says[Math.max(0, scene)], top = (say.offsetParent as HTMLElement | null ?? stage).offsetTop + say.offsetTop + say.offsetHeight + 14, room = h - top - 8;
+      k = Math.min(w / (scene === 4 ? 420 : scene === 3 ? 330 : 390), room / [630, 550, 630, 560, 540, 420][Math.max(0, scene)]); x = w / 2; y = top + room / 2;
+      if (room < 235) k = 0; // no space left under the words: words alone
     } else {
       const words = root!.querySelector<HTMLElement>(".ms-words")!.offsetWidth, edge = Math.max(24, w / 2 - 620), room = w - edge - words - 70;
-      k = Math.min(room / 950, (h - head) / 720); x = d.ar ? 70 + room / 2 : w - 70 - room / 2; y = head + (h - head) / 2;
+      k = Math.min(room / 950, (h - head) / (h < 560 ? [720, 550, 640, 600, 540, 660][Math.max(0, scene)] : 720)); x = d.ar ? 70 + room / 2 : w - 70 - room / 2; y = head + (h - head) / 2;
     }
     for (const [n, v] of [["--wx", `${x}px`], ["--fx", `${x}px`], ["--wy", `${y}px`], ["--k", String(k)]]) stage.style.setProperty(n, v);
   }
