@@ -72,7 +72,8 @@ const canonical = urlFor(locale);
 ---
 
 <!doctype html>
-<html lang={locale} dir={dir}>
+<!-- Dark is the default (D013). Saying so in the markup keeps every [data-theme="dark"] rule on for first-time visitors, also when their device is set to light. -->
+<html lang={locale} dir={dir} data-theme="dark">
   <head>
     {locale !== "ar" && <link rel="preload" as="font" type="font/woff2" href={plexLatin400} crossorigin />}
     {locale === "ar" && <link rel="preload" as="font" type="font/woff2" href={plexArabic400} crossorigin />}

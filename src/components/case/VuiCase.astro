@@ -560,6 +560,8 @@ const workHref = localePath(locale, "/work");
 
   /* stage sections (always dark) */
   .v-stage { background: var(--v-stage); color: var(--v-ondark); }
+  /* The page keeps the light palette, whose violet ring is under 3:1 on these dark bands. */
+  .v-hero, .v-stage, .v-close { --focus-ring: var(--v-sky); }
   .v-stage .v-lead { color: var(--v-ondark2); }
   .vui .v-hero h1, .vui .v-stage h2, .vui .v-stage h3, .vui .v-stage .v-dcard b, .vui .v-close h2 { color: var(--v-ondark); }
   .vui .v-stage .v-traits button[aria-pressed="true"] { color: var(--v-ink); }
@@ -661,7 +663,7 @@ const workHref = localePath(locale, "/work");
   .v-ev b { color: var(--v-sky); }
   .v-barge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; margin-block-start: 80px; align-items: center; }
   .v-sw { display: flex; align-items: center; gap: 12px; min-block-size: 44px; background: none; border: 0; color: var(--v-white) !important; font-size: 16px; padding: 0; margin-block-start: 18px; }
-  .v-sw i { inline-size: 52px; block-size: 30px; border-radius: 15px; background: var(--v-panel); position: relative; transition: background .3s; }
+  .v-sw i { inline-size: 52px; block-size: 30px; border-radius: 15px; background: var(--v-panel); box-shadow: inset 0 0 0 1.5px var(--v-ondark3); position: relative; transition: background .3s; }
   .v-sw i::after { content: ""; position: absolute; inset-block-start: 4px; inset-inline-start: 4px; inline-size: 22px; block-size: 22px; border-radius: 50%; background: var(--v-white); transition: inset-inline-start .3s; }
   .v-sw[aria-checked="true"] i { background: var(--brand-secondary); }
   .v-sw[aria-checked="true"] i::after { inset-inline-start: 26px; background: var(--v-ink); }
@@ -758,6 +760,7 @@ const workHref = localePath(locale, "/work");
     .vui .v-tiles li, .vui .v-tiles.is-flow li { display: flex; align-items: center; gap: 7px; min-inline-size: 0; padding: 7px 11px; border-radius: 14px; }
     .vui .v-tiles svg { inline-size: 23px; block-size: 23px; }
     .vui .v-tiles b { font-size: 19px; line-height: 1.3; }
+    .vui :not(.v-dcard) > .v-tiles b { color: var(--text-accent); } /* below 24px the violet needs 4.5:1 */
     .v-pair { gap: 14px; }
     .v-pair figcaption { font-size: 15px; }
     .v-times li { grid-template-columns: 70px minmax(0, 1fr); gap: 6px 18px; }

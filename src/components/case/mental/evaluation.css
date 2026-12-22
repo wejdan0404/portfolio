@@ -68,7 +68,7 @@
 .mh .deep .ev-scr { display: flex; flex-direction: column; gap: 7px; height: 148px; background: #fff; border-radius: 16px; padding: 13px; position: relative; overflow: hidden; font-size: 12px; line-height: 1.4; box-shadow: 0 14px 26px -18px rgba(20, 21, 28, .55), 0 0 0 1px rgba(20, 21, 28, .06); }
 .mh .deep .ev-scr.mid { text-align: center; justify-content: center; }
 .mh .deep .ev-scr .hd { font-size: 12.5px; }
-.mh .deep .ev-scr .ln { display: block; height: 7px; border-radius: 4px; background: #D5D9E4; } .mh .deep .ev-scr .ln.ok { background: #1F8A5B; }
+.mh .deep .ev-scr .ln { display: block; height: 7px; border-radius: 4px; background: #D5D9E4; } .mh .deep .ev-scr .ln.ok { background: #1A7F53; }
 .mh .deep .ev-scr .rw { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .mh .deep .ev-scr .rw .ln { width: 38%; }
 .mh .deep .ev-scr .rw.tot { font-weight: 700; border-top: 1px dashed #C9CDD9; padding-top: 5px; }
 .mh .deep .ev-scr .gap { flex: 1; min-height: 0; border: 2px dashed #C8344A; border-radius: 10px; color: #C8344A; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1; } .mh .deep .ev-scr .gap.s { flex: none; height: 40px; }
@@ -77,7 +77,7 @@
 .mh .deep .ev-scr.mid .bt { margin-top: 2px; }
 .mh .deep .ev-scr .fl { display: block; } .mh .deep .ev-scr .fl small { display: block; font-size: 11.5px; color: #5E6170; } .mh .deep .ev-scr .fl em { color: #C8344A; font-style: normal; font-weight: 700; }
 .mh .deep .ev-scr .fl > span { display: flex; justify-content: space-between; align-items: center; min-height: 26px; border: 1.5px solid #C9CDD9; border-radius: 8px; padding: 1px 9px; font-weight: 600; }
-.mh .deep .ev-scr .fl.bad > span { border-color: #C8344A; background: #FFF4F5; } .mh .deep .ev-scr .fl.bad b { color: #C8344A; } .mh .deep .ev-scr .fl.good > span { border-color: #1F8A5B; } .mh .deep .ev-scr .fl.good b { color: #1F8A5B; }
+.mh .deep .ev-scr .fl.bad > span { border-color: #C8344A; background: #FFF4F5; } .mh .deep .ev-scr .fl.bad b { color: #C8344A; } .mh .deep .ev-scr .fl.good > span { border-color: #1A7F53; } .mh .deep .ev-scr .fl.good b { color: #1A7F53; }
 .mh .deep .ev-scr .nt { font-weight: 700; font-size: 12px; color: #14151C; } .mh .deep .ev-scr .nt.bad { color: #A71A1E; } .mh .deep .ev-scr .nt.good { color: #1A6E46; }
 .mh .deep .ev-scr .nt.tip { background: #14151C; color: #fff; border-radius: 10px; padding: 8px 11px; align-self: flex-start; }
 .mh .deep .ev-scr .dots { display: flex; flex-wrap: wrap; gap: 3px; } .mh .deep .ev-scr .dots i { width: 8.500px; height: 8.500px; border-radius: 3px; background: var(--ac); opacity: .7; }
@@ -85,14 +85,14 @@
 .mh .deep .ev-scr .cs.g .sl { width: calc(50% - 3px); }
 .mh .deep .ev-scr .cp { border: 1.5px solid #C9CDD9; border-radius: 99px; padding: 2px 11px; font-weight: 600; } .mh .deep .ev-scr .cp.on { background: var(--act); border-color: var(--act); color: #fff; }
 .mh .deep .ev-scr .sl { border: 1.5px solid #C9CDD9; border-radius: 9px; padding: 4px 9px; font-weight: 600; text-align: center; white-space: nowrap; }
-.mh .deep .ev-scr .sl.sel { background: #14151C; border-color: #14151C; color: #fff; } .mh .deep .ev-scr .sl.dim { background: #ECEEF3; border-color: #ECEEF3; color: #6B6E80; text-decoration: line-through; } .mh .deep .ev-scr .sl.free { border-color: #1F8A5B; box-shadow: inset 0 0 0 1px #1F8A5B; }
+.mh .deep .ev-scr .sl.sel { background: #14151C; border-color: #14151C; color: #fff; } .mh .deep .ev-scr .sl.dim { background: #ECEEF3; border-color: #ECEEF3; color: #5A5D6C; text-decoration: line-through; } .mh .deep .ev-scr .sl.free { border-color: #1A7F53; box-shadow: inset 0 0 0 1px #1A7F53; }
 .mh .deep .ev-scr .tm { font-size: 28px; font-weight: 700; line-height: 1.1; } .mh .deep .ev-scr .tm.bad { color: #C8344A; } .mh .deep .ev-scr .ar { font-size: 24px; color: #C8344A; line-height: 1; }
 .mh .deep .ev-scr .hp { position: absolute; left: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%; background: var(--act); color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; } .mh .deep .ev-scr .hp.none { background: none; border: 2px dashed #C8344A; }
 .mh .deep .ev-scr .it { display: flex; justify-content: space-between; align-items: center; flex: 1; border: 1.5px solid #E4E6EE; border-radius: 9px; padding: 0 10px; } .mh .deep .ev-scr .it b { color: #966400; font-size: 15px; } .mh .deep .ev-scr .it b.o { color: #6B6E80; }
 .mh .deep .ev-scr .bk { font-weight: 700; color: var(--act); height: 22px; } .mh .deep .ev-scr .bk.none { width: 64px; border: 2px dashed #C8344A; border-radius: 7px; } .mh .deep .ev-scr .bk.none.w { width: 100%; }
 .mh .deep .ev-scr .ap { background: var(--at); border-radius: 10px; padding: 9px 11px; display: flex; flex-direction: column; gap: 7px; }
 .mh .deep .ev-scr .thin { height: 3px; border-radius: 2px; background: linear-gradient(to left, var(--ac) 55%, #E4E6EE 55%); margin: 4px 0 8px; }
-.mh .deep .ev-scr .stp { display: flex; align-items: center; } .mh .deep .ev-scr .stp b { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #C9CDD9; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none; } .mh .deep .ev-scr .stp b.d { background: #1F8A5B; border-color: #1F8A5B; color: #fff; } .mh .deep .ev-scr .stp b.c { border-color: var(--ac); color: var(--act); } .mh .deep .ev-scr .stp i { flex: 1; height: 2px; background: #C9CDD9; }
+.mh .deep .ev-scr .stp { display: flex; align-items: center; } .mh .deep .ev-scr .stp b { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #C9CDD9; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none; } .mh .deep .ev-scr .stp b.d { background: #1A7F53; border-color: #1A7F53; color: #fff; } .mh .deep .ev-scr .stp b.c { border-color: var(--ac); color: var(--act); } .mh .deep .ev-scr .stp i { flex: 1; height: 2px; background: #C9CDD9; }
 .mh .deep .ev-scr .stl { display: flex; justify-content: space-between; } .mh .deep .ev-scr .stl small { font-size: 11.5px; font-weight: 600; }
 
 /* numbered order */
