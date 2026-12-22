@@ -24,6 +24,10 @@
 .mr-sticky { position: relative; height: 100svh; min-height: 640px; max-height: 1500px; overflow: hidden; background: var(--night); }
 .mr.is-drive .mr-hero { height: calc(100svh + 90vh); min-height: 1240px; }
 .mr.is-drive .mr-sticky { position: sticky; top: 0; }
+/* In light mode the header keeps its own white band, so the first screen is what is left under it. */
+:root[data-theme="light"] .mr-sticky { height: calc(100svh - var(--header-h) - 8px); min-height: 600px; }
+:root[data-theme="light"] .mr.is-drive .mr-sticky { top: calc(var(--header-h) + 8px); }
+:root[data-theme="light"] .mr-hero-in { padding-top: 20px; }
 .mr-canvas { opacity: 0; }
 .mr-canvas.is-ready { opacity: 1; }
 .mr-sticky .mr-bg { object-position: 50% 45%; }
@@ -116,7 +120,8 @@
 .mr-card { position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
 .mr-face { position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 1rem .75rem; border: 3px solid var(--pale); outline: 5px solid var(--navy); border-radius: 22px; background: var(--navy); text-align: center; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(7px); }
 .mr-face h3 { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.0625rem, 4.7vw, 1.5rem); line-height: 1.4; } [dir="ltr"] .mr-face h3 { font-size: clamp(.9375rem, 4.1vw, 1.375rem); }
-.mr-face .mr-no { position: absolute; top: .6rem; inset-inline-start: .9rem; font-family: var(--font-latin); font-weight: 600; color: var(--sky); }
+.mr-face .mr-no { position: absolute; top: .6rem; left: .9rem; font-family: var(--font-latin); font-weight: 600; color: var(--sky); }
+[dir="rtl"] .mr-face .mr-no { left: auto; right: .9rem; } /* the number is dir=ltr, so its side follows the page here */
 .mr-rt { position: absolute; top: .75rem; inset-inline-end: .8rem; width: 1.1rem; height: 1.1rem; color: #9bb0ea; }
 .mr-pic { width: 34%; height: auto; color: var(--sky); stroke-width: 1.5; }
 .mr-rear { background: var(--sky); border-color: var(--ink); outline-color: var(--sky); color: var(--ink); }
@@ -143,6 +148,7 @@
 .mr-stop span:last-child { font-size: clamp(.75rem, min(24cqmin, 16cqi), 1.75rem); font-family: var(--font-heading); font-weight: 700; line-height: 1.3; }
 .mr-stop .mr-ic { width: 40cqmin; height: 40cqmin; color: var(--sky); }
 .mr-stop .mr-no { display: none; font-family: var(--font-latin); position: absolute; top: 6cqmin; inset-inline-start: 8cqmin; font-size: 13cqmin; line-height: 1; }
+@media (min-width: 700px) { .mr-stop:nth-child(3) { transform-origin: 0 50%; } } /* the third sign stands at the picture's edge: it grows inwards */
 .mr-stop[aria-current] { background: var(--sky); color: var(--ink); border-color: var(--ink); scale: 1.12; z-index: 1; } .mr-stop[aria-current] .mr-ic { color: var(--navy); }
 @media (max-width: 699.98px) { .mr-stop { min-width: 62px; min-height: 58px; } .mr-stage-road { margin-top: -12vw; } .mr-road .mr-head { z-index: 1; } }
 .mr-car { position: absolute; aspect-ratio: 1; background-repeat: no-repeat; background-size: 800% 700%; opacity: 0; }

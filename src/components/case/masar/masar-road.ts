@@ -129,7 +129,7 @@ export function initMasarRoad() {
   function journey() {
     const box = $("[data-road]"), car = $("[data-car]", box), stops = $$<HTMLButtonElement>("[data-go]", box), panels = $$("[data-panel]", box);
     const prev = $<HTMLButtonElement>("[data-prev]", box), fwd = $<HTMLButtonElement>("[data-fwd]", box), at = $("[data-at]", box);
-    let now = 0, pos = 0, raf = 0, sheet = "";
+    let now = 0, pos = 0, raf = 0, sheet = "", touched = false;
     $("[data-stops]", box).hidden = false; $("[data-ctrl]", box).hidden = false;
     const place = () => {
       const v = wide.matches ? "d" : "p", C = (R.cars as Record<string, number[][]>)[v], i = Math.min(CARS - 1, Math.floor(pos)), j = Math.min(CARS - 1, i + 1), t = pos - i;
@@ -142,12 +142,12 @@ export function initMasarRoad() {
       cancelAnimationFrame(raf);
       if (calm.matches) { pos = to; return place(); }
       const from = pos, t0 = performance.now(), ms = 500 + Math.min(1500, Math.abs(to - from) * 55);
-      const step = (t: number) => { if (off.signal.aborted) return; const x = Math.min(1, (t - t0) / ms), e = x * x * (3 - 2 * x); pos = from + (to - from) * e; place(); if (x < 1) raf = requestAnimationFrame(step); };
+      const step = (t: number) => { if (off.signal.aborted) return; const x = Math.max(0, Math.min(1, (t - t0) / ms)), e = x * x * (3 - 2 * x); pos = from + (to - from) * e; place(); if (x < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     };
     const enter: Record<number, () => void> = { 2: () => rename(), 4: () => run() };
     const go = (i: number, focus: boolean) => {
-      now = i; stops.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+      touched = true; now = i; stops.forEach((b, k) => (k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
       panels.forEach((p, k) => p.classList.toggle("is-now", k === i));
       prev.disabled = i === 0; fwd.disabled = i === stops.length - 1; at.textContent = `${i + 1} / ${stops.length}`;
       roll(STOP_AT[i]); enter[i]?.();
@@ -157,7 +157,7 @@ export function initMasarRoad() {
     on(prev, "click", () => { go(now - 1, false); if (prev.disabled) fwd.focus(); });
     on(fwd, "click", () => { go(now + 1, false); if (fwd.disabled) prev.focus(); });
     on(wide, "change", place);
-    prev.disabled = true; seen(box, () => { place(); go(0, false); }, 0.15);
+    prev.disabled = true; seen(box, () => { if (!touched) go(0, false); }, 0.15); // a stop chosen before the road was seen keeps its place
 
     // Stop 1: weeks and their lessons
     const weeks = $$<HTMLButtonElement>("[data-w]", panels[0]).filter((b) => b.tagName === "BUTTON"), lists = $$("[data-wl]", panels[0]);
