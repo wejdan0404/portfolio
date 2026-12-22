@@ -6,6 +6,8 @@
 import { withBase, localePath } from "../../lib/i18n";
 import { nextProject } from "../../data/project-order";
 import { W_MONOGRAM_PATH } from "../../lib/logo";
+import StudioArrow from "./StudioArrow.astro";
+import StudioIcon from "./StudioIcon.astro";
 const IMG = withBase("/img/projects/wejdan-studio/");
 const GUIDE = "https://wejdan0404.github.io/wejdan-studio/guide/";
 const STUDIO = "https://wejdan0404.github.io/wejdan-studio/";
@@ -20,7 +22,14 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       <p class="ws-crumb"><a href={withBase("/work/")}>الأعمال</a> / مشروع شخصي</p>
       <p class="ws-over">هوية بصرية ← موقع</p>
       <h1 class="ws-title" data-ws-title><span>أخذت</span> <span>هويتي،</span> <span>وسوّيتها</span> <span>موقع.</span></h1>
-      <p class="ws-lead ws-rv">كانت هويتي ملف تصميم ما يفتحه إلا أنا. حوّلتها لموقعين، وصرت أطلّع منشوراتي بثواني بدل ما أبدأ كل مرة من الصفر. وأقدر أسوي نفس الشي لهويتك.</p>
+      <p class="sr-only">كانت هويتي ملف تصميم ما يفتحه إلا أنا. حوّلتها لموقعين، وصرت أطلّع منشوراتي بثواني بدل ما أبدأ كل مرة من الصفر. وأقدر أسوي نفس الشي لهويتك.</p>
+      <div class="ws-viz ws-viz-hero ws-rv" aria-hidden="true">
+        <div class="ws-vi"><div class="ws-vfile"><bdi class="ws-en">Figma</bdi><img src={IMG + "viz-file.webp"} width="360" height="252" alt="" decoding="async" /></div><span>ملف</span></div>
+        <StudioArrow />
+        <div class="ws-vi"><div class="ws-vsites"><div><img src={IMG + "viz-site-guide.webp"} width="360" height="216" alt="" decoding="async" /></div><div><img src={IMG + "viz-site-studio.webp"} width="360" height="216" alt="" decoding="async" /></div></div><span>موقعين</span></div>
+        <StudioArrow />
+        <div class="ws-vi"><img class="ws-vpost" src={IMG + "viz-post-tall.webp"} width="320" height="400" alt="" decoding="async" /><span>منشور بثواني</span></div>
+      </div>
       <div class="ws-meta ws-rv">
         <span><b>النوع:</b> مشروع شخصي</span>
         <span><b>دوري:</b> التصميم والبناء</span>
@@ -43,7 +52,12 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   <div class="ws-wrap">
     <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 01 · الفكرة</p>
     <h2 class="ws-h2">الفرق اللي حسّيته بنفسي</h2>
-    <p class="ws-lead ws-rv">هويتي كانت جاهزة، لكنها محبوسة داخل ملف. كل منشور يعني أفتح برنامج التصميم، أدوّر على الألوان، وأرتّب من الصفر. بعد ما صارت موقع، تغيّر يومي. وهذا الفرق:</p>
+    <p class="sr-only">هويتي كانت جاهزة، لكنها محبوسة داخل ملف. كل منشور يعني أفتح برنامج التصميم، أدوّر على الألوان، وأرتّب من الصفر. بعد ما صارت موقع، تغيّر يومي. وهذا الفرق:</p>
+    <div class="ws-viz ws-viz-idea ws-rv" aria-hidden="true">
+      <div class="ws-vi"><div class="ws-vmould"><img src={IMG + "viz-pieces-start.webp"} width="440" height="377" alt="" loading="lazy" decoding="async" /></div><span>كل منشور من الصفر</span></div>
+      <StudioArrow />
+      <div class="ws-vi"><div class="ws-vmould ws-vreel"><img data-ws-reel src={IMG + "viz-pieces.webp"} width="5720" height="377" alt="" loading="lazy" decoding="async" /></div><span>كل شي في مكانه</span></div>
+    </div>
     <div class="ws-ba ws-rv">
       <div class="ws-row" role="group" aria-label="قبل وبعد">
         <button type="button" class="ws-pill" data-ws-ba="0" aria-pressed="true">قبل</button>
@@ -100,11 +114,25 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       <div class="ws-scrollshot ws-tall" data-ws-shot="1" hidden><img src={IMG + "live-studio.webp"} width="1100" height="2578" loading="lazy" decoding="async" alt="استوديو وجدان: مكتبة التصاميم والفلاتر" /></div>
     </div>
     <div class="ws-sitecopy ws-rv" data-ws-copy="0">
-      <p>صفحة واحدة تعرض هويتي كاملة لأي أحد: مصمم، مبرمج، أو جهة أشتغل معها. يفتحها من جواله ويلقى كل شي في مكانه.</p>
+      <p class="sr-only">صفحة واحدة تعرض هويتي كاملة لأي أحد: مصمم، مبرمج، أو جهة أشتغل معها. يفتحها من جواله ويلقى كل شي في مكانه.</p>
+      <div class="ws-viz ws-viz-who" aria-hidden="true">
+        <div class="ws-vi"><StudioIcon name="pen" /><span>مصمم</span></div>
+        <div class="ws-vi"><StudioIcon name="code" /><span>مبرمج</span></div>
+        <div class="ws-vi"><StudioIcon name="bag" /><span>جهة عمل</span></div>
+        <StudioArrow />
+        <div class="ws-vphone"><img src={IMG + "viz-guide-phone.webp"} width="220" height="393" alt="" loading="lazy" decoding="async" /></div>
+      </div>
       <a class="ws-btn" href={GUIDE} target="_blank" rel="noopener">فتح الدليل ↗</a>
     </div>
     <div class="ws-sitecopy" data-ws-copy="1" hidden>
-      <p>أداة أختار فيها قالب، أعدّل النص على التصميم نفسه، وأحمّل الصورة. الهوية مطبّقة لحالها في كل منشور، فما أحتاج أفتح أي برنامج تصميم.</p>
+      <p class="sr-only">أداة أختار فيها قالب، أعدّل النص على التصميم نفسه، وأحمّل الصورة. الهوية مطبّقة لحالها في كل منشور، فما أحتاج أفتح أي برنامج تصميم.</p>
+      <div class="ws-viz ws-viz-steps" aria-hidden="true">
+        <div class="ws-vi"><img class="ws-vpost" src={IMG + "viz-post-tall.webp"} width="320" height="400" alt="" loading="lazy" decoding="async" /><span>أختار قالب</span></div>
+        <StudioArrow />
+        <div class="ws-vi"><div class="ws-vfield">فكرة واضحة<i class="ws-caret"></i></div><span>أعدّل النص</span></div>
+        <StudioArrow />
+        <div class="ws-vi"><div class="ws-vsave"><StudioIcon name="down" bare /></div><span>أحمّل</span></div>
+      </div>
       <a class="ws-btn" href={STUDIO} target="_blank" rel="noopener">فتح الاستوديو ↗</a>
     </div>
   </div>
@@ -122,7 +150,14 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   <div class="ws-wrap">
     <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 03 · استوديو السوشال</p>
     <h2 class="ws-h2">اختيار، كتابة، تحميل</h2>
-    <p class="ws-lead ws-rv">هذا اللي أستخدمه أنا كل يوم: أكتب، أختار المنصة، وأحمّل. الألوان والخطوط والمسافات تطلع صحيحة لحالها. والتجربة هنا:</p>
+    <p class="sr-only">هذا اللي أستخدمه أنا كل يوم: أكتب، أختار المنصة، وأحمّل. الألوان والخطوط والمسافات تطلع صحيحة لحالها. والتجربة هنا:</p>
+    <div class="ws-viz ws-viz-steps ws-rv" aria-hidden="true" data-ws-steps>
+      <div class="ws-vi"><div class="ws-vfield"><b data-ws-typed>فكرة واضحة</b><i class="ws-caret"></i></div><span>أكتب</span></div>
+      <StudioArrow />
+      <div class="ws-vi"><div class="ws-vsizes"><img src={IMG + "viz-post-wide.webp"} width="400" height="225" alt="" loading="lazy" decoding="async" /><img src={IMG + "viz-post-tall.webp"} width="320" height="400" alt="" loading="lazy" decoding="async" /></div><span>أختار المنصة</span></div>
+      <StudioArrow />
+      <div class="ws-vi"><div class="ws-vsave"><StudioIcon name="down" bare /></div><span>أحمّل</span></div>
+    </div>
     <div class="ws-lab">
       <div class="ws-controls ws-rv">
         <label class="ws-lbl" for="ws-text">الفكرة تنكتب هنا، أو مباشرة على المنشور</label>
@@ -169,14 +204,24 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   <div class="ws-wrap">
     <p class="ws-over ws-rv"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg> 04 · لأي هوية</p>
     <h2 class="ws-h2">ساعدني كثير، وأقدر أسويه لك.</h2>
-    <p class="ws-lead ws-rv">إذا عندك هوية لمشروعك أو متجرك أو لنفسك، والنشر كل مرة متعب، نفس الطريقة تنفع لك. أستلم هويتك، وأرجّعها لك موقع يُستخدم كل يوم.</p>
+    <p class="sr-only">إذا عندك هوية لمشروعك أو متجرك أو لنفسك، والنشر كل مرة متعب، نفس الطريقة تنفع لك. أستلم هويتك، وأرجّعها لك موقع يُستخدم كل يوم.</p>
+    <div class="ws-viz ws-viz-who ws-rv" aria-hidden="true">
+      <div class="ws-vi"><StudioIcon name="spark" /><span>مشروعك</span></div>
+      <div class="ws-vi"><StudioIcon name="shop" /><span>متجرك</span></div>
+      <div class="ws-vi"><StudioIcon name="person" /><span>نفسك</span></div>
+      <StudioArrow />
+      <div class="ws-vi ws-vdaily"><div class="ws-vsite"><div><i></i><i></i><i></i><i></i></div><img src={IMG + "viz-other-post.webp"} width="240" height="300" alt="" loading="lazy" decoding="async" /></div><span>موقع يُستخدم كل يوم</span></div>
+    </div>
     <div class="ws-trio ws-rv"><span>سهلة</span><span>سريعة</span><span>تفاعلية</span></div>
     <div class="ws-flow">
-      <div class="ws-card ws-rv"><span class="ws-num">01</span><h3>أستلم هويتك</h3><p>الشعار والألوان والخطوط، حتى لو كانت ملفات متفرقة. أرتّبها في دليل واحد واضح.</p>
+      <div class="ws-card ws-rv"><span class="ws-num">01</span><h3>أستلم هويتك</h3><p class="sr-only">الشعار والألوان والخطوط، حتى لو كانت ملفات متفرقة. أرتّبها في دليل واحد واضح.</p>
+        <img class="ws-vcard" src={IMG + "viz-card-receive.webp"} width="560" height="373" alt="" loading="lazy" decoding="async" />
         <div class="ws-vis ws-vis-a" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-      <div class="ws-card ws-rv"><span class="ws-num">02</span><h3>أحوّلها لموقع وقوالب</h3><p>دليل يفتح من أي جوال، واستوديو فيه قوالب منشوراتك جاهزة بهويتك.</p>
+      <div class="ws-card ws-rv"><span class="ws-num">02</span><h3>أحوّلها لموقع وقوالب</h3><p class="sr-only">دليل يفتح من أي جوال، واستوديو فيه قوالب منشوراتك جاهزة بهويتك.</p>
+        <img class="ws-vcard" src={IMG + "viz-card-template.webp"} width="560" height="413" alt="" loading="lazy" decoding="async" />
         <div class="ws-vis ws-vis-b" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-      <div class="ws-card ws-rv"><span class="ws-num">03</span><h3>النشر في ثواني، بدون مصمم</h3><p>كتابة النص، اختيار المنصة، ثم التحميل. بدون الرجوع لمصمم في كل منشور، والهوية تبقى سليمة.</p>
+      <div class="ws-card ws-rv"><span class="ws-num">03</span><h3>النشر في ثواني، بدون مصمم</h3><p class="sr-only">كتابة النص، اختيار المنصة، ثم التحميل. بدون الرجوع لمصمم في كل منشور، والهوية تبقى سليمة.</p>
+        <img class="ws-vcard" src={IMG + "viz-card-posts.webp"} width="419" height="364" alt="" loading="lazy" decoding="async" />
         <div class="ws-vis ws-vis-c" aria-hidden="true"><span>تحميل <bdi>PNG</bdi> ✓</span></div></div>
     </div>
     <div class="ws-cta ws-rv">
@@ -240,6 +285,36 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   }), { threshold: 0.15 });
   $$('.ws-rv, [data-ws-bridge]').forEach((el) => io.observe(el));
   $$('.ws-flow .ws-rv, .ws-links .ws-rv, .ws-learn .ws-rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; });
+
+  // 01: the loose pieces settle into the mould as the reader scrolls. The reel holds 13 frames side by side.
+  const reel = $('[data-ws-reel]');
+  if (!RM) {
+    let ask = 0;
+    const seat = () => {
+      ask = 0;
+      const r = reel.parentNode.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.5)));
+      reel.style.transform = `translateX(${(-Math.round(p * 12) * 100) / 13}%)`;
+    };
+    addEventListener('scroll', () => { ask = ask || requestAnimationFrame(seat); }, { passive: true, signal: ac.signal });
+    addEventListener('resize', seat, { signal: ac.signal });
+    seat();
+  }
+
+  // 03: the sentence types itself, the second size slides out, then the image drops. Once.
+  const steps = $('[data-ws-steps]');
+  if (!RM) {
+    const word = $('[data-ws-typed]'), full = word.textContent;
+    const stIO = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      stIO.disconnect();
+      let i = 0;
+      word.textContent = '';
+      steps.classList.add('ws-play');
+      const t = every(() => { word.textContent = full.slice(0, ++i); if (i >= full.length) stop(t); }, 80);
+    }), { threshold: 0.6 });
+    stIO.observe(steps);
+  }
 
   // Before / after.
   const baBtns = $$('[data-ws-ba]');
@@ -505,6 +580,61 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
 .ws .ws-scrollhint{position:absolute;inset-block-end:28px;inset-inline:0;margin-inline:auto;width:max-content;font-size:13px;color:var(--ws-n400);display:flex;flex-direction:column;align-items:center;gap:6px}
 .ws .ws-scrollhint i{width:1px;height:34px;background:linear-gradient(var(--ws-sky200),transparent);animation:ws-drip 1.8s infinite}
 
+/* small drawings in place of the long paragraphs; the full sentence stays for screen readers */
+.ws .ws-viz{--ws-ar:clamp(14px,5.6vw,36px);display:grid;align-items:center;column-gap:clamp(6px,2vw,18px);margin-block-start:28px;max-width:600px;text-align:center}
+.ws .ws-vi{min-width:0}
+.ws .ws-vi > span:last-child{display:block;margin-block-start:8px;font-size:15px;line-height:1.5;font-weight:600;color:var(--ws-white)}
+.ws :is(.ws-light,.ws-tint) .ws-vi > span:last-child{color:var(--ws-ink)}
+.ws .ws-viz img{display:block;width:100%;height:auto}
+.ws .ws-varrow{display:block;width:100%;height:auto;stroke:var(--ws-sky200);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ws :is(.ws-light,.ws-tint) .ws-varrow{stroke:var(--ws-v500)}
+.ws .ws-vicon{--ws-s:clamp(40px,12vw,52px);width:var(--ws-s);height:var(--ws-s);margin-inline:auto;border-radius:50%;display:grid;place-items:center;background:var(--ws-ink2);border:1.5px solid rgb(190 218 247 / .35)}
+.ws :is(.ws-vicon,.ws-vsave) svg{stroke:var(--ws-sky200);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ws .ws-vicon svg{width:25px;height:25px}
+
+.ws .ws-viz-hero{max-width:480px;grid-template-columns:minmax(0,112fr) var(--ws-ar) minmax(0,143fr) var(--ws-ar) minmax(0,80fr);align-items:end}
+.ws .ws-viz-hero .ws-varrow{align-self:center;margin-block-end:30px}
+.ws .ws-vfile{border-radius:10px;overflow:hidden;background:var(--ws-ink3);border:1px solid rgb(190 218 247 / .3)}
+.ws .ws-vfile bdi{display:block;font-size:10px;line-height:18px;padding-inline:8px;direction:ltr;text-align:left;color:var(--ws-white)} /* rtl-check: ignore, Latin app bar */
+.ws .ws-vsites div{width:71%;border-radius:9px;overflow:hidden;background:var(--ws-n200);padding-block-start:10px;box-shadow:0 8px 20px rgb(0 0 0 / .35)}
+.ws .ws-vsites div + div{position:relative;margin-inline-start:29%;margin-block-start:calc(-42.6% + 14px)}
+.ws .ws-vpost{border-radius:8px}
+
+.ws .ws-viz-idea{max-width:560px;grid-template-columns:minmax(0,1fr) var(--ws-ar) minmax(0,1fr)}
+.ws .ws-viz-idea .ws-vi:last-child > span{color:var(--ws-v600)}
+.ws .ws-vmould{width:100%;max-width:230px;margin-inline:auto;overflow:hidden;direction:ltr}
+.ws .ws-vmould.ws-vreel img{width:1300%;max-width:none;transform:translateX(-92.3077%)} /* last of 13 frames */
+
+.ws .ws-viz-who{max-width:500px;grid-template-columns:repeat(3,minmax(0,1fr)) var(--ws-ar) auto}
+.ws .ws-sitecopy .ws-viz{flex:1 1 300px;margin-block-start:0}
+.ws .ws-vphone{width:62px;height:108px;margin-inline-start:clamp(0px,1vw,14px);border-radius:12px;overflow:hidden;background:var(--ws-ink);border:2.5px solid var(--ws-n700);padding-block-start:6px}
+.ws .ws-vdaily{width:clamp(88px,30vw,168px)}
+.ws .ws-vsite{max-width:150px;margin-inline:auto;border-radius:9px;overflow:hidden;background:var(--ws-v500);border-block-start:11px solid var(--ws-n200);padding:8px;display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:8px;direction:ltr;align-items:start;box-shadow:0 8px 20px rgb(0 0 0 / .35)}
+.ws .ws-vsite img{border-radius:4px}
+.ws .ws-vsite div{display:grid;gap:7px;padding-block-start:3px}
+.ws .ws-vsite i{height:6px;border-radius:3px;background:var(--ws-sky200)}
+.ws .ws-vsite i:nth-child(1){background:var(--ws-white)}
+.ws .ws-vsite i:nth-child(2){width:75%}
+.ws .ws-vsite i:nth-child(4){width:50%}
+
+/* the three steps share one drawing height, so the words under them sit on one line */
+.ws .ws-viz-steps{--ws-dh:clamp(72px,13vw,112px);grid-template-columns:minmax(0,150fr) var(--ws-ar) minmax(0,160fr) var(--ws-ar) minmax(0,84fr);align-items:start}
+.ws .ws-viz-steps .ws-varrow{height:var(--ws-dh)}
+.ws .ws-vfield{height:58px;margin-block:calc((var(--ws-dh) - 58px) / 2);padding:0 10px;border-radius:10px;border:1.5px solid var(--ws-ink);background:var(--ws-white);color:var(--ws-ink);font-size:clamp(14px,1.5vw,18px);line-height:1.5;display:flex;align-items:center;text-align:start}
+.ws .ws-vfield b{font-weight:400}
+.ws .ws-vfield .ws-caret{background:var(--ws-v500);width:2px;flex:none}
+.ws .ws-viz-steps img.ws-vpost{height:var(--ws-dh);width:auto;margin-inline:auto}
+.ws .ws-vsizes{position:relative;height:var(--ws-dh)}
+.ws .ws-vsizes img{position:absolute;inset-block-end:0;width:auto;border-radius:7px;border:1px solid var(--ws-sky200)}
+.ws .ws-vsizes img:first-child{height:66%;inset-inline-end:0}
+.ws .ws-vsizes img:last-child{height:100%;inset-inline-start:0}
+.ws .ws-vsave{--ws-s:clamp(48px,7vw,76px);width:var(--ws-s);height:var(--ws-s);margin-inline:auto;margin-block:calc((var(--ws-dh) - var(--ws-s)) / 2);border-radius:26%;background:var(--ws-v500);display:grid;place-items:center;overflow:hidden}
+.ws .ws-vsave svg{width:50%;height:50%;stroke:var(--ws-white);stroke-width:2.1}
+.ws .ws-play .ws-vsizes img:first-child{animation:ws-slide .7s 1s var(--ws-e) backwards}
+.ws .ws-play .ws-vsave path:first-child{animation:ws-drop .7s 1.8s var(--ws-e) backwards}
+
+.ws .ws-vcard{display:block;width:auto;max-width:86%;height:150px;object-fit:contain;margin:auto}
+
 /* before / after */
 .ws .ws-ba{margin-block-start:48px;display:flex;flex-direction:column;gap:20px}
 .ws .ws-bastage{min-height:300px;border-radius:32px;background:var(--ws-sky50);padding:40px;display:grid}
@@ -611,6 +741,8 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
 .ws .ws-next svg{fill:var(--ws-sky200);flex:none}
 .ws .ws-trail{position:fixed;top:0;left:0;width:10px;height:10px;z-index:70;pointer-events:none;fill:var(--ws-sky300);animation:ws-fade .8s forwards} /* rtl-check: ignore — follows pointer coordinates */
 
+@keyframes ws-slide{from{opacity:0;transform:translateX(40%)}}
+@keyframes ws-drop{from{opacity:0;transform:translateY(-16px)}}
 @keyframes ws-draw{to{stroke-dashoffset:0}}
 @keyframes ws-fill{to{fill:#FFFFFF;stroke-width:0}}
 @keyframes ws-spin{to{transform:rotate(360deg)}}
@@ -638,7 +770,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   .ws .ws-cta{padding:32px}
   .ws .ws-flow .ws-card{min-height:0}
 }
-@media (max-width:420px){.ws .ws-url{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;padding:4px 10px;font-size:12px}}
+@media (max-width:420px){.ws .ws-vi > span:last-child{font-size:13px}.ws .ws-url{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;padding:4px 10px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){
   .ws *,.ws *::before,.ws *::after{animation:none!important;transition:none!important}
   .ws[data-ws-ready] :is(.ws-rv,.ws-title span,.ws-orbit),.ws .ws-bas li{opacity:1;transform:none}

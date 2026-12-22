@@ -1,0 +1,17 @@
+---
+// Line icons for the drawings on the Arabic Studio story page. `bare` leaves out the round frame.
+interface Props { name: keyof typeof ICONS; bare?: boolean }
+const ICONS = {
+  pen: '<path d="M4 20l1.2-4.8L16.5 4 20 7.5 8.8 18.8z"/><path d="M14 6.5l3.5 3.5"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+  bag: '<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8.5 8V5.5A1.5 1.5 0 0110 4h4a1.5 1.5 0 011.5 1.5V8M3 13h18"/>',
+  shop: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 01-6 0 3 3 0 01-6 0 3 3 0 01-6 0zM10 20v-5h4v5"/>',
+  person: '<circle cx="12" cy="7" r="4.2"/><path d="M4 21c0-5 3.4-8 8-8s8 3 8 8"/>',
+  spark: '<path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/>',
+  down: '<path d="M12 4v11m-5-4.5l5 5 5-5" /><path d="M5 20h14" />',
+};
+const { name, bare = false } = Astro.props;
+---
+{bare
+  ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" set:html={ICONS[name]} />
+  : <span class="ws-vicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" set:html={ICONS[name]} /></span>}
