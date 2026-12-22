@@ -10,34 +10,38 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy: { matrix: { side: [before, after] } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ matrix.side == 'before' && 'main' || github.sha }}" }
       - uses: actions/setup-node@v4
         with: { node-version: "20", cache: npm }
       - run: npm ci && npm run build
       - uses: actions/upload-artifact@v4
-        with: { name: site, path: dist, retention-days: 1 }
+        with: { name: "site-${{ matrix.side }}", path: dist, retention-days: 1 }
   look:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] }
+      matrix:
+        side: [before, after]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - uses: actions/download-artifact@v4
-        with: { name: site, path: dist }
+        with: { name: "site-${{ matrix.side }}", path: dist }
       - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright sharp
       - run: |
           cp .check/*.mjs /tmp/pw/
           (python3 -m http.server 4321 -d dist >/dev/null 2>&1 &) ; sleep 2
-          cd /tmp/pw && ONLY="$(cat $GITHUB_WORKSPACE/.check/only.txt 2>/dev/null)" node audit.mjs ${{ matrix.shard }} 17
+          cd /tmp/pw && ONLY="$(cat $GITHUB_WORKSPACE/.check/only.txt 2>/dev/null)" SIDE=${{ matrix.side }} node audit.mjs ${{ matrix.shard }} 17
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.shard }}", path: /tmp/pw/out, retention-days: 3 }
+        with: { name: "out-${{ matrix.side }}-${{ matrix.shard }}", path: /tmp/pw/out, retention-days: 3 }
   results:
     needs: look
     if: always()

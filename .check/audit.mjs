@@ -3,7 +3,7 @@ import sharp from "sharp";
 import fs from "node:fs";
 const BASE="http://localhost:4321";
 const [,, shard="0", total="1"]=process.argv;
-const OUT="out"; fs.mkdirSync(OUT,{recursive:true});
+const OUT="out/"+(process.env.SIDE||"after"); fs.mkdirSync(OUT,{recursive:true});
 const slugs=["","about","work","services","contact","cv","privacy","404","work/siraj","work/khuzama","work/arcadea","work/wejdan-studio","work/mental-health-platforms","work/mishkat","work/nusuk-accessibility","work/masar","work/vui","work/wraf"];
 const only=(process.env.ONLY||"").split(",").filter(Boolean);
 const jobs=[];
@@ -26,7 +26,7 @@ const INIT=()=>{
   const sel=e=>{let a=[];for(let n=e,i=0;n&&n.nodeType===1&&i<4&&n!==document.body;n=n.parentElement,i++){let c=(typeof n.className==="string"?n.className:n.getAttribute("class")||"").trim().split(/\s+/).filter(x=>x&&!/^astro-/.test(x)&&!/[:\[\]]/.test(x)).slice(0,2).join(".");a.unshift(n.tagName.toLowerCase()+(n.id?"#"+n.id:"")+(c?"."+c:""));}return a.join(">")};
   const opac=e=>{let o=1;for(let n=e;n&&n.nodeType===1;n=n.parentElement)o*=+getComputedStyle(n).opacity;return o};
   const vis=e=>{for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n);if(c.display==="none"||c.visibility==="hidden")return false}return true};
-  const clip=(e,r)=>{let b={l:Math.max(0,r.left),t:Math.max(0,r.top),r:Math.min(innerWidth,r.right),b:Math.min(innerHeight,r.bottom)};for(let n=e;n&&n!==document.documentElement&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n);if(c.overflowX!=="visible"||c.overflowY!=="visible"||c.clipPath!=="none"){const q=n.getBoundingClientRect();b={l:Math.max(b.l,q.left),t:Math.max(b.t,q.top),r:Math.min(b.r,q.right),b:Math.min(b.b,q.bottom)}}}return b};
+  const clip=(e,r)=>{let b={l:Math.max(0,r.left),t:Math.max(0,r.top),r:Math.min(innerWidth,r.right),b:Math.min(innerHeight,r.bottom)};for(let n=e;n&&n!==document.documentElement&&n!==document.body&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n);const X=c.overflowX!=="visible"||c.clipPath!=="none",Y=c.overflowY!=="visible"||c.clipPath!=="none";if(X||Y){const q=n.getBoundingClientRect();if(X){b.l=Math.max(b.l,q.left);b.r=Math.min(b.r,q.right)}if(Y){b.t=Math.max(b.t,q.top);b.b=Math.min(b.b,q.bottom)}}}return b};
   window.__q={rgba,sel,opac,vis,clip};
   window.__collect=(root)=>{
     const out=[];const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);
@@ -36,10 +36,10 @@ const INIT=()=>{
       if(!ok)continue;
       const svgT=e.namespaceURI.includes("svg");
       const col=svgT?cs.fill:(cs.webkitTextFillColor||cs.color);
-      const cl=(cs.webkitBackgroundClip||cs.backgroundClip||"").includes("text");
+      let cl=false;const tr=rgba(cs.webkitTextFillColor||cs.color)[3]<.05;for(let n=e,i=0;n&&i<4&&n.nodeType===1&&(i===0||tr);n=n.parentElement,i++){const q=getComputedStyle(n);if((q.webkitBackgroundClip||q.backgroundClip||"").includes("text")){cl=true;n.classList.add("__clip");break}}
       let o=opac(e)*(svgT?+cs.fillOpacity:1);let k=1;if(svgT){try{k=Math.abs(e.getScreenCTM().a)||1}catch{}}
       const fs=parseFloat(cs.fontSize)*k;
-      out.push({x:b.l,y:b.t,w:b.r-b.l,h:b.b-b.t,c:rgba(col),o,fs,fw:+cs.fontWeight||400,s:sel(e),t:txt.trim().replace(/\s+/g," ").slice(0,60),cl,key:Math.round(r.left+scrollX)+","+Math.round(r.top+scrollY)+","+txt.trim().slice(0,12),hid:!!e.closest('[aria-hidden="true"]'),dis:!!e.closest(':disabled,[aria-disabled="true"]'),...extra});}};
+      out.push({x:b.l,y:b.t,w:b.r-b.l,h:b.b-b.t,c:cl?[0,0,0,1]:rgba(col),o,fs,fw:+cs.fontWeight||400,s:sel(e),t:txt.trim().replace(/\s+/g," ").slice(0,60),cl,key:Math.round(r.left+scrollX)+","+Math.round(r.top+scrollY)+","+txt.trim().slice(0,12),hid:!!e.closest('[aria-hidden="true"]'),dis:!!e.closest(':disabled,[aria-disabled="true"]'),...extra});}};
     for(let n;n=w.nextNode();){const e=n.parentElement;if(!e||!n.data.trim()||/^(SCRIPT|STYLE|NOSCRIPT|TITLE|DESC|OPTION)$/i.test(e.tagName))continue;if(!vis(e)||e.closest(".sr-only,.visually-hidden,.skip-link"))continue;if(e.checkVisibility&&!e.checkVisibility())continue;
       const g=document.createRange();g.selectNodeContents(n);push(e,[...g.getClientRects()],n.data,getComputedStyle(e),{});}
     for(const e of document.querySelectorAll("input,textarea,select")){if(!vis(e)||/hidden|radio|checkbox|range|submit|button/.test(e.type||""))continue;const r=e.getBoundingClientRect();const ph=!e.value&&e.placeholder;const cs=getComputedStyle(e,ph?"::placeholder":null);push(e,[{left:r.left+8,right:r.right-8,top:r.top+r.height*.3,bottom:r.top+r.height*.7,width:r.width-16,height:r.height*.4}],(ph?"[placeholder] "+e.placeholder:"[value] "+(e.value||e.name)),{...{fontSize:cs.fontSize,fontWeight:cs.fontWeight,color:cs.color,webkitTextFillColor:cs.color,backgroundClip:""},},{});}
@@ -83,12 +83,12 @@ async function scan(p,acc,seen,uiSeen,opts={}){
   measure(items,bg,sh,seen,acc);
   for(const u of ui){if(uiSeen.has(u.key))continue;uiSeen.add(u.key);acc.nui++;
     const inside=med(ring(bg,u,3).map(L)),edge=ring(bg,u,.5),out=ring(bg,{x:u.x-3,y:u.y-3,w:u.w+6,h:u.h+6},0);
-    const cE=med(edge.map((e,k)=>cr(e,out[k]))),cI=med(ring(bg,u,4).map((e,k)=>cr(e,out[k])));
+    const cE=Math.max(...[0,1,2,3].map(o=>med(ring(bg,{x:u.x-1,y:u.y-1,w:u.w+2,h:u.h+2},o).map((e,k)=>cr(e,out[k]))))),cI=med(ring(bg,u,4).map((e,k)=>cr(e,out[k])));
     const bbest=Math.max(cE,cI);
     let ic=null;if(u.svg.length&&!u.hasTxt){ic=0;for(const [x,y,w,hh] of u.svg){const c=[];for(let a=0;a<w;a+=1)for(let b=0;b<hh;b+=1)c.push(px(sh,x+a,y+b));const base=c[0];const v=c.map(z=>cr(z,base)).sort((a,b)=>b-a);ic=Math.max(ic,v[Math.floor(v.length*.03)]||1)}}
     const custom=/radio|checkbox/.test(u.ty);
-    if(((u.k==="field"&&!custom)||/switch|slider/.test(u.k))&&bbest<2.98&&!u.dis)acc.ui.push({kind:"حد حقل",s:u.s,t:u.t,r:+bbest.toFixed(2),scr:acc.scr,box:[u.x,u.y,u.w,u.h].map(Math.round)});
-    if(ic!==null&&ic<2.98&&!u.dis)acc.ui.push({kind:"أيقونة",s:u.s,t:u.t,r:+ic.toFixed(2),scr:acc.scr,box:[u.x,u.y,u.w,u.h].map(Math.round)});
+    if(((u.k==="field"&&!custom)||/switch|slider/.test(u.k))&&bbest<2.98&&!u.dis)u.o>.05&&acc.ui.push({kind:"field",s:u.s,t:u.t,r:+bbest.toFixed(2),scr:acc.scr,box:[u.x,u.y,u.w,u.h].map(Math.round)});
+    if(ic!==null&&ic<2.98&&!u.dis)acc.ui.push({kind:"icon",s:u.s,t:u.t,r:+ic.toFixed(2),scr:acc.scr,box:[u.x,u.y,u.w,u.h].map(Math.round)});
   }
   return {sh,bg};
 }
