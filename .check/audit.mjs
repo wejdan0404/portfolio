@@ -92,7 +92,7 @@ async function scan(p,acc,seen,uiSeen,opts={}){
   }
   return {sh,bg};
 }
-const b=await chromium.launch();
+const b=await chromium.launch({channel:"chrome"});
 const run=async j=>{
   const t0=Date.now();
   const path=j.s==="404"?(j.l==="ar"?"/404.html":"/en/404/"):(j.l==="ar"?"/":"/en/")+(j.s?j.s+"/":"");

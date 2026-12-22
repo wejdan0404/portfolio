@@ -30,7 +30,7 @@ jobs:
         with: { node-version: "20" }
       - uses: actions/download-artifact@v4
         with: { name: site, path: dist }
-      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright sharp && npx playwright install --with-deps chromium
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright sharp
       - run: |
           cp .check/*.mjs /tmp/pw/
           (python3 -m http.server 4321 -d dist >/dev/null 2>&1 &) ; sleep 2
