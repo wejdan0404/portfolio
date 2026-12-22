@@ -114,8 +114,8 @@ export const HOME = {
     "en": "Pilgrim and group-leader experience on phone and watch: reassurance and asking for help."
    },
    "focus": {
-    "ar": "دراسة تصميم · بيانات تجريبية",
-    "en": "Design study · demo data"
+    "ar": "393 شاشة موثّقة",
+    "en": "393 documented screens"
    }
   }
  ],

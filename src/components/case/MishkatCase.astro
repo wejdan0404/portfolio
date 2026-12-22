@@ -48,9 +48,8 @@ const t = ar ? {
       ["الشاشة الرئيسية والشخصيات", "صمّمت الشاشة الرئيسية، وشخصيات المشاعر التي تظهر في الألعاب واليقظة الذهنية."],
       ["الألعاب", "صمّمت فكرة كل لعبة ومعناها."],
       ["اليقظة الذهنية", "صمّمت التجربة بمساريها، وحدود المساعد الذكي."],
-      ["الواجهة الخلفية", "بنيت الباك إند لواجهاتي وربطتها به."],
-    ],
-    foot: "شاركت زميلةً في القصص المصوّرة وهندسة المعلومات، وصمّمت زميلاتي باقي الواجهات." },
+      ["الواجهة الخلفية", "بنيت الواجهة الخلفية لشاشاتي وربطتها بها."],
+    ] },
   chapters: "فصول الملف",
   c1: { n: "01", t: "من الشعور إلى النشاط", lead: "يبدأ الطالب بتسجيل مزاجه من تسعة مشاعر، لكل شعور لون. ومن بحثي ربطت كل شعور بالنشاط الذي يناسبه. وعند اختيار شعور هنا يظهر النشاط الذي يقود إليه." },
   moodCap: "تسجيل المزاج في التطبيق: يتغيّر اللون مع كل شعور.",
@@ -93,8 +92,7 @@ const t = ar ? {
       ["Games", "I designed the idea behind each game and what it means."],
       ["Mindfulness", "I designed the experience and its two paths, and the AI companion’s limits."],
       ["Backend", "I built the backend for my screens and connected them to it."],
-    ],
-    foot: "With a teammate I prepared the storyboards and the information architecture; my teammates designed the other interfaces." },
+    ] },
   chapters: "Chapters",
   c1: { n: "01", t: "From a feeling to an activity", lead: "A student starts by logging their mood from nine feelings, each with a colour. From my research I matched each feeling with the activity that suits it. Choose a feeling here to see the activity it leads to." },
   moodCap: "Logging a mood in the app: the colour changes with each feeling.",
@@ -225,7 +223,7 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
     <h1 transition:name="title-mishkat">{ar ? "مِشكاة" : "Mishkat"}</h1>
     <p class="mk-lede">{t.lede}</p>
     <div class="mk-actions">
-      <a class="mk-live" href="https://pwa.mishkat.us/" target="_blank" rel="noopener">{t.live}<span aria-hidden="true"> ↗</span><span class="sr-only">{t.liveSr}</span></a>
+      <a class="mk-live" href="https://www.mishkat.us/" target="_blank" rel="noopener">{t.live}<span aria-hidden="true"> ↗</span><span class="sr-only">{t.liveSr}</span></a>
     </div>
   </header>
 
@@ -235,7 +233,6 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
     <ul class="mk-made-grid" role="list">
       {t.made.items.map(([h, d], i) => <li><b dir="ltr">{`0${i + 1}`}</b><h3>{h}</h3><p>{d}</p></li>)}
     </ul>
-    <p class="mk-note">{t.made.foot}</p>
   </section>
 
   <nav class="mk-nav" aria-label={t.chapters} data-mk-nav>
@@ -352,6 +349,7 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
 <style>
   .mk { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
   .mk-back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); text-decoration: none; }
+  .mk-back :global(svg) { rotate: 180deg; }
   .mk-back:focus-visible, .mk-live:focus-visible, .mk-next:focus-visible, .mk summary:focus-visible, .mk-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .mk-head { display: grid; gap: var(--space-4); max-inline-size: 46rem; margin-block-start: calc(var(--space-5) * -1); }
   .mk-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--text-accent); font-weight: 600; }

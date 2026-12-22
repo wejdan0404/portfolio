@@ -1,6 +1,6 @@
 ---
 // CV on the page, ready to read or save as PDF from the browser (print styles below).
-// The download button serves Wejdan's own ATS CV (public/cv/Wejdan_CV.pdf), at her request (2026-12-11).
+// The download buttons serve the ATS CV in both languages (public/cv/), one file per language.
 import { SITE_CONTACT } from "../../lib/site";
 import Base from "../../layouts/Base.astro";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths, withBase } from "../../lib/i18n";
@@ -11,11 +11,11 @@ const C = SITE_CONTACT;
 const T = ar ? {
   title: "السيرة الذاتية", name: "وجدان", role: "مصممة تجربة مستخدم وواجهات، وباحثة UX",
   summary: "خريجة تفاعل الإنسان مع الحاسب. أخطط للبحث وأختبر التصاميم مع مستخدمين، وأقيّم التجارب بمعايير قابلية الاستخدام وإمكانية الوصول، وأصمّم الواجهات وأنظمة التصميم بالعربي والإنجليزي، وأبنيها بالكود حين يحتاج المشروع.",
-  print: "تحميل السيرة الذاتية (PDF بالإنجليزية)", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", courses: "البرامج والدورات", langs: "اللغات",
+  print: "تحميل السيرة الذاتية (PDF)", other: "النسخة الإنجليزية (PDF)", edu: "التعليم", exp: "الخبرة والتدريب", projects: "مشاريع مختارة", skills: "المهارات", tools: "الأدوات", creds: "التوثيق", courses: "البرامج والدورات", langs: "اللغات",
 } : {
   title: "CV", name: "Wejdan", role: "UX and interface designer, UX researcher",
   summary: "An HCI graduate. I plan research and test designs with users, evaluate experiences for usability and accessibility, design interfaces and design systems in Arabic and English, and build them in code when a project needs it.",
-  print: "Download CV (PDF)", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", courses: "Programmes and courses", langs: "Languages",
+  print: "Download CV (PDF)", other: "Arabic version (PDF)", edu: "Education", exp: "Experience and training", projects: "Selected projects", skills: "Skills", tools: "Tools", creds: "Registration", courses: "Programmes and courses", langs: "Languages",
 };
 const edu = ar
   ? { t: "بكالوريوس تفاعل الإنسان مع الحاسب", p: "جامعة أم القرى · كلية الحاسبات، قسم هندسة البرمجيات", d: "يونيو 2026", n: "المعدل 3.59 من 4.00، بتقدير ممتاز مع مرتبة الشرف الثانية." }
@@ -28,17 +28,19 @@ const exp = ar
 const course = ar
   ? { t: "برنامج تعزيز التوعية وبناء القدرات", p: "جمعية الحوسبة السحابية · 120 ساعة على ثلاثة أشهر", d: "نوفمبر 2026 – يناير 2027 · قيد الإكمال", n: "مسارات الذكاء الاصطناعي في الأعمال والأمن السيبراني والحوسبة السحابية، ومشروع تطبيقي يبدأ بفهم المستخدم وينتهي باختبار نموذج أولي." }
   : { t: "Awareness and Capacity Building Programme", p: "Cloud Computing Association · 120 hours over three months", d: "Nov 2026 – Jan 2027 · in progress", n: "Tracks in AI for business, cybersecurity and cloud computing, with an applied project from understanding users to testing a prototype." };
+// The page’s own language first.
+const files = ar ? ["/cv/Wejdan_CV_AR.pdf", "/cv/Wejdan_CV.pdf"] : ["/cv/Wejdan_CV.pdf", "/cv/Wejdan_CV_AR.pdf"];
 const KHZ = "https://wejdan0404.github.io/Khuzama/";
 // Same order as the project archive on the home page.
 const projects = ar ? [
-  ["مِشكاة", "قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الباك إند لواجهاتي. اختُبر مع 6 طالبات.", "work/mishkat"],
+  ["مِشكاة", "قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الواجهة الخلفية لشاشاتي. اختُبر مع 6 طالبات.", "work/mishkat"],
   ["خُزامى", "بحثت وصمّمت وبنيت تطبيق عناية: روتين للوجه والشعر والجسم، وتنبيه لو تعارض منتجان. منشور ويعمل، ومشروع ضمن هاكاثون نمكّن.", KHZ],
   ["سِراج", "صمّمت تطبيقًا للحج والعمرة على الجوال والساعة لتجربة الحاج وقائد المجموعة، في 393 شاشة موثّقة.", "work/rafiq"],
   ["Arcadea", "صمّمت نظام التصميم والتطبيق وبنيته بـ Flutter. متوسط SUS ‏79.5 مع 5 مشاركين.", "work/arcadea"],
   ["Wejdan Studio", "صمّمت وبنيت استوديو فيه 220 تصميمًا لمنشورات LinkedIn وX بالعربي والإنجليزي.", "work/wejdan-studio"],
   ["ورف", "صمّمت واجهات المتجر والوصفات ونماذجها بثلاث درجات من الدقة، وحلّلت ملاحظات اختبار مع 7 مشاركين، وكتبت مقدمة تقريره.", "work/wraf"],
   ["تقييم منصات الصحة النفسية", "قيّمت تجربة حجز الجلسات في منصات الصحة النفسية بأكثر من أسلوب تقييم.", "work/mental-health-platforms"],
-  ["إمكانية الوصول في نسك", "راجعت خدمة في موقع نسك بمعايير WCAG.", "work/nusuk-accessibility"],
+  ["إمكانية الوصول في نُسك", "راجعت خدمة في موقع نُسك بمعايير WCAG.", "work/nusuk-accessibility"],
 ] : [
   ["Mishkat", "Led the research, designed the home screen, the characters, the games and the mindfulness experience, matched each feeling to its colour from my research, and built the backend for my screens. Tested with 6 students.", "work/mishkat"],
   ["Khuzama", "Researched, designed and built a self-care app: face, hair and body routines, with a warning when two products clash. Live; built for the Nmakkin hackathon.", KHZ],
@@ -75,13 +77,16 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
       </ul>
     </header>
     <p class="cv-sum">{T.summary}</p>
-    <a class="cv-print" href={withBase("/cv/Wejdan_CV.pdf")} download="Wejdan_CV.pdf" type="application/pdf">{T.print}</a>
+    <p class="cv-files">
+      <a class="cv-print" href={withBase(files[0])} download type="application/pdf">{T.print}</a>
+      <a class="cv-other" href={withBase(files[1])} download type="application/pdf">{T.other}</a>
+    </p>
 
     <section aria-labelledby="cv-edu"><h2 id="cv-edu">{T.edu}</h2>
       <div class="row"><div><h3>{edu.t}</h3><p class="meta">{edu.p}</p><p>{edu.n}</p></div><p class="date">{edu.d}</p></div>
     </section>
     <section aria-labelledby="cv-exp"><h2 id="cv-exp">{T.exp}</h2>
-      <div class="row"><div><h3>{exp.t}</h3><p class="meta" dir="auto">{exp.p}</p><ul>{exp.n.map((n) => <li>{n}</li>)}</ul></div><p class="date">{exp.d}</p></div>
+      <div class="row"><div><h3>{exp.t}</h3><p class="meta"><bdi>{exp.p}</bdi></p><ul>{exp.n.map((n) => <li>{n}</li>)}</ul></div><p class="date">{exp.d}</p></div>
     </section>
     <section aria-labelledby="cv-courses"><h2 id="cv-courses">{T.courses}</h2>
       <div class="row"><div><h3>{course.t}</h3><p class="meta">{course.p}</p><p>{course.n}</p></div><p class="date">{course.d}</p></div>
@@ -119,6 +124,9 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
     background: var(--action-default); color: var(--text-inverse); font: inherit; font-weight: 600; }
   :global(:root[data-theme="light"]) .cv-print { color: #fff; }
   .cv-print:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .cv-files { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .cv-other { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 600; text-underline-offset: 4px; }
+  .cv-other:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
   .cv-print:active { transform: scale(.97); }
   .cv section { display: grid; gap: var(--space-3); }
   .cv h2 { margin: 0; font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary); padding-block-end: var(--space-2); border-block-end: 2px solid var(--brand-primary); justify-self: start; }
@@ -140,7 +148,7 @@ const tools = ["Figma", "FigJam", "Framer", "VS Code", "GitHub", "Flutter", "Fir
   .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .tools li { min-height: 32px; display: inline-flex; align-items: center; padding-inline: 12px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--brand-primary) 18%, transparent); color: var(--text-primary); font-size: .875rem; }
   @media print {
-    :global(.site-header), :global(footer), :global(.skip-link), .cv-print { display: none !important; }
+    :global(.site-header), :global(footer), :global(.skip-link), .cv-files { display: none !important; }
     :global(html), :global(body) { background: #fff !important; color: #0e121c !important; }
     .cv { padding: 0; gap: 14px; max-width: none; }
     .cv p, .cv li, .skills dd, .cv-links a, .date { color: #2b3358 !important; }

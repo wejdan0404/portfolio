@@ -1,0 +1,51 @@
+---
+// Short privacy notice for the contact form. States only what the site does today.
+import Base from "../../layouts/Base.astro";
+import { SITE_CONTACT } from "../../lib/site";
+import { localeFrom, localePath, localeStaticPaths } from "../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+const t = ar ? {
+  title: "الخصوصية", desc: "ما الذي يصلني من نموذج التواصل، وفيمَ أستخدمه، وكيف تُطلب نسخته أو حذفه.",
+  lede: "يجمع هذا الموقع بيانات في مكان واحد فقط: نموذج التواصل، وما يُكتب فيه.",
+  items: [
+    ["ما يصلني", "الاسم، والرسالة، والبريد أو رقم واتساب، ونوع الخدمة إن كانت الرسالة عن مشروع."],
+    ["فيمَ أستخدمه", "للرد على الرسالة ومتابعة موضوعها فقط. لا أستخدمه للتسويق."],
+    ["كيف يصلني", "يمر النموذج عبر خدمة Web3Forms التي توصله إلى بريدي الإلكتروني."],
+    ["ما يُحفظ على الجهاز", "اختيار اللغة والوضع الفاتح أو الداكن، ولا يُرسل أيٌّ منهما إليّ."],
+  ],
+  ask: "لطلب نسخة من البيانات أو تصحيحها أو حذفها:", back: "العودة إلى نموذج التواصل",
+} : {
+  title: "Privacy", desc: "What reaches me from the contact form, what I use it for, and how to ask for a copy or have it deleted.",
+  lede: "This site collects data in one place only: the contact form, and what is written in it.",
+  items: [
+    ["What reaches me", "The name, the message, the email or WhatsApp number, and the type of service if the message is about a project."],
+    ["What I use it for", "Only to reply and follow up on the same subject. I don’t use it for marketing."],
+    ["How it reaches me", "The form goes through Web3Forms, a service that delivers it to my email."],
+    ["What stays on the device", "The language and the light or dark theme. Neither is sent to me."],
+  ],
+  ask: "To ask for a copy of the data, or to correct or delete it:", back: "Back to the contact form",
+};
+---
+<Base locale={locale} path="/privacy" title={t.title} description={t.desc}>
+  <article class="container-wide pv">
+    <h1>{t.title}</h1>
+    <p class="pv-lede">{t.lede}</p>
+    <dl>{t.items.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <p>{t.ask} <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr">{SITE_CONTACT.email}</a></p>
+    <p><a href={localePath(locale, "contact")}>{t.back}</a></p>
+  </article>
+</Base>
+<style>
+  .pv { padding-block: clamp(2rem, 6vw, 5rem) var(--space-section); }
+  .pv > * { max-inline-size: 46rem; }
+  .pv h1 { margin: 0 0 var(--space-4); font-family: var(--font-heading); font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); line-height: 1.35; }
+  .pv-lede { color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; }
+  .pv dl { margin: var(--space-6) 0; border-block-start: 1px solid var(--border-subtle); }
+  .pv dl div { padding-block: var(--space-4); border-block-end: 1px solid var(--border-subtle); }
+  .pv dt { font-weight: 600; color: var(--text-primary); }
+  .pv dd { margin: 6px 0 0; color: var(--text-secondary); line-height: 1.8; }
+  .pv p { line-height: 1.8; color: var(--text-secondary); }
+  .pv a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--text-accent); font-weight: 600; overflow-wrap: anywhere; }
+</style>

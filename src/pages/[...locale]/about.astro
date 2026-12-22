@@ -59,7 +59,7 @@ const desc = ar
   ? "عن وجدان: خريجة تفاعل الإنسان مع الحاسب، أبحث مع المستخدمين وأصمّم الواجهات وأقيّمها. هنا طريقتي في العمل والأدوات التي أستخدمها."
   : "About Wejdan: an HCI graduate who researches with users, then designs and evaluates interfaces. How I work and the tools I use.";
 ---
-<Base locale={locale} path="/about" title={ar ? "عنّي" : "About"} description={desc}>
+<Base locale={locale} path="/about" title={ar ? "نبذة عني" : "About"} description={desc}>
   <div class="ab" data-about>
     <div class="ab-sky" aria-hidden="true">
       {sky.map(([x, y, s], k) => <svg viewBox="0 0 24 24" class={k % 3 === 2 ? "v" : ""} style={`inset-inline-start:${x}%;inset-block-start:${y}px;inline-size:${s}px;block-size:${s}px`}><path d={S} /></svg>)}

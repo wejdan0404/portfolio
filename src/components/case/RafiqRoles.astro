@@ -8,7 +8,7 @@ const roles = [
   { id: "pilgrim", label: { ar: "الحاج", en: "Pilgrim" },
     title: { ar: "«اطمئني على رحلتك» — الموقع غير متاح الآن", en: "“Reassure your journey” — location unavailable now" },
     body: { ar: "الرئيسية لا تخفي المشكلة: تقول إن الموقع غير متاح، وتضع «أحتاج مساعدة» و«أنا بخير» في متناول الإبهام. وإذا طلبت المساعدة تختار نوعها أولًا.", en: "Home doesn’t hide the problem: it says the location is unavailable and keeps “I need help” and “I’m fine” within thumb reach. Asking for help starts with choosing its type." },
-    note: { ar: "نموذج المساعدة يذكر صراحة أنه محاكاة ولا يُرسل بلاغًا حقيقيًا.", en: "The help form states it is a simulation and sends no real report." },
+    note: { ar: "فعل واحد لكل حالة، ويد واحدة تكفي.", en: "One action per state, and one hand is enough." },
     shots: [{ f: "home-light", w: 402, h: 874, alt: { ar: "سِراج — الرئيسية للحاج", en: "Siraj — pilgrim home" } }, { f: "sos-light", w: 402, h: 874, alt: { ar: "سِراج — أحتاج مساعدة", en: "Siraj — I need help" } }] },
   { id: "leader", label: { ar: "قائد المجموعة", en: "Group leader" },
     title: { ar: "«1 حالة تحتاج مراجعة»", en: "“1 case needs review”" },
@@ -18,12 +18,11 @@ const roles = [
   { id: "watch", label: { ar: "الساعة", en: "Watch" },
     title: { ar: "«أنت بخير» — بلمحة واحدة", en: "“You’re safe” — at a glance" },
     body: { ar: "على المعصم تكفي حالة واحدة كبيرة وزر واحد لفتح المساعدة، بدون قوائم.", en: "On the wrist, one large status and one button to open help are enough, with no menus." },
-    note: { ar: "هذه حالة الاطمئنان على الساعة كما صُمّمت في V6.", en: "This is the watch safe state as designed in V6." },
+    note: { ar: "تهتز، وتشير إلى الاتجاه، وتستغيث.", en: "The watch vibrates, points the way and calls for help." },
     shots: [{ f: "watch-safe-light", w: 310, h: 390, alt: { ar: "سِراج — الساعة: أنت بخير", en: "Siraj — watch: you’re safe" } }] },
 ];
 const lbl = locale === "ar" ? "الأدوار" : "Choose a role";
-const demo = locale === "ar" ? "الشاشات الأصلية في ملف Figma تحمل «بيانات تجريبية»." : "The original screens in the Figma file carry demo data.";
-const phText = locale === "ar" ? "صورة تُضاف بعد اكتمال التطوير" : "Image added once development is complete";
+const demo = locale === "ar" ? "الأسماء والأوقات في الشاشات أمثلة." : "Names and times on the screens are examples.";
 ---
 <div class="rr" data-rafiq-roles>
   <div class="rr-tabs" role="tablist" aria-label={lbl} hidden>

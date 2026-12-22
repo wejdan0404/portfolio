@@ -6,6 +6,9 @@ import FileEvidence from "../../../components/case/FileEvidence.astro";
 import PersonalCase from "../../../components/case/PersonalCase.astro";
 import CaseShots from "../../../components/case/CaseShots.astro";
 import CaseJourney from "../../../components/case/CaseJourney.astro";
+import CaseLayout from "../../../components/case/CaseLayout.astro";
+import MentalHealthSummary from "../../../components/case/MentalHealthSummary.astro";
+import NextProject from "../../../components/case/NextProject.astro";
 import ProjectView from "../../../components/work/ProjectView.astro";
 import { CASES } from "../../../data/cases";
 import { type Locale, LOCALES, localePath, localeFrom, localeParam } from "../../../lib/i18n";
@@ -74,7 +77,7 @@ const SEO_TITLE: Record<string, { ar: string; en: string }> = {
 // Search descriptions for cases whose card subtitle is too short for a result snippet.
 const SEO_DESC: Record<string, { ar: string; en: string }> = {
   mishkat: {
-    ar: "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الباك إند لواجهاتي، واختُبر مع ست طالبات.",
+    ar: "مِشكاة تطبيق عافية عربي للطلبة الموهوبين: قدت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الواجهة الخلفية لشاشاتي، واختُبر مع ست طالبات.",
     en: "Mishkat, an Arabic wellness app for gifted students: I led the research, designed the home screen, the characters, the games and the mindfulness experience, matched each feeling to its colour from my research, and built the backend for my screens, and it was tested with six students.",
   },
   wraf: {
@@ -82,12 +85,12 @@ const SEO_DESC: Record<string, { ar: string; en: string }> = {
     en: "WRAF, a tea-community app: I designed the store and recipe interfaces and their prototypes, analysed the test observations with seven participants, then redesigned it in 2026 as an interactive app you can try.",
   },
   "nusuk-accessibility": {
-    ar: "تدقيق إمكانية الوصول لموقع Nusuk بأدوات WAVE وSilktide وAccessibility Cloud Lite، وتحويل النتائج إلى إصلاحات عملية في التباين وتسميات العناصر.",
-    en: "An accessibility audit of the Nusuk website with WAVE, Silktide and Accessibility Cloud Lite, turned into practical fixes for contrast and control labels.",
+    ar: "تدقيق إمكانية الوصول لموقع نُسك عام 2024 بأدوات WAVE وSilktide وAccessibility Cloud Lite، وتحويل النتائج إلى إصلاحات عملية في التباين وتسميات العناصر.",
+    en: "An accessibility audit of the Nusuk website in 2024 with WAVE, Silktide and Accessibility Cloud Lite, turned into practical fixes for contrast and control labels.",
   },
   "mental-health-platforms": {
-    ar: "تقييم مقارن لمسارات الحجز في Labayh وTetamman وEstenarh: تقييم استدلالي ثم اختبار مع خمسة مستخدمين لكل منصة (SUS بين 72 و87) وتتبّع نظر، في رحلة يدخلها المستخدم وهو قلق على خصوصيته.",
-    en: "A comparative evaluation of booking flows on Labayh, Tetamman and Estenarh: a heuristic evaluation, then user testing with five people per platform (SUS 72 to 87) and eye tracking, in a journey where privacy worries run high.",
+    ar: "تقييم قابلية الاستخدام لحجز الجلسات في لبيه وتطمّن واستنارة، بسبع طرق من مبادئ نيلسن إلى تتبع العين.",
+    en: "A usability evaluation of booking a session on Labayh, Tetamman and Estenarh, with seven methods from Nielsen’s heuristics to eye tracking.",
   },
   "fairmont-training": {
     ar: "تدريب تعاوني تقني في Fairmont: تحليل بيانات الملاحظات، ورحلة المستخدم، وتقييم الواجهة بمبادئ Nielsen وWCAG، وتوصيات مرتّبة حسب الأولوية.",
@@ -104,14 +107,17 @@ import Reflection from "../../../components/case/Reflection.astro";
   title={SEO_TITLE[entry.data.slug]?.[locale] ?? pageTitle}
   description={pageDescription}
 >
-  {caseData ? (
+  {entry.data.slug === "mental-health-platforms" ? (
+    <CaseLayout locale={locale} data={caseData} demoTitle={{ ar: "المنصات الثلاث", en: "Three platforms side by side" }}><MentalHealthSummary /></CaseLayout>
+  ) : caseData ? (
     <article class="container-wide personal-page">
       <a class="back" href={localePath(locale, "work")}>{locale === "ar" ? "كل الأعمال" : "All work"}</a>
       <h1 transition:name={`title-${entry.data.slug}`}>{pageTitle}</h1>
       {(entry.data.slug === "mishkat" || entry.data.slug === "wraf") && <CaseShots locale={locale} slug={entry.data.slug} />}
-      {["mishkat","vui","mental-health-platforms"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
+      {["mishkat","vui"].includes(entry.data.slug) ? <FileEvidence locale={locale} slug={entry.data.slug} /> : entry.data.slug === "wraf" ? <WrafPortfolio locale={locale} /> : <PersonalCase locale={locale} slug={entry.data.slug} />}
       {entry.data.slug !== "mishkat" && <CaseJourney locale={locale} slug={entry.data.slug} />}
       <Reflection locale={locale} slug={entry.data.slug} />
+      <NextProject locale={locale} slug={entry.data.slug} />
     </article>
   ) : (
     <ProjectView entry={entry} prev={prev} next={next} locale={locale} />

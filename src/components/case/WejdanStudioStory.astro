@@ -3,11 +3,13 @@
 // Arabic-only (rendered under <html lang="ar" dir="rtl">); the English route keeps the shared template.
 // Colours are fixed identity primitives, not the theme tokens: the dark and light bands are part of
 // the story and stay the same in both site themes.
-import { withBase } from "../../lib/i18n";
+import { withBase, localePath } from "../../lib/i18n";
+import { nextProject } from "../../data/project-order";
 import { W_MONOGRAM_PATH } from "../../lib/logo";
 const IMG = withBase("/img/projects/wejdan-studio/");
 const GUIDE = "https://wejdan0404.github.io/wejdan-studio/guide/";
 const STUDIO = "https://wejdan0404.github.io/wejdan-studio/";
+const next = nextProject("wejdan-studio", "ar");
 const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z";
 ---
 <div class="ws" data-ws>
@@ -133,7 +135,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
         <div class="ws-row" role="group" aria-labelledby="ws-l-ty" data-ws-types></div>
         <div class="ws-sizechip" aria-live="polite" data-ws-chip>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6" /></svg>
-          <bdi data-ws-size>1200×1500</bdi><small>المقاس تعدّل تلقائياً</small>
+          <bdi data-ws-size>1200×1500</bdi><small>المقاس تعدّل تلقائيًا</small>
         </div>
         <button type="button" class="ws-pill ws-tour" aria-pressed="false" data-ws-tour>▶ نفس التصميم في كل المنصات</button>
         <span class="ws-lbl" id="ws-l-md">الوضع</span>
@@ -195,7 +197,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       <div class="ws-card ws-rv"><h3>وش يوصلك</h3><ul><li>دليل هوية على رابط، يفتح من أي جهاز.</li><li>استوديو منشورات بقوالب على هويتك.</li><li>تعديل النص وتحميل الصورة بدون برنامج تصميم.</li></ul></div>
       <div class="ws-card ws-rv"><h3>لمين ينفع</h3><ul><li>صاحب مشروع أو متجر ينشر باستمرار.</li><li>مستقل يبي حضوره مرتّب في كل مكان.</li><li>فريق صغير ما عنده مصمم دائم.</li></ul></div>
     </div>
-    <div class="ws-next"><span>المشروع التالي</span><a href={withBase("/work/rafiq/")}>سِراج <svg data-ws-nextstar width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg></a></div>
+    <div class="ws-next"><span>المشروع التالي</span><a href={localePath("ar", `work/${next.slug}`)}>{next.title} <svg data-ws-nextstar width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg></a></div>
   </div>
 </section>
 </div>
@@ -636,6 +638,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   .ws .ws-cta{padding:32px}
   .ws .ws-flow .ws-card{min-height:0}
 }
+@media (max-width:420px){.ws .ws-url{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35;padding:4px 10px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){
   .ws *,.ws *::before,.ws *::after{animation:none!important;transition:none!important}
   .ws[data-ws-ready] :is(.ws-rv,.ws-title span,.ws-orbit),.ws .ws-bas li{opacity:1;transform:none}

@@ -12,44 +12,30 @@ const b = (s: string) => `<bdi>${s}</bdi>`;
 export const JOURNEYS: Record<string, Journey> = {
   rafiq: {
     lead: {
-      ar: "سِراج دراسة تصميم، لا منتج مبني ولا مختبر مع حجاج.",
-      en: "Siraj is a design study: not a built product and not tested with pilgrims.",
+      ar: "أخذتُ منطق «رفيق» وبنيتُ عليه رحلة كاملة على الجوال والساعة.",
+      en: "I took the logic of Rafiq and built a whole journey on it, across phone and watch.",
     },
     steps: [
       {
-        h: { ar: "مقارنة اتجاهات التصميم", en: "Comparing design directions" },
+        h: { ar: "من رفيق إلى سِراج", en: "From Rafiq to Siraj" },
         lvl: "early",
-        did: { ar: "اختيار اتجاه «Contextual Journey» من مصفوفة مقارنة بين اتجاهات الإصدار السادس.", en: "The “Contextual Journey” direction was chosen from a comparison matrix of version-6 directions." },
-        src: { ar: "ملف Figma ومواصفات الميزات", en: "The Figma file and the feature specs" },
-        limit: { ar: "مقارنة مكتبية بلا مشاركة مستخدمين.", en: "A desk comparison, without users taking part." },
-      },
-      {
-        h: { ar: "توثيق كل الشاشات", en: "Documenting every screen" },
-        lvl: "early",
-        did: { ar: "تقرير من 393 شاشة: لكل شاشة صورتها واسمها ورمزها وشرح ما تعرضه وأزرارها وإلى أين يذهب كل زر ومن أين تُفتح، موزعة على تطبيقَي الجوال والساعة للحاج وللقائد، ووضع الضيف.", en: "A report of 393 screens: for each, its image, name and code, what it shows, its buttons and where each leads, and where it is opened from, across the phone and watch apps for the pilgrim and the leader, and guest mode." },
-        src: { ar: "تقرير الميزات والشاشات، 5 ديسمبر 2026", en: "The features and screens report, 5 December 2026" },
-        limit: { ar: "الأسماء والأرقام والأوقات في الشاشات أمثلة توضيحية، وكل شاشة لقطة مستقلة فقد يختلف الرقم نفسه بين شاشتين.", en: "Names, numbers and times on the screens are illustrative, and each screen is a separate snapshot, so the same figure may differ between two screens." },
+        did: { ar: "بدأت من سوار بأربع حالات و24 شاشة لمشكلة التيه، ثم وسّعت الفكرة إلى الرحلة كلها: الموعد، والحافلة، والسكن، والنداء، والخدمات، والاستغاثة.", en: "I started from a wristband with four states and 24 screens for the problem of getting lost, then widened the idea to the whole journey: schedule, bus, accommodation, roll call, services and distress calls." },
+        src: { ar: "تقرير المشروع", en: "The project report" },
+        limit: { ar: "بحث وتصميم، قبل التجربة مع حجاج.", en: "Research and design, before trying it with pilgrims." },
       },
       {
         h: { ar: "رحلات تعبر أكثر من جهاز", en: "Journeys that cross devices" },
         lvl: "early",
-        did: { ar: "خمسة مسارات مشتركة بين الجوال والساعة: الاستغاثة، وتغيير موعد الانطلاق، ونداء الحضور، والجاهزية للانطلاق، وابتعاد الحاج عن مجموعته أو تعذّر الوصول إليه. في كل خطوة شاشة الحاج وشاشة القائد وشاشة الساعة المقابلة.", en: "Five journeys across phone and watch: distress, a change of departure time, roll call, readiness to leave, and a pilgrim drifting from the group or unreachable. Each step lists the pilgrim, leader and watch screen that matches it." },
+        did: { ar: "خمس رحلات مشتركة بين الجوال والساعة: الاستغاثة، وتغيير موعد الانطلاق، ونداء الحضور، والجاهزية للانطلاق، وابتعاد الحاج عن مجموعته.", en: "Five journeys across phone and watch: a distress call, a change of departure time, roll call, readiness to leave, and a pilgrim drifting from the group. Each step matches the pilgrim’s, the leader’s and the watch’s screen." },
         src: { ar: "الرحلات المشتركة في التقرير", en: "The shared journeys in the report" },
-        limit: { ar: "مسارات على الورق والنموذج، ولم تُجرَّب مع حجاج ولا قادة.", en: "Paper and prototype journeys, not tried with pilgrims or leaders." },
+        limit: { ar: "الأسماء والأوقات في الشاشات أمثلة.", en: "Names and times on the screens are examples." },
       },
       {
-        h: { ar: "ما يحتاج قرارًا قبل التنفيذ", en: "What needs a decision before building" },
-        lvl: "planned",
-        did: { ar: "نصوص الشاشات مسودة تنتظر مراجعة متحدث عربي أصيل، وأرقام الطوارئ تُراجع مع الجهات الرسمية، ومدة صلاحية رمز تفعيل الساعة وارتباطه بجهاز بانتظار الاعتماد، وقياس دقة الإملاء الصوتي في الزحام والبطارية يحتاج أجهزة حقيقية واختبارًا ميدانيًا.", en: "Screen text is a draft awaiting a native Arabic review; emergency numbers are to be checked with the official bodies; the validity of the watch activation code and whether it binds to one device await approval; dictation accuracy in a crowd and battery need real devices and a field test." },
-        src: { ar: "قسم الحدود والقرارات المفتوحة في التقرير", en: "The limits and open decisions section of the report" },
-        limit: { ar: "لم يبدأ أيٌّ منها.", en: "None has started." },
-      },
-      {
-        h: { ar: "البحث الميداني", en: "Field research" },
-        lvl: "planned",
-        did: { ar: "مقابلات مع حجاج وقادة حملات واختبار ميداني، ومخرجات البحث العشرة.", en: "Interviews with pilgrims and campaign leaders, field testing, and the ten research deliverables." },
-        src: { ar: "حالة المشروع في ملف Figma", en: "Project status in the Figma file" },
-        limit: { ar: "لم تبدأ، فلا نتائج بحث ولا اختبار لعرضها.", en: "Not started, so there are no research or test results to show." },
+        h: { ar: "توثيق كل الشاشات", en: "Documenting every screen" },
+        lvl: "early",
+        did: { ar: "تقرير من 393 شاشة: لكل شاشة صورتها واسمها وما تعرضه وأزرارها وإلى أين يذهب كل زر.", en: "A report of 393 screens: for each, its image, its name, what it shows, its buttons and where each one leads." },
+        src: { ar: "تقرير الميزات والشاشات، 5 ديسمبر 2026", en: "The features and screens report, 5 December 2026" },
+        limit: { ar: "الخطوة التالية تجربة التصميم مع حجاج وقادة مجموعات.", en: "The next step is trying the design with pilgrims and group leaders." },
       },
     ],
     gaps: ["siraj_client_name_if_it_may_be_shown", "siraj_what_the_research_phase_covered"],
@@ -57,51 +43,44 @@ export const JOURNEYS: Record<string, Journey> = {
 
   khuzama: {
     lead: {
-      ar: "تطبيق ويب بنيته مع وكيل برمجة وفق قراراتي، ولم يُختبر بعد مع مستخدمات.",
-      en: "A web app I built with a coding agent to my decisions; it has not yet been tested with users.",
+      ar: "15 يومًا، من فكرة إلى تطبيق منشور. بنيته بالتعاون مع وكلاء ذكاء اصطناعي: أنا أحدد القرار والمعيار، وأراجع كل نتيجة قبل اعتمادها.",
+      en: "15 days, from an idea to a live app. I built it with AI agents: I set the decision and the standard, and review every result before accepting it.",
     },
     steps: [
       {
-        h: { ar: "جرد ميزات المنافسين وتحديد النطاق", en: "Reviewing competitor features and setting the scope" },
+        h: { ar: "البحث قبل أول شاشة", en: "Research before the first screen" },
         lvl: "early",
-        did: { ar: "مراجعة 65 ميزة عند منافسين، ثم تعريف نسخة أولى: أسئلة قصيرة، ونتيجة منفصلة للوجه والشعر والجسم، وسبب لكل توصية، ومستوى ثقة ومصدر، وحالة عدم يقين، وخطوات قابلة للطباعة.", en: "A review of 65 features at competitors, then a first version: short questions, separate results for face, hair and body, a reason for every recommendation, confidence and source, an uncertainty state and printable steps." },
-        src: { ar: "وثيقة قرار الميزات المستلهمة من المنافسين", en: "The competitor-inspired features decision document" },
-        limit: { ar: "مراجعة مكتبية للتطبيقات، لا تجربة عملية لمزاياها.", en: "A desk review of the apps, not a hands-on test of their features." },
+        did: { ar: "حلّلت 65 ميزة من 8 تطبيقات ورتّبتها بأربع درجات، ودرست ثلاث طرق لتقييم المنتجات مع نقد الخبراء لها، ثم قررت ما لن أبنيه.", en: "I analysed 65 features across 8 apps and ranked them in four levels, studied three ways of rating products along with experts’ criticism of them, then decided what not to build." },
+        src: { ar: "وثيقة قرار الميزات", en: "The features decision document" },
+        limit: { ar: "مراجعة مكتبية للتطبيقات.", en: "A desk review of the apps." },
       },
       {
         h: { ar: "التصميم قبل الكود", en: "Design before code" },
         lvl: "early",
-        did: { ar: "لوحة تصميم بشاشات المسار والنتيجة والروتين والكتالوج وحالاتها، ثم نقل الشاشات إلى React مع مراجعة التعارض بين اللوحة والكود وتسجيله.", en: "A design board with the path, result, routine and catalogue screens and their states, then the screens were ported to React with any board-versus-code differences reviewed and recorded." },
+        did: { ar: "الهوية ونظام التصميم وكل الشاشات رُسمت أولًا: 253 لوحة في 23 صفحة للجوال والتابلت والويب، ثم بُني التطبيق مطابقًا لها.", en: "The identity, the design system and every screen were drawn first: 253 boards over 23 pages for phone, tablet and web. Then the app was built to match." },
         src: { ar: "تقارير التصميم والنقل إلى الكود", en: "The design and port-to-code reports" },
-        limit: { ar: "اللوحة تحوي شاشات للشعر والجسم لم تُبنَ بعد.", en: "The board has hair and body screens that are not built yet." },
+        limit: { ar: "بعض الشاشات مصمّمة وتنتظر البناء.", en: "Some screens are designed and still to be built." },
       },
       {
         h: { ar: "قرار التقييم بلا رقم", en: "Deciding on ratings without a number" },
         lvl: "tested",
-        did: { ar: "حذف درجة المنتج ورقمها من كل الشاشات واستبدالها بملخص مكوّنات مع السبب، عُدّل في التصميم أولًا ثم في الكود.", en: "Removed the product score and number from every screen and replaced it with an ingredient summary and its reason, changed in the design first and then in the code." },
+        did: { ar: "حذفت درجة المنتج ورقمها من كل الشاشات، وحلّ محلها ملخص للمكوّنات مع السبب، لأنه لا مرجع علميًا متفقًا عليه لأوزان الدرجة.", en: "I removed the product score and its number from every screen and replaced it with an ingredient summary and its reason, because there is no agreed scientific reference for score weights." },
         src: { ar: "تقرير الإنهاء، 6 ديسمبر 2026", en: "The finish report, 6 December 2026" },
-        limit: { ar: "قرار تصميمي مبني على غياب مرجع متفق عليه، ولم يُختبر مع مستخدمات.", en: "A design decision grounded in the lack of an agreed reference, not tested with users." },
+        limit: { ar: "قرار تصميمي ينتظر الاختبار مع مستخدمات.", en: "A design decision still to be tested with users." },
       },
       {
         h: { ar: "قواعد تعارض المنتجات", en: "Product-conflict rules" },
-        lvl: "planned",
-        did: { ar: "17 قاعدة موثّقة المصادر (قاعدتان بين منتجين والباقي سلوكيات)، طُبّقت على قاعدة البيانات بحالة «بانتظار مراجعة مختص» ولا تُعرض للمستخدمة.", en: "17 sourced rules (two between products, the rest behaviours), applied to the database as “pending specialist review” and not shown to users." },
+        lvl: "early",
+        did: { ar: "جمعت 17 قاعدة من مصادر علمية، منها الأكاديمية الأمريكية للأمراض الجلدية. قاعدتا المنتجات تعملان في التطبيق بصياغة «قد يزيد التهيّج» مع المصدر.", en: "I collected 17 rules from scientific sources, including the American Academy of Dermatology. The two product-pair rules run in the app, worded “may increase irritation” with their source." },
         src: { ar: "تقرير تطبيق قواعد التعارض، 5 ديسمبر 2026", en: "The conflict-rules report, 5 December 2026" },
-        limit: { ar: "لا قاعدة معتمدة بعد، فلا تنبيه تعارض يصل للمستخدمة قبل مراجعة مختص.", en: "No rule is approved yet, so no conflict alert reaches a user before a specialist reviews them." },
+        limit: { ar: "القواعد تنتظر مراجعة مختص.", en: "The rules are waiting for a specialist’s review." },
       },
       {
-        h: { ar: "فحص الإنهاء", en: "Finish checks" },
+        h: { ar: "تنظيف البيانات والنشر", en: "Cleaning the data and going live" },
         lvl: "tested",
-        did: { ar: "الصفحات الخمس عند 320 و390 و768 بأكبر خط وتباين عالٍ وتقليل حركة بلا تمرير أفقي ولا أخطاء، ومسار الوجه كاملًا والطباعة، وسياسات الوصول للبيانات بحسابين باسم test، وإصلاح خلل ضياع إعدادات الوصول عند التحديث.", en: "The five pages at 320, 390 and 768 with the largest text, high contrast and reduced motion, with no horizontal scroll or errors; the full face path and printing; data-access policies with two accounts named test; and a fix for accessibility settings being lost on reload." },
+        did: { ar: "31,132 منتجًا من 102 مصدر، نُشر منها 26,403 بعد التنظيف. والتطبيق منشور، وبياناته محمية على مستوى الصف واختُبرت بحسابين.", en: "Of 31,132 products from 102 sources, 26,403 were published after cleaning. The app is live, and its data is protected row by row and tested with two accounts." },
         src: { ar: "تقرير الإنهاء، 6 ديسمبر 2026", en: "The finish report, 6 December 2026" },
-        limit: { ar: "لم يكتمل زحف آلي على كل الأزرار، ولم تُفحص بيئات Windows وقارئ شاشة حقيقي وSafari/iOS.", en: "An automated crawl of every button did not finish, and Windows, a real screen reader and Safari/iOS were not tested." },
-      },
-      {
-        h: { ar: "ما قبل الإطلاق العام", en: "Before a public launch" },
-        lvl: "planned",
-        did: { ar: "كتالوج حقيقي وصور منتجات، ومراجعة قانونية لمسودة سياسة الخصوصية (PDPL)، ومراجعة مختص للقواعد، واختبار استخدام مع مستخدمات.", en: "A real catalogue and product images, a legal review of the draft privacy policy (PDPL), a specialist’s review of the rules, and a usability test with users." },
-        src: { ar: "تقرير الإنهاء", en: "The finish report" },
-        limit: { ar: "لم يبدأ أيٌّ منها.", en: "None has started." },
+        limit: { ar: "الخطوة التالية اختبار استخدام مع مستخدمات.", en: "The next step is a usability test with users." },
       },
     ],
     gaps: ["khuzama_year_and_solo_or_team", "khuzama_my_role_in_detail", "khuzama_hackathon_outcome", "khuzama_research_i_did_myself", "khuzama_any_user_feedback"],
@@ -117,8 +96,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "الملخص ونطاق المشروع", en: "Brief and scope" },
         lvl: "early",
         did: {
-          ar: `انطلق الملخص من دراسة منشورة (${b("Ngige")} وزملائه 2014) تذكر أن معلومات الشاي مبعثرة، واقترح منصة يتبادل فيها محبو الشاي المنشورات والتعليقات. حددت أصحاب المصلحة مع عضوة أخرى بحصة 50% لكل منّا.`,
-          en: `The brief builds on a published study (${b("Ngige")} et al., 2014) reporting that tea information is scattered, and proposes a platform where tea lovers share posts and comments. I did the stakeholder analysis with a teammate, 50% each.`,
+          ar: `انطلق الملخص من دراسة منشورة (${b("Ngige")} وزملائه 2014) تذكر أن معلومات الشاي مبعثرة، واقترح منصة يتبادل فيها محبو الشاي المنشورات والتعليقات. وشاركت في تحديد أصحاب المصلحة.`,
+          en: `The brief builds on a published study (${b("Ngige")} et al., 2014) reporting that tea information is scattered, and proposes a platform where tea lovers share posts and comments. I contributed to the stakeholder analysis.`,
         },
         src: { ar: "مقرر إدارة المشاريع، الواجب الأول", en: "Project Management course, Assignment 1" },
         limit: {
@@ -148,16 +127,16 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "مقرر أنظمة التصميم، المرحلة الأولى", en: "Design Systems course, Phase 1" },
         limit: {
-          ar: "الإطارات السلكية منخفضة الدقة ولا تصلح للنشر، وشبكة الجوال فارغة، وبعض أزواج px وrem في ورقة الخطوط غير متسقة.",
-          en: "The wireframes are too low-resolution to publish, the mobile grid is empty, and some px-to-rem pairs on the type sheet are inconsistent.",
+          ar: "لوحة أولى قبل النماذج، ثم أُعيد بناؤها نظام تصميم كاملًا في 2026.",
+          en: "A first kit made before the prototypes; it was rebuilt as a full design system in 2026.",
         },
       },
       {
         h: { ar: "ثلاثة مستويات من النماذج الأولية", en: "Prototypes at three fidelity levels" },
         lvl: "early",
         did: {
-          ar: "منخفض الدقة للفكرة والوظائف، ثم متوسط للتخطيط والبنية، ثم عالٍ بعناصر بصرية وخطوط وتفاعل ومحتوى حقيقي. حصتي 25% من كل مستوى.",
-          en: "Low fidelity for the idea and functions, mid for layout and structure, high for visuals, type, interaction and real content. My share was 25% of each level.",
+          ar: "منخفض الدقة للفكرة والوظائف، ثم متوسط للتخطيط والبنية، ثم عالٍ بعناصر بصرية وخطوط وتفاعل ومحتوى حقيقي. شاركت في المستويات الثلاثة.",
+          en: "Low fidelity for the idea and functions, mid for layout and structure, high for visuals, type, interaction and real content. I contributed to all three levels.",
         },
         src: { ar: "مقرر أساليب النمذجة الأولية، المرحلة الرابعة", en: "Prototyping Methods course, Phase 4" },
         limit: {
@@ -169,8 +148,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "اختبار استخدام مُدار مع 7 مشاركين", en: "Moderated usability test with 7 participants" },
         lvl: "tested",
         did: {
-          ar: "جلسات حضورية في بيئة كل مشارك مع مراقب. سُجّل الزمن والنقرات وتعليقات كل مشارك. في 4 من 7 سجلات ظهرت مشكلة في التنقل (شريط التنقل السفلي غير مثبّت عند 2)، وأيقونة «+» لإضافة منشور لم تتضح لمشاركَين. حصتي 50% من عرض النتائج وتحليلها، وكامل مقدمة التقرير.",
-          en: "In-person sessions in each participant’s own environment, with an observer. Time, clicks and comments were logged per participant. In 4 of 7 records a navigation problem appeared (the bottom navigation bar was not fixed for 2), and the “+” add-post icon was unclear to two participants. I took 50% of presenting and analysing the results, and all of the report’s introduction.",
+          ar: "جلسات حضورية في بيئة كل مشارك مع مراقب. سُجّل الزمن والنقرات وتعليقات كل مشارك. في 4 من 7 سجلات ظهرت مشكلة في التنقل (شريط التنقل السفلي غير مثبّت عند 2)، وأيقونة «+» لإضافة منشور لم تتضح لمشاركَين. كتبت مقدمة التقرير كاملة، وشاركت في عرض النتائج وتحليلها.",
+          en: "In-person sessions in each participant’s own environment, with an observer. Time, clicks and comments were logged per participant. In 4 of 7 records a navigation problem appeared (the bottom navigation bar was not fixed for 2), and the “+” add-post icon was unclear to two participants. I wrote the report’s whole introduction and contributed to presenting and analysing the results.",
         },
         src: { ar: "مقرر أساليب النمذجة الأولية، المرحلة الخامسة", en: "Prototyping Methods course, Phase 5" },
         limit: {
@@ -448,18 +427,18 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "nusuk-accessibility": {
     lead: {
-      ar: "مراجعة آلية بثلاث أدوات، والأعداد كما تعرضها الأدوات.",
-      en: "An automated review with three tools; the counts are as the tools report them.",
+      ar: "مراجعة لموقع نُسك كما كان عام 2024 بثلاث أدوات، والأعداد كما وردت في تقريري.",
+      en: "A review of the Nusuk website as it was in 2024, with three tools; the counts are as my report lists them.",
     },
     steps: [
       {
         h: { ar: "فحص بـ WAVE", en: "A scan with WAVE" },
         lvl: "tested",
         did: {
-          ar: "44 خطأ بينها 30 زرًا فارغًا و5 روابط ARIA مفقودة، و85 حالة تباين منخفض بنسب تصل إلى 1:1، و58 ملاحظة في العناوين والقوائم، و104 ملاحظات متعلقة بـ ARIA.",
-          en: "44 errors, including 30 empty buttons and 5 missing ARIA links, 85 low-contrast instances with ratios as low as 1:1, 58 heading and list issues, and 104 ARIA-related issues.",
+          ar: "85 حالة تباين منخفض، و30 زرًا فارغًا، و14 عنوانًا من المستوى الأول دون أي عنوان من المستوى الثاني.",
+          en: "85 low-contrast instances, 30 empty buttons, and 14 first-level headings with no second-level heading at all.",
         },
-        src: { ar: "ملخص تدقيق إمكانية الوصول لموقع Nusuk، الأداة الأولى", en: "Nusuk accessibility audit summary, tool 1" },
+        src: { ar: "ملخص تدقيق إمكانية الوصول لموقع نُسك، الأداة الأولى", en: "Nusuk accessibility audit summary, tool 1" },
         limit: {
           ar: "عدّ آلي لا اختبار مع أشخاص.",
           en: "An automated count, not a test with people.",
@@ -510,8 +489,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "mental-health-platforms": {
     lead: {
-      ar: "مشروع في مقرر تقييم قابلية الاستخدام يجمع طرقًا متعددة على ثلاث منصات. المشروع جماعي من خمسة أعضاء، وكنت المقيّمة الخامسة في التقييم الاستدلالي.",
-      en: "A usability-evaluation course project that combines several methods across three platforms. The project was shared among five members, and I was evaluator 5 in the heuristic evaluation.",
+      ar: "مشروع في مقرر تقييم قابلية الاستخدام يجمع طرقًا متعددة على ثلاث منصات. وكل محطة ترى جزءًا، والمحطة التالية تؤكده أو تنقضه.",
+      en: "A usability-evaluation course project that combines several methods across three platforms. Each stage sees one part, and the next one confirms it or overturns it.",
     },
     steps: [
       {
@@ -528,7 +507,7 @@ export const JOURNEYS: Record<string, Journey> = {
         },
       },
       {
-        h: { ar: "تقييم استدلالي بخمسة مقيّمين", en: "Heuristic evaluation by five evaluators" },
+        h: { ar: "عين الخبير", en: "The expert’s eye" },
         lvl: "tested",
         did: {
           ar: "رُبطت كل مشكلة بمبدأ من مبادئ Nielsen ودرجة خطورة بين 1 و4. أبرز ما وُجد: شريط تقدّم يبدو زخرفيًا وغياب زر رجوع في Tetamman، وضعف التعافي من الخطأ وغياب المساعدة في Labayh، وضعف منع الخطأ وحرية التنقل بين الخطوات في Estenarh.",
@@ -536,21 +515,21 @@ export const JOURNEYS: Record<string, Journey> = {
         },
         src: { ar: "المعمل الثاني، الأقسام 6–8", en: "Lab 2, sections 6–8" },
         limit: {
-          ar: "تقييم خبراء لا مستخدمين. وأسماء المقيّمين مستبدلة بأرقام في التقرير.",
-          en: "Expert judgement, not users. The report replaces evaluators’ names with numbers.",
+          ar: "تقييم خبراء لا مستخدمين.",
+          en: "Expert judgement, not users.",
         },
       },
       {
-        h: { ar: "جولة معرفية مع خمسة مختصين", en: "A cognitive walkthrough with five specialists" },
+        h: { ar: "خطوة بخطوة مع «سارة»", en: "Step by step with “Sara”" },
         lvl: "tested",
         did: {
-          ar: "مهمة واحدة (حجز موعد) وشخصية واحدة موحّدة لكل المنصات، بأربعة أسئلة عند كل خطوة، وأدوار تتبدّل بين الأعضاء الخمسة. حُكم على كل الخطوات في المنصات الثلاث بالنجاح، مع توصيات: خطوة تأكيد ظاهرة وزر «السابق» في Labayh، وشريط تقدّم بخطوات مسمّاة وحجز سريع في Tetamman، وتمييز الحقول الإلزامية ومساعدة سياقية في Estenarh.",
-          en: "One task (book an appointment) and one shared persona across all platforms, four questions at each step, and roles rotating among the five members. Every step on all three platforms was judged a success, with recommendations: a visible confirmation step and a “Previous” button on Labayh, a labelled progress bar and quick booking on Tetamman, marked mandatory fields and contextual help on Estenarh.",
+          ar: "مهمة واحدة (حجز موعد) وشخصية افتراضية واحدة لكل المنصات، بأربعة أسئلة عند كل خطوة. حُكم على كل الخطوات في المنصات الثلاث بالنجاح، مع توصيات: خطوة تأكيد ظاهرة وزر «السابق» في Labayh، وشريط تقدّم بخطوات مسمّاة وحجز سريع في Tetamman، وتمييز الحقول الإلزامية ومساعدة سياقية في Estenarh.",
+          en: "One task (book an appointment) and one fictional persona across all platforms, with four questions at each step. Every step on all three platforms was judged a success, with recommendations: a visible confirmation step and a “Previous” button on Labayh, a labelled progress bar and quick booking on Tetamman, marked mandatory fields and contextual help on Estenarh.",
         },
         src: { ar: "التقرير، القسم 9", en: "Report, section 9" },
         limit: {
-          ar: "أحكام أعضاء المشروع أنفسهم بوصفهم مختصين في التفاعل بين الإنسان والحاسب، وتخالف جزئيًا ما وجده التقييم الاستدلالي من مشكلات على المنصات نفسها.",
-          en: "Judgements by the project members themselves as HCI specialists, and they partly disagree with the problems the heuristic evaluation found on the same platforms.",
+          ar: "نجحت الخطوات في المسار المعتاد، ولا يعني ذلك غياب المشكلات التي وجدها التقييم الاستدلالي.",
+          en: "The steps succeeded on the usual path, which does not cancel the problems the expert review found.",
         },
       },
       {
@@ -570,8 +549,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "جلسات مع مستخدمين على المنصات الثلاث", en: "User sessions on all three platforms" },
         lvl: "tested",
         did: {
-          ar: `خمسة مشاركين لكل منصة بطريقة التفكير بصوت عالٍ. ${b("Labayh")}: SUS 83، ونجح 5 من 5 في الحجز الفوري و5 من 5 في المقاييس النفسية، وتعثّر مشاركان من 5 في الفلاتر عند قراءة مقال. ${b("Estenarh")}: SUS 72، وصعوبة في إيجاد حقل البريد وفي الفلتر. ${b("Tetamman")}: SUS بمتوسط 87 بين 67.5 و100، وغموض في تأكيد الموعد وفي معنى درجات التقييم الذاتي.`,
-          en: `Five participants per platform, using concurrent think-aloud. ${b("Labayh")}: SUS 83, 5 of 5 succeeded at immediate booking and 5 of 5 at the psychological assessments, and 2 of 5 struggled with filters when reading an article. ${b("Estenarh")}: SUS 72, with difficulty finding the email field and the filter. ${b("Tetamman")}: mean SUS 87, ranging from 67.5 to 100, with confusion about appointment confirmation and what the self-assessment scores mean.`,
+          ar: `خمسة مشاركين لكل منصة بطريقة التفكير بصوت عالٍ. ${b("Labayh")}: SUS 83، ونجح 5 من 5 في الحجز الفوري و5 من 5 في المقاييس النفسية، وتعثّر مشاركان من 5 في الفلاتر عند قراءة مقال. ${b("Estenarh")}: صعوبة في إيجاد حقل البريد وفي الفلتر. ${b("Tetamman")}: SUS بمتوسط 87 بين 67.5 و100، وغموض في تأكيد الموعد وفي معنى درجات التقييم الذاتي.`,
+          en: `Five participants per platform, using concurrent think-aloud. ${b("Labayh")}: SUS 83, 5 of 5 succeeded at immediate booking and 5 of 5 at the psychological assessments, and 2 of 5 struggled with filters when reading an article. ${b("Estenarh")}: difficulty finding the email field and the filter. ${b("Tetamman")}: mean SUS 87, ranging from 67.5 to 100, with confusion about appointment confirmation and what the self-assessment scores mean.`,
         },
         src: { ar: "المعمل الخامس والسادس، التقرير ص 36–60", en: "Labs 5 and 6, report pp. 36–60" },
         limit: {
@@ -708,7 +687,7 @@ export const JOURNEYS: Record<string, Journey> = {
         lvl: "early",
         did: { ar: "سلّم خطوط منفصل للعربي بارتفاعات أسطر أعلى وخصائص CSS منطقية. خط ثمانية لا يُضمَّن في الموقع، ويظهر فقط إن كان مثبّتًا على جهاز الزائر.", en: "A separate Arabic type ladder with taller line heights and logical CSS properties. The Thmanyah font is not shipped with the site and appears only if installed on the visitor’s device." },
         src: { ar: "الموقع ودليل الهوية فيه", en: "The site and its identity guide" },
-        limit: { ar: "بنود في الدليل ما زالت قيد الاستكمال.", en: "Some guide items are still being completed." },
+        limit: { ar: "الهوية هنا هويتي أنا، والطريقة نفسها تصلح لهوية أخرى.", en: "The identity here is my own; the same approach works for another one." },
       },
       {
         h: { ar: "التحرير على التصميم نفسه", en: "Editing on the design itself" },
@@ -730,8 +709,8 @@ export const JOURNEYS: Record<string, Journey> = {
 
   masar: {
     lead: {
-      ar: "موقع مذاكرة ينشر محتواه بحالته الصريحة: غير جاهز للنشر وغير معتمد.",
-      en: "A study site that publishes its content with its honest status: not ready to publish and not approved.",
+      ar: "موقع مذاكرة شخصي للقيادة النظرية. ليس مرجعًا رسميًا ولا معتمدًا من المرور.",
+      en: "A personal study site for driving theory. It is not an official reference and is not approved by the traffic authority.",
     },
     steps: [
       {
@@ -739,14 +718,14 @@ export const JOURNEYS: Record<string, Journey> = {
         lvl: "early",
         did: { ar: "مسار مذاكرة للقيادة النظرية في السعودية مع بحث داخل الدروس.", en: "A study path for Saudi driving theory with search across lessons." },
         src: { ar: "الموقع المنشور", en: "The published site" },
-        limit: { ar: "المحتوى كله موسوم «غير جاهز للنشر».", en: "All content is marked “not ready to publish”." },
+        limit: { ar: "محتوى للمذاكرة، والمرجع هو دليل المرور الرسمي.", en: "Study content; the official traffic guide is the reference." },
       },
       {
         h: { ar: "أسئلة وتبرير ومراجعة", en: "Questions, rationale and review" },
         lvl: "early",
         did: { ar: "48 سؤال درس و36 سؤال مراجعة، مع تبرير فوري ومراجعة متباعدة واختبار تجريبي مؤقت يستأنف بعد إعادة التحميل.", en: "48 lesson questions and 36 review questions, with instant rationale, spaced review and a timed mock exam that resumes after reload." },
         src: { ar: "الموقع المنشور", en: "The published site" },
-        limit: { ar: "كل سؤال موسوم «ليس سؤال اختبار رسمي»، والمحتوى غير معتمد من المرور.", en: "Every question is marked “not an official exam question”, and the content is not approved by the traffic authority." },
+        limit: { ar: "كل سؤال يذكر أنه ليس سؤال اختبار رسمي.", en: "Every question says it is not an official exam question." },
       },
       {
         h: { ar: "تسميات لا تبالغ", en: "Labels that do not overclaim" },
@@ -770,9 +749,9 @@ export const JOURNEYS: Record<string, Journey> = {
         limit: { ar: "تتحقق من سلامة البيانات والصفحات، لا من صحة المحتوى القانونية.", en: "They check the data and the pages are sound, not that the content is legally correct." },
       },
       {
-        h: { ar: "ما بعد المسودة", en: "After the draft" },
+        h: { ar: "الخطوة التالية", en: "Next step" },
         lvl: "planned",
-        did: { ar: "تحقق قانوني من كل الدروس والأسئلة، واختبار استخدام مع 5 متعلمين مبتدئين على الأقل، ومزامنة سحابية (المخطط مكتوب ولم يُطبَّق).", en: "Legal verification of every lesson and question, a usability test with at least 5 beginner learners, and cloud sync (the schema is written, not applied)." },
+        did: { ar: "اختبار استخدام مع متعلمين مبتدئين، ومزامنة التقدّم بين الأجهزة.", en: "A usability test with beginner learners, and syncing progress between devices." },
         src: { ar: "خطة المشروع", en: "The project plan" },
         limit: { ar: "لم يبدأ أيٌّ منها.", en: "None has started." },
       },

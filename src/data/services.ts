@@ -73,8 +73,8 @@ export const SERVICES: Service[] = [
   "ex": {
    "slug": "rafiq",
    "t": {
-    "ar": "سِراج: دراسة تصميم للجوال والساعة ببيانات تجريبية، لم تُختبر ميدانيًا.",
-    "en": "Siraj: a phone and watch design study with demo data, not tested in the field."
+    "ar": "سِراج: تصميم للحاج وقائده على الجوال والساعة، في 393 شاشة موثّقة.",
+    "en": "Siraj: a design for the pilgrim and the leader on phone and watch, in 393 documented screens."
    }
   }
  },
@@ -299,8 +299,8 @@ export const SERVICES: Service[] = [
   "ex": {
    "slug": "rafiq",
    "t": {
-    "ar": "سِراج: نموذج في <bdi>Figma</bdi> ببيانات تجريبية.",
-    "en": "Siraj: a <bdi>Figma</bdi> prototype with demo data."
+    "ar": "سِراج: تصميم تفاعلي في <bdi>Figma</bdi> للجوال والساعة.",
+    "en": "Siraj: an interactive <bdi>Figma</bdi> design for phone and watch."
    }
   }
  },

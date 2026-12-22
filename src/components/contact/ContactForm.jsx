@@ -1,4 +1,5 @@
-// Service-request form (React island). Three fields: service type, project idea, contact method.
+// Contact form (React island). First question: a role, a project or a question. Then name, message and contact
+// method; the service type is asked only for a project.
 // Sends to the owner-approved Web3Forms endpoint with the public access key and shows success only when the
 // server answers { success: true }. Without a key it is a preview: it never claims anything was sent.
 // Nothing the visitor types goes into the URL; the only query value read is ?service=<service id>.
@@ -11,8 +12,10 @@ const TIMEOUT_MS = 15000;
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 const isPhone = (v) => { const d = v.replace(/[\s\-()]/g, ""); return /^\+?\d{8,15}$/.test(d); };
 
-export default function ContactForm({ t, email, formKey }) {
+export default function ContactForm({ t, email, formKey, privacyHref }) {
   const preview = !formKey;
+  const [kind, setKind] = useState(""); // job | project | question
+  const [name, setName] = useState("");
   const [service, setService] = useState("");
   const [idea, setIdea] = useState("");
   const [method, setMethod] = useState("email"); // email | whatsapp
@@ -23,25 +26,27 @@ export default function ContactForm({ t, email, formKey }) {
   const formRef = useRef(null);
   const statusRef = useRef(null);
 
-  // Arriving from a service button (?service=<id>): preselect it. It stays editable.
+  // Arriving from a service button (?service=<id>): it is a project, with that service preselected. Both stay editable.
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("service");
-    if (id && t.services.some((s) => s.id === id)) setService(id);
+    if (id && t.services.some((s) => s.id === id)) { setKind("project"); setService(id); }
   }, []);
 
   const validate = () => {
     const e = {};
-    if (!service) e.service = t.errService;
+    if (!kind) e.kind = t.errKind;
+    if (kind === "project" && !service) e.service = t.errService;
+    if (name.trim().length < 2) e.name = t.errName;
     if (idea.trim().length < 10) e.idea = t.errIdea;
     if (method === "email" ? !isEmail(value) : !isPhone(value)) e.value = method === "email" ? t.errEmail : t.errPhone;
     return e;
   };
 
   const focusFirst = (e) => {
-    const order = ["service", "idea", "value"];
+    const order = ["kind", "service", "name", "idea", "value"];
     const first = order.find((k) => e[k]);
     if (!first) return false;
-    const el = first === "service" ? formRef.current.querySelector('input[name="service"]') : formRef.current.elements[first === "idea" ? "idea" : "contactValue"];
+    const el = first === "kind" || first === "service" ? formRef.current.querySelector(`input[name="${first}"]`) : formRef.current.elements[first === "value" ? "contactValue" : first === "name" ? "visitorName" : "idea"];
     el?.focus();
     return true;
   };
@@ -63,7 +68,8 @@ export default function ContactForm({ t, email, formKey }) {
 
     lock.current = true;
     setState("sending");
-    const label = t.services.find((s) => s.id === service)?.label ?? service;
+    const kindLabel = t.kinds.find((k) => k.id === kind)?.label ?? kind;
+    const label = kind === "project" ? t.services.find((s) => s.id === service)?.label ?? service : "";
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     try {
@@ -73,9 +79,9 @@ export default function ContactForm({ t, email, formKey }) {
         signal: ctl.signal,
         body: JSON.stringify({
           access_key: formKey,
-          subject: `${t.subjectPrefix}: ${label}`,
+          subject: `${t.subjectPrefix}: ${kindLabel}${label ? ` (${label})` : ""}`,
           from_name: "wejdan.info",
-          service: label, idea: idea.trim(), contact_method: method === "email" ? "email" : "whatsapp", contact: value.trim(),
+          topic: kindLabel, name: name.trim(), ...(label ? { service: label } : {}), message: idea.trim(), contact_method: method === "email" ? "email" : "whatsapp", contact: value.trim(),
           ...(method === "email" ? { email: value.trim() } : {}),
           locale: t.locale,
         }),
@@ -83,7 +89,7 @@ export default function ContactForm({ t, email, formKey }) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success !== true) throw new Error("send failed");
       setState("sent");
-      setService(""); setIdea(""); setValue(""); setMethod("email");
+      setKind(""); setName(""); setService(""); setIdea(""); setValue(""); setMethod("email");
     } catch {
       setState("failed"); // inputs stay as they were so the visitor can retry
     } finally {
@@ -110,13 +116,27 @@ export default function ContactForm({ t, email, formKey }) {
   const Err = ({ id }) => errors[id] ? <p className="cf-err" id={`cf-${id}-err`}>{errors[id]}</p> : null;
   const clear = (k) => errors[k] && setErrors((p) => ({ ...p, [k]: undefined }));
   const busy = state === "sending";
+  const copy = t.message[kind || "question"];
 
   return (
     <form ref={formRef} className="cf" noValidate onSubmit={onSubmit} aria-describedby="cf-req">
       {preview && <p className="cf-preview" role="note"><b>{t.previewBadge}</b> {t.previewText}</p>}
       <p className="cf-note" id="cf-req">{t.required}</p>
 
-      <fieldset className="cf-topics" aria-describedby={describe("service")} aria-invalid={errors.service ? "true" : undefined}>
+      <fieldset className="cf-topics" aria-describedby={describe("kind")} data-invalid={errors.kind ? "" : undefined}>
+        <legend>{t.kindLabel}</legend>
+        <div className="cf-chips">
+          {t.kinds.map((k) => (
+            <label key={k.id} className="cf-chip">
+              <input type="radio" name="kind" value={k.id} required checked={kind === k.id} onChange={() => { setKind(k.id); setErrors((p) => ({ ...p, kind: undefined, service: undefined })); }} />
+              <span>{k.label}</span>
+            </label>
+          ))}
+        </div>
+        <Err id="kind" />
+      </fieldset>
+
+      {kind === "project" && <fieldset className="cf-topics" aria-describedby={describe("service")} data-invalid={errors.service ? "" : undefined}>
         <legend>{t.serviceLabel}</legend>
         <div className="cf-chips">
           {t.services.map((s) => (
@@ -127,12 +147,20 @@ export default function ContactForm({ t, email, formKey }) {
           ))}
         </div>
         <Err id="service" />
-      </fieldset>
+      </fieldset>}
 
       <div className="cf-field">
-        <label htmlFor="cf-idea">{t.ideaLabel}</label>
-        <p className="cf-hint" id="cf-idea-hint">{t.ideaHint}</p>
-        <textarea id="cf-idea" name="idea" rows={5} required value={idea} placeholder={t.ideaPh}
+        <label htmlFor="cf-name">{t.nameLabel}</label>
+        <input id="cf-name" name="visitorName" type="text" autoComplete="name" required value={name}
+          aria-invalid={errors.name ? "true" : undefined} aria-describedby={describe("name")}
+          onChange={(e) => { setName(e.target.value); clear("name"); }} />
+        <Err id="name" />
+      </div>
+
+      <div className="cf-field">
+        <label htmlFor="cf-idea">{copy.label}</label>
+        <p className="cf-hint" id="cf-idea-hint">{copy.hint}</p>
+        <textarea id="cf-idea" name="idea" rows={5} required value={idea}
           aria-invalid={errors.idea ? "true" : undefined} aria-describedby={describe("idea", "cf-idea-hint")}
           onChange={(e) => { setIdea(e.target.value); clear("idea"); }} />
         <Err id="idea" />
@@ -159,15 +187,15 @@ export default function ContactForm({ t, email, formKey }) {
         </div>
       </fieldset>
 
-      <div className="cf-hp" aria-hidden="true">
-        <label>botcheck<input type="checkbox" name="botcheck" tabIndex={-1} /></label>
+      <div className="cf-hp" aria-hidden="true" hidden>
+        <input type="checkbox" name="botcheck" tabIndex={-1} />
       </div>
 
       <div className="cf-actions">
         <button type="submit" className="cf-submit" disabled={busy} aria-disabled={busy}>
           {busy ? t.sending : t.send}<Ic n="send" d />
         </button>
-        <p className="cf-note" id="cf-note">{t.note}</p>
+        <p className="cf-note" id="cf-note">{t.note} <a className="cf-privacy" href={privacyHref}>{t.privacy}</a></p>
       </div>
 
       {state === "failed" && (

@@ -1,0 +1,13 @@
+---
+// English Siraj page. The Arabic interactive story is the static file public/work/siraj/index.html.
+import Base from "../../../layouts/Base.astro";
+import CaseLayout from "../../../components/case/CaseLayout.astro";
+import RafiqRoles from "../../../components/case/RafiqRoles.astro";
+import { CASES } from "../../../data/cases";
+const data = CASES.rafiq;
+---
+<Base locale="en" title="Siraj: a Hajj and Umrah companion on phone and watch" description={data.lede.en} path="/work/siraj">
+  <CaseLayout locale="en" data={data} demoTitle={{ ar: "لحظة واحدة، ثلاث شاشات", en: "One moment, three screens" }}>
+    <RafiqRoles locale="en" />
+  </CaseLayout>
+</Base>

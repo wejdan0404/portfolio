@@ -69,10 +69,10 @@ $$('#tdays button').forEach(b=>{tio.observe(b);tioM.observe(b);
 
 /* priorities */
 const P=[
-['P0 · ضروري الآن',['سبب كل نتيجة','مصدر كل معلومة وتاريخها','حالة عدم اليقين بدل إجبار تصنيف','أسئلة متابعة مشروطة','فصل الوجه والشعر والجسم','ملخص لكل هدف: النتيجة والسبب والخطوة التالية','مؤشر تقدّم حقيقي','مراجعة الإجابات قبل النتيجة','قاموس مصطلحات قصير','صفحة المنهجية والخصوصية','حدود المعلومة وإحالة لمختص','طباعة مرتّبة','عربي كامل من اليمين لليسار','بدء بلا حساب','عدم جمع بيانات غير لازمة'],'دخلت النسخة الأولى كلها.'],
-['P1 · بعد الاختبار',['تبديل الشرح بين مختصر وتفصيلي','حفظ النتيجة على الجهاز بلا حساب','مشاركة نسخة بلا معلومات حساسة','نموذج ملاحظات بلا هوية','صفحة «ماذا أفعل اليوم؟»','محتوى تعليمي قصير لكل خطوة','أسئلة موسمية عامة بلا موقع دقيق','إعادة الأسئلة ومقارنة النتيجتين','سجل تغيّر الإجابات','عرض المحتوى الثابت بلا إنترنت'],'تُختبر مع مستخدمات أولًا، ولا تُبنى قبل أن تثبت حاجتها. وصُمّمت منها صفحة «اليوم».',['صفحة «ماذا أفعل اليوم؟»']],
-['P2 · عند الحاجة',['لصق قائمة المكوّنات والبحث بالاسم','تمييز ما يُترك على البشرة وما يُشطف','عرض المكوّن المجهول دون تحويله إلى خطر','روتين صباح ومساء وتكرار أسبوعي','فحص تعارض المكوّنات','رف المنتجات وسجل الاستخدام','بطاقة جودة البيانات والمصادر المتعارضة','مسح الباركود وقراءة الملصق','قاموس مكوّنات كامل وفلاتر العطر والكحول','تاريخ فتح المنتج وانتهائه','المقارنة والبدائل وتكلفة الروتين','ملف البشرة وصور التقدّم','التذكيرات'],'تنتظر حاجة واضحة أو مصدر بيانات مرخّصًا. والمعلَّم بنقطة منها صمّمته لاحقًا.',['لصق قائمة المكوّنات والبحث بالاسم','تمييز ما يُترك على البشرة وما يُشطف','عرض المكوّن المجهول دون تحويله إلى خطر','روتين صباح ومساء وتكرار أسبوعي','فحص تعارض المكوّنات','رف المنتجات وسجل الاستخدام','مسح الباركود وقراءة الملصق','تاريخ فتح المنتج وانتهائه','ملف البشرة وصور التقدّم']],
-['P3 · ممنوع',['درجة «آمن لك» أو درجة سلامة عامة','تشخيص حالة جلدية أو وصف علاج','تحليل صور البشرة الحقيقية','اشتراكات وملفات حساسة إلزامية','كتالوج تجاري وروابط شراء وعمولات','مجتمع وتقييمات وتصويت','مساعد ذكاء اصطناعي حرّ للصحة'],'لأنها تَعِد بما لا يملكه التطبيق، أو تحمل ادعاءات صحية بلا إشراف.']];
+['ضروري الآن',['سبب كل نتيجة','مصدر كل معلومة وتاريخها','حالة عدم اليقين بدل إجبار تصنيف','أسئلة متابعة مشروطة','فصل الوجه والشعر والجسم','ملخص لكل هدف: النتيجة والسبب والخطوة التالية','مؤشر تقدّم حقيقي','مراجعة الإجابات قبل النتيجة','قاموس مصطلحات قصير','صفحة المنهجية والخصوصية','حدود المعلومة وإحالة لمختص','طباعة مرتّبة','عربي كامل من اليمين لليسار','بدء بلا حساب','عدم جمع بيانات غير لازمة'],'دخلت النسخة الأولى كلها.'],
+['بعد الاختبار',['تبديل الشرح بين مختصر وتفصيلي','حفظ النتيجة على الجهاز بلا حساب','مشاركة نسخة بلا معلومات حساسة','نموذج ملاحظات بلا هوية','صفحة «ماذا أفعل اليوم؟»','محتوى تعليمي قصير لكل خطوة','أسئلة موسمية عامة بلا موقع دقيق','إعادة الأسئلة ومقارنة النتيجتين','سجل تغيّر الإجابات','عرض المحتوى الثابت بلا إنترنت'],'تُختبر مع مستخدمات أولًا، ولا تُبنى قبل أن تثبت حاجتها. وصُمّمت منها صفحة «اليوم».',['صفحة «ماذا أفعل اليوم؟»']],
+['عند الحاجة',['لصق قائمة المكوّنات والبحث بالاسم','تمييز ما يُترك على البشرة وما يُشطف','عرض المكوّن المجهول دون تحويله إلى خطر','روتين صباح ومساء وتكرار أسبوعي','فحص تعارض المكوّنات','رف المنتجات وسجل الاستخدام','بطاقة جودة البيانات والمصادر المتعارضة','مسح الباركود وقراءة الملصق','قاموس مكوّنات كامل وفلاتر العطر والكحول','تاريخ فتح المنتج وانتهائه','المقارنة والبدائل وتكلفة الروتين','ملف البشرة وصور التقدّم','التذكيرات'],'تنتظر حاجة واضحة أو مصدر بيانات مرخّصًا. والمعلَّم بنقطة منها صمّمته لاحقًا.',['لصق قائمة المكوّنات والبحث بالاسم','تمييز ما يُترك على البشرة وما يُشطف','عرض المكوّن المجهول دون تحويله إلى خطر','روتين صباح ومساء وتكرار أسبوعي','فحص تعارض المكوّنات','رف المنتجات وسجل الاستخدام','مسح الباركود وقراءة الملصق','تاريخ فتح المنتج وانتهائه','ملف البشرة وصور التقدّم']],
+['لن أبنيه',['درجة «آمن لك» أو درجة سلامة عامة','تشخيص حالة جلدية أو وصف علاج','تحليل صور البشرة الحقيقية','اشتراكات وملفات حساسة إلزامية','كتالوج تجاري وروابط شراء وعمولات','مجتمع وتقييمات وتصويت','مساعد ذكاء اصطناعي حرّ للصحة'],'لأنها تَعِد بما لا يملكه التطبيق، أو تحمل ادعاءات صحية بلا إشراف.']];
 tabs($('#pt'),P,p=>`${esc(p[0])} <small>${p[1].length}</small>`,(p,i)=>{const dn=p[3]||[];$('#pl').innerHTML=`<p class="pcount"><b>${p[1].length}</b> ${p[1].length>10?'بندًا':'بنود'}${dn.length?` · <span class="dn">●</span> ${dn.length} صُمّمت`:''}</p><ul class="pl ${i===3?'no':''}">${p[1].map((x,j)=>`<li style="--d:${j*30}ms" class="${dn.includes(x)?'dn2':''}">${esc(x)}${dn.includes(x)?'<span class="sr"> (صُمّمت)</span>':''}</li>`).join('')}</ul><p class="pnote">${esc(p[2])}</p>`});
 
 /* features */
@@ -356,7 +356,7 @@ function summary(focus){
 }
 function restart(){Object.assign(st,{skin:null,scanned:false,badges:false,flip:null,ret:false,flips:0});st.removed.clear();st.kept.clear();$('#inci').innerHTML='<span>مكوّنات أي منتج تظهر هنا عند الضغط عليه.</span>';render();go(1)}
 function bloom(){
-  const b=$('#bloom'),h=$('#hero h1');
+  const b=$('#bloom'),h=$('#hero .ht');
   if(calm()){h.scrollIntoView();h.focus({preventScroll:true});return}
   b.classList.add('on');setTimeout(()=>{$('#hero').scrollIntoView({behavior:'auto'});h.focus({preventScroll:true});setTimeout(()=>b.classList.remove('on'),300)},1700);
 }
@@ -371,22 +371,24 @@ $('#gcalm').onclick=()=>setCalm($('#gcalm').getAttribute('aria-pressed')!=='true
 function rain(){
   const R=$('#rain'),cv=$('#rcv'),ctx=cv.getContext('2d'),cap=$('#rcap'),M=$('#gmain');
   R.hidden=false;M.classList.add('wait');
-  const dpr=Math.min(2,devicePixelRatio||1),rc=GAME.getBoundingClientRect(),W=rc.width,H=Math.max(320,Math.min(rc.height,innerHeight-Math.max(0,rc.top)));
+  const dpr=Math.min(2,devicePixelRatio||1),rc=GAME.getBoundingClientRect(),bar=GAME.querySelector('.gbar').getBoundingClientRect(),top=bar.bottom-rc.top+10,W=rc.width,H=Math.max(280,Math.min(rc.height-top,innerHeight-Math.max(0,rc.top)-top));
+  R.style.setProperty('--rain-top',top+'px');
   R.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.direction='ltr';ctx.textAlign='left';
   const cs=getComputedStyle(KZ),C=[cs.getPropertyValue('--sky').trim(),cs.getPropertyValue('--vio').trim(),cs.getPropertyValue('--ink2').trim()];
   const EX=['Phenoxyethanol','Ethylhexylglycerin','Tocopheryl Acetate','Sodium Benzoate','Xanthan Gum','Disodium EDTA','Citric Acid','Caprylyl Glycol','Hydroxyacetophenone','Polysorbate 20','Cetyl Alcohol','Glyceryl Stearate','Hyaluronic Acid','Potassium Sorbate','Allantoin','Panthenol','Sodium PCA','Lactic Acid','Mandelic Acid','Adapalene','Azelaic Acid','Centella Asiatica Extract','Madecassoside','Peptides','Urea','Bakuchiol','Propanediol','Stearic Acid','Isopropyl Myristate','Dimethicone'];
   const WD=[...new Set(GP.flatMap(p=>p.inci?p.inci.split(', '):[]).concat(EX))];
   const BIN=5,hm=new Float32Array(Math.ceil(W/BIN)+2),N=Math.round(Math.min(260,Math.max(70,W*H/5500))),G=2600;
   const ws=[];
-  for(let i=0;i<N;i++){const t=WD[(Math.random()*WD.length)|0],fs=11+Math.random()*Math.random()*16;ctx.font=`600 ${fs}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;const w=ctx.measureText(t).width,x=0;ws.push({t,fs,w,x,y:-fs*2,v:0,d:Math.pow(i/N,.8)*1800,on:false,col:C[(Math.random()*2.3)|0],a:.45+Math.random()*.55,r:(Math.random()-.5)*.16})}
+  for(let i=0;i<N;i++){const t=WD[(Math.random()*WD.length)|0],fs=11+Math.random()*Math.random()*16;ctx.font=`600 ${fs}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;const w=ctx.measureText(t).width,x=0;ws.push({t,fs,w,x,y:-fs*2,v:0,d:Math.pow(i/N,.8)*1300,on:false,col:C[(Math.random()*2.3)|0],a:.45+Math.random()*.55,r:(Math.random()-.5)*.16})}
   let t0=null,raf=0,over=false;
   let last=0;const fr=ts=>{if(over)return;t0=t0||ts;const t=ts-t0,dt=Math.min(.05,last?(ts-last)/1000:1/60);last=ts;ctx.clearRect(0,0,W,H);
-    const fade=t<3400?1:Math.max(0,1-(t-3400)/850),drift=t<3400?0:(t-3400)*.05;
+    /* Shortened 2026-12-14 (4.3 s → 3.0 s): the game stays hidden until the intro ends, which put mobile LCP above 4 s. */
+    const fade=t<2400?1:Math.max(0,1-(t-2400)/600),drift=t<2400?0:(t-2400)*.05;
     for(const o of ws){if(t<o.d)continue;const h=o.fs*1.15;if(!o.st){o.st=1;let best=1e9;for(let k=0;k<4;k++){const x=Math.random()*Math.max(1,W-o.w),a=Math.floor(x/BIN),b=Math.ceil((x+o.w)/BIN);let m=0;for(let j=a;j<=b;j++)m=Math.max(m,hm[j]);if(m<best){best=m;o.x=x}}if(best>H*.5)o.dead=1}if(o.dead)continue;
       if(!o.on){o.v+=G*dt;o.y+=o.v*dt;const a=Math.floor(o.x/BIN),b=Math.ceil((o.x+o.w)/BIN);let m=0;for(let j=a;j<=b;j++)m=Math.max(m,hm[j]);const fl=H-m-h;if(o.y>=fl){o.on=true;if(o.y-fl<=h){o.y=fl;for(let j=a;j<=b;j++)hm[j]=Math.min(H*.6,H-o.y)}}}
       ctx.globalAlpha=o.a*fade;ctx.fillStyle=o.col;ctx.font=`600 ${o.fs}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;ctx.save();ctx.translate(o.x,o.y+o.fs*.9-drift*(o.fs/14));ctx.rotate(o.on?o.r:0);ctx.fillText(o.t,0,0);ctx.restore()}
-    if(t>1200)cap.classList.add('on');if(t>3400)R.classList.add('out');
-    if(t>=4300)return endRain();raf=requestAnimationFrame(fr)};
+    if(t>400)cap.classList.add('on');if(t>2400)R.classList.add('out');
+    if(t>=3000)return endRain();raf=requestAnimationFrame(fr)};
   raf=requestAnimationFrame(fr);
   const stop=e=>{if(e.type==='keydown'&&['Shift','Control','Alt','Meta'].includes(e.key))return;endRain()};
   endRain=()=>{if(over)return;over=true;cancelAnimationFrame(raf);R.hidden=true;M.classList.remove('wait');window.removeEventListener('keydown',stop,true);GAME.removeEventListener('pointerdown',stop);endRain=null};

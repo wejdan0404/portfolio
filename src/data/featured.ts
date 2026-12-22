@@ -25,7 +25,7 @@ const FEATURED_DRAFTS: Featured[] = [
   {
     slug: "rafiq", hasPage: true, tools: ["Figma", "feature-research", "watch-ui", "design-system"],
     title: { ar: "سِراج", en: "Siraj" },
-    status: { ar: "دراسة تصميم · بيانات تجريبية", en: "Design study · demo data" },
+    status: { ar: "تصميم موثّق", en: "Documented design" },
     type: { ar: "تطبيق جوال وساعة", en: "Phone + watch app" },
     sub: {
       ar: "سِراج للحج والعمرة: الاطمئنان وطلب المساعدة بين الحاج وقائد المجموعة، على الجوال والساعة.",
