@@ -29,7 +29,7 @@ export const CASES: Record<string, CaseData> = {
     live: "/projects/wraf-app/",
     facts: [
       { k: { ar: "السياق", en: "Context" }, v: { ar: "قسم التفاعل بين الإنسان والحاسب، جامعة أم القرى · مشروع عبر أربعة مقررات", en: "Department of Human-Computer Interaction, Umm Al-Qura University · a project across four courses" } },
-      { k: { ar: "دوري في 2024", en: "My role in 2024" }, v: { ar: "بحث المستخدم (مجموعة تركيز واستبيان)، ومقدمة تقرير الاختبار كاملة، و50% من عرض النتائج وتحليلها، و25% من كل مستوى نماذج", en: "User research (a focus group and a survey), the whole introduction of the test report, 50% of presenting and analysing the results, and 25% of each prototype level" } },
+      { k: { ar: "دوري في 2024", en: "My role in 2024" }, v: { ar: "بحث المستخدم (مجموعة تركيز واستبيان)، ومقدمة تقرير الاختبار كاملة، ومشاركة في تحليل النتائج وعرضها وفي النماذج", en: "User research (a focus group and a survey), the whole introduction of the test report, and a contribution to analysing and presenting the results and to the prototypes" } },
       { k: { ar: "دوري في 2026", en: "My role in 2026" }, v: { ar: "إعادة تصميم التطبيق وبناؤه كاملًا وحدي، من الشاشات إلى الكود", en: "Redesigning and building the app entirely on my own, from the screens to the code" } },
       { k: { ar: "الأدوات", en: "Tools" }, v: { ar: "Figma · React · Vite", en: "Figma · React · Vite" } },
     ],
@@ -204,7 +204,7 @@ export const CASES: Record<string, CaseData> = {
   },
   "nusuk-accessibility": {
     slug: "nusuk-accessibility", index: "08", next: "",
-    title: { ar: "تدقيق إمكانية الوصول لموقع Nusuk", en: "Nusuk accessibility audit" },
+    title: { ar: "تدقيق إمكانية الوصول لموقع نُسك", en: "Nusuk accessibility audit" },
     lede: {
       ar: "مراجعة إمكانية وصول لموقع خدمي يستخدمه جمهور واسع. قارنت المراجعة مخرجات ثلاث أدوات، ثم حوّلتها إلى تحسينات واضحة للتباين والتسميات والعناوين والتنقل بلوحة المفاتيح.",
       en: "An accessibility review of a public-facing service website. The review compared the output of three tools, then turned it into clear fixes for contrast, labels, headings and keyboard navigation.",

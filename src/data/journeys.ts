@@ -96,8 +96,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "الملخص ونطاق المشروع", en: "Brief and scope" },
         lvl: "early",
         did: {
-          ar: `انطلق الملخص من دراسة منشورة (${b("Ngige")} وزملائه 2014) تذكر أن معلومات الشاي مبعثرة، واقترح منصة يتبادل فيها محبو الشاي المنشورات والتعليقات. حددت أصحاب المصلحة مع عضوة أخرى بحصة 50% لكل منّا.`,
-          en: `The brief builds on a published study (${b("Ngige")} et al., 2014) reporting that tea information is scattered, and proposes a platform where tea lovers share posts and comments. I did the stakeholder analysis with a teammate, 50% each.`,
+          ar: `انطلق الملخص من دراسة منشورة (${b("Ngige")} وزملائه 2014) تذكر أن معلومات الشاي مبعثرة، واقترح منصة يتبادل فيها محبو الشاي المنشورات والتعليقات. وشاركت في تحديد أصحاب المصلحة.`,
+          en: `The brief builds on a published study (${b("Ngige")} et al., 2014) reporting that tea information is scattered, and proposes a platform where tea lovers share posts and comments. I contributed to the stakeholder analysis.`,
         },
         src: { ar: "مقرر إدارة المشاريع، الواجب الأول", en: "Project Management course, Assignment 1" },
         limit: {
@@ -135,8 +135,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "ثلاثة مستويات من النماذج الأولية", en: "Prototypes at three fidelity levels" },
         lvl: "early",
         did: {
-          ar: "منخفض الدقة للفكرة والوظائف، ثم متوسط للتخطيط والبنية، ثم عالٍ بعناصر بصرية وخطوط وتفاعل ومحتوى حقيقي. حصتي 25% من كل مستوى.",
-          en: "Low fidelity for the idea and functions, mid for layout and structure, high for visuals, type, interaction and real content. My share was 25% of each level.",
+          ar: "منخفض الدقة للفكرة والوظائف، ثم متوسط للتخطيط والبنية، ثم عالٍ بعناصر بصرية وخطوط وتفاعل ومحتوى حقيقي. شاركت في المستويات الثلاثة.",
+          en: "Low fidelity for the idea and functions, mid for layout and structure, high for visuals, type, interaction and real content. I contributed to all three levels.",
         },
         src: { ar: "مقرر أساليب النمذجة الأولية، المرحلة الرابعة", en: "Prototyping Methods course, Phase 4" },
         limit: {
@@ -148,8 +148,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "اختبار استخدام مُدار مع 7 مشاركين", en: "Moderated usability test with 7 participants" },
         lvl: "tested",
         did: {
-          ar: "جلسات حضورية في بيئة كل مشارك مع مراقب. سُجّل الزمن والنقرات وتعليقات كل مشارك. في 4 من 7 سجلات ظهرت مشكلة في التنقل (شريط التنقل السفلي غير مثبّت عند 2)، وأيقونة «+» لإضافة منشور لم تتضح لمشاركَين. حصتي 50% من عرض النتائج وتحليلها، وكامل مقدمة التقرير.",
-          en: "In-person sessions in each participant’s own environment, with an observer. Time, clicks and comments were logged per participant. In 4 of 7 records a navigation problem appeared (the bottom navigation bar was not fixed for 2), and the “+” add-post icon was unclear to two participants. I took 50% of presenting and analysing the results, and all of the report’s introduction.",
+          ar: "جلسات حضورية في بيئة كل مشارك مع مراقب. سُجّل الزمن والنقرات وتعليقات كل مشارك. في 4 من 7 سجلات ظهرت مشكلة في التنقل (شريط التنقل السفلي غير مثبّت عند 2)، وأيقونة «+» لإضافة منشور لم تتضح لمشاركَين. كتبت مقدمة التقرير كاملة، وشاركت في عرض النتائج وتحليلها.",
+          en: "In-person sessions in each participant’s own environment, with an observer. Time, clicks and comments were logged per participant. In 4 of 7 records a navigation problem appeared (the bottom navigation bar was not fixed for 2), and the “+” add-post icon was unclear to two participants. I wrote the report’s whole introduction and contributed to presenting and analysing the results.",
         },
         src: { ar: "مقرر أساليب النمذجة الأولية، المرحلة الخامسة", en: "Prototyping Methods course, Phase 5" },
         limit: {
@@ -427,18 +427,18 @@ export const JOURNEYS: Record<string, Journey> = {
 
   "nusuk-accessibility": {
     lead: {
-      ar: "مراجعة آلية بثلاث أدوات، والأعداد كما تعرضها الأدوات.",
-      en: "An automated review with three tools; the counts are as the tools report them.",
+      ar: "مراجعة لموقع نُسك كما كان عام 2024 بثلاث أدوات، والأعداد كما وردت في تقريري.",
+      en: "A review of the Nusuk website as it was in 2024, with three tools; the counts are as my report lists them.",
     },
     steps: [
       {
         h: { ar: "فحص بـ WAVE", en: "A scan with WAVE" },
         lvl: "tested",
         did: {
-          ar: "44 خطأ بينها 30 زرًا فارغًا و5 روابط ARIA مفقودة، و85 حالة تباين منخفض بنسب تصل إلى 1:1، و58 ملاحظة في العناوين والقوائم، و104 ملاحظات متعلقة بـ ARIA.",
-          en: "44 errors, including 30 empty buttons and 5 missing ARIA links, 85 low-contrast instances with ratios as low as 1:1, 58 heading and list issues, and 104 ARIA-related issues.",
+          ar: "85 حالة تباين منخفض، و30 زرًا فارغًا، و14 عنوانًا من المستوى الأول دون أي عنوان من المستوى الثاني.",
+          en: "85 low-contrast instances, 30 empty buttons, and 14 first-level headings with no second-level heading at all.",
         },
-        src: { ar: "ملخص تدقيق إمكانية الوصول لموقع Nusuk، الأداة الأولى", en: "Nusuk accessibility audit summary, tool 1" },
+        src: { ar: "ملخص تدقيق إمكانية الوصول لموقع نُسك، الأداة الأولى", en: "Nusuk accessibility audit summary, tool 1" },
         limit: {
           ar: "عدّ آلي لا اختبار مع أشخاص.",
           en: "An automated count, not a test with people.",

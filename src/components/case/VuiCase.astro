@@ -12,26 +12,26 @@ const L = (a: string, e: string) => (ar ? a : e);
 const steps = [
   { t: L("قراءة الموقف", "Reading the situation"), d: L("بدأت من نافذة الطلب في مكة وقت الحج والعمرة: طابور طويل، وضجيج حول السيارة، وسائق يداه على المقود.", "I started at the ordering window in Makkah during Hajj and Umrah: a long queue, noise around the car, and a driver with both hands on the wheel.") },
   { t: L("حدود المنتج", "Drawing the product's edges"), d: L("حددت أين يعمل المساعد وماذا يقدّم: جهاز طلب صوتي في مسار السيارات، وقائمة من خمسة أصناف بأحجامها وخيارات تخصيصها.", "I set where the assistant lives and what it offers: a voice kiosk in the drive-thru lane and a five-item menu with sizes and customisations.") },
-  { t: L("شخصية المساعد", "The assistant's personality"), d: L("منحته صوتاً ودوداً ومبادراً بلمسة مرح خفيفة، وقررت أن يكون بلا شاشة ولا وجه.", "I gave it a friendly, proactive voice with a light touch of humour, and decided it would have no screen and no face."), go: "vui-meet" },
-  { t: L("كتابة المحادثة", "Writing the conversation"), d: L("كتبت حوار الطلب كاملاً: الترحيب، والتخصيص، والمراجعة، حتى نافذة الدفع.", "I wrote the whole ordering dialogue: greeting, customisation and review, through to the payment window.") },
+  { t: L("شخصية المساعد", "The assistant's personality"), d: L("منحته صوتًا ودودًا ومبادرًا بلمسة مرح خفيفة، وقررت أن يكون بلا شاشة ولا وجه.", "I gave it a friendly, proactive voice with a light touch of humour, and decided it would have no screen and no face."), go: "vui-meet" },
+  { t: L("كتابة المحادثة", "Writing the conversation"), d: L("كتبت حوار الطلب كاملًا: الترحيب، والتخصيص، والمراجعة، حتى نافذة الدفع.", "I wrote the whole ordering dialogue: greeting, customisation and review, through to the payment window.") },
   { t: L("قاعدة التأكيد", "The confirmation rule"), d: L("ربطت نوع التأكيد باحتمال الخطأ: صريح للطلب المعدّل والدفع، وضمني للطلب البسيط.", "I tied the type of confirmation to the risk of error: explicit for customised orders and payment, implicit for simple ones."), go: "vui-order" },
-  { t: L("ردود التعثر", "Repair responses"), d: L("صنّفت سوء الفهم إلى ثلاثة أنواع، وصممت لكل نوع رداً يناسبه.", "I sorted misunderstandings into three kinds and designed a fitting response for each."), go: "vui-confuse" },
+  { t: L("ردود التعثر", "Repair responses"), d: L("صنّفت سوء الفهم إلى ثلاثة أنواع، وصممت لكل نوع ردًا يناسبه.", "I sorted misunderstandings into three kinds and designed a fitting response for each."), go: "vui-confuse" },
   { t: L("إيقاع الكلام", "The rhythm of speech"), d: L("اخترت محرك التعرّف على الكلام، وحددت المفردات والمقاطعة وثلاث مهلات زمنية.", "I chose the speech-recognition engine and set the vocabulary, barge-in and three timeouts."), go: "vui-turns" },
-  { t: L("الوصول للجميع", "Access for everyone"), d: L("كتبت سيناريوهات تضمن طلباً كاملاً بالصوت لسائق ضعيف البصر ولسائق محدود الحركة.", "I wrote scenarios that guarantee a full order by voice for a driver with low vision and a driver with limited mobility."), go: "vui-access" },
+  { t: L("الوصول للجميع", "Access for everyone"), d: L("كتبت سيناريوهات تضمن طلبًا كاملًا بالصوت لسائق ضعيف البصر ولسائق محدود الحركة.", "I wrote scenarios that guarantee a full order by voice for a driver with low vision and a driver with limited mobility."), go: "vui-access" },
   { t: L("خطة الاختبار", "The test plan"), d: L("خططت لاختبار «ساحر أوز» بثلاثة أدوار وأهداف قابلة للقياس، قبل بناء أي نظام.", "I planned a Wizard-of-Oz test with three roles and measurable targets, before anything is built."), go: "vui-oz" },
 ];
 
 const D = {
   ar,
   hero: ar
-    ? [["bot", "أهلاً بك. ماذا تحب أن تطلب؟"], ["drv", "أبغى وجبة بيق ماك."], ["cut", "هل تريد تخصيص الوجبة؟", 14], ["drv", "غيّر المشروب إلى سبرايت."], ["bot", "غيّرت المشروب إلى سبرايت. هل تريد تعديل شيء آخر؟"]]
+    ? [["bot", "أهلًا بك. ماذا تحب أن تطلب؟"], ["drv", "أبغى وجبة بيق ماك."], ["cut", "هل تريد تخصيص الوجبة؟", 14], ["drv", "غيّر المشروب إلى سبرايت."], ["bot", "غيّرت المشروب إلى سبرايت. هل تريد تعديل شيء آخر؟"]]
     : [["bot", "Welcome. What would you like to order?"], ["drv", "I'd like a Big Mac meal."], ["cut", "Would you like to customize it?", 18], ["drv", "Change the drink to a Sprite."], ["bot", "Drink updated to Sprite. Anything else you'd like to modify?"]],
   who: ar ? { bot: "المساعد", drv: "السائق" } : { bot: "Assistant", drv: "Driver" },
   cutTag: L("السائق يقاطع، فيتوقف المساعد", "The driver cuts in, and the assistant stops"),
   traits: [
-    { n: L("ودود", "Friendly"), sp: "2.4s", l: L("أهلاً بك! كيف أساعدك اليوم؟", "Hey there! How can I help you today?"), d: L("يرحّب بدفء ويريح السائق، خصوصاً من لم يتعامل مع جهاز طلب من قبل.", "Greets warmly and puts drivers at ease, especially those new to ordering kiosks.") },
-    { n: L("متعاطف", "Empathetic"), sp: "3.2s", l: L("أهلاً بك، سأجعل طلبك سهلاً قدر الإمكان.", "I'm here to make your ordering experience as easy as possible."), d: L("يفهم حاجة السائق ويرد عليها بعناية.", "Understands the driver's needs and responds with care.") },
-    { n: L("لمسة مرح", "A touch of humour"), sp: "1.6s", l: L("تضيف بطاطس لوجبتك؟ ستكون لذيذة معها!", "Would you like to add fries to your meal? They'll be delicious with it!"), d: L("مرح خفيف يجعل الطلب ممتعاً، بلا مبالغة.", "Light fun that makes ordering enjoyable, without overdoing it.") },
+    { n: L("ودود", "Friendly"), sp: "2.4s", l: L("أهلًا بك! كيف أساعدك اليوم؟", "Hey there! How can I help you today?"), d: L("يرحّب بدفء ويريح السائق، خصوصًا من لم يتعامل مع جهاز طلب من قبل.", "Greets warmly and puts drivers at ease, especially those new to ordering kiosks.") },
+    { n: L("متعاطف", "Empathetic"), sp: "3.2s", l: L("أهلًا بك، سأجعل طلبك سهلًا قدر الإمكان.", "I'm here to make your ordering experience as easy as possible."), d: L("يفهم حاجة السائق ويرد عليها بعناية.", "Understands the driver's needs and responds with care.") },
+    { n: L("لمسة مرح", "A touch of humour"), sp: "1.6s", l: L("تضيف بطاطس لوجبتك؟ ستكون لذيذة معها!", "Would you like to add fries to your meal? They'll be delicious with it!"), d: L("مرح خفيف يجعل الطلب ممتعًا، بلا مبالغة.", "Light fun that makes ordering enjoyable, without overdoing it.") },
     { n: L("محترف", "Professional"), sp: "2.8s", l: L("بيق ماك بدون مخلل ومشروب وسط. أؤكد طلبك؟", "Big Mac without pickles and a medium drink. Do you want to confirm your order?"), d: L("دقيق وسريع في إنجاز الطلب، ويؤكد في اللحظات المهمة.", "Accurate and quick, and confirms at the moments that matter.") },
     { n: L("مبادر", "Proactive"), sp: "2s", l: L("هل تريد تكبير المشروب مقابل مبلغ بسيط؟", "Would you like to upgrade your drink to a larger for just a little more?"), d: L("يقترح خيارات تسهّل الطلب بدل أن ينتظر السؤال.", "Suggests options that smooth the order instead of waiting to be asked.") },
   ],
@@ -49,10 +49,10 @@ const D = {
     { n: "Big Mac, no pickles", r: 66, say: "A Big Mac without pickles.", bot: "You've selected a Big Mac without pickles. Is this correct?", exp: true },
   ],
   g: ar ? {
-    hello: "أهلاً بك. ماذا تحب أن تطلب؟", empty: "طلبك فارغ. الأصناف في القائمة.", done: "خلاص، كذا تمام.",
+    hello: "أهلًا بك. ماذا تحب أن تطلب؟", empty: "طلبك فارغ. الأصناف في القائمة.", done: "خلاص، كذا تمام.",
     imp: "تأكيد ضمني: يذكر ما أضافه ويكمل", exp: "تأكيد صريح: ينتظر الموافقة", payTag: "قبل الدفع يُقرأ الطلب كله",
-    vImp: "تأكيد ضمني", vExp: "تأكيد صريح", vPay: "تأكيد صريح للطلب كاملاً", vOk: "تأكد الطلب", vStart: "البداية من القائمة",
-    yes: "نعم", no: "لا", yesSay: "إيه صحيح.", noSay: "لا، مو كذا.", fix: "حسناً، ما الذي تريد تصحيحه؟", fixTag: "فرع التصحيح",
+    vImp: "تأكيد ضمني", vExp: "تأكيد صريح", vPay: "تأكيد صريح للطلب كاملًا", vOk: "تأكد الطلب", vStart: "البداية من القائمة",
+    yes: "نعم", no: "لا", yesSay: "إيه صحيح.", noSay: "لا، مو كذا.", fix: "حسنًا، ما الذي تريد تصحيحه؟", fixTag: "فرع التصحيح",
     more: "تم. ماذا تحب أن تضيف؟", confirmed: "تم تأكيد طلبك. تفضل إلى نافذة الدفع.", orderPre: "طلبك: ", orderPost: ". أؤكد الطلب؟", sep: "، ",
   } : {
     hello: "Welcome. What would you like to order?", empty: "Your order is empty. Items are in the menu.", done: "That's all.",
@@ -62,7 +62,7 @@ const D = {
     more: "Done. What else would you like?", confirmed: "Your order is confirmed. Please proceed to the payment window.", orderPre: "Your order: ", orderPost: ". Confirm your order?", sep: ", ",
   },
   picks: ar ? [
-    { u: "«أضف…»", h: "إدخال غير صالح", lvl: 0, a: "عذراً، لم ألتقط ذلك. هل تقصد إضافة صنف؟", w: "لم يلتقط شيئاً واضحاً، فيعترف ويقترح المقصود الأقرب." },
+    { u: "«أضف…»", h: "إدخال غير صالح", lvl: 0, a: "عذرًا، لم ألتقط ذلك. هل تقصد إضافة صنف؟", w: "لم يلتقط شيئًا واضحًا، فيعترف ويقترح المقصود الأقرب." },
     { u: "«أبغى أعدّل طلبي.»", h: "إدخال غير واضح", lvl: 50, a: "أي صنف أو تفصيل تريد تعديله؟", w: "فهم نصف الطلب، فيسأل عن التفصيل الناقص فقط." },
     { u: "«لحظة، غيّر المشروب لسبرايت كبير.»", h: "تعديل في منتصف الطلب", lvl: 100, a: "غيّرت المشروب إلى سبرايت كبير. هل تريد مراجعة طلبك؟", w: "فهم كل شيء، لكن السائق غيّر رأيه. ينفّذ ويذكر الأثر ويعرض المراجعة." },
   ] : [
@@ -72,7 +72,7 @@ const D = {
   ],
   pickHint: L("كم فهم المساعد؟", "How much did it understand?"),
   ev: ar ? {
-    idle: "<b>مرّت 10 ثوانٍ دون كلام.</b> المساعد يبادر برسالة متابعة بدل أن يبقى صامتاً.",
+    idle: "<b>مرّت 10 ثوانٍ دون كلام.</b> المساعد يبادر برسالة متابعة بدل أن يبقى صامتًا.",
     long: "<b>تجاوز الكلام المتواصل 7 ثوانٍ.</b> هذا حد الإطالة، لتبقى الطلبات قصيرة وواضحة.",
     talk: "يتكلم…", idleBtn: "ضغطة مطوّلة",
   } : {
@@ -190,7 +190,7 @@ const workHref = localePath(locale, "/work");
           <p class="v-tdesc" data-tdesc>{D.traits[0].d}</p>
           <div class="v-dials" data-dials>
             <div class="v-dial"><div class="v-ends"><span>{L("رسمي", "Formal")}</span><span>{L("ودود وبسيط", "Friendly and simple")}</span></div><div class="v-tr"><b data-v="80"></b></div></div>
-            <div class="v-dial"><div class="v-ends"><span>{L("جاد تماماً", "Fully serious")}</span><span>{L("مرح", "Playful")}</span></div><div class="v-tr"><b data-v="38"></b></div></div>
+            <div class="v-dial"><div class="v-ends"><span>{L("جاد تمامًا", "Fully serious")}</span><span>{L("مرح", "Playful")}</span></div><div class="v-tr"><b data-v="38"></b></div></div>
             <div class="v-dial"><div class="v-ends"><span>{L("ينتظر السؤال", "Waits to be asked")}</span><span>{L("يبادر بالاقتراح", "Suggests first")}</span></div><div class="v-tr"><b data-v="85"></b></div></div>
           </div>
         </div>
@@ -199,14 +199,14 @@ const workHref = localePath(locale, "/work");
       <h3 class="v-sub3">{L("لمن يتكلم؟", "Who it talks to")}</h3>
       <div class="v-two">
         <div class="v-dcard"><b>{L("العائلات والشباب", "Families and young people")}</b><span>{L("يبحثون عن تجربة سريعة وسهلة، ويناسبهم الترحيب الودود واللمسة المرحة.", "Looking for a quick, easy experience; the warm greeting and light humour suit them.")}</span></div>
-        <div class="v-dcard"><b>{L("المستعجلون", "People in a hurry")}</b><span>{L("يريدون طلباً سريعاً ودقيقاً بلا وقت ضائع، فيناسبهم الوضوح والاحتراف.", "They want a fast, accurate order with no wasted time; clarity and professionalism suit them.")}</span></div>
+        <div class="v-dcard"><b>{L("المستعجلون", "People in a hurry")}</b><span>{L("يريدون طلبًا سريعًا ودقيقًا بلا وقت ضائع، فيناسبهم الوضوح والاحتراف.", "They want a fast, accurate order with no wasted time; clarity and professionalism suit them.")}</span></div>
       </div>
 
       <h3 class="v-sub3">{L("لماذا بلا شاشة ولا وجه؟", "Why no screen and no face?")}</h3>
       <div class="v-three">
         <div class="v-dcard"><b>{L("اليدان على المقود", "Hands on the wheel")}</b><span>{L("اللمس غير عملي لسائق داخل سيارته، والقناة الصوتية تكفيه.", "Touch is impractical from the driver's seat; the voice channel is enough.")}</span></div>
         <div class="v-dcard"><b>{L("أقل تشتيت", "Fewer distractions")}</b><span>{L("أكثر من طريقة إدخال تعقّد الطلب في مكان سريع مثل نافذة الطلب.", "Several input methods would complicate ordering in a fast setting like the drive-thru.")}</span></div>
-        <div class="v-dcard"><b>{L("صورة رمزية لا تضيف شيئاً", "An avatar adds nothing")}</b><span>{L("الهدف طلب أسرع، والأفاتار لا يخدم هذا الهدف. التأكيد الشفهي يعوّض عن أي عنصر مرئي.", "The goal is a faster order and an avatar doesn't serve it; spoken confirmation replaces any visual cue.")}</span></div>
+        <div class="v-dcard"><b>{L("صورة رمزية لا تضيف شيئًا", "An avatar adds nothing")}</b><span>{L("الهدف طلب أسرع، والأفاتار لا يخدم هذا الهدف. التأكيد الشفهي يعوّض عن أي عنصر مرئي.", "The goal is a faster order and an avatar doesn't serve it; spoken confirmation replaces any visual cue.")}</span></div>
       </div>
 
       <h3 class="v-sub3">{L("مواصفات المساعد", "Assistant specification")}</h3>
@@ -248,7 +248,7 @@ const workHref = localePath(locale, "/work");
   <section class="v-sec v-subtle" id="vui-confuse">
     <div class="v-w">
       <h2>{L("جمل تربك المساعد", "Sentences that trip the assistant")}</h2>
-      <p class="v-lead">{L("بدل رسالة «لم أفهم» واحدة لكل مشكلة، صنّفت التعثر بحسب كم فهم المساعد فعلاً. كل جملة تكشف ردها عند الضغط عليها.", "Instead of one “I didn't understand” for every problem, I classified breakdowns by how much the assistant actually understood. Each sentence reveals its response when opened.")}</p>
+      <p class="v-lead">{L("بدل رسالة «لم أفهم» واحدة لكل مشكلة، صنّفت التعثر بحسب كم فهم المساعد فعلًا. كل جملة تكشف ردها عند الضغط عليها.", "Instead of one “I didn't understand” for every problem, I classified breakdowns by how much the assistant actually understood. Each sentence reveals its response when opened.")}</p>
       <div class="v-picks" data-picks>
         {D.picks.map((p, i) => (
           <button type="button" class="v-pick" aria-expanded="false" data-i={i}>
@@ -298,8 +298,8 @@ const workHref = localePath(locale, "/work");
       <h2>{L("سائقون لا يعتمدون على الرؤية أو الحركة", "Drivers who can't rely on sight or reach")}</h2>
       <p class="v-lead">{L("كتبت سيناريوهات تضمن أن الطلب يكتمل بالصوت وحده، من أول جملة حتى التأكيد.", "I wrote scenarios that make sure an order can be completed by voice alone, from the first sentence to confirmation.")}</p>
       <div class="v-two">
-        <div class="v-person"><b>{L("سائق ضعيف البصر", "A driver with low vision")}</b><span>{L("لا يرى لوحة القائمة. المساعد يعيد الطلب كاملاً بصوته، ويعرض خيارات التخصيص شفهياً.", "Can't read the menu board. The assistant reads the whole order back and offers customisations out loud.")}</span><span class="v-say v-say-dark">{L("«أضفت وجبة بيق ماك مع بطاطس كبيرة وسبرايت. هل تريد إزالة المخلل أو إضافة جبنة؟»", "“I've added a Big Mac meal with large fries and a Sprite. Would you like to remove the pickles or add cheddar?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="v-person"><b>{L("سائق محدود الحركة", "A driver with limited mobility")}</b><span>{L("يقود سيارة مهيأة لاحتياجه، ولا يستطيع الوصول إلى جهاز الطلب. يكمل الطلب والتعديل والتأكيد بصوته.", "Drives an adapted vehicle and can't reach the kiosk. Ordering, changes and confirmation all happen by voice.")}</span><span class="v-say v-say-dark">{L("«أهلاً بك، سأجعل طلبك سهلاً قدر الإمكان. ماذا تحب أن تطلب اليوم؟»", "“Welcome! I'm here to make your ordering experience as easy as possible. What would you like to order today?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="v-person"><b>{L("سائق ضعيف البصر", "A driver with low vision")}</b><span>{L("لا يرى لوحة القائمة. المساعد يعيد الطلب كاملًا بصوته، ويعرض خيارات التخصيص شفهيًا.", "Can't read the menu board. The assistant reads the whole order back and offers customisations out loud.")}</span><span class="v-say v-say-dark">{L("«أضفت وجبة بيق ماك مع بطاطس كبيرة وسبرايت. هل تريد إزالة المخلل أو إضافة جبنة؟»", "“I've added a Big Mac meal with large fries and a Sprite. Would you like to remove the pickles or add cheddar?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="v-person"><b>{L("سائق محدود الحركة", "A driver with limited mobility")}</b><span>{L("يقود سيارة مهيأة لاحتياجه، ولا يستطيع الوصول إلى جهاز الطلب. يكمل الطلب والتعديل والتأكيد بصوته.", "Drives an adapted vehicle and can't reach the kiosk. Ordering, changes and confirmation all happen by voice.")}</span><span class="v-say v-say-dark">{L("«أهلًا بك، سأجعل طلبك سهلًا قدر الإمكان. ماذا تحب أن تطلب اليوم؟»", "“Welcome! I'm here to make your ordering experience as easy as possible. What would you like to order today?”")}</span><span class="v-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
       </div>
     </div>
   </section>
@@ -334,7 +334,7 @@ const workHref = localePath(locale, "/work");
     <div class="v-w">
       <div class="v-cg">
         <div><h2 class="v-h2s">{L("ما يميّز هذا التصميم", "What sets this design apart")}</h2><ul><li>{L("التأكيد يشتد ويخف بحسب احتمال الخطأ، فلا يتباطأ الطابور.", "Confirmation tightens and relaxes with error risk, so the queue keeps moving.")}</li><li>{L("لكل نوع من سوء الفهم رد مختلف، بدل رسالة خطأ واحدة.", "Each kind of misunderstanding has its own response, not one error message.")}</li><li>{L("أرقام واضحة لإيقاع المحادثة، لكل رقم سبب.", "Clear numbers set the conversation's rhythm, each with a reason.")}</li></ul></div>
-        <div><h2 class="v-h2s">{L("ما أطوّره في النسخة القادمة", "What I'd develop next")}</h2><ul><li>{L("كتابة الحوارات بالعربية وبلهجات زوار مكة، واختبار المفردات عليها.", "Writing the dialogues in Arabic and in the dialects of Makkah's visitors, and testing the vocabulary on them.")}</li><li>{L("تنفيذ اختبار «ساحر أوز» مع سائقين حقيقيين.", "Running the Wizard-of-Oz test with real drivers.")}</li><li>{L("حسم بديل للسائق الذي لا يسمع جيداً.", "Settling an alternative for drivers who don't hear well.")}</li></ul></div>
+        <div><h2 class="v-h2s">{L("ما أطوّره في النسخة القادمة", "What I'd develop next")}</h2><ul><li>{L("كتابة الحوارات بالعربية وبلهجات زوار مكة، واختبار المفردات عليها.", "Writing the dialogues in Arabic and in the dialects of Makkah's visitors, and testing the vocabulary on them.")}</li><li>{L("تنفيذ اختبار «ساحر أوز» مع سائقين حقيقيين.", "Running the Wizard-of-Oz test with real drivers.")}</li><li>{L("حسم بديل للسائق الذي لا يسمع جيدًا.", "Settling an alternative for drivers who don't hear well.")}</li></ul></div>
       </div>
       <div class="v-foot"><span>{L("تصوّر أكاديمي، غير مرتبط بأي علامة تجارية.", "An academic concept, not affiliated with any brand.")}</span><a class="v-btn v-btn-light" href={workHref}>{L("كل المشاريع", "All projects")}</a></div>
     </div>
@@ -516,7 +516,7 @@ const workHref = localePath(locale, "/work");
   .v-b.is-drv .v-say { background: var(--v-white); color: var(--v-ink); border-end-end-radius: 6px; }
   .v-b.is-bot .v-say { background: var(--v-violet); color: var(--v-white); border-end-start-radius: 6px; }
   .v-who { font-size: 12px; color: var(--v-sky); margin-block-end: 3px; }
-  .v-cutoff { opacity: .4; text-decoration: line-through; }
+  .v-cutoff { text-decoration: line-through; }
   .v-chip { font-size: 12px; background: var(--v-sky); color: var(--v-ink); border-radius: 999px; padding: 2px 10px; margin-block-start: 6px; }
   .v-replay { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; min-block-size: 44px; padding-inline: 16px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--v-sky) 45%, transparent); background: color-mix(in oklab, var(--v-white) 10%, transparent); color: var(--v-white); font-size: 14px; z-index: 1; }
 

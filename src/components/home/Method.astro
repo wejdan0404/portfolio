@@ -7,27 +7,37 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
 type L = { ar: string; en: string };
-const P: { n: string; slug: string; img: string; w: number; h: number; title: L; sub: L; desc: L; tools: string[]; project: L; proof: L; alt: L }[] = [
+const TOOLS_AR: Record<string, string> = {
+  "User Interviews": "مقابلات المستخدمين", "Surveys": "استبيانات", "Contextual Research": "بحث في سياق الاستخدام", "Desk Research": "بحث مكتبي",
+  "Competitive Analysis": "تحليل المنافسين", "User Needs": "احتياجات المستخدمين",
+  "Affinity Mapping": "تجميع الملاحظات", "Problem Definition": "تحديد المشكلة", "User Requirements": "متطلبات المستخدمين", "Personas": "شخصيات المستخدمين",
+  "Journey Mapping": "خريطة الرحلة", "Task Analysis": "تحليل المهام",
+  "Information Architecture": "هيكلة المعلومات", "User Flows": "مسارات الاستخدام", "Wireframes": "مخططات أولية", "Interaction Design": "تصميم التفاعل",
+  "UI Design": "تصميم الواجهات", "Prototyping": "نماذج تفاعلية", "Design Systems": "أنظمة التصميم",
+  "Usability Testing": "اختبار الاستخدام", "Heuristic Evaluation": "تقييم الخبير", "Accessibility Evaluation": "تقييم إمكانية الوصول",
+  "SUS": "مقياس SUS", "Iteration": "تحسين متكرر",
+};
+const P: { n: string; slug: string; img: string; w: number; h: number; title: L; desc: L; tools: string[]; project: L; proof: L; alt: L }[] = [
   { n: "01", slug: "mishkat", img: "/img/projects/mishkat/mood-match-color.webp", w: 393, h: 852,
-    title: { ar: "الفهم والاستكشاف", en: "Understand & Explore" }, sub: { ar: "Understand & Explore", en: "الفهم والاستكشاف" },
+    title: { ar: "الفهم والاستكشاف", en: "Understand & Explore" },
     desc: { ar: "أفهم المستخدمين وأهدافهم وسياق الاستخدام، وأحدد الأسئلة التي يحتاج المشروع إلى الإجابة عنها.", en: "I learn who the users are, what they are trying to do and where, and name the questions the project has to answer." },
     tools: ["User Interviews", "Surveys", "Contextual Research", "Desk Research", "Competitive Analysis", "User Needs"],
-    project: { ar: "مِشكاة", en: "Mishkat" }, proof: { ar: "استبيان بـ293 ردًا ومقابلات مع طلاب، وكل قرار في الواجهة مربوط بما وُثّق منها.", en: "A survey with 293 responses and interviews with students; each interface decision is tied to what they documented." },
+    project: { ar: "مِشكاة", en: "Mishkat" }, proof: { ar: "استبيان بـ287 ردًا معتمدًا و15 مقابلة مع طلبة، وكل قرار في الواجهة مربوط بما وُثّق منها.", en: "A survey with 287 validated responses and 15 interviews with students; each interface decision is tied to what they documented." },
     alt: { ar: "مِشكاة: لعبة مطابقة الشعور باللون", en: "Mishkat: match a feeling to a colour" } },
   { n: "02", slug: "rafiq", img: "/img/projects/rafiq/v6/home-light.webp", w: 402, h: 874,
-    title: { ar: "التحليل وتحديد المتطلبات", en: "Define Requirements" }, sub: { ar: "Define Requirements", en: "التحليل وتحديد المتطلبات" },
+    title: { ar: "التحليل وتحديد المتطلبات", en: "Define Requirements" },
     desc: { ar: "أحلل نتائج البحث، وأحدد المشكلات والاحتياجات والمتطلبات التي يجب أن يحققها التصميم.", en: "I analyse what the research showed and set the problems, needs and requirements the design must meet." },
     tools: ["Affinity Mapping", "Problem Definition", "User Requirements", "Personas", "Journey Mapping", "Task Analysis"],
-    project: { ar: "سِراج", en: "Siraj" }, proof: { ar: "فصلت احتياجات الحاج عن احتياجات قائد المجموعة في تطبيق واحد. دراسة تصميم في Figma، بدون اختبار مع مستخدمين.", en: "I separated the pilgrim’s needs from the group leader’s in one app. A design study in Figma, with no testing with users." },
+    project: { ar: "سِراج", en: "Siraj" }, proof: { ar: "فصلت احتياجات الحاج عن احتياجات قائد المجموعة في تطبيق واحد، ووثّقتها في 393 شاشة.", en: "I separated the pilgrim’s needs from the group leader’s in one app, and documented them in 393 screens." },
     alt: { ar: "سِراج: الرئيسية للحاج", en: "Siraj: pilgrim home" } },
   { n: "03", slug: "arcadea", img: "/img/projects/arcadea/library-all.webp", w: 402, h: 874,
-    title: { ar: "التصميم والنمذجة", en: "Design & Prototype" }, sub: { ar: "Design & Prototype", en: "التصميم والنمذجة" },
+    title: { ar: "التصميم والنمذجة", en: "Design & Prototype" },
     desc: { ar: "أحوّل المتطلبات إلى تدفقات استخدام وواجهات ونماذج تفاعلية قابلة للتجربة.", en: "I turn requirements into user flows, interfaces and interactive prototypes people can try." },
     tools: ["Information Architecture", "User Flows", "Wireframes", "Interaction Design", "UI Design", "Prototyping", "Design Systems"],
     project: { ar: "Arcadea", en: "Arcadea" }, proof: { ar: "بدأت بنظام التصميم، ثم 23 شاشة في ثلاثة مسارات، وبنيت جزءًا منها بـ Flutter.", en: "I started with the design system, then 23 screens in three flows, and built part of them in Flutter." },
     alt: { ar: "Arcadea: مكتبة الألعاب", en: "Arcadea: the game library" } },
   { n: "04", slug: "wraf", img: "/img/projects/wraf/recipes-grid.webp", w: 428, h: 958,
-    title: { ar: "التقييم والتحسين", en: "Evaluate & Iterate" }, sub: { ar: "Evaluate & Iterate", en: "التقييم والتحسين" },
+    title: { ar: "التقييم والتحسين", en: "Evaluate & Iterate" },
     desc: { ar: "أقيّم الحلول باستخدام أساليب مناسبة، وأحدد مواضع التعثر وأولويات التحسين، وأعود إلى المراحل السابقة عند الحاجة.", en: "I evaluate solutions with suitable methods, find where people get stuck, rank what to improve, and go back to earlier phases when needed." },
     tools: ["Usability Testing", "Heuristic Evaluation", "Accessibility Evaluation", "SUS", "Iteration"],
     project: { ar: "ورف", en: "WRAF" }, proof: { ar: "اختبار مع 7 مشاركين: في 4 من 7 سجلات ظهرت مشكلة في التنقل.", en: "A test with 7 participants: in 4 of 7 records a navigation problem appeared." },
@@ -39,16 +49,13 @@ const t = ar ? {
   tools: "أدوات أستخدمها بحسب المشروع", ev: "الدليل", open: "استكشف دراسة الحالة",
   loop: "أعمل بدورات متكررة: نتائج التقييم تعيدني إلى التحليل أو التصميم.",
   a11y: "إمكانية الوصول اعتبار مستمر في المراحل الأربع.",
-  note: "المرجع: أنشطة التصميم المرتكز على الإنسان في المعيار ISO 9241-210. وأستعين بالبرمجة حين يحتاجها المشروع.",
 } : {
   k: "How I work", h: "How do I make design decisions?",
   s: "I start by understanding users and their context, turn findings into requirements and design decisions, then test solutions and develop them from what I learn.",
   tools: "Tools I use, depending on the project", ev: "Evidence", open: "Explore the case study",
   loop: "I work in cycles: evaluation results send me back to analysis or design.",
   a11y: "Accessibility is a constant consideration across all four phases.",
-  note: "Reference: the human-centred design activities in ISO 9241-210. I use code when a project needs it.",
 };
-const [noteA, noteB] = t.note.split("ISO 9241-210");
 ---
 <section class="meth" aria-labelledby="method-title">
   <div class="container-wide">
@@ -62,12 +69,11 @@ const [noteA, noteB] = t.note.split("ISO 9241-210");
             <span class="meth-n" dir="ltr">{p.n}</span>
             <div class="meth-ttl">
               <h3>{p.title[locale]}</h3>
-              <span class="meth-sub" dir={ar ? "ltr" : "rtl"} lang={ar ? "en" : "ar"}>{p.sub[locale]}</span>
             </div>
           </div>
           <p class="meth-d">{p.desc[locale]}</p>
           <div class="meth-tools"><span class="meth-lab">{t.tools}</span>
-            <ul role="list" dir="ltr">{p.tools.map((x) => <li>{x}</li>)}</ul>
+            <ul role="list">{p.tools.map((x) => <li>{ar ? TOOLS_AR[x] : x}</li>)}</ul>
           </div>
           <div class="meth-ev">
             <img src={p.img} width={p.w} height={p.h} alt={p.alt[locale]} loading="lazy" decoding="async" />
@@ -81,7 +87,6 @@ const [noteA, noteB] = t.note.split("ISO 9241-210");
     </ol>
     <p class="meth-loop"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="meth-loop-i"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.loop}</p>
     <p class="meth-a11y">{t.a11y}</p>
-    <p class="meth-note">{noteA}<bdi dir="ltr" class="meth-iso">ISO 9241-210</bdi>{noteB}</p>
   </div>
 </section>
 <style>
@@ -96,7 +101,6 @@ const [noteA, noteB] = t.note.split("ISO 9241-210");
   .meth-n { display: grid; place-items: center; flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--text-accent); font-family: var(--font-latin); font-weight: 600; }
   .meth-ttl { display: grid; gap: 2px; min-inline-size: 0; }
   .meth h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); line-height: 1.4; }
-  .meth-sub { color: var(--text-muted); font-size: .9rem; text-align: start; }
   .meth-d { margin: 0; color: var(--text-secondary); line-height: 1.85; }
   .meth-lab { display: block; color: var(--text-muted); font-size: .85rem; font-weight: 600; margin-block-end: 6px; }
   .meth-tools ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -110,7 +114,5 @@ const [noteA, noteB] = t.note.split("ISO 9241-210");
   .meth-loop { display: flex; align-items: center; gap: 10px; margin: var(--space-6) 0 0; color: var(--text-primary); font-weight: 600; line-height: 1.7; }
   .meth-loop-i { flex: none; color: var(--text-accent); }
   .meth-a11y { margin: var(--space-2) 0 0; color: var(--text-secondary); }
-  .meth-iso { white-space: nowrap; }
-  .meth-note { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: .9rem; line-height: 1.75; max-inline-size: 60em; }
   @media (hover: hover) and (pointer: fine) { .meth-go:hover { text-decoration: underline; } }
 </style>

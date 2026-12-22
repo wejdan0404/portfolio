@@ -12,7 +12,7 @@ export const HERO = {
     en: "I care about interface and user-experience design, UX research, product design, human–AI interaction and customer experience (<bdi>CX</bdi>). I like an experience to start with understanding people, before the interface is designed.",
   } as L,
   chapters: { ar: "محطات الصفحة", en: "On this page" } as L,
-  card: { ar: "عنّي", en: "About" } as L,
+  card: { ar: "نبذة عني", en: "About" } as L,
   facts: {
     ar: [["الجامعة", "جامعة أم القرى"], ["التخصص", "تفاعل الإنسان مع الحاسب"], ["التخرّج", "28 يونيو 2026"], ["المعدل", "3.59 من 4.00 · ممتاز مع مرتبة الشرف الثانية"]],
     en: [["University", "Umm Al-Qura University"], ["Degree", "Human-Computer Interaction (HCI)"], ["Graduated", "28 June 2026"], ["GPA", "3.59/4.00 · Excellent, Second Honors"]],
@@ -75,7 +75,7 @@ export const PATH = {
     { when: { ar: "مارس – يوليو 2025", en: "Mar – Jul 2025" }, t: { ar: "تدريب تعاوني في Fairmont", en: "Co-op training at Fairmont" },
       d: { ar: "في السنة الثالثة، في قسم تجربة الضيوف والجودة: تحليل بيانات الملاحظات، ورحلة المستخدم، وتقييم الواجهة بمعايير قابلية الاستخدام وإمكانية الوصول.", en: "In my third year, in Guest Experience and Quality: feedback-data analysis, a user journey map, and an interface review for usability and accessibility." } },
     { when: { ar: "سبتمبر 2025 – 2026", en: "Sep 2025 – 2026" }, t: { ar: "مِشكاة، مشروع التخرج", en: "Mishkat, graduation project" },
-      d: { ar: "في السنة الأخيرة، على فصلين دراسيين كاملين: عملت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الباك إند لشاشاتي. واختُبر التطبيق مع 6 طالبات.", en: "In my final year, over two full semesters: I did the research, designed the home screen, the characters, the games and the mindfulness experience, matched each feeling to its colour from my research, and built the backend for my screens. The app was tested with 6 students." },
+      d: { ar: "في السنة الأخيرة، على فصلين دراسيين كاملين: عملت البحث، وصمّمت الشاشة الرئيسية والشخصيات والألعاب وتجربة اليقظة الذهنية، وربطت كل شعور بلونه من بحثي، وبنيت الواجهة الخلفية لشاشاتي. واختُبر التطبيق مع 6 طالبات.", en: "In my final year, over two full semesters: I did the research, designed the home screen, the characters, the games and the mindfulness experience, matched each feeling to its colour from my research, and built the backend for my screens. The app was tested with 6 students." },
       href: "work/mishkat", hrefLabel: { ar: "دراسة حالة مِشكاة", en: "Read the Mishkat case study" } },
     { when: { ar: "28 يونيو 2026", en: "28 June 2026" }, t: { ar: "التخرّج", en: "Graduation" },
       d: { ar: "بكالوريوس تفاعل الإنسان مع الحاسب من جامعة أم القرى، بمعدل 3.59 من 4.00 ومرتبة الشرف الثانية.", en: "B.Sc. in Human-Computer Interaction, Umm Al-Qura University, GPA 3.59/4.00 with Second Honors." } },
