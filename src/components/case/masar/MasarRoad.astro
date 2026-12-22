@@ -1,0 +1,198 @@
+---
+/**
+ * Masar: the project page as one road the visitor drives, from night to morning.
+ * Pictures (public/img/projects/masar/road) hold no text except the project's name; every sign, question and panel is real text.
+ * Without JavaScript everything is readable in order; masar-road.ts adds the driving, the lanes, the turning signs and the stops.
+ *   road-data.ts   copy, weeks and lessons, quiz, icons
+ *   road.json      where signs, lanes, lights and the car sit in each picture, in % (written by the picture renderer)
+ */
+import { CASES } from "../../../data/cases";
+import { type Locale, localePath, withBase } from "../../../lib/i18n";
+import { WEEKS, QUIZ, DAYS, STOPS, ICON, STOP_ICON, DEC_ICON } from "./road-data";
+import R from "./road.json";
+import "./masar-road.css";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const d = CASES.masar;
+const L = (x: { ar: string; en: string }) => x[locale];
+const s = (a: string, e: string) => (ar ? a : e);
+const IMG = withBase("/img/projects/masar/road");
+const pc = (n: number) => `${Math.round(n * 100) / 100}%`;
+type Box = { x: number; y: number; w: number; h: number; r?: number };
+const at = (a: Box, b: Box) => `--dx:${pc(a.x)};--dy:${pc(a.y)};--dw:${pc(a.w)};--dh:${pc(a.h)};--dr:${a.r ?? 0}deg;--px:${pc(b.x)};--py:${pc(b.y)};--pw:${pc(b.w)};--ph:${pc(b.h)};--pr:${b.r ?? 0}deg`;
+// Lanes are stored left to right; reading order starts on the right in Arabic.
+const lane = (i: number) => (ar ? 2 - i : i);
+const poly = (p: number[][]) => p.map((q) => q.join(",")).join(" ");
+const facts = [
+  { n: "16", t: s("أسبوعًا", "weeks"), u: "" },
+  { n: "48", t: s("درسًا", "lessons"), u: s("ثلاثة كل أسبوع", "three a week") },
+  { n: "84", t: s("سؤالًا", "questions"), u: s("48 للدروس و36 للمراجعة", "48 for lessons, 36 for review") },
+  { i: "off", t: s("يعمل دون اتصال", "Works offline"), u: s("وبياناته على الجهاز", "and keeps its data on the device") },
+];
+const signals = d.checked ?? [];
+const signalValue = [s("6 من 6", "6 of 6"), s("28 من 28", "28 of 28"), s("ناجح", "Pass")];
+---
+<article class="mr" data-masar-road data-locale={locale} data-img={IMG}>
+  {/* 1. The road at night: scrolling drives forward */}
+  <section class="mr-hero" data-hero>
+    <div class="mr-sticky">
+      <picture>
+        <source media="(min-width: 700px)" srcset={`${IMG}/hero-d-${locale}.webp`} width="1800" height="1100" />
+        <img class="mr-bg" src={`${IMG}/hero-p-${locale}.webp`} width="780" height="1560" alt="" fetchpriority="high" decoding="async" />
+      </picture>
+      <canvas class="mr-bg mr-canvas" data-drive aria-hidden="true"></canvas>
+      <div class="container-wide mr-hero-in" data-hero-text>
+        <a class="mr-back" href={localePath(locale, "work")}>{s("كل الأعمال", "All work")}</a>
+        <div class="mr-intro">
+          <h1 class="sr-only">{L(d.title)}</h1>
+          <p class="mr-lede">{s("موقع عربي شخصي لمذاكرة القيادة النظرية في السعودية، بمسار من 16 أسبوعًا وأسئلة تقييم ومراجعة.", "A personal Arabic site for studying Saudi driving theory, with a 16-week path and assessment and review questions.")}</p>
+          <ul class="mr-chips" role="list">{[...d.chips.map(L), L(d.status)].map((c) => <li>{c}</li>)}</ul>
+          <a class="mr-btn" href={d.live} target="_blank" rel="noopener">{s("جرّب المشروع", "Try the project")}<span aria-hidden="true">↗</span><span class="sr-only">{s("، يفتح في نافذة جديدة", ", opens in a new tab")}</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mr-facts" aria-label={s("المشروع بالأرقام", "The project in numbers")}>
+    <ul class="container-wide" role="list">
+      {facts.map((f) => <li>
+        {f.n ? <b dir="ltr">{f.n}</b> : <svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[f.i!]} />}
+        <span class="mr-fact"><strong>{f.t}</strong>{f.u && <small>{f.u}</small>}</span>
+      </li>)}
+    </ul>
+  </section>
+
+  {/* 2. Three lanes: choosing one is the answer */}
+  <section class="mr-sec mr-quiz" aria-labelledby="demo-h" data-quiz>
+    <div class="container-wide mr-head">
+      <div><h2 id="demo-h">{s("ثلاثة أسئلة من المشروع", "Three questions from the project")}</h2><p>{s("اختيار المسار هو الإجابة.", "Choosing a lane is the answer.")}</p></div>
+      <div class="mr-score">
+        <p><strong data-of>{s("السؤال 1 من 3", "Question 1 of 3")}</strong><span>{s("أسئلة تدريب، وليست من الاختبار الرسمي", "Practice questions, not from the official exam")}</span></p>
+        <div class="mr-ring" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" /><circle class="on" cx="30" cy="30" r="25" pathLength="3" data-ring /></svg><span dir="ltr" data-count>0/3</span></div>
+      </div>
+    </div>
+    <div class="mr-stage mr-stage-quiz" data-quiz-stage>
+      <picture><source media="(min-width: 700px)" srcset={`${IMG}/quiz-d.webp`} width="1800" height="1125" /><img class="mr-bg" src={`${IMG}/quiz-p.webp`} width="780" height="1600" alt="" loading="lazy" decoding="async" /></picture>
+      {(["d", "p"] as const).map((v) => <svg class={`mr-lanes only-${v}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{[0, 1, 2].map((i) => <polygon points={poly(R.quiz[v].lanes[lane(i)])} data-lane={i} />)}</svg>)}
+      <div class="mr-mirror" style={at(R.quiz.d.mirror, R.quiz.p.mirror)} aria-hidden="true"><span data-mirror></span></div>
+      <div class="mr-qs">
+        {QUIZ.map((q, i) => <div class:list={["mr-q", { "is-now": i === 0 }]} data-q={i} data-c={q.c} role="group" aria-labelledby={`mq-${i}`}>
+          <h3 id={`mq-${i}`} data-qt tabindex="-1">{L(q.q)}</h3>
+          <div class="mr-opts">{q.o.map((o, k) => <button type="button" class="mr-sign mr-opt" data-k={k} style={at(R.quiz.d.signs[lane(k)], R.quiz.p.signs[lane(k)])}><span class="mr-mk" aria-hidden="true"><svg class="mr-ic ok" viewBox="0 0 24 24" set:html={ICON.ok} /><svg class="mr-ic no" viewBox="0 0 24 24" set:html={ICON.no} /></span><span>{L(o)}</span></button>)}</div>
+          <p class="mr-why" data-why><strong>{s("الإجابة: ", "Answer: ")}<span>{L(q.o[q.c])}</span></strong> <span data-w>{L(q.w)}</span></p>
+        </div>)}
+      </div>
+      <div class="mr-say" data-say hidden><p data-say-t></p><button type="button" class="mr-btn" data-next>{s("التالي", "Next")}</button></div>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </div>
+    {!ar && <p class="container-wide mr-note">Translated from the project’s Arabic questions.</p>}
+  </section>
+
+  {/* 3. Decision signs: each turns to show its reason */}
+  <section class="mr-sec mr-dec" aria-labelledby="dec-h" data-dec>
+    <picture><source media="(min-width: 700px)" srcset={`${IMG}/dec-d.webp`} width="1800" height="950" /><img class="mr-bg" src={`${IMG}/dec-p.webp`} width="780" height="1640" alt="" loading="lazy" decoding="async" /></picture>
+    <div class="container-wide mr-dec-in">
+      <div class="mr-head"><div><h2 id="dec-h">{s("القرارات", "Decisions")}</h2><p>{s("كل لوحة تدور، وسبب القرار في ظهرها.", "Every sign turns, with the reason on its back.")}</p></div></div>
+      <ol class="mr-signs" role="list">
+        {d.decisions.map((x, i) => <li data-turn>
+          <div class="mr-card">
+            <div class="mr-face"><span class="mr-no" dir="ltr">{`0${i + 1}`}</span><svg class="mr-ic mr-rt" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.turn} /><svg class="mr-ic mr-pic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[DEC_ICON[i]]} /><h3>{L(x.t)}</h3></div>
+            <span class="mr-edge" aria-hidden="true"></span>
+            <div class="mr-face mr-rear"><p>{L(x.d)}</p></div>
+          </div>
+          <button type="button" class="mr-hit" aria-pressed="false" aria-label={s(`سبب القرار: ${x.t.ar}`, `Reason: ${x.t.en}`)} hidden></button>
+        </li>)}
+      </ol>
+      <p class="mr-cap" data-cap aria-hidden="true" hidden></p>
+    </div>
+  </section>
+
+  {/* 4. The project's journey: a car that stops six times */}
+  <section class="mr-sec mr-road" aria-labelledby="mr-journey-h" data-road>
+    <div class="container-wide mr-head"><div><h2 id="mr-journey-h">{s("رحلة المشروع، خطوة بخطوة", "The project’s journey, step by step")}</h2></div></div>
+    <div class="mr-stage mr-stage-road">
+      <picture><source media="(min-width: 700px)" srcset={`${IMG}/road-d.webp`} width="1800" height="1125" /><img class="mr-bg" src={`${IMG}/road-p.webp`} width="780" height="1520" alt="" loading="lazy" decoding="async" /></picture>
+      <div class="mr-car" data-car aria-hidden="true"></div>
+      <div class="mr-stops" role="group" aria-label={s("محطات الرحلة", "Stops on the journey")} data-stops hidden>
+        {STOPS.map((x, i) => <button type="button" class="mr-sign mr-stop" data-go={i} aria-current={i === 0 ? "step" : undefined} style={at(R.road.d[i], R.road.p[i])}><span class="mr-no" dir="ltr">{`0${i + 1}`}</span><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[STOP_ICON[i]]} /><span>{L(x.s)}</span></button>)}
+      </div>
+    </div>
+    <div class="mr-panels" data-panels>
+      {STOPS.map((x, i) => <section class:list={["mr-panel", { "is-now": i === 0 }]} data-panel={i} aria-labelledby={`mr-p${i}`}>
+        <h3 id={`mr-p${i}`} tabindex="-1"><span dir="ltr">{`0${i + 1}`}</span>{L(x.h)}</h3>
+        {i === 0 && <div data-weeks>
+          <div class="mr-wk" role="group" aria-label={s("أسابيع المسار", "Weeks of the path")}>{WEEKS.map((w, k) => <button type="button" data-w={k} aria-pressed={k === 0 ? "true" : "false"} aria-label={s(`الأسبوع ${k + 1}: ${w.t.ar}`, `Week ${k + 1}: ${w.t.en}`)}>{k + 1}</button>)}</div>
+          <div aria-live="polite">{WEEKS.map((w, k) => <div class="mr-wl" data-wl={k} hidden={k !== 0}><p class="mr-wt">{L(w.t)}</p><ul role="list">{w.l.map((l) => <li><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.book} />{L(l)}</li>)}</ul></div>)}</div>
+        </div>}
+        {i === 1 && <div data-review>
+          <p class="mr-ex">{L(QUIZ[0].q)}</p>
+          <p class="mr-line"><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.ok} />{L(QUIZ[0].o[QUIZ[0].c])}</p>
+          <p class="mr-line soft"><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.why} />{L(QUIZ[0].w)}</p>
+          <p class="mr-sub" id="mr-days">{s("كم يومًا وتعود للمراجعة؟", "Days until it comes back for review")}</p>
+          <ol class="mr-days" role="list" aria-labelledby="mr-days">{DAYS.map((n, k) => <li data-day={k} class:list={{ on: k === 0 }}>{n}</li>)}</ol>
+          <div class="mr-two" data-review-btns hidden><button type="button" data-right><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.ok} />{s("إجابة صحيحة", "Right answer")}</button><button type="button" data-wrong><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.no} />{s("إجابة خطأ", "Wrong answer")}</button></div>
+          <p class="mr-sub" aria-live="polite" data-day-t>{s("تعود بعد يوم واحد.", "It comes back after 1 day.")}</p>
+        </div>}
+        {i === 2 && <div class="mr-ren" data-ren>
+          <p class="mr-old"><span class="sr-only">{s("الاسم السابق: ", "Old label: ")}</span><s>{s("ثبات أولي", "Initial consolidation")}</s></p>
+          <svg class="mr-ic mr-dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5.500 13.500L12 20l6.500-6.500" /></svg>
+          <p class="mr-new"><span class="sr-only">{s("الاسم الحالي: ", "New label: ")}</span>{s("إجابات صحيحة متكررة", "Repeated correct answers")}</p>
+          <p class="mr-sub">{s("الاسم يصف ما حدث، ولا يدّعي إتقانًا.", "It says what happened and does not claim mastery.")}</p>
+          <button type="button" class="mr-small" data-ren-btn hidden>{s("عرض التغيير مرة ثانية", "Play the change again")}</button>
+        </div>}
+        {i === 3 && <div class="mr-devc" data-net>
+          <div class="mr-phone" aria-hidden="true"><small>{s("الأسبوع 8", "Week 8")}</small><b>{L(WEEKS[7].t)}</b><i></i><i></i><i></i></div>
+          <div>
+            <button type="button" class="mr-switch" role="switch" aria-checked="true" data-net-btn hidden><span>{s("الإنترنت", "Internet")}</span><i aria-hidden="true"></i></button>
+            <p class="mr-line" aria-live="polite"><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.off} data-net-i /><span data-net-t>{s("مقطوع، والدرس مفتوح", "Off, and the lesson stays open")}</span></p>
+            <ul role="list">{[s("التقدّم", "Progress"), s("الملاحظات", "Notes"), s("ملفات PDF الشخصية", "Personal PDFs")].map((x) => <li><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.ok} />{x}</li>)}</ul>
+            <p class="mr-sub">{s("كلها تبقى على الجهاز، والموقع يُثبَّت كتطبيق.", "All stay on the device, and the site installs as an app.")}</p>
+          </div>
+        </div>}
+        {i === 4 && <div data-run>
+          {[[L(signals[0].t), 6], [L(signals[1].t), 28]].map(([n, k]) => <div class="mr-run"><p><span>{n}</span><b dir="ltr"><span data-n>{k}</span> / {k}</b></p><div aria-hidden="true">{Array.from({ length: Number(k) }, () => <i class="on"></i>)}</div></div>)}
+          <button type="button" class="mr-small" data-run-btn hidden>{s("إعادة عرض النتيجة المسجّلة", "Replay the recorded result")}</button>
+        </div>}
+        {i === 5 && <ul class="mr-plan" role="list">{d.grid.planned.map((x, k) => <li><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[k ? "sync" : "ppl"]} />{L(x)}</li>)}</ul>}
+        <p class="mr-src"><span>{s("المصدر: ", "Source: ")}{L(x.src)}</span><span>{L(x.limit)}</span></p>
+      </section>)}
+      <div class="mr-ctrl" data-ctrl hidden>
+        <button type="button" data-prev aria-label={s("المحطة السابقة", "Previous stop")}><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.fwd} /></button>
+        <span dir="ltr" data-at>1 / 6</span>
+        <button type="button" data-fwd aria-label={s("المحطة التالية", "Next stop")}><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.fwd} /></button>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Morning: every passed check turns its light green */}
+  <section class="mr-sec mr-chk" aria-labelledby="chk-h" data-chk>
+    <div class="container-wide mr-head"><div><h2 id="chk-h">{s("ما فُحص فعلًا", "What was checked")}</h2></div></div>
+    <div class="mr-stage mr-stage-chk">
+      <picture><source media="(min-width: 700px)" srcset={`${IMG}/chk-r-d.webp`} width="1800" height="1075" /><img class="mr-bg" src={`${IMG}/chk-r-p.webp`} width="780" height="1120" alt="" loading="lazy" decoding="async" /></picture>
+      {[0, 1, 2].map((i) => <picture class="mr-go is-go" data-light={i} style={`--dc:${R.chk.d[lane(i)]};--pc:${R.chk.p[lane(i)]}`}><source media="(min-width: 700px)" srcset={`${IMG}/chk-g-d.webp`} /><img class="mr-bg" src={`${IMG}/chk-g-p.webp`} alt="" loading="lazy" decoding="async" /></picture>)}
+      <ul class="mr-res" role="list">
+        {signals.map((c, i) => <li style={`--dx:${pc(R.chk.dx[lane(i)])}`} data-res={i} class="is-go"><span>{L(c.t)}</span><strong>{signalValue[i]}</strong></li>)}
+      </ul>
+    </div>
+    <p class="container-wide mr-note">{s("اختبار المتصفح يشمل عيّنات تباين في الوضع الفاتح والعمل دون اتصال.", "The browser test includes light-mode contrast samples and offline loading.")}</p>
+  </section>
+
+  {/* 6. Done, limits, next */}
+  <section class="mr-sec mr-end" aria-labelledby="st-h">
+    <div class="container-wide">
+      <h2 id="st-h">{s("المنجز والخطوة التالية", "What is done and what is next")}</h2>
+      <div class="mr-three">
+        {[[s("المنجز", "Done"), d.grid.built, "ok"], [L(d.grid.draftLabel), d.grid.draft, "mark"], [s("الخطوة التالية", "Next"), d.grid.planned, ""]].map(([h, l, ic], j) => <div class:list={{ dash: j === 2 }}><h3>{h as string}</h3><ul role="list">{(l as { ar: string; en: string }[]).map((x, k) => <li><svg class="mr-ic" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON[(ic as string) || (k ? "sync" : "ppl")]} />{L(x)}</li>)}</ul></div>)}
+      </div>
+      <div class="mr-last">
+        <a class="mr-btn" href={d.live} target="_blank" rel="noopener">{s("جرّب المشروع", "Try the project")}<span aria-hidden="true">↗</span><span class="sr-only">{s("، يفتح في نافذة جديدة", ", opens in a new tab")}</span></a>
+        <p><strong>{L(d.facts[3].v)}{s(".", ".")}</strong><span>{L(d.facts[1].k)}: {L(d.facts[1].v)}</span></p>
+      </div>
+    </div>
+  </section>
+</article>
+<script>
+  import { initMasarRoad } from "./masar-road";
+  document.addEventListener("astro:page-load", initMasarRoad);
+</script>

@@ -1,15 +1,14 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import CaseLayout from "../../../components/case/CaseLayout.astro";
-import MasarQuiz from "../../../components/case/MasarQuiz.astro";
+import MasarRoad from "../../../components/case/masar/MasarRoad.astro";
+import NextProject from "../../../components/case/NextProject.astro";
 import { CASES } from "../../../data/cases";
-import { type Locale, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const data = CASES.masar;
 ---
 <Base locale={locale} title={`${data.title[locale]}: ${locale === "ar" ? "موقع لمذاكرة القيادة النظرية" : "a driving-theory study site"}`} description={data.lede[locale]} path="/work/masar">
-  <CaseLayout locale={locale} data={data} demoTitle={{ ar: "تجربة تفاعلية: ثلاثة أسئلة من المشروع", en: "Try it: three questions from the project" }}>
-    <MasarQuiz locale={locale} />
-  </CaseLayout>
+  <MasarRoad locale={locale} />
+  <NextProject locale={locale} slug="masar" />
 </Base>
