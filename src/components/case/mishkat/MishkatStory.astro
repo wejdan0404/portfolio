@@ -1,0 +1,156 @@
+---
+/**
+ * Opening story of the Mishkat page: the night before an exam, in six scenes that follow the scroll.
+ * One set of 15 study papers (one per interview) runs through all of them: it flies around the phone, breathes,
+ * turns into the smiling-face game, becomes the 1-to-5 scale, then settles on the book beside the research numbers.
+ * The student is an invented example and is labelled so. Screens, colours, feelings and counts follow the built app.
+ * Without JavaScript the six scenes read as plain text (see <noscript>). Logic: story.ts. Styles: story.css.
+ */
+import type { Locale } from "../../../lib/i18n";
+import { withBase, localePath } from "../../../lib/i18n";
+import Icon from "../../ui/Icon.astro";
+import "./story.css";
+export interface Props { locale: Locale; name: string; kicker: string; lede: string; back: string; live: string; liveSr: string }
+const { locale, name, kicker, lede, back, live, liveSr } = Astro.props;
+const ar = locale === "ar";
+const img = (f: string) => withBase(`/img/projects/mishkat/story/${f}.webp`);
+const LIVE = "https://www.mishkat.us/";
+
+// key, name, colour in the app, activity it leads to (same pairs as MoodMap.astro)
+const moods = ar ? [
+  ["excited", "متحمس", "#fee388", "جلسة تركيز"], ["happy", "سعيد", "#7ce2ab", "مساحة التدوين"], ["relaxed", "مسترخي", "#89dad3", "فعّل حواسك"],
+  ["calm", "هادئ", "#8fceff", "جلسة تركيز"], ["bored", "ملول", "#fdb328", "لعبة الوجه المبتسم"], ["sad", "حزين", "#5ab4fd", "مساحة التدوين"],
+  ["annoyed", "منزعج", "#fda8a1", "افهم شعورك"], ["stressed", "متوتر", "#a29bdc", "أطفئ الضغط"], ["neutral", "محايد", "#b4b6bd", "اسأل مِشكاة"],
+] : [
+  ["excited", "Excited", "#fee388", "Focus session"], ["happy", "Happy", "#7ce2ab", "Journaling space"], ["relaxed", "Relaxed", "#89dad3", "Wake your senses"],
+  ["calm", "Calm", "#8fceff", "Focus session"], ["bored", "Bored", "#fdb328", "Smiling-face game"], ["sad", "Sad", "#5ab4fd", "Journaling space"],
+  ["annoyed", "Annoyed", "#fda8a1", "Understand your feeling"], ["stressed", "Stressed", "#a29bdc", "Release the pressure"], ["neutral", "Neutral", "#b4b6bd", "Ask Mishkat"],
+];
+const t = ar ? {
+  label: "قصة: الليلة التي قبل الاختبار", skip: "إلى تفاصيل المشروع", scenes: "مشاهد القصة",
+  names: ["ليلة الاختبار", "كيف مزاجك الآن؟", "أطفئ الضغط", "الوجه المبتسم", "افهم شعورك", "يرجع إلى كتابه"],
+  s0: "<b>الليلة التي قبل الاختبار.</b> الكتاب مفتوح، والأفكار أكثر من الصفحات. يفتح الطالب مِشكاة.", start: "بداية القصة", note: "الطالب في القصة شخصية متخيَّلة.",
+  h1: "شعور واحد يلوّن المكان", s1: "تسعة مشاعر، ولكل شعور لونه. يختار الطالب <b>«متوتر»</b>، ولكل اختيار آخر لون ونشاط.", leads: "يقود إلى", n1: "خطوته التالية",
+  h2: "خطوة واحدة تكفي", s2: "يقترح له التطبيق <b>«أطفئ الضغط»</b>: شهيق، ثم حبس، ثم زفير. والأوراق حوله تتنفّس معه.", n2: "استراحة لعب",
+  h3: "أين الوجه المبتسم؟", s3: "أوراقه نفسها صارت لعبة. ثلاث جولات بلا خسارة، تدرّب الانتباه على الإشارة الإيجابية.", won: "أحسنت", again: "جولة جديدة", n3: "المشهد التالي", rounds: "{n} من 3 جولات",
+  h4: "يفهم شعوره", s4: "يحدّد مكانه في جسمه، ثم شدّته، ثم ما يحتاجه الآن. و<b>«ما أدري»</b> إجابة صحيحة.", n4: "نهاية القصة",
+  h5: "ثم يرجع إلى كتابه", s5: "خلف كل مشهد قرار من بحثي:", f1: "مقابلة مع طلبة موهوبين، بعدد الأوراق في هذه القصة.", f2: "ردًا معتمدًا على الاستبانة.", f3: "إتمام المهام، من التصميم القديم إلى الجديد.", to: "إلى",
+  lim: "حدود الاختبار", limT: "اختُبرت سهولة الاستخدام مع ست مستخدمات. ولم يُقَس أثر التطبيق على العافية.", again5: "القصة من البداية",
+  homeAlt: "الشاشة الرئيسية في مِشكاة، أعلاها بطاقة «كيف مزاجك الآن؟»", moodsLabel: "المشاعر التسعة", appNote: "",
+} : {
+  label: "A story: the night before the exam", skip: "To the project details", scenes: "Story scenes",
+  names: ["The night before", "How is your mood now?", "Release the pressure", "Smiling face", "Understand your feeling", "Back to the book"],
+  s0: "<b>The night before the exam.</b> The book is open, and there are more thoughts than pages. The student opens Mishkat.", start: "Start the story", note: "The student in this story is an invented example.",
+  h1: "One feeling colours the room", s1: "Nine feelings, each with its own colour. The student picks <b>“Stressed”</b>; every other choice has its own colour and activity.", leads: "leads to", n1: "The next step",
+  h2: "One step is enough", s2: "The app suggests <b>“Release the pressure”</b>: breathe in, hold, breathe out. The papers around the phone breathe along.", n2: "A play break",
+  h3: "Where is the smiling face?", s3: "The same papers are now a game. Three rounds with no losing, training attention on the positive cue.", won: "Well done", again: "New game", n3: "Next scene", rounds: "{n} of 3 rounds",
+  h4: "Understanding the feeling", s4: "Where it sits in the body, then how strong it is, then what would help now. <b>“I don’t know”</b> is a valid answer.", n4: "End of the story",
+  h5: "Then back to the book", s5: "Behind every scene is a decision from my research:", f1: "interviews with gifted students, one for each paper in this story.", f2: "validated survey responses.", f3: "task completion, from the old design to the new one.", to: "to",
+  lim: "Limits of the test", limT: "Ease of use was tested with six users. The app’s effect on well-being was not measured.", again5: "Story from the start",
+  homeAlt: "Mishkat’s home screen in Arabic, with the “How is your mood now?” card at the top", moodsLabel: "The nine feelings", appNote: "The app is in Arabic; its words are translated here.",
+};
+// Words shown on the drawn app screens (as in the app; translated on the English page).
+const app = ar ? {
+  mood: "كيف مزاجك الآن؟", breath: "أطفئ الضغط", round: "الجولة {n} من 4", phases: ["شهيق", "حبس", "زفير"], pause: "إيقاف مؤقت", resume: "متابعة",
+  feel: "افهم شعورك", steps: ["مكانه", "شدّته", "احتياجك"], where: "وين تحس أثره في جسمك؟", parts: ["الرأس", "الحلق", "الكتفين", "الصدر", "البطن", "اليدين", "ما أدري"],
+  strong: "قد إيش الشعور قوي؟", scale: "1 يعني خفيف، 5 يعني قوي.", of5: "{n} من 5", need: "وش تحتاج الآن؟", sum: "يظهر في: {p}، والقوة {n} من 5", needs: ["أهدأ شوي", "آخذ بريك", "أكلم شخص", "أكمل يومي"], next: "التالي", done: "إتمام التمرين",
+  faces: { yellow: "وجه مبتسم", red: "وجه غاضب", green: "وجه مشمئز", orange: "وجه متفاجئ", blue: "وجه حزين", purple: "وجه خائف" },
+} : {
+  mood: "How is your mood now?", breath: "Release the pressure", round: "Round {n} of 4", phases: ["Breathe in", "Hold", "Breathe out"], pause: "Pause", resume: "Resume",
+  feel: "Understand your feeling", steps: ["Where", "Strength", "Your need"], where: "Where do you feel it?", parts: ["Head", "Throat", "Shoulders", "Chest", "Stomach", "Hands", "I don’t know"],
+  strong: "How strong is it?", scale: "1 is light, 5 is strong.", of5: "{n} of 5", need: "What do you need now?", sum: "Felt in: {p}. Strength {n} of 5", needs: ["Calm down a little", "Take a break", "Talk to someone", "Carry on with my day"], next: "Next", done: "Finish",
+  faces: { yellow: "Smiling face", red: "Angry face", green: "Disgusted face", orange: "Surprised face", blue: "Sad face", purple: "Scared face" },
+};
+const subjects = ar ? ["رياضيات", "فيزياء", "مراجعة", "", "كيمياء", "الاختبار"] : ["Maths", "Physics", "Revision", "", "Chemistry", "Exam"];
+
+// Study notes drawn on the papers.
+const S = 'fill="none" stroke="#6172b5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const ln = (y: number, a: number, b: number) => `<path d="M${a} ${y}H${b}" stroke="#c3cfe6" stroke-width="3.5" stroke-linecap="round"/>`;
+const tx = (s: string, y: number, z = 17, c = "#2b3358") => `<text x="60" y="${y}" font-size="${z}" font-weight="600" fill="${c}" text-anchor="middle">${s}</text>`;
+const notes = [
+  tx(subjects[0], 28) + `<path d="M20 124V48M20 124H102" ${S}/><path d="M24 118C48 116 54 58 98 54" ${S} style="stroke:#9bc4ee"/>`,
+  tx(subjects[1], 28) + `<circle cx="60" cy="86" r="7" fill="#6172b5"/>` + [0, 60, 120].map((r) => `<ellipse cx="60" cy="86" rx="40" ry="15" transform="rotate(${r} 60 86)" ${S}/>`).join(""),
+  tx(subjects[2], 28) + [54, 80, 106, 132].map((y, i) => `<rect x="88" y="${y - 9}" width="15" height="15" rx="4" ${S}/>${i < 1 ? `<path d="M91 ${y - 2}l4 4 7-8" ${S}/>` : ""}${ln(y, 20, 76)}`).join(""),
+  `<g direction="ltr">${tx("2x + 5 = 17", 44, 16)}${tx("x = ?", 82, 24, "#6172b5")}</g>${ln(112, 22, 98)}${ln(130, 42, 98)}`,
+  tx(subjects[4], 28) + `<path d="M50 48v26L26 122a8 8 0 0 0 7 12h54a8 8 0 0 0 7-12L70 74V48M44 48h32M38 104h44" ${S}/>`,
+  tx(subjects[5], 58) + tx("8:00", 96, 30, "#6172b5") + `<path d="M22 108c24 8 54 8 76-2" ${S}/>`,
+];
+const page = Array.from({ length: 8 }, (_, k) => ln(44 + k * 28, k % 4 === 3 ? 100 : 34, 196)).join("");
+const data = { ar, moods, app, rounds: t.rounds, won: t.won, ask: t.h3, img: withBase("/img/projects/mishkat/story/") };
+---
+<section class="ms" data-ms aria-label={t.label}>
+  <div class="ms-stage" data-ms-stage>
+    <div class="ms-flood" data-ms-flood></div>
+    <a class="ms-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{back}</a>
+
+    <div class="ms-words">
+      <div class="ms-say on" data-s="0">
+        <p class="ms-kick"><Icon name="star" size={12} />{kicker}</p>
+        <h1 transition:name="title-mishkat">{name}</h1>
+        <p>{lede}</p>
+        <p set:html={t.s0} />
+        <div class="ms-row"><button class="ms-go" type="button" data-next>{t.start}</button><a class="ms-ghost" href={LIVE} target="_blank" rel="noopener">{live}<span aria-hidden="true">↗</span><span class="sr-only">{liveSr}</span></a></div>
+        <p class="ms-small ms-opt">{t.note}</p>
+      </div>
+      <div class="ms-say" data-s="1">
+        <h2 tabindex="-1">{t.h1}</h2><p set:html={t.s1} />
+        <div class="ms-leads" aria-live="polite"><img data-ms-lface src={img("f-stressed")} width="40" height="40" alt="" /><p><span data-ms-lname>{moods[7][1]}</span> {t.leads}<br /><strong data-ms-lact>{moods[7][3]}</strong></p></div>
+        <button class="ms-go" type="button" data-next>{t.n1}</button>
+      </div>
+      <div class="ms-say" data-s="2"><h2 tabindex="-1">{t.h2}</h2><p set:html={t.s2} /><button class="ms-go" type="button" data-next>{t.n2}</button></div>
+      <div class="ms-say" data-s="3">
+        <h2 tabindex="-1" data-ms-gh aria-live="polite">{t.h3}</h2><p>{t.s3}</p>
+        <div class="ms-dots" data-ms-dots role="img" aria-label={t.rounds.replace("{n}", "0")}><i></i><i></i><i></i></div>
+        <div class="ms-row"><button class="ms-go" type="button" data-next>{t.n3}</button><button class="ms-ghost" type="button" data-ms-again hidden>{t.again}</button></div>
+      </div>
+      <div class="ms-say" data-s="4"><h2 tabindex="-1">{t.h4}</h2><p set:html={t.s4} /><button class="ms-go" type="button" data-next>{t.n4}</button></div>
+      <div class="ms-say" data-s="5">
+        <h2 tabindex="-1">{t.h5}</h2><p>{t.s5}</p>
+        <ul class="ms-facts" role="list">
+          <li><strong>15</strong><span>{t.f1}</span></li>
+          <li><strong>287</strong><span>{t.f2}</span></li>
+          <li><strong class="ms-two"><span>68%</span><svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={t.to}><path d="M19 7H1M7 1 1 7l6 6" /></svg><span>92%</span></strong><span>{t.f3}</span></li>
+        </ul>
+        <details><summary>{t.lim}</summary><p>{t.limT}</p></details>
+        <div class="ms-row"><a class="ms-go" href="#mk-made-h" data-ms-skip>{t.skip}</a><button class="ms-ghost" type="button" data-ms-restart>{t.again5}</button></div>
+      </div>
+    </div>
+
+    <div class="ms-world" data-ms-world><div class="ms-cam" data-ms-cam>
+      <div class="ms-obj ms-book" data-ms-book aria-hidden="true"><div class="ms-cover"></div><div class="ms-pg l"><svg viewBox="0 0 230 300" set:html={page} /></div><div class="ms-pg r"><svg viewBox="0 0 230 300" set:html={page} /></div></div>
+      <div class="ms-obj ms-phone" data-ms-phone>
+        <div class="ms-side" style="transform:translateZ(-9px)"></div><div class="ms-side" style="transform:translateZ(-3px)"></div><div class="ms-side" style="transform:translateZ(3px)"></div>
+        <div class="ms-face"><div class="ms-scr">
+          <div class="ms-app ms-home on" data-app="0 5"><img src={withBase("/img/projects/mishkat/app/home-main@2x.webp")} width="786" height="1704" alt={t.homeAlt} /></div>
+          <div class="ms-app ms-mood" data-app="1">
+            <p class="ms-t">{app.mood}</p>
+            <div class="ms-big"><div class="ms-halo"><img data-ms-mface src={img("f-stressed")} width="92" height="92" alt="" /></div><b data-ms-mname>{moods[7][1]}</b></div>
+            <div class="ms-pick" data-ms-pick role="group" aria-label={t.moodsLabel}>{moods.map((m, i) => <button type="button" data-m={i} aria-label={m[1]} aria-pressed={i === 7 ? "true" : "false"}><img src={img(`f-${m[0]}`)} width="32" height="32" alt="" loading="lazy" /></button>)}</div>
+          </div>
+          <div class="ms-app ms-breath" data-app="2">
+            <p class="ms-t">{app.breath}</p><span class="ms-pill" data-ms-bround>{app.round.replace("{n}", "1")}</span>
+            <div class="ms-ring" aria-hidden="true"><i data-ms-bcirc></i><b data-ms-bnum>4</b></div>
+            <p class="ms-t" data-ms-bname>{app.phases[0]}</p><button class="ms-pbtn" type="button" data-ms-bbtn>{app.pause}</button>
+          </div>
+          <div class="ms-app ms-feel" data-app="4"><p class="ms-t">{app.feel}</p><div class="ms-bar" data-ms-fbar></div><div class="ms-card" data-ms-fcard></div><button class="ms-pbtn" type="button" data-ms-fbtn>{app.next}</button></div>
+        </div></div>
+      </div>
+      {Array.from({ length: 15 }, (_, i) => <div class="ms-obj ms-sheet" data-ms-sheet role="button" tabindex="-1" aria-hidden="true"><span class="ms-fl"><span class="ms-f"><svg viewBox="0 0 120 154" aria-hidden="true" set:html={notes[i % 6]} /></span><span class="ms-b"><img alt="" width="106" height="106" /></span></span></div>)}
+    </div></div>
+
+    {t.appNote && <p class="ms-appnote" data-ms-appnote>{t.appNote}</p>}
+    <a class="ms-skip" href="#mk-made-h" data-ms-skip>{t.skip}</a>
+    <nav class="ms-nav" data-ms-nav aria-label={t.scenes}>{t.names.map((n, i) => <button type="button" data-g={i} aria-label={n} title={n}><i></i></button>)}</nav>
+  </div>
+  {t.names.map(() => <div class="ms-step" data-ms-step></div>)}
+  <script type="application/json" data-ms-data set:html={JSON.stringify(data)} />
+</section>
+<noscript><style>
+  .ms .ms-stage{position:relative;height:auto;margin-block-end:0;padding:calc(var(--header-h) + 60px) 24px 40px}.ms .ms-words{position:static;display:grid;width:auto;max-width:640px;margin:0 auto;gap:48px}
+  .ms .ms-say{grid-area:auto;opacity:1;visibility:visible;translate:none}.ms .ms-world,.ms .ms-nav,.ms .ms-step,.ms .ms-skip,.ms .ms-appnote,.ms button,.ms .ms-dots{display:none}.ms .ms-stage{--ink:#fff;--soft:#c9cfdd;--fact:#bedaf7}
+</style></noscript>
+<script>
+  import { initStory } from "./story";
+  document.addEventListener("astro:page-load", initStory);
+  initStory();
+</script>
