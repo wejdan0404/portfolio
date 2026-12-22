@@ -18,7 +18,7 @@ const DEFAULT_ORDER = ["mishkat", "arcadea", "rafiq", "wraf", "vui", "petcare"];
 
 export async function getStaticPaths() {
   // Featured case studies have their own static routes (DSN-02); keep them out of the legacy template.
-  const all = (await getCollection("case-studies")).filter((e) => !["rafiq", "masar", "wejdan-studio", "mishkat", "arcadea", "vui", "wraf"].includes(e.data.slug));
+  const all = (await getCollection("case-studies")).filter((e) => !["rafiq", "masar", "wejdan-studio", "mishkat", "arcadea", "vui", "wraf", "nusuk-accessibility"].includes(e.data.slug));
   all.sort((a, b) => {
     const oa = typeof (a.data as any).order === "number"
       ? (a.data as any).order
@@ -83,10 +83,6 @@ const SEO_DESC: Record<string, { ar: string; en: string }> = {
   wraf: {
     ar: "ورف تطبيق لمجتمع الشاي: صمّمت واجهات المتجر والوصفات ونماذجها، وحلّلت ملاحظات الاختبار مع سبعة مشاركين، ثم أعدت تصميمه في 2026 تطبيقًا تفاعليًا يمكن تجربته.",
     en: "WRAF, a tea-community app: I designed the store and recipe interfaces and their prototypes, analysed the test observations with seven participants, then redesigned it in 2026 as an interactive app you can try.",
-  },
-  "nusuk-accessibility": {
-    ar: "تدقيق إمكانية الوصول لموقع نُسك عام 2024 بأدوات WAVE وSilktide وAccessibility Cloud Lite، وتحويل النتائج إلى إصلاحات عملية في التباين وتسميات العناصر.",
-    en: "An accessibility audit of the Nusuk website in 2024 with WAVE, Silktide and Accessibility Cloud Lite, turned into practical fixes for contrast and control labels.",
   },
   "mental-health-platforms": {
     ar: "تقييم قابلية الاستخدام لحجز الجلسات في لبيه وتطمّن واستنارة، بسبع طرق من مبادئ نيلسن إلى تتبع العين.",

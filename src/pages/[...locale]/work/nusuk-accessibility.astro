@@ -1,0 +1,20 @@
+---
+import Base from "../../../layouts/Base.astro";
+import NusukCase from "../../../components/case/nusuk/NusukCase.astro";
+import NextProject from "../../../components/case/NextProject.astro";
+import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar";
+---
+<Base
+  locale={locale}
+  title={ar ? "تدقيق إمكانية الوصول لموقع نُسك" : "Nusuk accessibility audit"}
+  description={ar
+    ? "تدقيق إمكانية الوصول لموقع نُسك عام 2024 بسبع طرق: ثلاث أدوات، ولوحة المفاتيح، وقارئ الشاشة، والتكبير، والكود، و55 معيارًا، ثم ست توصيات."
+    : "An accessibility audit of the Nusuk website in 2024, seen seven ways: three tools, the keyboard, a screen reader, zoom, the code and 55 criteria, then six fixes."}
+  path="/work/nusuk-accessibility"
+>
+  <NusukCase locale={locale} />
+  <NextProject locale={locale} slug="nusuk-accessibility" />
+</Base>
