@@ -4,6 +4,7 @@
 import { JOURNEYS } from "../../data/journeys";
 import EvidenceDot from "../work/EvidenceDot.astro";
 import ReviewFlag from "../work/ReviewFlag.astro";
+import NusukFindings from "./NusukFindings.astro";
 import type { Locale } from "../../lib/i18n";
 
 export interface Props { locale: Locale; slug: string; /** "band" = full-width band inside CaseLayout; "inline" = inside an article. */ variant?: "band" | "inline"; }
@@ -38,7 +39,9 @@ const id = `cj-${slug}-h`;
               <h3><span class="cj-sr">{t.step} {i + 1}: </span><span set:html={s.h[locale]} /></h3>
               <EvidenceDot status={s.lvl} locale={locale} small />
             </header>
-            <p><b>{t.did}:</b> <span set:html={s.did[locale]} /></p>
+            {slug === "nusuk-accessibility" && i !== 2
+              ? <NusukFindings step={i} locale={locale} didLabel={t.did} />
+              : <p><b>{t.did}:</b> <span set:html={s.did[locale]} /></p>}
             {import.meta.env.DEV && <p class="cj-meta cj-src"><b>{t.src}:</b> <span set:html={s.src[locale]} /></p>}
             <p class="cj-meta cj-lim"><b>{t.limit}:</b> <span set:html={s.limit[locale]} /></p>
           </li>

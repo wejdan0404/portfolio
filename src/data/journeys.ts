@@ -448,8 +448,8 @@ export const JOURNEYS: Record<string, Journey> = {
         h: { ar: "فحص بـ Silktide", en: "A scan with Silktide" },
         lvl: "tested",
         did: {
-          ar: "64 حالة تباين منخفض بنسب بين 2.15:1 و2.93:1، و32 حقلًا بلا تسمية، و5 مشكلات في العناصر التفاعلية، و5 روابط غير واضحة الغرض، وصورتان بلا نص بديل، ومعرّف ARIA واحد مفقود.",
-          en: "64 low-contrast instances with ratios between 2.15:1 and 2.93:1, 32 fields without a label, 5 interactive-component issues, 5 links with unclear purpose, 2 images without alt text and 1 missing ARIA label ID.",
+          ar: "10 حالات تباين منخفض بنسب بين 2.15:1 و2.93:1، و5 حقول بلا تسمية، و5 مشكلات في العناصر التفاعلية، و5 روابط غير واضحة الغرض، و4 صور بلا نص بديل، ومعرّف ARIA واحد مفقود.",
+          en: "10 low-contrast instances with ratios between 2.15:1 and 2.93:1, 5 fields without a label, 5 interactive-component issues, 5 links with unclear purpose, 4 images without alt text and 1 missing ARIA label ID.",
         },
         src: { ar: "الملخص نفسه، الأداة الثانية", en: "The same summary, tool 2" },
         limit: {
