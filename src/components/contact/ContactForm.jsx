@@ -33,6 +33,14 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     if (id && t.services.some((s) => s.id === id)) { setKind("project"); setService(id); }
   }, []);
 
+  // Move focus once the new state is on the page. A requestAnimationFrame after setState could run before React
+  // had drawn the message, and then the result was never read out.
+  const again = useRef(false);
+  useEffect(() => {
+    if (state === "sent" || state === "failed" || state === "previewed") statusRef.current?.focus();
+    else if (state === "idle" && again.current) { again.current = false; formRef.current?.querySelector('input[name="kind"]')?.focus(); }
+  }, [state]);
+
   const validate = () => {
     const e = {};
     if (!kind) e.kind = t.errKind;
@@ -71,7 +79,6 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
 
     if (preview) {
       setState("previewed");
-      requestAnimationFrame(() => statusRef.current?.focus());
       return;
     }
 
@@ -105,7 +112,6 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
       clearTimeout(timer);
       lock.current = false;
     }
-    requestAnimationFrame(() => statusRef.current?.focus());
   };
 
   if (state === "sent") {
@@ -116,7 +122,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
         </svg>
         <h2 className="cf-done-h">{t.sentTitle}</h2>
         <p className="cf-done-p">{t.sentBody}</p>
-        <button type="button" className="cf-ghost" onClick={() => { setState("idle"); requestAnimationFrame(() => formRef.current?.querySelector('input[name="kind"]')?.focus()); }}>{t.another}</button>
+        <button type="button" className="cf-ghost" onClick={() => { again.current = true; setState("idle"); }}>{t.another}</button>
       </div>
     );
   }
