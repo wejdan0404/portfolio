@@ -1,0 +1,10 @@
+---
+// The Fairmont training case was removed from the work (owner's call, 2026-12-22); old links land on the work page.
+import { localeFrom, localePath, localeStaticPaths } from "../../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const to = localePath(locale, "work");
+const name = locale === "ar" ? "الأعمال" : "Work";
+---
+<!doctype html>
+<html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${to}`}><link rel="canonical" href={new URL(to, Astro.site ?? "https://wejdan.info").toString()}><meta name="robots" content="noindex"><title>{name}</title></head><body><a href={to}>{name}</a></body></html>

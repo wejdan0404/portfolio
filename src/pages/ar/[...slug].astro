@@ -11,7 +11,9 @@ export async function getStaticPaths() {
     .map((e) => e.data.slug)
     .filter((s) => !["rafiq", "masar", "wejdan-studio"].includes(s))
     .map((s) => `work/${s}`);
-  return [...fixed, ...cases].map((p) => ({ params: { slug: p || undefined }, props: { to: localePath("ar", p) } }));
+  // Removed from the work on 2026-12-22: its address forwards to the work page.
+  const gone = [{ params: { slug: "work/fairmont-training" }, props: { to: localePath("ar", "work") } }];
+  return [...[...fixed, ...cases].map((p) => ({ params: { slug: p || undefined }, props: { to: localePath("ar", p) } })), ...gone];
 }
 const { to } = Astro.props;
 const site = Astro.site ?? new URL("https://wejdan.info");

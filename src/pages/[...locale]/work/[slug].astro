@@ -92,10 +92,6 @@ const SEO_DESC: Record<string, { ar: string; en: string }> = {
     ar: "تقييم قابلية الاستخدام لحجز الجلسات في لبيه وتطمّن واستنارة، بسبع طرق من مبادئ نيلسن إلى تتبع العين.",
     en: "A usability evaluation of booking a session on Labayh, Tetamman and Estenarh, with seven methods from Nielsen’s heuristics to eye tracking.",
   },
-  "fairmont-training": {
-    ar: "تدريب تعاوني تقني في Fairmont: تحليل بيانات الملاحظات، ورحلة المستخدم، وتقييم الواجهة بمبادئ Nielsen وWCAG، وتوصيات مرتّبة حسب الأولوية.",
-    en: "Technical co-op training at Fairmont: feedback-data analysis, a user journey map, and a Nielsen and WCAG review of the interface with prioritised recommendations.",
-  },
 };
 const pageDescription = SEO_DESC[entry.data.slug]?.[locale] || plain(sub) || (locale === "ar" ? "من أعمال وجدان في تصميم الواجهات وتجربة الاستخدام." : "UI and experience design work by Wejdan.");
 import Reflection from "../../../components/case/Reflection.astro";

@@ -91,13 +91,6 @@ export const ABOUT = [
     "Output",
     "Website recommendations ordered by priority."
    ]
-  ],
-  "link": [
-   "fairmont-training",
-   [
-    "دراسة حالة التدريب",
-    "Read the training case study"
-   ]
   ]
  },
  {

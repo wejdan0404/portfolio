@@ -184,13 +184,7 @@ export const SERVICES: Service[] = [
    "ar": "لا مراجعة لـ«كل شيء» دون نطاق محدد. المراجعة لا تشمل مستخدمين حقيقيين؛ هذا اختبار قابلية الاستخدام.",
    "en": "No promise to review “everything” without a scope. A review involves no real users; that is usability testing."
   },
-  "ex": {
-   "slug": "fairmont-training",
-   "t": {
-    "ar": "مراجعة تجربة ضيف (نيلسن و<bdi>WCAG</bdi>) ضمن تدريبي التعاوني في <bdi>Fairmont</bdi>.",
-    "en": "A guest-experience review (Nielsen and <bdi>WCAG</bdi>) in my co-op training at <bdi>Fairmont</bdi>."
-   }
-  }
+  "ex": null
  },
  {
   "id": "usability-test",
@@ -471,13 +465,7 @@ export const CAPABILITIES: Capability[] = [
     }
    }
   ],
-  "link": {
-   "slug": "fairmont-training",
-   "t": {
-    "ar": "دراسة حالة Fairmont",
-    "en": "Read the Fairmont case study"
-   }
-  }
+  "link": null
  },
  {
   "id": "ia",
@@ -649,13 +637,7 @@ export const CAPABILITIES: Capability[] = [
     }
    }
   ],
-  "link": {
-   "slug": "fairmont-training",
-   "t": {
-    "ar": "دراسة حالة Fairmont",
-    "en": "Read the Fairmont case study"
-   }
-  }
+  "link": null
  },
  {
   "id": "tech",
