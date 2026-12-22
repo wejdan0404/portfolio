@@ -25,7 +25,7 @@
   /* journey */
   & .journey { background: linear-gradient(160deg, #141b2c 0%, #1c1932 50%, #12241f 100%); }
   & .svgpath path { stroke: #a99ff2; }
-  & .card { --t: color-mix(in srgb, var(--c) 24%, #181c26); background: var(--card); border-inline-color: var(--line); border-block-end-color: var(--line); box-shadow: none; }
+  & .stop .card { --t: color-mix(in srgb, var(--c) 24%, #181c26); background: var(--card); border-inline-color: var(--line); border-block-end-color: var(--line); box-shadow: none; }
   & .card :is(.num, .tl, .role, .pipe span) { color: color-mix(in srgb, var(--c) 42%, #fff); }
   & .card .rg span { background: var(--card); }
   & .card .eye { --ink: var(--paper-ink); }
@@ -36,7 +36,7 @@
   /* platform picker and panel */
   & .app h3 { color: color-mix(in srgb, var(--ac) 48%, #fff); }
   & .app .shadow { opacity: 0; }
-  & :is(.app, .deep, .ev-bar button) { --act: color-mix(in srgb, var(--ac) 48%, #fff) !important; --at: color-mix(in srgb, var(--ac) 22%, #181c26) !important; }
+  & :is(.app, .deep, .ev-bar button, .ev-next button) { --act: color-mix(in srgb, var(--ac) 48%, #fff) !important; --at: color-mix(in srgb, var(--ac) 22%, #181c26) !important; }
   & .shelf .app .ev-state { background: none; }
   & :is(.shelf .app.on .ev-state, .ev-bar button[aria-current="true"], .deep .flt button.on, .deep .persona2 .av, .deep .ev-prio b, .deep .ev-next i) { background: var(--act); border-color: var(--act); color: #0e121c; }
   & .deep .ev-prio.line b { background: var(--at); color: var(--act); }
