@@ -50,6 +50,12 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 :root[data-theme="light"] .cf-chip input:checked + span { color: #fff; }
 .cf-chip input:focus-visible + span { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
+.cf-level { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: var(--space-3) 0 0; color: var(--text-secondary); }
+.cf-level .ic { display: inline-flex; color: var(--text-accent); }
+.cf-level b { color: var(--text-primary); font-weight: 600; }
+.cf-level button { min-block-size: 44px; padding-inline: 8px; border: 0; background: none; color: var(--text-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.cf-level button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+
 .cf-hp { display: none; }
 .cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
 .cf-submit, .cf-ghost { display: inline-flex; align-items: center; justify-content: center; min-block-size: 52px; padding-inline: 28px; border-radius: var(--radius-pill);

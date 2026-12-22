@@ -1,178 +1,387 @@
 ---
+// Services: the visitor picks where the project stands, then a size, and the draft quote writes itself.
+// All panels are in the HTML; without JavaScript they show one under the other. Copy and levels: src/data/service-offers.ts.
 import Base from "../../layouts/Base.astro";
-import Faq from "../../components/contact/Faq.astro";
 import Icon from "../../components/ui/Icon.astro";
-// Opens the request form (#request); a service id preselects the type there. Only the id is in the URL.
-const contactFor = (loc: Locale, serviceId?: string) => localePath(loc, "contact") + (serviceId ? "?service=" + encodeURIComponent(serviceId) : "") + "#request";
-const OFFER_ICON: Record<string, string> = { "ux-audit": "search", "usability-testing": "users", "product-design": "layout", "figma-prototype": "cursor" };
 import { SITE_CONTACT } from "../../lib/site";
-import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
+import { localePath, localeFrom, localeStaticPaths, withBase } from "../../lib/i18n";
+import { OFFERS, LEVEL_NAMES, STAGES, QUOTE_LINES, PRICE_MODE, PRICES, formatPrice, type Offer } from "../../data/service-offers";
 
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
-const offers = ar ? [
-  { id: "ux-audit", title: "تقييم تجربة المستخدم وإمكانية الوصول", fit: "لمنتج قائم فيه خطوة يتعثر عندها المستخدمون، مثل التسجيل أو الحجز أو إكمال الطلب.", outputs: ["تقييم بمعايير قابلية الاستخدام ومراجعة إمكانية الوصول (WCAG)، مع لقطات مشروحة لمواضع التعثّر.", "قائمة إصلاحات مرتّبة بالأولوية، مع توصية عملية لكل مشكلة."], note: "يناسب: تحسين سريع لمسار واحد قبل الإطلاق أو بعده.", proof: "مثال: تقييم منصات الصحة النفسية", slug: "mental-health-platforms" },
-  { id: "usability-testing", title: "بحث المستخدمين واختبار قابلية الاستخدام", fit: "حين تحتاج إلى قرارات تصميم مبنية على ما يفعله المستخدمون فعلًا، لا على التوقّع.", outputs: ["خطة بحث وسيناريوهات مهام، وجلسات اختبار موجَّهة مع مستخدمين.", "تقرير بالنتائج ومواضع التعثّر، وتوصيات مرتّبة بالأولوية."], note: "يناسب: نموذج أو منتج يحتاج تأكيد قبل الاستثمار في البرمجة.", proof: "مثال: اختبار ورف مع 7 مشاركين", slug: "wraf" },
-  { id: "product-design", title: "تصميم واجهات وتجربة لموقع أو تطبيق", fit: "لفكرة جديدة تحتاج واجهات واضحة، أو تجربة قائمة تحتاج إعادة ترتيب، بالعربي أو الإنجليزي.", outputs: ["مسار المستخدم وتخطيطات أولية للشاشات المتفق عليها.", "واجهات على Figma بنظام تصميم، وملاحظات تسليم توضّح الحالات والتفاعلات."], note: "يناسب: منتج عربي أولًا يحتاج واجهات تُقرأ من اليمين لليسار صح.", proof: "مثال: تصميم مِشكاة", slug: "mishkat" },
-  { id: "figma-prototype", title: "نموذج تفاعلي قابل للتجربة", fit: "لعرض الفكرة على فريقك أو المستثمرين، أو لتجربة خطواتها مع مستخدمين قبل البرمجة.", outputs: ["نموذج قابل للنقر يربط الشاشات ضمن السيناريو المتفق عليه.", "رابط للنموذج، وملاحظات توضّح الجزء التفاعلي فيه."], note: "يناسب: فكرة تحتاج إقناع أو اختبار بسرعة.", proof: "مثال: نماذج Arcadea", slug: "arcadea" },
-] : [
-  { id: "ux-audit", title: "UX and accessibility evaluation", fit: "For a live product with a step where people get stuck, such as sign-up, booking or checkout.", outputs: ["A usability evaluation and an accessibility (WCAG) review, with annotated screenshots of where friction occurs.", "A prioritized list of issues, with a practical recommendation for each."], note: "Best for: a quick improvement to one flow, before or after launch.", proof: "Case study: mental-health platforms evaluation", slug: "mental-health-platforms" },
-  { id: "usability-testing", title: "User research and usability testing", fit: "When design decisions need to rest on what people actually do, not on guesses.", outputs: ["A research plan, task scenarios and moderated test sessions with users.", "A findings report with friction points and prioritized recommendations."], note: "Best for: a prototype or product that needs confirming before development.", proof: "Case study: WRAF, tested with 7 participants", slug: "wraf" },
-  { id: "product-design", title: "UI/UX design for a website or app", fit: "For a new concept that needs clear screens, or an existing product that needs a rethink, in Arabic or English.", outputs: ["A user flow and wireframes for the agreed screens.", "Figma designs on a design system, with handoff notes covering states and interactions."], note: "Best for: Arabic-first products that must read right to left properly.", proof: "Case study: Mishkat", slug: "mishkat" },
-  { id: "figma-prototype", title: "Interactive prototype", fit: "To show the idea to a team or investors, or to test its steps with users before development.", outputs: ["A clickable prototype linking screens in the agreed scenario.", "A shareable link, with notes on what is interactive."], note: "Best for: an idea that needs convincing or testing quickly.", proof: "Case study: Arcadea prototypes", slug: "arcadea" },
-];
+const L = locale;
+// Opens the request form with the service, and the level when there is one, already picked. Only ids travel in the URL.
+const request = (id?: string, level?: number) =>
+  localePath(L, "contact") + (id ? `?service=${encodeURIComponent(id)}${level ? `&level=${level}` : ""}` : "") + "#request";
+const img = (n: string) => withBase(`/img/services/${n}.webp`);
+const priced = (o: Offer) => (PRICE_MODE !== "quote" && o.levels ? PRICES[o.id] : undefined);
+
 const t = ar ? {
-  title: "خدمات بحث وتصميم تجربة المستخدم", intro: "أقيّم تجربة منتجك وأختبرها مع مستخدمين، وأصمّم واجهاته أو نموذجًا تفاعليًا قبل البرمجة. بالعربي والإنجليزي.",
-  cta: "طلب عرض سعر", view: "الخدمات", receive: "المخرجات", process: "كيف يبدأ المشروع؟",
-  steps: ["توصلني فكرة المشروع أو رابط المسار، والهدف منه.", "أراجع الطلب وأسأل عن أي تفاصيل ناقصة.", "نتفق على المطلوب، ويوصلك خلال 3 أيام عمل عرض مكتوب فيه المخرجات والمدة والتكلفة."],
-  noPayment: "طلب العرض بدون أي التزام، وما فيه دفع من الموقع.", request: "طلب خدمة",
-  guide: "كل رابط يجهّز رسالة بريد باسم الخدمة.",
-  fallback: "العنوان المباشر:", subject: "طلب عرض سعر لتصميم تجربة مستخدم",
-  fields: ["اسم المشروع أو رابطه:", "الهدف من المشروع أو المشكلة الحالية:", "الموعد المتوقع (إن وجد):"], service: "الخدمة",
-  general: "غير محددة، أحتاج مساعدة في الاختيار", draft: "طلب هذه الخدمة",
+  who: "وجدان",
+  title: "خدمات بحث وتصميم تجربة المستخدم",
+  intro: "أبحث وأصمّم وأختبر، بالعربي والإنجليزي.",
+  cta: "طلب عرض سعر", see: "كيف يمشي المشروع",
+  pick: "وين وصل مشروعك؟",
+  other: "عندي شي ثاني", otherD: "وصف بسيط يكفي، وأقترح الحل.",
+  size: "حجم العمل", from: "مع ", starts: "تبدأ من", negotiable: "هذه أحجام للبداية، والحجم النهائي يتحدد في العرض.",
+  paper: "مسودة عرضك", paperSub: "تتغيّر مع اختيارك", service: "الخدمة", level: "الحجم", get: "يوصلك",
+  also: "ومعه مكتوب: المدة، وجولات التعديل، والتكلفة.", order: "طلب هذا العرض", quoteLine: "العرض الكامل يوصلك خلال 3 أيام عمل من فهم المطلوب.",
+  way: "من أول رسالة إلى المتابعة", you: "منك", me: "مني",
+  end: "عندك مشروع؟", endSub: "جملتان عن الفكرة تكفي للبداية.", whatsapp: "واتساب", newTab: "، يفتح في نافذة جديدة",
+  team: "شركة برمجية؟", teamD: "أشتغل داخل مشروعكم كمصممة، وأكتب التسليم بلغة يفهمها المطوّر.",
+  trust: [["seal", "وثيقة عمل حر سارية حتى 6 أكتوبر 2027"], ["check", "طلب العرض بلا التزام ولا دفع"], ["eye", "ألتزم بالمخرجات المكتوبة، لا بأرقام مبيعات"]],
 } : {
-  title: "UX research and design services", intro: "I evaluate your product’s experience and test it with users, and design its interfaces or an interactive prototype before development. In Arabic and English.",
-  cta: "Request a quote", view: "Services", receive: "What you get", process: "How a project starts",
-  steps: ["Send the idea or flow link and what you want to achieve.", "I review the request and ask about anything missing.", "We agree the scope, and within 3 business days you get a written proposal with deliverables, timeline and cost."],
-  noPayment: "Requesting a quote is free of commitment. There is no payment on this site.", request: "Request a service",
-  guide: "Each link prepares an email with the service name.",
-  fallback: "Direct address:", subject: "UX design quote request",
-  fields: ["Project name or link:", "Goal or current problem:", "Target date (if any):"], service: "Service",
-  general: "Not sure yet; I’d like help choosing", draft: "Request this service",
+  who: "Wejdan",
+  title: "UX research and design services",
+  intro: "I research, design and test, in Arabic and English.",
+  cta: "Request a quote", see: "How a project runs",
+  pick: "Where is your project now?",
+  other: "I need something else", otherD: "A short description is enough.",
+  size: "Size of the work", from: "With ", starts: "Starts from", negotiable: "These are starting sizes; the final size is set in the quote.",
+  paper: "Your draft quote", paperSub: "It changes with your choice", service: "Service", level: "Size", get: "You get",
+  also: "Also in writing: the timeline, the revision rounds and the cost.", order: "Request this quote", quoteLine: "The full quote reaches you within 3 business days of understanding the need.",
+  way: "From first message to follow-up", you: "You", me: "Me",
+  end: "Have a project in mind?", endSub: "Two sentences about the idea are enough to start.", whatsapp: "WhatsApp", newTab: ", opens in a new tab",
+  team: "A software company?", teamD: "I work inside your project as its designer, and write the handoff in terms a developer works with.",
+  trust: [["seal", "Saudi freelance licence, valid until 6 October 2027"], ["check", "No commitment and no payment to ask"], ["eye", "I commit to the written deliverables, not to sales figures"]],
 };
-const auditSample = ar ? {
-  heading: "كيف تكون الملاحظة في التقرير؟",
-  context: "ملاحظة من تقييمي لمسار حجز الموعد في منصة لبيه للصحة النفسية.",
-  rows: [
-    ["الملاحظة", "تفاصيل الدفع ما كانت بارزة قبل تأكيد الحجز."],
-    ["لماذا تهم؟", "المستخدم يحتاج أن يعرف ما سيدفعه قبل أن يكمل."],
-    ["التوصية", "ملخّص الدفع يظهر في خطوة المراجعة، قبل زر تأكيد الحجز."],
-  ],
-} : {
-  heading: "What does an audit finding look like?",
-  context: "A finding from my evaluation of the appointment booking flow on Labayh, a mental-health platform.",
-  rows: [
-    ["Finding", "Payment details were not prominent before confirming the booking."],
-    ["Why it matters", "People need to know what they’ll pay before they continue."],
-    ["Recommendation", "Show a payment summary on the review step, before the booking confirmation button."],
-  ],
+const TILE: Record<string, string> = {
+  screen: '<rect x="5" y="1.5" width="14" height="21" rx="3.5"/><path d="M8.5 6h7M8.5 9.5h7M8.5 18h7"/>',
+  page: '<rect x="1.5" y="3" width="21" height="18" rx="3"/><path d="M1.5 8h21M5.5 12.5h8M5.5 16.5h12"/>',
+  flow: '<circle cx="4" cy="17" r="2.5"/><circle cx="20" cy="7" r="2.5"/><path d="M6.5 17h4a2 2 0 0 0 2-2V9a2 2 0 0 1 2-2h3"/>',
+  person: '<circle cx="12" cy="8" r="4.5"/><path d="M3.5 21.5a8.5 8.5 0 0 1 17 0"/>',
+  sheet: '<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7.5h8M8 12h8M8 16.5h5"/>',
+  map: '<path d="M2 6.5 8.5 4l7 2.5L22 4v13.5L15.5 20l-7-2.5L2 20V6.5ZM8.5 4v13.5M15.5 6.5V20"/>',
+};
+const tile = (k: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${TILE[k]}</svg>`;
+const ld = {
+  "@context": "https://schema.org", "@graph": OFFERS.map((o) => ({
+    "@type": "Service", name: o.title[L], description: o.included.map((x) => x.t[L]).join(ar ? "؛ " : "; "), serviceType: o.title[L], inLanguage: L,
+    provider: { "@type": "Person", name: t.who, url: new URL(localePath(L), Astro.site).toString() },
+    url: new URL(localePath(L, "services") + "#" + o.id, Astro.site).toString(),
+  })),
 };
 ---
 <Base locale={locale} path="/services" title={t.title} description={t.intro}>
-  <div class="svc-page container-wide">
-    <header class="svc-hero">
-      <p class="eyebrow">{ar ? "وجدان" : "Wejdan"} <span aria-hidden="true">/</span> {ar ? "خدمات مستقلة" : "Independent services"}</p>
-      <h1>{t.title}</h1>
-      <p class="intro">{t.intro}</p>
-      <div class="actions">
-        <a class="button" href={contactFor(locale)}><Icon name="mail" size={18} />{t.cta}</a>
-        <a class="link" href="#services">{t.view}</a>
-      </div>
-    </header>
+  <div class="sv container-wide">
+    <section class="top" id="services" aria-labelledby="pick-h">
+      <header class="hd">
+        <h1>{t.title}</h1>
+        <div class="hd-a">
+          <p>{t.intro}</p>
+          <p class="sv-actions"><a class="sv-btn" href={request()}><Icon name="send" size={18} dir />{t.cta}</a><a class="sv-link" href="#process">{t.see}</a></p>
+        </div>
+      </header>
 
-    <section class="offers" id="services" aria-label={t.title}>
-      {offers.map((offer, index) => (
-        <article class="offer" aria-labelledby={offer.id}>
-          <p class="eyebrow offer-k" aria-hidden="true"><span class="offer-ic"><Icon name={OFFER_ICON[offer.id] ?? "star"} size={22} /></span><span dir="ltr">{String(index + 1).padStart(2, "0")}</span></p>
-          <h2 id={offer.id}>{offer.title}</h2>
-          <p>{offer.fit}</p>
-          <h3>{t.receive}</h3>
-          <ul>{offer.outputs.map((line) => <li>{line}</li>)}</ul>
-          <p class="note">{offer.note}</p>
-          {offer.id === "ux-audit" && (
-            <section class="audit-sample" aria-labelledby="audit-sample-title">
-              <h3 id="audit-sample-title">{auditSample.heading}</h3>
-              <p>{auditSample.context}</p>
-              <dl>{auditSample.rows.map(([term, value]) => <div><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
+      <div class="ch" data-ch>
+        <h2 id="pick-h">{t.pick}</h2>
+        <ul class="sh" role="list">
+          {OFFERS.map((o, i) => (
+            <li>
+              <button type="button" id={`q-${o.id}`} aria-labelledby={`s-${o.id}`} aria-describedby={`d-${o.id}`} aria-expanded="true" aria-controls={o.id} data-ch-b>
+                <img src={img(`${o.img}-480`)} width="480" height="415" alt="" fetchpriority={i === 0 ? "high" : "auto"} decoding="async" />
+                <span class="sh-t"><span class="sh-s" id={`s-${o.id}`}><b>{o.situation[L]}</b><span class="sr-only">{ar ? "، " : ". "}</span><span class="sh-n">{o.title[L]}</span></span><span class="sh-d" id={`d-${o.id}`}>{o.about[L]}</span></span>
+              </button>
+            </li>
+          ))}
+          <li class="sh-x">
+            <a href={request("not-sure")}>
+              <img src={img("step-5")} width="300" height="260" alt="" decoding="async" />
+              <span class="sh-t"><b>{t.other}</b><span class="sr-only">{ar ? "، " : ". "}</span><span class="sh-d">{t.otherD}</span></span>
+              <Icon name="arrow" size={22} dir />
+            </a>
+          </li>
+        </ul>
+
+        {OFFERS.map((o, i) => {
+          const price = priced(o);
+          return (
+            <section class="ch-p" id={o.id} aria-labelledby={`t-${o.id}`} data-ch-p>
+              <div class="ob">
+                <h3 id={`t-${o.id}`}>{o.title[L]}</h3>
+                {PRICE_MODE === "from" && price && <p class="ch-from">{t.starts} <b><bdi>{formatPrice(price[0], L)}</bdi></b></p>}
+                {o.levels ? (
+                  <fieldset class="lv">
+                    <legend>{t.size}</legend>
+                    {o.levels.map((v, k) => (
+                      <label class="lv-c">
+                        <input type="radio" name={`lv-${o.id}`} value={k + 1} checked={k === 1} />
+                        <span class="lv-b">
+                          <span class="lv-t"><span class="lv-n">{LEVEL_NAMES[k][L]}</span><span class="sr-only">: </span><b class="lv-s">{v.size[L]}</b></span>
+                          <span class="lv-tiles" aria-hidden="true">{v.tiles.flatMap(([kind, n]) => Array.from({ length: n }, (_, m) => <i class={`tl tl-${kind}`} style={`--n:${m * 22}`} set:html={tile(kind)} />))}</span>
+                          {PRICE_MODE === "full" && price && <span class="lv-p"><bdi>{formatPrice(price[k], L)}</bdi></span>}
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                ) : (
+                  <img src={img(`${o.img}-480`)} srcset={`${img(`${o.img}-480`)} 480w, ${img(o.img)} 880w`} sizes="(min-width: 960px) 460px, 80vw" width="880" height="761" alt="" loading="lazy" decoding="async" />
+                )}
+                <a class="sv-link" href={localePath(L, "work/" + o.proof.slug)}>{o.proof.t[L]}<Icon name="arrow" size={18} dir /></a>
+              </div>
+
+              <div class="pq" data-palette="light" role="group" aria-labelledby={`p-${o.id}`}>
+                <h4 class="pq-t" id={`p-${o.id}`}><span>{t.paper}</span> <small>{t.paperSub}</small></h4>
+                <dl>
+                  <div class="pq-s"><dt>{t.service}</dt><dd><b>{o.title[L]}</b></dd></div>
+                  <div class={o.levels ? "pq-s" : undefined}><dt>{t.level}</dt><dd class="pq-lv">{o.levels ? o.levels.map((v, k) => <b data-l={k + 1}>{v.size[L]}</b>) : <b>{o.scope?.[L]}</b>}</dd></div>
+                  <div class="pq-g"><dt>{t.get}</dt><dd>
+                    <ul role="list">
+                      {o.included.map((x) => (
+                        <li data-from={x.from}><span class="inc-i" aria-hidden="true"><Icon name="check" size={16} /></span><span>{x.t[L]}{o.levels && x.from > 1 && <small>{t.from}{ar ? "ال" : ""}{LEVEL_NAMES[x.from - 1][L]}</small>}</span></li>
+                      ))}
+                    </ul>
+                  </dd></div>
+                  {QUOTE_LINES.map((q) => <div class="pq-w"><dt>{q.t[L]}</dt><dd>{q.d[L]}</dd></div>)}
+                </dl>
+                <p class="pq-m">{t.also}</p>
+                <a class="sv-btn pq-go" href={request(o.id, o.levels ? 2 : undefined)} data-order>{t.order}<span class="sr-only">: {o.title[L]}</span><Icon name="arrow" size={18} dir /></a>
+                <p class="pq-n">{PRICE_MODE === "quote" || !price ? t.quoteLine : t.negotiable} {o.outside[L]}</p>
+              </div>
             </section>
-          )}
-          <div class="offer-actions">
-            <a class="button offer-request" href={contactFor(locale, offer.id)}>{t.draft}<span class="sr-only">: {offer.title}</span><Icon name="arrow" size={18} dir /></a>
-            <a class="link" href={localePath(locale, "work/" + offer.slug)}>{offer.proof}</a>
-          </div>
-        </article>
-      ))}
-    </section>
-
-    <section class="process" id="process" aria-labelledby="process-title">
-      <h2 id="process-title">{t.process}</h2>
-      <ol class="steps">{t.steps.map((step, k) => (
-        <li class="step"><span class="step-n" dir="ltr">{String(k + 1).padStart(2, "0")}</span><svg class="step-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" /></svg><p>{step}</p></li>
-      ))}</ol>
-    </section>
-
-    <section class="svc-faq" aria-labelledby="svc-faq-title">
-      <h2 id="svc-faq-title">{ar ? "أسئلة شائعة" : "Common questions"}</h2>
-      <Faq locale={locale} ids={["cost", "revisions", "after"]} headingLevel="h3" />
-      <a class="svc-faq-all" href={localePath(locale, "contact") + "#faq"}>{ar ? "كل الأسئلة" : "All questions"} <span aria-hidden="true">{ar ? "←" : "→"}</span></a>
-    </section>
-
-    <section class="quote" id="quote" aria-labelledby="quote-title">
-      <div>
-        <h2 id="quote-title">{ar ? "عندك مشروع؟" : "Have a project in mind?"}</h2>
-        <p>{t.noPayment}</p>
+          );
+        })}
       </div>
-      <div class="quote-actions">
-        <a class="button" href={contactFor(locale)}><Icon name="send" size={18} dir />{t.cta}</a>
-        <a class="link email" dir="ltr" href={"mailto:" + SITE_CONTACT.email}><Icon name="mail" size={16} />{SITE_CONTACT.email}</a>
+      <script is:inline data-astro-rerun>
+        // Before paint: show one service (the one in the address, else the first).
+        (function () {
+          var root = document.querySelector("[data-ch]"); if (!root) return;
+          var id = decodeURIComponent(location.hash.slice(1)), ps = root.querySelectorAll("[data-ch-p]"), hit = 0;
+          for (var i = 0; i < ps.length; i++) if (ps[i].id === id) hit = i;
+          for (i = 0; i < ps.length; i++) { ps[i].hidden = i !== hit; root.querySelector('[aria-controls="' + ps[i].id + '"]').setAttribute("aria-expanded", String(i === hit)); }
+          root.classList.add("on");
+        })();
+      </script>
+    </section>
+
+    <section class="wy" id="process" aria-labelledby="way-h">
+      <h2 id="way-h">{t.way}</h2>
+      <ol class="wy-l" role="list">
+        {STAGES.map((s, i) => (
+          <li>
+            <img src={img(`step-${i + 1}`)} width="300" height="260" alt="" loading="lazy" decoding="async" />
+            <span class="wy-dot" aria-hidden="true"></span>
+            <div class="wy-c">
+              <h3>{s.t[L]}</h3>
+              <p><b>{t.you}</b><span class="sr-only">: </span><span>{s.you[L]}</span></p>
+              <p class="me"><b>{t.me}</b><span class="sr-only">: </span><span>{s.me[L]}</span></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="en" aria-labelledby="end-h">
+      <div class="en-m">
+        <h2 id="end-h">{t.end}</h2>
+        <p>{t.endSub}</p>
+        <div class="en-a">
+          <a class="sv-btn" href={request()}><Icon name="send" size={18} dir />{t.cta}</a>
+          <a class="sv-link" href={SITE_CONTACT.whatsapp.url} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} />{t.whatsapp}<span class="sr-only">{t.newTab}</span></a>
+          <a class="sv-link" dir="ltr" lang="en" href={"mailto:" + SITE_CONTACT.email}><Icon name="mail" size={18} />{SITE_CONTACT.email}</a>
+        </div>
       </div>
+      <ul role="list">
+        {t.trust.map(([ic, a]) => <li><span aria-hidden="true"><Icon name={ic} size={22} /></span><p>{a}</p></li>)}
+        <li><span aria-hidden="true"><Icon name="users" size={22} /></span><p><b>{t.team}</b> {t.teamD}</p></li>
+      </ul>
     </section>
   </div>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
 </Base>
+
+<script>
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-ch]");
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ch-b]"));
+    const panel = (b: HTMLButtonElement) => document.getElementById(b.getAttribute("aria-controls")!)!;
+    const open = (b: HTMLButtonElement) => buttons.forEach((x) => {
+      const on = x === b, p = panel(x);
+      x.setAttribute("aria-expanded", String(on));
+      p.hidden = !on;
+      p.classList.toggle("in", on);
+    });
+    const calm = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 699.98px)");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      open(b);
+      history.replaceState(history.state, "", "#" + b.getAttribute("aria-controls"));
+      // The service opens under the shelf: bring it up when most of it is out of sight. On a phone the picked row
+      // comes to the top instead, because its description has just appeared there; the service follows right below.
+      const p = panel(b);
+      if (p.getBoundingClientRect().top > innerHeight * 0.6) (phone.matches ? b : p).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+    }));
+    const fromHash = () => { const b = buttons.find((x) => x.getAttribute("aria-controls") === location.hash.slice(1)); if (b) open(b); };
+    addEventListener("hashchange", fromHash);
+    document.addEventListener("astro:before-swap", () => removeEventListener("hashchange", fromHash), { once: true });
+
+    // The level that is picked travels with the request.
+    root.querySelectorAll<HTMLInputElement>('.lv input').forEach((r) => {
+      const a = r.closest(".ch-p")!.querySelector<HTMLAnchorElement>("[data-order]")!;
+      const sync = () => { if (r.checked) a.href = a.href.replace(/([?&]level=)\d/, `$1${r.value}`); };
+      r.addEventListener("change", sync); sync(); // a browser may restore an earlier choice
+    });
+
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
 <style>
-  .offer-k { display: flex; align-items: center; gap: 12px; }
-  .offer-ic { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 14px; background: color-mix(in oklab, var(--id-sky) 16%, transparent); color: var(--text-accent); }
-  .svc-faq { display: grid; gap: var(--space-5); max-inline-size: 52rem; margin-block: var(--space-8); }
-  .svc-faq-all { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); font-weight: 600; text-decoration: none; }
-  .svc-page { padding-block: clamp(2rem, 6vw, 5.5rem); }
-  .svc-hero { max-inline-size: 54rem; margin-block-end: clamp(2rem, 5vw, 4rem); }
-  .svc-page h1, .svc-page h2, .svc-page h3, .svc-page p { margin: 0; }
-  .svc-page h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 5.5vw, 4.75rem); line-height: 1.26; margin-block: .55rem 1rem; }
-  .svc-page h2 { font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.45; }
-  .svc-page h3 { font-size: 1.05rem; margin-block-start: .45rem; }
-  .svc-page p, .svc-page li { line-height: 1.8; color: var(--text-secondary); }
-  .svc-page .eyebrow { color: var(--text-accent); font-weight: 600; font-size: .95rem; }
-  .intro { font-size: clamp(1.1rem, 2vw, 1.4rem); max-inline-size: 43rem; }
-  .actions { display: flex; gap: .65rem 1.4rem; align-items: center; flex-wrap: wrap; margin-block-start: 1.4rem; }
-  .button, .link, .draft-option { min-height: 44px; }
-  .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 48px; padding-inline: 1.4rem; background: var(--action-default); color: var(--text-inverse); border-radius: var(--radius-pill); font-weight: 700; text-decoration: none; }
-  :global(:root[data-theme="light"]) .button { color: #fff; }
-  @media (hover: hover) and (pointer: fine) { .button:hover { background: var(--action-hover); } }
+  .sv { padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(3rem, 7vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(4rem, 8vw, 7.5rem);
+    --slab: var(--surface-subtle); --slab-2: var(--surface-elevated); --line: var(--hairline); --cap: rgb(255 255 255 / .1); --drop: rgb(0 0 0 / .45); }
+  :global(:root[data-theme="light"]) .sv { --slab: #f2f7fe; --slab-2: #fff; --line: #d3e4f8; --cap: #fff; --drop: rgb(43 51 88 / .16); }
+  .sv :is(h1, h2, h3, h4, p, dl, dd, ul, ol) { margin: 0; padding: 0; }
+  .sv :is(ul, ol) { list-style: none; }
+  .sv p, .sv li { color: var(--text-secondary); line-height: 1.7; }
+  .sv b { font-weight: 700; color: var(--text-primary); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .steps { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); counter-reset: none; }
-  .step { position: relative; display: grid; gap: 10px; padding: 22px; border-radius: 20px; background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
-  .step-n { justify-self: start; color: var(--text-accent); font-weight: 700; font-size: .9rem; }
-  .step-star { position: absolute; inset-block-start: 20px; inset-inline-end: 20px; inline-size: 18px; block-size: 18px; fill: var(--glow-accent); opacity: .8; }
-  .step p { color: var(--text-primary) !important; }
-  .quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
-  .quote .email { display: inline-flex; gap: 8px; }
-  .link { display: inline-flex; align-items: center; color: var(--text-accent); text-decoration: underline; text-underline-offset: .25em; font-weight: 600; flex-wrap: wrap; column-gap: .35rem; }
-  .button:focus-visible, .link:focus-visible, .draft-option:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 3px; }
-  .offers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-  @media (min-width: 900px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .offer, .quote { border: 1px solid var(--hairline); border-radius: var(--radius-l); padding: clamp(1.1rem, 3vw, 2rem); background: var(--surface-subtle); }
-  .offer { display: flex; flex-direction: column; gap: .7rem; min-inline-size: 0; }
-  .offer:first-child { border-block-start: 3px solid var(--brand-primary); }
-  .offer ul, .process ol { padding-inline-start: 1.3rem; margin: 0; }
-  .offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-block-start: auto; padding-block-start: .6rem; min-inline-size: 0; }
-  .offer-actions > *, .quote > *, .quote li, .quote a { min-inline-size: 0; overflow-wrap: anywhere; }
-  .quote { min-inline-size: 0; }
-  .audit-sample { border-inline-start: 2px solid var(--brand-primary); padding: .65rem .85rem; background: var(--sheet); }
-  .audit-sample { min-inline-size: 0; }
-  .audit-sample dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin: .55rem 0 0; }
-  .audit-sample dl > div, .audit-sample dd { min-inline-size: 0; overflow-wrap: anywhere; }
-  .audit-sample dt { font-weight: 700; color: var(--text-primary); }
-  .audit-sample dd { margin: 0; color: var(--text-secondary); line-height: 1.65; }
-  .offer .note { font-size: .95rem; }
-  .process, .quote { margin-block-start: clamp(1.5rem, 4vw, 3rem); display: grid; gap: .8rem; }
-  .quote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); }
-  .process ol { display: grid; gap: .4rem; }
-  .drafts { list-style: none; padding: 0; margin: .25rem 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-  .draft-option { display: flex; flex-direction: column; justify-content: center; gap: .15rem; min-block-size: 100%; padding: .7rem .95rem; border: 1px solid var(--hairline); border-radius: .65rem; color: var(--text-primary); background: var(--sheet); scroll-margin-block-start: 7rem; }
-  .draft-option:hover, .draft-option:target { border-color: var(--text-accent); }
-  .draft-option:target { outline: 2px solid var(--text-accent); outline-offset: 2px; }
-  .draft-action { color: var(--text-accent); font-size: .95rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
-  .email { overflow-wrap: anywhere; }
-  #quote, #process, #services { scroll-margin-block-start: 6rem; }
+  .sv h1 { font-weight: 700; font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.6rem); line-height: 1.35; text-wrap: balance; }
+  .sv h2 { font-weight: 700; font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem); line-height: 1.4; text-wrap: balance; }
+  .sv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 52px; padding-inline: 1.6rem; border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 700; text-decoration: none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 10px 22px -10px var(--drop); transition: background 160ms, transform 160ms; }
+  .sv-btn:active { transform: translateY(2px); }
+  :global(:root[data-theme="light"]) .sv-btn { color: #fff; }
+  .sv-link { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); font-weight: 600; text-underline-offset: .3em; overflow-wrap: anywhere; }
+  .sv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; }
+
+  /* 1 · heading, then the shelf: five situations, each one an object to press */
+  .top { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 2.5rem); }
+  .hd { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .hd-a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; } .hd-a > p:first-child { font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); }
+  .ch { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .sh { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-block: 1rem 1.6rem !important; }
+  .sh li { display: grid; }
+  .sh button { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 4px; inline-size: 100%; padding: 12px 10px 16px; border: 1.5px solid transparent; border-radius: 26px; background: none; color: var(--text-primary); text-align: center; cursor: pointer; transition: background 220ms, border-color 220ms; }
+  @media (max-width: 959.98px) { .sh button { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; align-items: center; gap: 12px; text-align: start; } }
+  .sh img { inline-size: min(100%, 230px); block-size: auto; transition: transform 380ms var(--ease-flow); }
+  .sh-t { display: grid; align-content: start; gap: 2px; line-height: 1.5; } .sh-s { display: grid; gap: 2px; } .sh-t b { font-size: 1.1rem; color: inherit; } .sh-n { font-size: .95rem; font-weight: 600; color: var(--text-accent); } .sh-t :is(b, .sh-n, .sh-d) { text-wrap: balance; } .sh-d { margin-block-start: 4px; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
+  /* Anything outside the five goes straight to the request form. */
+  .sh-x a { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 14px 22px; padding: 12px 26px; border: 1.5px dashed var(--border-strong); border-radius: 26px; color: var(--text-primary); text-decoration: none; transition: background 220ms, border-color 220ms; }
+  .sh .sh-x img { inline-size: 100%; } .sh-x .sh-d { margin-block-start: 0; } .sh-x a > :global(.icon) { color: var(--text-accent); }
+  .ch.on button[aria-expanded="true"] { background: #3d4877; border-color: #9bc4ee; color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 18px 34px -20px var(--drop); }
+  .ch.on button[aria-expanded="true"] :is(.sh-n, .sh-d) { color: #fff; }
+  .ch.on button[aria-expanded="true"] img { transform: translateY(-8px) scale(1.07); }
+  @media (hover: hover) and (pointer: fine) {
+    .sh button:hover, .sh-x a:hover { border-color: var(--brand-primary); } .sh button:hover img { transform: translateY(-6px) scale(1.04); }
+    .sv-btn:hover { background: var(--action-hover); }
+  }
+
+  /* 2 · the service: the object and its size on one side, the draft quote on the other */
+  .ch-p { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; scroll-margin-block-start: 6rem; min-inline-size: 0; }
+  .ch-p[hidden] { display: none; } .ch-p + .ch-p { margin-block-start: 3rem; }
+  .ob { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: 1rem; }
+  .ob h3 { font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.45; }
+  .ob > img { inline-size: min(100%, 27rem); block-size: auto; justify-self: center; }
+  .ch-from b { font-size: 1.35rem; }
+  .in .ob > img { animation: rise 620ms var(--ease-flow); }
+  @keyframes rise { from { transform: translateY(40px) scale(.92); filter: blur(5px); } }
+  .lv { border: 0; margin: 0; padding: 0; inline-size: 100%; min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lv legend { font-size: 1.0625rem; font-weight: 700; color: var(--text-primary); padding: 0; margin: 0 0 .6rem; }
+  .lv-c { position: relative; display: grid; cursor: pointer; }
+  .lv-c input { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; }
+  .lv-b { display: grid; grid-template-columns: minmax(6.6rem, 2fr) minmax(0, 5fr); align-items: center; gap: 4px 16px; min-block-size: 96px; padding: 14px 18px; border-radius: 22px; border: 1.5px solid var(--border-strong); background: var(--slab); transition: background 200ms, border-color 200ms, transform 240ms var(--ease-out); }
+  .lv-t { display: grid; gap: 2px; } .lv-n { font-size: .95rem; color: var(--text-secondary); }
+  .lv-s { font-size: 1.25rem; line-height: 1.4; }
+  .lv-p { font-weight: 600; color: var(--text-accent); }
+  .lv-tiles { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tl { display: grid; place-items: center; inline-size: 24px; block-size: 24px; color: var(--text-muted); }
+  .tl :global(svg) { inline-size: 100%; block-size: 100%; }
+  .lv-c input:checked + .lv-b { background: var(--id-violet); border-color: var(--id-violet); box-shadow: 0 12px 24px -12px var(--drop); }
+  .lv-c input:checked + .lv-b :is(.lv-n, .lv-s, .lv-p, .tl) { color: #fff; }
+  .lv-c input:checked + .lv-b .tl { animation: pop 300ms var(--ease-flow) both; animation-delay: calc(var(--n, 0) * 1ms); }
+  @keyframes pop { from { transform: translateY(6px) scale(.5); } }
+  .lv-c input:focus-visible + .lv-b { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+  .pq { align-self: start; background: #fff; border-radius: 26px; padding: clamp(1.2rem, 3vw, 2.25rem); border: 1px solid #d3e4f8; box-shadow: 0 34px 50px -30px var(--drop); }
+  .pq-t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding-block-end: .7rem !important; border-block-end: 2px solid #0e121c; font-size: clamp(1.4rem, 1.2rem + .8vw, 1.8rem); font-weight: 700; line-height: 1.5; color: #0e121c; }
+  .pq-t small { font-family: var(--font-body); font-size: .95rem; font-weight: 400; color: #50545c; }
+  .pq dl > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 12px; align-items: baseline; padding-block: 12px; border-block-end: 1px dashed #9bc4ee; }
+  .pq dt { color: #4e5c96; font-weight: 600; } .pq dd, .pq dd b { color: #0e121c; line-height: 1.6; } .pq dd b { font-size: 1.125rem; }
+  .pq li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding-block: 4px; color: #0e121c; line-height: 1.6; }
+  .inc-i { display: grid; place-items: center; inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--id-violet); color: #fff; }
+  .pq li small { display: none; font-size: .9rem; color: #4e5c96; font-weight: 600; }
+  .pq-w dd { color: #50545c; }
+  .ch-p:has(.lv input) .pq-lv b { display: none; }
+  .ch-p:has(.lv input[value="1"]:checked) .pq-lv b[data-l="1"], .ch-p:has(.lv input[value="2"]:checked) .pq-lv b[data-l="2"], .ch-p:has(.lv input[value="3"]:checked) .pq-lv b[data-l="3"] { display: block; animation: write 420ms var(--ease-flow); }
+  .in .pq dd { animation: write 520ms var(--ease-flow) backwards; } .in .pq div:nth-child(2) dd { animation-delay: 90ms; } .in .pq div:nth-child(3) dd { animation-delay: 180ms; } .in .pq .pq-w dd { animation-delay: 270ms; }
+  @keyframes write { from { clip-path: inset(0 var(--cut-r, 0) 0 var(--cut-l, 100%)); } to { clip-path: inset(0); } }
+  :global([dir="ltr"]) .ch-p { --cut-r: 100%; --cut-l: 0; }
+  .ch-p:has(.lv input[value="1"]:checked) .pq li:is([data-from="2"], [data-from="3"]),
+  .ch-p:has(.lv input[value="2"]:checked) .pq li[data-from="3"] { color: #50545c; }
+  .ch-p:has(.lv input[value="1"]:checked) .pq li:is([data-from="2"], [data-from="3"]) .inc-i,
+  .ch-p:has(.lv input[value="2"]:checked) .pq li[data-from="3"] .inc-i { background: none; border: 1.5px dashed #6172b5; color: transparent; }
+  .ch-p:has(.lv input[value="1"]:checked) .pq li:is([data-from="2"], [data-from="3"]) small,
+  .ch-p:has(.lv input[value="2"]:checked) .pq li[data-from="3"] small { display: block; }
+  .sv .pq-go { inline-size: 100%; margin-block: 1.4rem .8rem; background: #4e5c96; color: #fff; box-shadow: none; }
+  @media (hover: hover) and (pointer: fine) { .sv .pq-go:hover { background: #3d4877; } }
+  .sv .pq-n, .sv .pq-m { font-size: .95rem; color: #50545c; } .pq-m { display: none; }
+
+  @media (min-width: 700px) {
+    .lv-b { min-block-size: 124px; padding: 18px 24px; } .lv-s { font-size: 1.5rem; } .tl { inline-size: 32px; block-size: 32px; } .lv-tiles { gap: 8px; }
+  }
+  @media (min-width: 960px) {
+    .sh { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } .sh-x { grid-column: span 5; }
+    .sh-t b { font-size: 1.15rem; } .lv-b { min-block-size: 146px; }
+    .ch-p { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.5rem; padding-block-start: 1.4rem; }
+  }
+
+  /* 3 · the way a project runs */
+  .wy { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 2.4rem); scroll-margin-block-start: 6rem; }
+  .wy-l { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .wy-l li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 18px; align-items: center; position: relative; }
+  .wy-l li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 54px; inset-block: calc(50% + 50px) calc(-50% + 34px); inline-size: 5px; border-radius: 5px; background: var(--brand-primary); }
+  .wy-l img { inline-size: 112px; block-size: auto; } .wy-dot { display: none; }
+  .wy-c { display: grid; gap: .5rem; } .wy h3 { font-weight: 700; font-size: 1.5rem; line-height: 1.4; }
+  .wy-c p { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 10px; align-items: baseline; line-height: 1.55; font-size: 1.0625rem; }
+  .wy-c b { justify-self: start; min-inline-size: 3.2rem; text-align: center; padding: 1px 8px; border-radius: 9px; font-size: .9rem; font-weight: 600; background: var(--id-sky); color: #0e121c; } .wy-c .me b { background: var(--id-violet); color: #fff; }
+  @media (min-width: 1000px) {
+    .wy-l { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+    .wy-l li { grid-template-columns: minmax(0, 1fr); gap: 0; grid-template-rows: auto 34px 1fr; }
+    .wy-l li::after { display: none; }
+    .wy-l img { grid-row: 1; display: block; inline-size: min(100%, 210px); margin-inline: auto; transition: transform 320ms var(--ease-out); }
+    .wy-dot { display: block; grid-row: 2; position: relative; inline-size: 100%; block-size: 34px; }
+    .wy-dot::before { content: ""; position: absolute; inset-block-start: 11px; inset-inline: 0 -20px; block-size: 12px; background: var(--id-violet); box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 6px 12px -6px var(--drop); }
+    .wy-l li:first-child .wy-dot::before { inset-inline-start: 50%; } .wy-l li:last-child .wy-dot::before { inset-inline-end: 50%; }
+    .wy-dot::after { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: calc(50% - 17px); inline-size: 34px; block-size: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff, #bedaf7 70%); box-shadow: 0 6px 12px -5px var(--drop); border: 5px solid var(--id-violet); }
+    .wy-c { grid-row: 3; align-self: start; margin-block-start: 14px; justify-items: center; text-align: center; } .wy-c p { grid-template-columns: minmax(0, 1fr); gap: 4px; } .wy-c b { justify-self: center; }
+    @media (hover: hover) and (pointer: fine) { .wy-l li:hover img { transform: translateY(-8px); } }
+  }
+
+  /* 4 · close */
+  .en { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: clamp(1.4rem, 4vw, 3.25rem); border-radius: 32px; background: var(--slab); border: 1px solid var(--line); box-shadow: inset 0 1px 0 var(--cap); }
+  .en-m { display: grid; gap: .5rem; align-content: center; } .en-m > p { font-size: 1.125rem; }
+  .en-a { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; margin-block-start: 1rem; }
+  .en ul { display: grid; gap: .9rem; } .en li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .en li > span { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 14px; background: var(--id-violet); color: #fff; } .en li p { line-height: 1.55; color: var(--text-primary); }
+  @media (min-width: 900px) { .en { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
+
+  /* Phone: one idea per row. The choice above the paper isn’t repeated on it, and the pictograms give way to the words. */
+  @media (max-width: 699.98px) {
+    .sv h1 { font-size: 1.9rem; } .sv h2 { font-size: 1.6rem; }
+    .sh { gap: 4px; margin-block: .8rem 2.4rem !important; }
+    .sh button { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 8px 12px; border-radius: 20px; scroll-margin-block-start: 6rem; }
+    .sh-x a { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 14px; padding: 8px 12px; border-radius: 20px; }
+    .sh button[aria-expanded="false"] .sh-d { display: none; } /* the description comes with the choice; without JS every row is open */
+    .sh-n { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .sh-d { margin-block-start: 0; font-size: .95rem; line-height: 1.6; text-wrap: pretty; }
+    .ch.on button[aria-expanded="true"] img { transform: none; }
+    .ch-p { gap: 1.2rem; } .ob > img { display: none; }
+    .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .lv-b { grid-template-columns: minmax(0, 1fr); align-content: center; min-block-size: 78px; padding: 10px 6px; border-radius: 18px; text-align: center; }
+    .lv-n { font-size: .9rem; } .lv-s { font-size: 1.05rem; } .lv-tiles { display: none; }
+    .pq { border-radius: 22px; } .pq-t small, .pq .pq-s, .pq .pq-w { display: none; } .pq-m { display: block; }
+    .pq dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; border: 0; padding-block: 14px 10px; }
+    .ch-p:has(.lv input[value="1"]:checked) .pq li:is([data-from="2"], [data-from="3"]), .ch-p:has(.lv input[value="2"]:checked) .pq li[data-from="3"] { display: none; }
+    .sv .pq-go { margin-block: 1rem .7rem; }
+    .wy-l { gap: 1.3rem; } .wy-l li { grid-template-columns: 64px minmax(0, 1fr); gap: 0 16px; } .wy-l img { inline-size: 64px; }
+    .wy-l li:not(:last-child)::after { display: none; }
+    .wy-c { gap: 0; } .wy h3 { font-size: 1.2rem; } .wy-c p:not(.me), .wy-c .me b { display: none; } .wy-c p { grid-template-columns: minmax(0, 1fr); font-size: 1rem; }
+    .en { gap: 1.6rem; border-radius: 26px; } .en ul { gap: .7rem; } .en li { grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; } .en li p { font-size: .975rem; }
+    .en li > span { inline-size: 24px; block-size: 24px; background: none; color: var(--text-accent); }
+  }
+  .sv-btn:focus-visible, .sv-link:focus-visible, .sh button:focus-visible, .sh-x a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .pq .sv-btn:focus-visible { outline-color: #0e121c; }
+  @media (prefers-reduced-motion: reduce) { .sh img, .wy-l img, .lv-b { transition: none; } .in .ob > img, .in .pq dd, .pq-lv b, .tl { animation: none !important; } }
 </style>

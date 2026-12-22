@@ -8,12 +8,15 @@ import Icon from "../../components/ui/Icon.astro";
 import "../../styles/contact.css";
 import { SITE_CONTACT } from "../../lib/site";
 import { SERVICE_TYPES } from "../../data/service-types";
+import { OFFERS, LEVEL_NAMES } from "../../data/service-offers";
 import { type Locale, LOCALES, localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
+const levelsOf = (id: string) => OFFERS.find((o) => o.id === id)?.levels?.map((v, k) => `${LEVEL_NAMES[k][locale]}${ar ? "،" : ","} ${v.size[locale]}`);
+const services = SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label[locale], levels: levelsOf(s.id) }));
 const t = ar ? {
-  locale: "ar", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.ar })),
+  locale: "ar", services, levelLabel: "المستوى المختار:", levelClear: "إزالة",
   kindLabel: "موضوع الرسالة", kinds: [{ id: "job", label: "وظيفة" }, { id: "project", label: "مشروع" }, { id: "question", label: "سؤال" }],
   serviceLabel: "نوع الخدمة", nameLabel: "الاسم",
   message: {
@@ -30,7 +33,7 @@ const t = ar ? {
   failed: "تعذّر إرسال الرسالة، والبيانات باقية في النموذج للمحاولة مرة ثانية. البريد المباشر:", subjectPrefix: "رسالة من الموقع",
   previewBadge: "معاينة فقط", previewText: "الإرسال غير مفعّل في هذه النسخة، ولن يُرسل شي.", previewSent: "لم يُرسل شي. الإرسال غير مفعّل بعد.",
 } : {
-  locale: "en", services: SERVICE_TYPES.map((s) => ({ id: s.id, label: s.label.en })),
+  locale: "en", services, levelLabel: "Level picked:", levelClear: "Remove",
   kindLabel: "What is this about?", kinds: [{ id: "job", label: "A role" }, { id: "project", label: "A project" }, { id: "question", label: "A question" }],
   serviceLabel: "Type of service", nameLabel: "Name",
   message: {

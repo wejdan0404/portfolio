@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 const f = strings.footer;
 // The contact page already is the call to action, so the big panel is skipped there.
 // The home page ends with its own CtaPanel, so the layout passes hidePanel to avoid two closing panels in a row.
-const showPanel = !hidePanel && path.replace(/^\/|\/$/g, "") !== "contact";
+const showPanel = !hidePanel && !["contact", "services"].includes(path.replace(/^\/|\/$/g, ""));
 
 const social = [
   { icon: "mail", label: { ar: "البريد", en: "Email" }, text: SITE_CONTACT.email, href: `mailto:${SITE_CONTACT.email}` },

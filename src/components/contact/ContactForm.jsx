@@ -2,7 +2,8 @@
 // method; the service type is asked only for a project.
 // Sends to the owner-approved Web3Forms endpoint with the public access key and shows success only when the
 // server answers { success: true }. Without a key it is a preview: it never claims anything was sent.
-// Nothing the visitor types goes into the URL; the only query value read is ?service=<service id>.
+// Nothing the visitor types goes into the URL; the only query values read are ?service=<service id> and
+// ?level=1|2|3, both picked from fixed lists on /services/.
 import { useEffect, useRef, useState } from "react";
 import { iconSvg } from "../../lib/icons";
 const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
@@ -21,6 +22,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
   const [kind, setKind] = useState(""); // job | project | question
   const [name, setName] = useState("");
   const [service, setService] = useState("");
+  const [level, setLevel] = useState(0); // 1..3 when a level was picked on /services/, else 0
   const [idea, setIdea] = useState("");
   const [method, setMethod] = useState("email"); // email | whatsapp
   const [value, setValue] = useState("");
@@ -35,8 +37,13 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
   // Arriving from a service button (?service=<id>): it is a project, with that service preselected. Both stay editable.
   useEffect(() => {
     setReady(true);
-    const id = new URLSearchParams(location.search).get("service");
-    if (id && t.services.some((s) => s.id === id)) { setKind("project"); setService(id); }
+    const q = new URLSearchParams(location.search);
+    const id = q.get("service");
+    const picked = id && t.services.find((s) => s.id === id);
+    if (!picked) return;
+    setKind("project"); setService(id);
+    const n = Number(q.get("level"));
+    if (picked.levels?.[n - 1]) setLevel(n);
   }, []);
 
   // Move focus once the new state is on the page. A requestAnimationFrame after setState could run before React
@@ -94,6 +101,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     const kindLabel = t.kinds.find((k) => k.id === kind)?.label ?? kind;
     const label = kind === "project" ? t.services.find((s) => s.id === service)?.label ?? service : "";
     const contact = clean(value);
+    const size = kind === "project" && level ? t.services.find((s) => s.id === service)?.levels?.[level - 1] ?? "" : "";
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     try {
@@ -105,7 +113,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
           access_key: formKey,
           subject: `${t.subjectPrefix}: ${kindLabel}${label ? ` (${label})` : ""}`,
           from_name: "wejdan.info",
-          topic: kindLabel, name: name.trim(), ...(label ? { service: label } : {}), message: idea.trim(), contact_method: method === "email" ? "email" : "whatsapp", contact,
+          topic: kindLabel, name: name.trim(), ...(label ? { service: label } : {}), ...(size ? { level: size } : {}), message: idea.trim(), contact_method: method === "email" ? "email" : "whatsapp", contact,
           ...(method === "email" ? { email: contact } : {}),
           locale: t.locale,
         }),
@@ -113,7 +121,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success !== true) throw new Error("send failed");
       setState("sent");
-      setKind(""); setName(""); setService(""); setIdea(""); setValue(""); setMethod("email");
+      setKind(""); setName(""); setService(""); setLevel(0); setIdea(""); setValue(""); setMethod("email");
     } catch {
       setState("failed"); // inputs stay as they were so the visitor can retry
     } finally {
@@ -165,11 +173,13 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
         <div className="cf-chips">
           {t.services.map((s) => (
             <label key={s.id} className="cf-chip">
-              <input type="radio" name="service" value={s.id} required aria-invalid={errors.service ? "true" : undefined} checked={service === s.id} onChange={() => { setService(s.id); clear("service"); }} />
+              <input type="radio" name="service" value={s.id} required aria-invalid={errors.service ? "true" : undefined} checked={service === s.id} onChange={() => { if (s.id !== service) setLevel(0); setService(s.id); clear("service"); }} />
               <span>{s.label}</span>
             </label>
           ))}
         </div>
+        {level > 0 && <p className="cf-level"><Ic n="check" /> <span>{t.levelLabel} <b>{t.services.find((s) => s.id === service)?.levels?.[level - 1]}</b></span>
+          <button type="button" onClick={() => { setLevel(0); formRef.current?.querySelector('input[name="service"]:checked')?.focus(); }}>{t.levelClear}</button></p>}
         <Err id="service" />
       </fieldset>}
 
