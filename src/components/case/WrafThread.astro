@@ -32,15 +32,15 @@ const drafts = [
 ];
 // pos: which part of the 428×926 screen the small card shows, top to bottom
 const knots = [
-  { n: 4, issue: t("التنقّل صعب", "Navigation was hard"), fix: t("شريط ثابت في كل الشاشات", "A bar fixed on every screen"), f: "rd-home", pos: "100%", loop: lasso(6, 808, 424, 906), a: t("الرئيسية في 2026، وحول شريط التنقّل دائرة", "The 2026 home screen, with the navigation bar circled") },
-  { n: 2, issue: t("علامة «+» غير واضحة", "The “+” sign was unclear"), fix: t("زر مكتوب عليه «منشور جديد»", "A button that says “New post”"), f: "rd-community", pos: "0%", loop: lasso(4, -3, 172, 60), a: t("المجتمع في 2026، وحول زر «منشور جديد» دائرة", "The 2026 community screen, with the new post button circled") },
-  { n: 1, issue: t("زر البحث غير ظاهر", "Search was hard to spot"), fix: t("بحث واحد من الرئيسية", "One search from home"), f: "rd-search", pos: "0%", loop: lasso(210, -2, 432, 64), a: t("البحث في 2026، وحول خانة البحث دائرة", "The 2026 search screen, with the search field circled") },
-  { n: 1, issue: t("السعر بعيد عن الكمية", "Price sat far from quantity"), fix: t("السعر بجانب الكمية", "Price next to quantity"), f: "rd-cart", pos: "7%", loop: lasso(12, 56, 336, 206), a: t("السلة في 2026، وحول السعر وعدّاد الكمية دائرة", "The 2026 cart, with the price and the quantity stepper circled") },
+  { n: 4, issue: t("التنقّل صعب", "Navigation was hard"), fix: t("شريط ثابت في كل الشاشات", "A bar fixed on every screen"), f: "rd-home", pos: "100%", loop: lasso(8, 816, 420, 902), a: t("الرئيسية في 2026، وحول شريط التنقّل دائرة", "The 2026 home screen, with the navigation bar circled") },
+  { n: 2, issue: t("علامة «+» غير واضحة", "The “+” sign was unclear"), fix: t("زر مكتوب عليه «منشور جديد»", "A button that says “New post”"), f: "rd-community", pos: "0%", loop: lasso(4, 52, 164, 116), a: t("المجتمع في 2026، وحول زر «منشور جديد» دائرة", "The 2026 community screen, with the new post button circled") },
+  { n: 1, issue: t("زر البحث غير ظاهر", "Search was hard to spot"), fix: t("بحث واحد من الرئيسية", "One search from home"), f: "rd-search", pos: "0%", loop: lasso(72, 54, 418, 122), a: t("البحث في 2026، وحول خانة البحث دائرة", "The 2026 search screen, with the search field circled") },
+  { n: 1, issue: t("السعر بعيد عن الكمية", "Price sat far from quantity"), fix: t("السعر بجانب الكمية", "Price next to quantity"), f: "rd-cart", pos: "16%", loop: lasso(20, 180, 322, 262), a: t("السلة في 2026، وحول السعر وعدّاد الكمية دائرة", "The 2026 cart, with the price and the quantity stepper circled") },
 ];
 const asked = [
-  { f: "rd-setup", pos: "30%", k: t("تحضير حسب عدد الأشخاص والأداة", "Brewing set by people and pot"), s: t("لمن وجد التحضير صعبًا", "For those who found brewing hard"), a: t("إعداد التحضير: عدد الأشخاص، وأكواب أو دورق", "Brew setup: number of people, cups or a pot") },
-  { f: "rd-video", pos: "10%", k: t("فيديو مع كل وصفة", "A video with every recipe"), s: t("لمن أراد أن يرى قبل أن يحضّر", "For those who wanted to see it first"), a: t("صفحة وصفة لاتيه الشاي الأزرق المثلّج", "The iced blue tea latte recipe page") },
-  { f: "rd-journal", pos: "29%", k: t("سجلّ يحفظ كل كوب", "A journal that keeps every cup"), s: t("لمن أراد تتبّع ما يشربه", "For those who wanted to track it"), a: t("سجلّ التحضير: الأكواب السابقة وتقييمها", "The brew journal: past cups and their ratings") },
+  { f: "rd-setup", pos: "22%", k: t("تحضير حسب عدد الأشخاص والأداة", "Brewing set by people and pot"), s: t("لمن وجد التحضير صعبًا", "For those who found brewing hard"), a: t("إعداد التحضير: عدد الأشخاص، وأكواب أو دورق", "Brew setup: number of people, cups or a pot") },
+  { f: "rd-video", pos: "82%", k: t("فيديو مع كل وصفة", "A video with every recipe"), s: t("لمن أراد أن يرى قبل أن يحضّر", "For those who wanted to see it first"), a: t("صفحة وصفة لاتيه الشاي الأزرق المثلّج", "The iced blue tea latte recipe page") },
+  { f: "rd-journal", pos: "38%", k: t("سجلّ يحفظ كل كوب", "A journal that keeps every cup"), s: t("لمن أراد تتبّع ما يشربه", "For those who wanted to track it"), a: t("سجلّ التحضير: الأكواب السابقة وتقييمها", "The brew journal: past cups and their ratings") },
 ];
 const count = (n: number) => t(`${n} من 7`, `${n} of 7`);
 ---
