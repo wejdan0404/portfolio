@@ -1,0 +1,10 @@
+webkit d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[279,454],"v":["paused","paused"],"bad":[]}
+webkit d 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[296,479],"v":["playing","paused"],"bad":[]}
+webkit d 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[300,485],"v":["paused","playing"],"bad":[]}
+webkit d 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[305,492],"v":["paused","paused"],"bad":[]}
+webkit d 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[228,367],"v":["paused","paused"],"bad":["words over phone 15x289"]}
+webkit m 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[118,212],"v":["paused","paused"],"bad":[]}
+webkit m 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[154,251],"v":["playing","paused"],"bad":[]}
+webkit m 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[159,256],"v":["paused","playing"],"bad":[]}
+webkit m 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[161,259],"v":["paused","paused"],"bad":[]}
+webkit m 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[91,165],"v":["paused","paused"],"bad":[]}
