@@ -66,6 +66,7 @@ const direct = [
 
     <div class="ct-grid">
       <section class="ct-form" id="request" aria-label={ar ? "نموذج التواصل" : "Contact form"}>
+        <noscript><p class="cf-preview cf-nojs">{ar ? "النموذج يحتاج تشغيل JavaScript في المتصفح. البريد المباشر:" : "This form needs JavaScript in the browser. Direct email:"} <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr" lang="en">{SITE_CONTACT.email}</a></p></noscript>
         <ContactForm client:visible t={t} email={SITE_CONTACT.email} formKey={SITE_CONTACT.formKey} privacyHref={localePath(locale, "privacy")} />
       </section>
       <aside class="ct-direct" aria-labelledby="ct-direct-h">

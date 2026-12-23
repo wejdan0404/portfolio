@@ -9,7 +9,11 @@ const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangero
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 const TIMEOUT_MS = 15000;
-const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+// An Arabic keyboard types ٠-٩, and a number or address copied from a contact card carries hidden direction marks.
+// Both are cleaned here, so they neither block the visitor nor reach the inbox as a broken address.
+const clean = (v) => v.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, "")
+  .replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) & 15)).trim();
+const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const isPhone = (v) => { const d = v.replace(/[\s\-()]/g, ""); return /^\+?\d{8,15}$/.test(d); };
 
 export default function ContactForm({ t, email, formKey, privacyHref }) {
@@ -22,6 +26,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
   const [value, setValue] = useState("");
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | sent | failed | previewed
+  const [ready, setReady] = useState(false); // false until the page script runs; the browser must not submit the form itself
   const lock = useRef(false);
   const formRef = useRef(null);
   const statusRef = useRef(null);
@@ -29,6 +34,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
 
   // Arriving from a service button (?service=<id>): it is a project, with that service preselected. Both stay editable.
   useEffect(() => {
+    setReady(true);
     const id = new URLSearchParams(location.search).get("service");
     if (id && t.services.some((s) => s.id === id)) { setKind("project"); setService(id); }
   }, []);
@@ -47,7 +53,8 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     if (kind === "project" && !service) e.service = t.errService;
     if (name.trim().length < 2) e.name = t.errName;
     if (idea.trim().length < 10) e.idea = t.errIdea;
-    if (method === "email" ? !isEmail(value) : !isPhone(value)) e.value = method === "email" ? t.errEmail : t.errPhone;
+    const contact = clean(value);
+    if (method === "email" ? !isEmail(contact) : !isPhone(contact)) e.value = method === "email" ? t.errEmail : t.errPhone;
     return e;
   };
 
@@ -86,6 +93,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     setState("sending");
     const kindLabel = t.kinds.find((k) => k.id === kind)?.label ?? kind;
     const label = kind === "project" ? t.services.find((s) => s.id === service)?.label ?? service : "";
+    const contact = clean(value);
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     try {
@@ -97,8 +105,8 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
           access_key: formKey,
           subject: `${t.subjectPrefix}: ${kindLabel}${label ? ` (${label})` : ""}`,
           from_name: "wejdan.info",
-          topic: kindLabel, name: name.trim(), ...(label ? { service: label } : {}), message: idea.trim(), contact_method: method === "email" ? "email" : "whatsapp", contact: value.trim(),
-          ...(method === "email" ? { email: value.trim() } : {}),
+          topic: kindLabel, name: name.trim(), ...(label ? { service: label } : {}), message: idea.trim(), contact_method: method === "email" ? "email" : "whatsapp", contact,
+          ...(method === "email" ? { email: contact } : {}),
           locale: t.locale,
         }),
       });
@@ -208,7 +216,7 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
       </div>
 
       <div className="cf-actions">
-        <button type="submit" className="cf-submit" disabled={busy} aria-disabled={busy}>
+        <button type="submit" className="cf-submit" disabled={busy || !ready} aria-disabled={busy || !ready}>
           {busy ? t.sending : t.send}<Ic n="send" d />
         </button>
         <p className="cf-note" id="cf-note">{t.note} <a className="cf-privacy" href={privacyHref}>{t.privacy}</a></p>

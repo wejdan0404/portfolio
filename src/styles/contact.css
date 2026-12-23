@@ -36,7 +36,7 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 .cf textarea { resize: vertical; min-block-size: 150px; line-height: 1.7; }
 .cf ::placeholder { color: var(--text-muted); opacity: 1; }
 .cf input:focus-visible, .cf textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.cf [aria-invalid="true"] { border-color: var(--status-error); }
+.cf input[aria-invalid="true"][name], .cf textarea[aria-invalid="true"] { border-color: var(--status-error); }
 .cf-err { margin: 0; color: var(--status-error); font-size: .875rem; display: flex; gap: 6px; align-items: center; }
 .cf-err::before { content: "!"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--status-error); color: var(--surface-default); font-size: .75rem; font-weight: 700; flex: none; }
 
@@ -76,6 +76,8 @@ html[lang="ar"] .ct-h { line-height: 1.4; }
 /* Request form additions */
 .cf-hint { margin: 0; color: var(--text-muted); font-size: .875rem; line-height: 1.6; }
 .cf-preview { margin: 0; padding: 12px 16px; border-radius: 14px; border: 1px dashed var(--status-warning); background: var(--status-surface-warning); color: var(--text-primary); outline: none; }
+.cf-nojs { margin-block-end: var(--space-5); }
+.cf-nojs a { color: var(--text-accent); font-weight: 600; }
 .cf-preview b { color: var(--status-warning); }
 .cf-topics .cf-field { margin-block-start: var(--space-3); }
 .cf-topics[data-invalid] .cf-chip span { border-color: var(--status-error); }
