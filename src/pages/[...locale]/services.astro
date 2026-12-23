@@ -254,7 +254,7 @@ const ld = {
   .sh { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-block: 1rem 1.6rem !important; }
   .sh li { display: grid; }
   .sh button { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 4px; inline-size: 100%; padding: 12px 10px 16px; border: 1.5px solid transparent; border-radius: 26px; background: none; color: var(--text-primary); text-align: center; cursor: pointer; transition: background 220ms, border-color 220ms; }
-  @media (max-width: 959.98px) { .sh button { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; align-items: center; gap: 12px; text-align: start; } }
+  @media (max-width: 959.98px) { .sh button { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto; align-items: center; justify-items: start; gap: 12px; text-align: start; } }
   .sh img { inline-size: min(100%, 230px); block-size: auto; transition: transform 380ms var(--ease-flow); }
   .sh-t { display: grid; align-content: start; gap: 2px; line-height: 1.5; } .sh-s { display: grid; gap: 2px; } .sh-t b { font-size: 1.1rem; color: inherit; } .sh-n { font-size: .95rem; font-weight: 600; color: var(--text-accent); } .sh-t :is(b, .sh-n, .sh-d) { text-wrap: balance; } .sh-d { margin-block-start: 4px; font-size: 1rem; line-height: 1.65; color: var(--text-secondary); }
   /* Anything outside the five goes straight to the request form. */
@@ -371,7 +371,7 @@ const ld = {
     .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .lv-b { grid-template-columns: minmax(0, 1fr); align-content: center; min-block-size: 78px; padding: 10px 6px; border-radius: 18px; text-align: center; }
     .lv-n { font-size: .9rem; } .lv-s { font-size: 1.05rem; } .lv-tiles { display: none; }
-    .pq { border-radius: 22px; } .pq-t small, .pq .pq-s, .pq .pq-w { display: none; } .pq-m { display: block; }
+    .pq { border-radius: 22px; } .pq-t small, .pq dl > div.pq-s, .pq dl > div.pq-w { display: none; } .pq-m { display: block; }
     .pq dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; border: 0; padding-block: 14px 10px; }
     .ch-p:has(.lv input[value="1"]:checked) .pq li:is([data-from="2"], [data-from="3"]), .ch-p:has(.lv input[value="2"]:checked) .pq li[data-from="3"] { display: none; }
     .sv .pq-go { margin-block: 1rem .7rem; }
