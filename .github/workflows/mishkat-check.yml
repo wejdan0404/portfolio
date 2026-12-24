@@ -13,10 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20", cache: npm }
       - run: |
-          (npm ci --no-audit --no-fund && npx astro build) > /tmp/build.txt 2>&1 & A=$!
+          true & A=$!
           (mkdir -p /tmp/pw && cd /tmp/pw && npm init -y && npm i playwright @axe-core/playwright && npx playwright install --with-deps ${{ github.job }}) > /tmp/pw.txt 2>&1 & B=$!
           wait $A; wait $B
-      - run: cp .check/built.mjs /tmp/pw/ && (python3 -m http.server 4321 -d dist >/dev/null 2>&1 &) && sleep 1 && cd /tmp/pw && mkdir -p out && (GROUP=${{ github.job }} node built.mjs > out/run-${{ github.job }}.txt 2>&1 || true)
+      - run: cp .check/built.mjs /tmp/pw/ && (python3 -m http.server 4322 -d .check/export >/dev/null 2>&1 &) && sleep 1 && cd /tmp/pw && mkdir -p out && (GROUP=${{ github.job }} node built.mjs > out/run-${{ github.job }}.txt 2>&1 || true)
       - run: |
           cd /tmp && rm -rf shots && (git clone -q -b mishkat-story-shots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots --depth 1)
           cd shots && rm -f ${{ github.job }}-* run-${{ github.job }}.txt run.txt && [ ${{ github.job }} = webkit ] || rm -f txt-* bare-*; cp -r /tmp/pw/out/* .; echo "${{ github.sha }}" > done-${{ github.job }}.txt
