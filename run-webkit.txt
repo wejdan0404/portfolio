@@ -1,0 +1,28 @@
+webkit ar-light-d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[611,371,233,419],"v":"p,p","bad":[]}
+webkit ar-dark-d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[611,332,247,445],"v":"p,p","bad":[]}
+webkit en-dark-m 0 {"t":"Mishkat","clock":"2:00am","phone":[182,466,144,254],"v":"p,p","bad":[]}
+webkit ar-dark-m 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[182,466,144,254],"v":"p,p","bad":[]}
+webkit ar-dark-d 1 {"t":"مِشكاة","clock":"2:35ليلًا","phone":[475,309,265,459],"v":"p,p","bad":[]}
+webkit ar-light-d 1 {"t":"مِشكاة","clock":"2:35ليلًا","phone":[483,350,250,432],"v":"p,p","bad":[]}
+webkit en-dark-m 1 {"t":"Naming the feeling","clock":"2:45am","phone":[130,456,174,285],"v":"PLAY,p","bad":[]}
+webkit ar-dark-m 1 {"t":"يسمّي شعوره","clock":"2:45ليلًا","phone":[130,456,174,285],"v":"PLAY,p","bad":[]}
+webkit ar-dark-d 2 {"t":"يسمّي شعوره","clock":"3:20ليلًا","phone":[305,293,291,473],"v":"PLAY,p","bad":[]}
+webkit ar-light-d 2 {"t":"يسمّي شعوره","clock":"3:25ليلًا","phone":[322,335,275,446],"v":"PLAY,p","bad":[]}
+webkit ar-dark-m 2 {"t":"يأخذ نفَسًا","clock":"3:35ليلًا","phone":[93,455,196,303],"v":"p,PLAY","bad":[]}
+webkit en-dark-m 2 {"t":"Taking a breath","clock":"3:35am","phone":[93,455,196,303],"v":"p,PLAY","bad":[]}
+webkit ar-dark-d 3 {"t":"يأخذ نفَسًا","clock":"4:15فجرًا","phone":[299,292,296,481],"v":"p,PLAY","bad":[]}
+webkit ar-light-d 3 {"t":"يأخذ نفَسًا","clock":"4:15فجرًا","phone":[317,333,279,453],"v":"p,PLAY","bad":[]}
+webkit ar-dark-m 3 {"t":"يبدأ بمهمة واحدة","clock":"4:35فجرًا","phone":[92,455,199,308],"v":"p,p","bad":[]}
+webkit en-dark-m 3 {"t":"Starting with one task","clock":"4:35am","phone":[92,455,199,308],"v":"p,p","bad":[]}
+webkit ar-dark-d 4 {"t":"ثم يرجع إلى كتابه","clock":"5:25فجرًا","phone":[504,318,242,423],"v":"p,p","bad":[]}
+webkit ar-dark-m 4 {"t":"ثم يرجع إلى كتابه","clock":"5:50فجرًا","phone":[216,499,106,202],"v":"p,p","bad":[]}
+webkit ar-light-d 4 {"t":"ثم يرجع إلى كتابه","clock":"5:35فجرًا","phone":[555,368,220,382],"v":"p,p","bad":[]}
+webkit en-dark-m 4 {"t":"Then back to the book","clock":"5:55am","phone":[217,499,105,201],"v":"p,p","bad":[]}
+webkit acts from the work page مِشكاة 1
+webkit acts hour 4:00 -> يأخذ نفَسًا
+webkit acts dialog true,780,تمرين أطفئ الضغط في مِشكاة
+webkit acts dialog after Escape false
+webkit acts pause تشغيل حركة الشاشة,true
+webkit acts skip lands 176
+webkit acts back to http://localhost:4321/work/
+webkit calm يأخذ نفَسًا,true,5
