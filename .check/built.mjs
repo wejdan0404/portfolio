@@ -1,0 +1,54 @@
+import * as pw from "playwright";
+import AxeBuilder from "@axe-core/playwright";
+import { writeFileSync } from "node:fs";
+const G = process.env.GROUP, say = (...a) => console.log(G, ...a), URLS = { ar: "http://localhost:4321/work/mishkat/", en: "http://localhost:4321/en/work/mishkat/" };
+const S = { d: [1440, 860], lap: [1280, 640], m: [390, 844], ms: [390, 640], xs: [320, 600], tab: [820, 1180], land: [844, 390], pane: [720, 760], big: [1920, 1080] };
+const jobs = G === "webkit" ? [["ar", "dark", "d"], ["ar", "dark", "m"], ["ar", "light", "d"], ["en", "dark", "m"]]
+  : [...["d", "lap", "m", "ms", "xs", "tab", "land", "pane", "big"].map((s) => ["ar", "dark", s]), ...["d", "lap", "m", "ms", "xs", "land", "tab"].map((s) => ["en", "dark", s]), ...["d", "m", "ms", "land"].map((s) => ["ar", "light", s]), ["en", "light", "d"]];
+const P = [0, .25, .46, .65, 1];
+const b = await pw[G].launch();
+const ctxFor = (theme, w, h, more = {}) => b.newContext({ viewport: { width: w, height: h }, ...(w < 500 && G === "chromium" ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}), ...more }).then(async (c) => { await c.addInitScript((t) => { try { localStorage.setItem("wj-theme", t); } catch {} }, theme); return c; });
+const go = (page, p) => page.evaluate((p) => { const r = document.querySelector(".md"), s = document.querySelector(".md-stage"), top = r.getBoundingClientRect().top + scrollY, pin = parseFloat(getComputedStyle(s).top) || 0; scrollTo({ top: top - pin + p * (r.offsetHeight - s.offsetHeight), behavior: "instant" }); }, p);
+async function look([lang, theme, s]) {
+  const id = `${lang}-${theme}-${s}`, ctx = await ctxFor(theme, ...S[s]), page = await ctx.newPage(); page.on("pageerror", (e) => say(id, "ERROR", e.message)); page.on("console", (m) => m.type() === "error" && say(id, "console", m.text()));
+  await page.goto(URLS[lang], { waitUntil: "load" }); await page.waitForTimeout(3500);
+  for (let i = 0; i < 5; i++) {
+    await go(page, P[i]); await page.waitForTimeout(1500);
+    const r = await page.evaluate(() => {
+      const box = (e) => e.getBoundingClientRect(), on = document.querySelector(".md-beat.is-on"), kids = [...on.children].filter((e) => getComputedStyle(e).display !== "none"), r = { top: Math.min(...kids.map((e) => box(e).top)), bottom: Math.max(...kids.map((e) => box(e).bottom)) }, c = box(document.querySelector(".md-clock")), hours = box(document.querySelector(".md-hours")), sc = box(document.querySelector(".md-screen")), head = box(document.querySelector(".header-inner,.mobile-wrap") ?? document.querySelector(".site-header")), bad = [];
+      const flow = kids.filter((e) => !e.matches(".md-back") || getComputedStyle(e).position !== "absolute"), ft = Math.min(...flow.map((e) => box(e).top));
+      if (r.bottom > hours.top - 2) bad.push("words reach the hours " + Math.round(r.bottom - hours.top)); if (ft < c.bottom - 1) bad.push("clock over words " + Math.round(c.bottom - ft)); if (c.top < head.bottom) bad.push("header over clock " + Math.round(head.bottom - c.top)); if (document.documentElement.scrollWidth > innerWidth) bad.push("sideways " + document.documentElement.scrollWidth);
+      for (const e of kids) { const k = box(e), ox = Math.min(k.right, sc.right) - Math.max(k.left, sc.left), oy = Math.min(k.bottom, sc.bottom) - Math.max(k.top, sc.top); if (ox > 1 && oy > 1) bad.push(`${e.className || e.tagName} over phone ${Math.round(ox)}x${Math.round(oy)}`); }
+      for (const e of on.querySelectorAll("dd,h1,h2")) if (e.scrollWidth > e.clientWidth + 1) bad.push("too wide " + e.textContent.trim());
+      const txt = []; for (const e of document.querySelectorAll(".md-clock > *, .md-beat.is-on > *, .md-beat.is-on dt, .md-beat.is-on dd, .md-hours button")) { if (e.matches("dl,.md-live") || getComputedStyle(e).display === "none") continue; const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(), y = getComputedStyle(e); txt.push([e.className || e.tagName, y.color, parseFloat(y.fontSize), [q.left, q.top, q.right, q.bottom]]); }
+      return { t: on.querySelector("h1,h2").textContent, clock: document.querySelector(".md-clock").textContent, phone: [sc.left, sc.top, sc.width, sc.height].map(Math.round), v: [...document.querySelectorAll(".md video")].map((e) => (e.paused ? "p" : "PLAY")).join(), bad, txt };
+    });
+    await page.screenshot({ type: "jpeg", quality: 80, path: `out/${G}-${id}-${i}.jpg` });
+    if (G === "chromium") { writeFileSync(`out/txt-${id}-${i}.json`, JSON.stringify(r.txt)); await page.addStyleTag({ content: ".md-words,.md-hours button{color:transparent!important}.md-words{visibility:hidden}.md-hours button{font-size:0!important}" }).then(async (h) => { await page.screenshot({ type: "jpeg", quality: 90, path: `out/bare-${id}-${i}.jpg`, scale: "css" }); await h.evaluate((e) => e.remove()); }); }
+    delete r.txt; say(id, i, JSON.stringify(r));
+    if (["d", "m"].includes(s)) for (const v of (await new AxeBuilder({ page }).include(".md").analyze()).violations) say(id, i, "axe", v.id, v.nodes.map((x) => x.target.join(" ")).join(" | ").slice(0, 200));
+  }
+  await page.evaluate(() => { const e = document.querySelector(".mk-made"); scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * .55, behavior: "instant" }); }); await page.waitForTimeout(900); await page.screenshot({ type: "jpeg", quality: 80, path: `out/${G}-${id}-after.jpg` });
+  await ctx.close();
+}
+async function acts() {
+  const ctx = await ctxFor("dark", 1440, 860), page = await ctx.newPage(); page.on("pageerror", (e) => say("acts ERROR", e.message));
+  await page.goto("http://localhost:4321/work/", { waitUntil: "load" }); await page.waitForTimeout(600); await page.locator('a[href*="work/mishkat"]').first().click(); await page.waitForURL(/mishkat/); await page.waitForTimeout(2500);
+  const title = () => page.evaluate(() => document.querySelector(".md-beat.is-on")?.querySelector("h1,h2").textContent);
+  say("acts from the work page", await title(), await page.evaluate(() => document.querySelector(".md").dataset.ready));
+  await page.locator("[data-hour]").nth(2).click(); await page.waitForTimeout(2500); say("acts hour 4:00 ->", await title());
+  await page.locator("[data-screen]").click(); await page.waitForTimeout(500); say("acts dialog", await page.evaluate(() => [document.querySelector(".md-dialog").open, document.querySelector("[data-large]").naturalWidth, document.querySelector("[data-large]").alt].join())); await page.screenshot({ type: "jpeg", quality: 80, path: `out/${G}-dialog.jpg` }); await page.keyboard.press("Escape"); await page.waitForTimeout(300); say("acts dialog after Escape", await page.evaluate(() => document.querySelector(".md-dialog").open));
+  await page.locator("[data-still]").click(); await page.waitForTimeout(300); say("acts pause", await page.evaluate(() => [document.querySelector("[data-still]").textContent, [...document.querySelectorAll(".md video")].every((v) => v.paused)].join()));
+  await go(page, 0); await page.waitForTimeout(1500); await page.evaluate(() => document.querySelector(".md-skip").focus()); await page.screenshot({ type: "jpeg", quality: 80, path: `out/${G}-skip.jpg` }); await page.keyboard.press("Enter"); await page.waitForTimeout(1200); say("acts skip lands", await page.evaluate(() => Math.round(document.querySelector("#mk-made-h").getBoundingClientRect().top)));
+  await page.goBack(); await page.goBack(); await page.waitForTimeout(1200); say("acts back to", page.url()); await ctx.close();
+  const c2 = await ctxFor("dark", 390, 844, { reducedMotion: "reduce" }), p2 = await c2.newPage(); await p2.goto(URLS.ar); await p2.waitForTimeout(2000); await go(p2, .4); await p2.waitForTimeout(700); say("calm", await p2.evaluate(() => [document.querySelector(".md-beat.is-on h2").textContent, [...document.querySelectorAll(".md video")].every((v) => v.paused), performance.getEntriesByType("resource").filter((r) => /desk\/tall-/.test(r.name)).length].join())); await c2.close();
+  for (const [n, w, h] of [["d", 1440, 860], ["m", 390, 844]]) { const c3 = await b.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: false }), p3 = await c3.newPage(); await p3.goto(URLS.ar); await p3.screenshot({ type: "jpeg", quality: 75, path: `out/${G}-nojs-${n}.jpg`, clip: { x: 0, y: 0, width: w, height: 2000 }, fullPage: true }); await c3.close(); }
+}
+async function speed() { const ctx = await ctxFor("dark", 1440, 860), page = await ctx.newPage(); await page.goto(URLS.ar, { waitUntil: "load" }); await page.waitForTimeout(3500); say("bytes before scrolling", await page.evaluate(() => performance.getEntriesByType("resource").reduce((a, r) => a + r.transferSize, 0)));
+  say("fps", await page.evaluate(() => new Promise((ok) => { const r = document.querySelector(".md"), len = r.offsetHeight - innerHeight, t0 = performance.now(); let c = 0; const go = (t) => { c++; const p = (t - t0) / 10000; scrollTo({ top: Math.min(1, p) * len, behavior: "instant" }); p < 1 ? requestAnimationFrame(go) : ok(Math.round(c / 10)); }; requestAnimationFrame(go); }))); await ctx.close(); }
+const q = [...jobs]; const work = async () => { while (q.length) { const j = q.shift(); try { await look(j); } catch (e) { say(j.join("-"), "FAILED", e.message.slice(0, 300)); } } };
+await Promise.all([work(), work(), work(), work()]);
+try { await acts(); } catch (e) { say("acts FAILED", e.message.slice(0, 400)); }
+if (G === "chromium") { await speed(); await Promise.all([["film", 1280, 720], ["filmm", 390, 780]].map(async ([n, w, h]) => { const c = await b.newContext({ viewport: { width: w, height: h }, recordVideo: { dir: "out/" + n, size: { width: w, height: h } } }), p = await c.newPage(); await p.goto(URLS.ar); await p.waitForTimeout(3500); await p.evaluate(() => new Promise((ok) => { const r = document.querySelector(".md"), len = r.offsetHeight - innerHeight, stops = [0, .25, .46, .65, 1], hold = 1500, move = 2400, t0 = performance.now(); const go = (t) => { const T = t - t0, k = Math.floor(T / (hold + move)); if (k >= 4) { scrollTo({ top: len, behavior: "instant" }); return setTimeout(() => { scrollTo({ top: len + innerHeight * .8, behavior: "smooth" }); setTimeout(ok, 2200); }, 2000); } const u = Math.max(0, (T - k * (hold + move) - hold) / move), e = u * u * (3 - 2 * u); scrollTo({ top: (stops[k] + (stops[k + 1] - stops[k]) * e) * len, behavior: "instant" }); requestAnimationFrame(go); }; requestAnimationFrame(go); })); await c.close(); })); }
+if (G === "webkit") { const c = await ctxFor("dark", 390, 844), p = await c.newPage(); await p.goto(URLS.en); await p.waitForTimeout(2500); await go(p, .25); for (let i = 0; i < 6; i++) { await p.waitForTimeout(150); await p.screenshot({ type: "jpeg", quality: 75, path: `out/webkit-fade-${i}.jpg` }); } await c.close(); }
+await b.close();
