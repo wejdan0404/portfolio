@@ -1,115 +1,18 @@
-chromium ar-dark-ms 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[184,363,123,217],"v":"p,p","bad":[]}
-chromium ar-dark-lap 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[543,230,207,372],"v":"p,p","bad":[]}
-chromium ar-dark-d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[611,332,247,445],"v":"p,p","bad":[]}
-chromium ar-dark-m 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[182,466,144,254],"v":"p,p","bad":[]}
-chromium ar-dark-lap 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[306,199,241,395],"v":"PLAY,p","bad":[]}
-chromium ar-dark-ms 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[114,317,163,255],"v":"PLAY,p","bad":[]}
-chromium ar-dark-d 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[328,294,288,472],"v":"PLAY,p","bad":[]}
-chromium ar-dark-m 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[100,455,191,300],"v":"PLAY,p","bad":[]}
-chromium ar-dark-lap 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[283,197,247,401],"v":"p,PLAY","bad":[]}
-chromium ar-dark-ms 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[108,317,168,260],"v":"p,PLAY","bad":[]}
-chromium ar-dark-d 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[301,292,295,478],"v":"p,PLAY","bad":[]}
-chromium ar-dark-lap 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[279,195,250,406],"v":"p,p","bad":[]}
-chromium ar-dark-ms 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[107,317,170,263],"v":"p,p","bad":[]}
-chromium ar-dark-m 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[93,455,197,305],"v":"p,PLAY","bad":[]}
-chromium ar-dark-d 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[296,291,299,485],"v":"p,p","bad":[]}
-chromium ar-dark-lap 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[585,250,177,304],"v":"p,p","bad":[]}
-chromium ar-dark-ms 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[216,392,88,169],"v":"p,p","bad":[]}
-chromium ar-dark-m 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[91,455,199,309],"v":"p,p","bad":[]}
-chromium ar-dark-d 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[662,356,211,363],"v":"p,p","bad":[]}
-chromium ar-dark-m 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[219,500,103,198],"v":"p,p","bad":[]}
-chromium ar-dark-xs 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[151,384,101,178],"v":"p,p","bad":[]}
-chromium ar-dark-tab 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[388,590,259,455],"v":"p,p","bad":[]}
-chromium ar-dark-xs 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[94,328,134,210],"v":"PLAY,p","bad":[]}
-chromium ar-dark-land 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[358,132,137,246],"v":"p,p","bad":[]}
-chromium ar-dark-tab 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[240,511,343,537],"v":"PLAY,p","bad":[]}
-chromium ar-dark-pane 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[340,277,227,400],"v":"p,p","bad":["md-live over phone 38x30"]}
-chromium ar-dark-land 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[202,112,159,260],"v":"PLAY,p","bad":[]}
-chromium ar-dark-xs 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[88,328,138,214],"v":"p,PLAY","bad":[]}
-chromium ar-dark-tab 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[226,512,353,548],"v":"p,PLAY","bad":[]}
-chromium ar-dark-pane 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[211,201,301,472],"v":"PLAY,p","bad":[]}
-chromium ar-dark-land 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[187,110,163,264],"v":"p,PLAY","bad":[]}
-chromium ar-dark-xs 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[87,329,139,216],"v":"p,p","bad":[]}
-chromium ar-dark-tab 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[224,512,357,554],"v":"p,p","bad":[]}
-chromium ar-dark-pane 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[199,201,310,481],"v":"p,PLAY","bad":[]}
-chromium ar-dark-land 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[184,110,165,268],"v":"p,p","bad":[]}
-chromium ar-dark-xs 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[177,408,72,139],"v":"p,p","bad":[]}
-chromium ar-dark-tab 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[454,651,185,355],"v":"p,p","bad":[]}
-chromium ar-dark-pane 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[197,202,314,486],"v":"p,p","bad":[]}
-chromium ar-dark-land 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[386,146,117,201],"v":"p,p","bad":[]}
-chromium ar-dark-pane 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[398,331,163,312],"v":"p,p","bad":[]}
-chromium en-dark-d 0 {"t":"Mishkat","clock":"2:00am","phone":[611,332,247,445],"v":"p,p","bad":[]}
-chromium ar-dark-big 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[815,417,311,559],"v":"p,p","bad":[]}
-chromium en-dark-lap 0 {"t":"Mishkat","clock":"2:00am","phone":[543,230,207,372],"v":"p,p","bad":[]}
-chromium en-dark-m 0 {"t":"Mishkat","clock":"2:00am","phone":[182,466,144,254],"v":"p,p","bad":[]}
-chromium en-dark-d 1 {"t":"Naming the feeling","clock":"3:00am","phone":[328,294,288,472],"v":"PLAY,p","bad":[]}
-chromium ar-dark-big 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[458,370,361,592],"v":"PLAY,p","bad":[]}
-chromium en-dark-lap 1 {"t":"Naming the feeling","clock":"3:00am","phone":[306,199,241,395],"v":"PLAY,p","bad":[]}
-chromium en-dark-m 1 {"t":"Naming the feeling","clock":"3:00am","phone":[100,455,191,300],"v":"PLAY,p","bad":[]}
-chromium en-dark-d 2 {"t":"Taking a breath","clock":"4:00am","phone":[301,292,295,478],"v":"p,PLAY","bad":[]}
-chromium en-dark-lap 2 {"t":"Taking a breath","clock":"4:00am","phone":[283,197,247,401],"v":"p,PLAY","bad":[]}
-chromium ar-dark-big 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[425,367,370,601],"v":"p,PLAY","bad":[]}
-chromium en-dark-lap 3 {"t":"Starting with one task","clock":"5:00am","phone":[279,195,250,406],"v":"p,p","bad":[]}
-chromium ar-dark-big 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[419,365,375,609],"v":"p,p","bad":[]}
-chromium en-dark-d 3 {"t":"Starting with one task","clock":"5:00am","phone":[296,291,299,485],"v":"p,p","bad":[]}
-chromium en-dark-m 2 {"t":"Taking a breath","clock":"4:00am","phone":[93,455,197,305],"v":"p,PLAY","bad":[]}
-chromium en-dark-lap 4 {"t":"Then back to the book","clock":"6:00am","phone":[585,250,177,304],"v":"p,p","bad":[]}
-chromium ar-dark-big 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[878,447,265,456],"v":"p,p","bad":[]}
-chromium en-dark-d 4 {"t":"Then back to the book","clock":"6:00am","phone":[662,356,211,363],"v":"p,p","bad":[]}
-chromium en-dark-m 3 {"t":"Starting with one task","clock":"4:55am","phone":[91,455,199,309],"v":"p,p","bad":[]}
-chromium en-dark-m 4 {"t":"Then back to the book","clock":"6:00am","phone":[219,500,103,198],"v":"p,p","bad":[]}
-chromium en-dark-ms 0 {"t":"Mishkat","clock":"2:00am","phone":[184,363,123,217],"v":"p,p","bad":[]}
-chromium en-dark-xs 0 {"t":"Mishkat","clock":"2:00am","phone":[151,384,101,178],"v":"p,p","bad":[]}
-chromium en-dark-land 0 {"t":"Mishkat","clock":"2:00am","phone":[358,132,137,246],"v":"p,p","bad":[]}
-chromium en-dark-ms 1 {"t":"Naming the feeling","clock":"3:00am","phone":[114,317,163,255],"v":"PLAY,p","bad":[]}
-chromium en-dark-xs 1 {"t":"Naming the feeling","clock":"3:00am","phone":[94,328,134,210],"v":"PLAY,p","bad":[]}
-chromium en-dark-land 1 {"t":"Naming the feeling","clock":"3:00am","phone":[202,112,159,260],"v":"PLAY,p","bad":[]}
-chromium en-dark-tab 0 {"t":"Mishkat","clock":"2:00am","phone":[388,590,259,455],"v":"p,p","bad":[]}
-chromium en-dark-xs 2 {"t":"Taking a breath","clock":"4:00am","phone":[88,328,138,214],"v":"p,PLAY","bad":[]}
-chromium en-dark-ms 2 {"t":"Taking a breath","clock":"4:00am","phone":[108,317,168,260],"v":"p,PLAY","bad":[]}
-chromium en-dark-land 2 {"t":"Taking a breath","clock":"4:00am","phone":[187,110,163,264],"v":"p,PLAY","bad":[]}
-chromium en-dark-tab 1 {"t":"Naming the feeling","clock":"3:00am","phone":[240,511,343,537],"v":"PLAY,p","bad":[]}
-chromium en-dark-xs 3 {"t":"Starting with one task","clock":"4:55am","phone":[87,329,139,216],"v":"p,p","bad":[]}
-chromium en-dark-ms 3 {"t":"Starting with one task","clock":"4:55am","phone":[107,317,170,263],"v":"p,p","bad":[]}
-chromium en-dark-land 3 {"t":"Starting with one task","clock":"5:00am","phone":[184,110,165,268],"v":"p,p","bad":[]}
-chromium en-dark-tab 2 {"t":"Taking a breath","clock":"4:00am","phone":[226,512,353,548],"v":"p,PLAY","bad":[]}
-chromium en-dark-xs 4 {"t":"Then back to the book","clock":"6:00am","phone":[177,408,72,139],"v":"p,p","bad":[]}
-chromium en-dark-ms 4 {"t":"Then back to the book","clock":"6:00am","phone":[216,392,88,169],"v":"p,p","bad":[]}
-chromium en-dark-land 4 {"t":"Then back to the book","clock":"6:00am","phone":[386,146,117,201],"v":"p,p","bad":[]}
-chromium en-dark-tab 3 {"t":"Starting with one task","clock":"4:55am","phone":[224,512,357,554],"v":"p,p","bad":[]}
-chromium en-dark-tab 4 {"t":"Then back to the book","clock":"6:00am","phone":[454,651,185,355],"v":"p,p","bad":[]}
-chromium ar-light-d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[611,371,233,419],"v":"p,p","bad":[]}
-chromium ar-light-m 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[183,472,142,250],"v":"p,p","bad":[]}
-chromium ar-light-ms 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[184,386,123,217],"v":"p,p","bad":[]}
-chromium ar-light-d 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[344,336,271,444],"v":"PLAY,p","bad":[]}
-chromium ar-light-ms 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[114,318,163,255],"v":"PLAY,p","bad":[]}
-chromium ar-light-m 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[102,461,188,295],"v":"PLAY,p","bad":[]}
-chromium ar-light-land 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[358,158,137,246],"v":"p,p","bad":[]}
-chromium ar-light-ms 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[108,318,168,260],"v":"p,PLAY","bad":[]}
-chromium ar-light-land 1 {"t":"يسمّي شعوره","clock":"3:00ليلًا","phone":[202,137,159,260],"v":"PLAY,p","bad":[]}
-chromium ar-light-d 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[318,334,278,451],"v":"p,PLAY","bad":[]}
-chromium ar-light-m 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[94,461,194,301],"v":"p,PLAY","bad":[]}
-chromium ar-light-ms 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[107,318,170,263],"v":"p,p","bad":[]}
-chromium ar-light-land 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[187,136,163,264],"v":"p,PLAY","bad":[]}
-chromium ar-light-d 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[314,333,282,457],"v":"p,p","bad":[]}
-chromium ar-light-m 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[93,461,196,304],"v":"p,p","bad":[]}
-chromium ar-light-ms 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[216,415,88,169],"v":"p,p","bad":[]}
-chromium ar-light-land 3 {"t":"يبدأ بمهمة واحدة","clock":"5:00فجرًا","phone":[184,135,165,268],"v":"p,p","bad":[]}
-chromium ar-light-d 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[659,394,199,342],"v":"p,p","bad":[]}
-chromium ar-light-land 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[386,171,117,201],"v":"p,p","bad":[]}
-chromium ar-light-m 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[219,506,102,195],"v":"p,p","bad":[]}
-chromium en-light-d 0 {"t":"Mishkat","clock":"2:00am","phone":[611,371,233,419],"v":"p,p","bad":[]}
-chromium en-light-d 1 {"t":"Naming the feeling","clock":"3:00am","phone":[344,336,271,444],"v":"PLAY,p","bad":[]}
-chromium en-light-d 2 {"t":"Taking a breath","clock":"4:00am","phone":[318,334,278,451],"v":"p,PLAY","bad":[]}
-chromium en-light-d 3 {"t":"Starting with one task","clock":"5:00am","phone":[314,333,282,457],"v":"p,p","bad":[]}
-chromium en-light-d 4 {"t":"Then back to the book","clock":"6:00am","phone":[659,394,199,342],"v":"p,p","bad":[]}
-chromium acts from the work page مِشكاة 1
-chromium acts hour 4:00 -> يأخذ نفَسًا
-chromium acts dialog true,780,تمرين أطفئ الضغط في مِشكاة
-chromium acts dialog after Escape false
-chromium acts pause تشغيل حركة الشاشة,true
-chromium acts skip lands 176
-chromium acts back to http://localhost:4321/work/
-chromium calm يأخذ نفَسًا,true,5
-chromium bytes before scrolling 2660662
-chromium fps 58
+chromium d 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
+chromium d 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
+chromium d 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
+chromium d 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
+chromium d 404 http://localhost:4322/_astro/count.DFphKPeL.js
+chromium d done all pictures fine
+chromium m 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
+chromium m 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
+chromium m 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
+chromium m 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
+chromium m 404 http://localhost:4322/_astro/count.DFphKPeL.js
+chromium m done all pictures fine
+chromium en 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
+chromium en 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
+chromium en 404 http://localhost:4322/_astro/count.DFphKPeL.js
+chromium en 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
+chromium en 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
+chromium en done all pictures fine
