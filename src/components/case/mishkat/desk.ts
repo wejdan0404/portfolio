@@ -5,8 +5,9 @@ type Quad = number[][];
 type Pictures = { n: number; w: number; h: number; fx: number; fy: number; q: Quad[]; name: string; img: (HTMLImageElement | null)[]; started: boolean };
 type Shot = HTMLImageElement | HTMLVideoElement;
 
-/* Where each beat lives on the way down, 0 to 1, and where its hour button lands */
-const BEATS = [[-1, .13], [.18, .33], [.38, .54], [.59, .71], [.80, 2]], FADE = .045, AT = [0, .25, .46, .65, 1];
+/* Where each beat lives on the way down, 0 to 1, and where its hour button lands.
+   Gaps are wider than two fades, so one text is fully gone before the next one starts. */
+const BEATS = [[-1, .12], [.19, .32], [.39, .53], [.60, .71], [.79, 2]], FADE = .033, AT = [0, .25, .46, .65, 1];
 const STRIPS = 36;
 const SHEET = [585, 1266]; // one copy of the playing screen per frame, then the strips are cut from it
 
