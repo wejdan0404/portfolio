@@ -1,0 +1,95 @@
+---
+/**
+ * Opening of the Mishkat page: a student's desk the night before an exam, from 2:00 to 6:00.
+ * The page scroll moves through a rendered picture sequence (public/img/projects/mishkat/desk), and the app's real
+ * screens are drawn onto the phone in the picture. One idea per hour; every text shows by scrolling alone.
+ * The student is imagined and the last beat says so. Counts and limits are the ones the case study documents below.
+ * Without JavaScript the first picture shows and the five beats read as plain text (see <noscript>).
+ * Logic: desk.ts. Styles: desk.css. Phone corners per picture: desk.json.
+ */
+import type { Locale } from "../../../lib/i18n";
+import { withBase, localePath } from "../../../lib/i18n";
+import Icon from "../../ui/Icon.astro";
+import "./desk.css";
+export interface Props { locale: Locale; name: string; kicker: string; lede: string; back: string; live: string; liveSr: string; next: string }
+const { locale, name, kicker, lede, back, live, liveSr, next } = Astro.props;
+const ar = locale === "ar";
+const img = (f: string) => withBase(`/img/projects/mishkat/${f}.webp`);
+const vid = (f: string) => withBase(`/video/mishkat/${f}`);
+const HOURS = ["2:00", "3:00", "4:00", "5:00", "6:00"];
+const t = ar ? {
+  label: "ليلة على المكتب", hours: "ساعات الليلة", skip: "إلى تفاصيل المشروع", half: ["ليلًا", "فجرًا", "صباحًا"],
+  scene: "الليلة التي قبل الاختبار. الأوراق في كل مكان.",
+  b: [["يسمّي شعوره", "تسعة مشاعر، ولكل شعور لون ونشاط يناسبه."], ["يأخذ نفَسًا", "شهيق، ثم حبس، ثم زفير. وتبدأ الأوراق ترجع إلى مكانها."], ["يبدأ بمهمة واحدة", "جلسة تركيز قصيرة، والشمس قريبة."]],
+  end: "ثم يرجع إلى كتابه", why: "خلف كل خطوة قرار من بحثي:", to: "إلى", arrow: "←",
+  f: ["مقابلة مع طلبة موهوبين", "ردًا معتمدًا على الاستبانة", "إتمام المهام بعد إعادة التصميم"],
+  fine: "اختُبرت سهولة الاستخدام مع ست مستخدمات، ولم يُقَس أثر التطبيق على العافية. الطالب هنا متخيَّل.",
+  shots: ["الشاشة الرئيسية في مِشكاة", "اختيار الشعور في مِشكاة", "تمرين أطفئ الضغط في مِشكاة", "قسم التركيز في مِشكاة", "الشاشة الرئيسية في مِشكاة"],
+  zoom: "تكبير", stop: "إيقاف حركة الشاشة", go: "تشغيل حركة الشاشة", close: "إغلاق", dialog: "شاشة التطبيق",
+} : {
+  label: "A night at the desk", hours: "Hours of the night", skip: "To the project details", half: ["am", "am", "am"],
+  scene: "The night before the exam. Papers everywhere.",
+  b: [["Naming the feeling", "Nine feelings, each with its own colour and an activity that suits it."], ["Taking a breath", "Breathe in, hold, breathe out. The papers start to find their places."], ["Starting with one task", "A short focus session, with sunrise close."]],
+  end: "Then back to the book", why: "Behind each step, a decision from my research:", to: "to", arrow: "→",
+  f: ["interviews with gifted students", "validated survey responses", "task completion after the redesign"],
+  fine: "Ease of use was tested with six users; the effect on well-being was not measured. The student is imagined.",
+  shots: ["Mishkat’s home screen, in Arabic", "Choosing a feeling in Mishkat, in Arabic", "The Release the pressure exercise in Mishkat, in Arabic", "The focus section in Mishkat, in Arabic", "Mishkat’s home screen, in Arabic"],
+  zoom: "Enlarge:", stop: "Pause the screen", go: "Play the screen", close: "Close", dialog: "App screen",
+};
+const titles = [name, ...t.b.map(([h]) => h), t.end];
+---
+<section class="md" aria-label={t.label} data-mishkat-desk data-img={withBase("/img/projects/mishkat/desk")} data-half={t.half.join("|")} data-shots={t.shots.join("|")} data-zoom={t.zoom} data-stop={t.stop} data-go={t.go}>
+  <div class="md-stage" data-stage>
+    <picture class="md-first">
+      <source media="(max-aspect-ratio: 19/20)" srcset={img("desk/first-tall")} width="540" height="936" />
+      <img src={img("desk/first-wide")} alt="" width="1296" height="729" fetchpriority="high" decoding="async" />
+    </picture>
+    <canvas aria-hidden="true" data-canvas></canvas>
+    <button class="md-screen" type="button" aria-label={`${t.zoom} ${t.shots[0]}`} data-screen>
+      <img src={img("app/home-main@2x")} alt="" />
+      <video poster={img("loops/mood")} muted loop playsinline preload="none"><source src={vid("mood.webm")} type="video/webm" /><source src={vid("mood.mp4")} type="video/mp4" /></video>
+      <video poster={img("loops/breath")} muted loop playsinline preload="none"><source src={vid("breath.webm")} type="video/webm" /><source src={vid("breath.mp4")} type="video/mp4" /></video>
+      <img src={img("app/focus@2x")} alt="" />
+      <img src={img("app/home-main@2x")} alt="" />
+    </button>
+    <div class="md-veil"></div>
+    <div class="md-words">
+      <p class="md-clock" aria-hidden="true"><b dir="ltr" data-clock>2:00</b><span data-half-now>{t.half[0]}</span></p>
+      <div class="md-beat md-b0 is-on" data-beat>
+        <a class="md-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{back}</a>
+        <p class="md-kicker"><Icon name="star" size={12} />{kicker}</p>
+        <h1 transition:name="title-mishkat">{name}</h1>
+        <p class="md-big">{lede}</p>
+        <p>{t.scene}</p>
+        <a class="md-live" href="https://www.mishkat.us/" target="_blank" rel="noopener">{live}<span aria-hidden="true"> ↗</span><span class="sr-only">{liveSr}</span></a>
+      </div>
+      {t.b.map(([h, p]) => <div class="md-beat" data-beat><h2>{h}</h2><p class="md-big">{p}</p></div>)}
+      <div class="md-beat md-b4" data-beat>
+        <h2>{t.end}</h2>
+        <p>{t.why}</p>
+        <dl>
+          <div><dt>{t.f[0]}</dt><dd>15</dd></div>
+          <div><dt>{t.f[1]}</dt><dd>287</dd></div>
+          <div><dt>{t.f[2]}</dt><dd><small><bdi>68%</bdi></small><span aria-hidden="true"> {t.arrow} </span><span class="sr-only"> {t.to} </span><bdi>92%</bdi></dd></div>
+        </dl>
+        <p class="md-fine">{t.fine}</p>
+      </div>
+    </div>
+    <nav class="md-hours" aria-label={t.hours}>
+      {HOURS.map((h, i) => <button type="button" data-hour aria-label={`${h}: ${titles[i]}`} aria-current={i === 0 ? "step" : undefined}><span dir="ltr">{h}</span></button>)}
+    </nav>
+    <button class="md-still" type="button" hidden data-still>{t.stop}</button>
+    <a class="md-skip" href={`#${next}`}>{t.skip}</a>
+  </div>
+  <dialog class="md-dialog" aria-label={t.dialog} data-dialog><img alt="" data-large /><button type="button">{t.close}</button></dialog>
+</section>
+<noscript><style is:inline>
+  .md{height:auto!important}.md-stage{position:relative!important;height:auto!important;container-type:inline-size!important;padding:96px 24px 48px}
+  .md-first{height:min(56vw,100svh)!important}.md-words{position:relative!important;inset:auto!important;width:auto!important;max-width:40rem;padding-block-start:min(50vw,86svh)}
+  .md-beat{position:static!important;opacity:1!important;translate:none!important;margin-block-end:40px}.md-clock,.md-hours,.md-screen,.md-veil{display:none!important}
+</style></noscript>
+<script>
+  import { initMishkatDesk } from "./desk";
+  document.addEventListener("astro:page-load", initMishkatDesk);
+  initMishkatDesk();
+</script>
