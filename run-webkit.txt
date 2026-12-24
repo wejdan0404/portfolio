@@ -1,28 +1,18 @@
-webkit en-dark-m 0 {"t":"Mishkat","clock":"2:00am","phone":[182,466,144,254],"v":"p,p","bad":[]}
-webkit ar-dark-m 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[182,466,144,254],"v":"p,p","bad":[]}
-webkit ar-light-d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[611,371,233,419],"v":"p,p","bad":[]}
-webkit ar-dark-d 0 {"t":"مِشكاة","clock":"2:00ليلًا","phone":[611,332,247,445],"v":"p,p","bad":[]}
-webkit en-dark-m 1 {"t":"Naming the feeling","clock":"2:55am","phone":[106,455,188,297],"v":"PLAY,p","bad":[]}
-webkit ar-dark-m 1 {"t":"يسمّي شعوره","clock":"2:55ليلًا","phone":[106,455,188,297],"v":"PLAY,p","bad":[]}
-webkit ar-light-d 1 {"t":"يسمّي شعوره","clock":"2:55ليلًا","phone":[361,337,268,443],"v":"PLAY,p","bad":[]}
-webkit ar-dark-d 1 {"t":"يسمّي شعوره","clock":"2:55ليلًا","phone":[346,296,285,470],"v":"PLAY,p","bad":[]}
-webkit ar-dark-m 2 {"t":"يأخذ نفَسًا","clock":"4:00ليلًا","phone":[93,455,197,305],"v":"p,PLAY","bad":[]}
-webkit en-dark-m 2 {"t":"Taking a breath","clock":"4:00am","phone":[93,455,197,305],"v":"p,PLAY","bad":[]}
-webkit ar-light-d 2 {"t":"يأخذ نفَسًا","clock":"3:55ليلًا","phone":[319,334,277,450],"v":"p,PLAY","bad":[]}
-webkit ar-dark-d 2 {"t":"يأخذ نفَسًا","clock":"3:55ليلًا","phone":[301,292,294,478],"v":"p,PLAY","bad":[]}
-webkit en-dark-m 3 {"t":"Starting with one task","clock":"4:55am","phone":[91,455,199,309],"v":"p,p","bad":[]}
-webkit ar-dark-m 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[91,455,199,309],"v":"p,p","bad":[]}
-webkit ar-light-d 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[314,333,282,457],"v":"p,p","bad":[]}
-webkit ar-dark-d 3 {"t":"يبدأ بمهمة واحدة","clock":"4:55فجرًا","phone":[296,291,299,485],"v":"p,p","bad":[]}
-webkit en-dark-m 4 {"t":"Then back to the book","clock":"6:00am","phone":[219,500,103,198],"v":"p,p","bad":[]}
-webkit ar-dark-m 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[219,500,103,198],"v":"p,p","bad":[]}
-webkit ar-light-d 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[658,394,199,342],"v":"p,p","bad":[]}
-webkit ar-dark-d 4 {"t":"ثم يرجع إلى كتابه","clock":"6:00صباحًا","phone":[662,356,211,363],"v":"p,p","bad":[]}
-webkit acts from the work page مِشكاة 1
-webkit acts hour 4:00 -> يأخذ نفَسًا
-webkit acts dialog true,780,تمرين أطفئ الضغط في مِشكاة
-webkit acts dialog after Escape false
-webkit acts pause تشغيل حركة الشاشة,true
-webkit acts skip lands 176
-webkit acts back to http://localhost:4321/work/
-webkit calm يأخذ نفَسًا,true,5
+webkit d 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
+webkit d 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
+webkit d 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
+webkit d 404 http://localhost:4322/_astro/count.DFphKPeL.js
+webkit d 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
+webkit d done all pictures fine
+webkit m 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
+webkit m 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
+webkit m 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
+webkit m 404 http://localhost:4322/_astro/count.DFphKPeL.js
+webkit m 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
+webkit m done all pictures fine
+webkit en 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
+webkit en 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
+webkit en 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
+webkit en 404 http://localhost:4322/_astro/count.DFphKPeL.js
+webkit en 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
+webkit en done all pictures fine
