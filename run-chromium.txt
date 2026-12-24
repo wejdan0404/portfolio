@@ -1,3 +1,7 @@
-chromium d done all pictures fine
-chromium m done all pictures fine
-chromium en done all pictures fine
+chromium en 1440 860 {"frames":207,"both":0,"worst":""}
+chromium en 390 640 {"frames":254,"both":0,"worst":""}
+chromium index 1440 860 {"frames":186,"both":0,"worst":""}
+chromium index 390 844 {"frames":259,"both":0,"worst":""}
+chromium index 844 390 {"frames":238,"both":0,"worst":""}
+chromium film {"frames":637,"both":0,"worst":""}
+chromium filmm {"frames":927,"both":0,"worst":""}
