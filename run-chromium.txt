@@ -1,18 +1,3 @@
-chromium d 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
-chromium d 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
-chromium d 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
-chromium d 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
-chromium d 404 http://localhost:4322/_astro/count.DFphKPeL.js
 chromium d done all pictures fine
-chromium m 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
-chromium m 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
-chromium m 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
-chromium m 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
-chromium m 404 http://localhost:4322/_astro/count.DFphKPeL.js
 chromium m done all pictures fine
-chromium en 404 http://localhost:4322/_astro/gsap.CHQhE2Ws.js
-chromium en 404 http://localhost:4322/_astro/preload-helper.BlTxHScW.js
-chromium en 404 http://localhost:4322/_astro/count.DFphKPeL.js
-chromium en 404 http://localhost:4322/_astro/reveal.CRkmgzVV.js
-chromium en 404 http://localhost:4322/_astro/hero.q8Otjx2k.js
 chromium en done all pictures fine
