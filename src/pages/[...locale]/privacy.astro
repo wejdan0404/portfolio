@@ -15,6 +15,12 @@ const t = ar ? {
     ["كيف يصلني", "يمر النموذج عبر خدمة Web3Forms التي توصله إلى بريدي الإلكتروني."],
     ["ما يُحفظ على الجهاز", "اختيار اللغة والوضع الفاتح أو الداكن، ولا يُرسل أيٌّ منهما إليّ."],
   ],
+  gTitle: "أداة داخلية مرتبطة بحساب Google",
+  g: [
+    "هذه الأداة ليست جزءًا من الموقع، وأستخدمها وحدي. ترتبط بحسابي في Google لقراءة جداول مشاريعي وإضافة صفوف مقترحة فيها.",
+    "تُستخدم البيانات لهذا الغرض فقط، ولا أبيعها ولا أشاركها للإعلان. يُحفظ رمز الوصول في n8n على جهازي، ويمكنني إلغاؤه من إعدادات حساب Google.",
+    "استخدام البيانات المستلمة من Google APIs يلتزم بالسياسة التالية، بما فيها متطلبات Limited Use:",
+  ],
   ask: "لطلب نسخة من البيانات أو تصحيحها أو حذفها:", back: "العودة إلى نموذج التواصل",
 } : {
   title: "Privacy", desc: "What reaches me from the contact form, what I use it for, and how to ask for a copy or have it deleted.",
@@ -25,6 +31,12 @@ const t = ar ? {
     ["How it reaches me", "The form goes through Web3Forms, a service that delivers it to my email."],
     ["What stays on the device", "The language and the light or dark theme. Neither is sent to me."],
   ],
+  gTitle: "Internal tool connected to a Google account",
+  g: [
+    "This tool is not part of the site, and only I use it. It connects to my own Google account to read my project spreadsheets and add suggested rows to them.",
+    "The data is used for this purpose only. I don’t sell it or share it for advertising. The access token is stored in n8n on my computer, and I can revoke it from my Google account settings.",
+    "The use of information received from Google APIs adheres to the following policy, including the Limited Use requirements:",
+  ],
   ask: "To ask for a copy of the data, or to correct or delete it:", back: "Back to the contact form",
 };
 ---
@@ -34,6 +46,9 @@ const t = ar ? {
     <p class="pv-lede">{t.lede}</p>
     <dl>{t.items.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     <p>{t.ask} <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr">{SITE_CONTACT.email}</a></p>
+    <h2>{t.gTitle}</h2>
+    {t.g.map((x) => <p>{x}</p>)}
+    <p><a href="https://developers.google.com/terms/api-services-user-data-policy" dir="ltr">Google API Services User Data Policy</a></p>
     <p><a href={localePath(locale, "contact")}>{t.back}</a></p>
   </article>
 </Base>
@@ -41,6 +56,8 @@ const t = ar ? {
   .pv { padding-block: clamp(2rem, 6vw, 5rem) var(--space-section); }
   .pv > * { max-inline-size: 46rem; }
   .pv h1 { margin: 0 0 var(--space-4); font-family: var(--font-heading); font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); line-height: 1.35; }
+  .pv h2 { margin: var(--space-6) 0 var(--space-4); font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.5; color: var(--text-primary); }
+  .pv h2 ~ p { margin: 0 0 var(--space-4); }
   .pv-lede { color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; }
   .pv dl { margin: var(--space-6) 0; border-block-start: 1px solid var(--border-subtle); }
   .pv dl div { padding-block: var(--space-4); border-block-end: 1px solid var(--border-subtle); }
