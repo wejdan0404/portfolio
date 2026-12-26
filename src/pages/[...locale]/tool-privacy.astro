@@ -1,0 +1,43 @@
+---
+// Privacy policy for the private n8n tool connected to Wejdan's own Google account.
+// Google's OAuth consent screen links here. It is not about the site: no page links to it, noindex, out of the sitemap.
+import Base from "../../layouts/Base.astro";
+import { SITE_CONTACT } from "../../lib/site";
+import { localeFrom, localeStaticPaths } from "../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const t = locale === "ar" ? {
+  title: "خصوصية الأداة الداخلية", desc: "كيف تستخدم أداتي الداخلية بيانات حسابي في Google.",
+  g: [
+    "هذه أداة داخلية ليست جزءًا من موقع wejdan.info، وأستخدمها وحدي. ترتبط بحسابي في Google لقراءة جداول مشاريعي وإضافة صفوف مقترحة فيها.",
+    "وعند ربط التقويم، تضيف الأداة إلى تقويمي في Google مهامي ومتابعات عملائي تلقائيًا، وأي موعد آخر أؤكده، بعنوانه ووصفه ووقته. لا تعدّل المواعيد ولا تحذفها ولا ترسل دعوات.",
+    "تُستخدم البيانات لهذين الغرضين فقط، ولا أبيعها ولا أشاركها للإعلان. يُحفظ رمز الوصول في n8n على جهازي، ويمكنني إلغاؤه من إعدادات حساب Google.",
+    "استخدام البيانات المستلمة من Google APIs يلتزم بالسياسة التالية، بما فيها متطلبات Limited Use:",
+  ],
+  ask: "للاستفسار:",
+} : {
+  title: "Internal tool privacy", desc: "How my internal tool uses the data in my own Google account.",
+  g: [
+    "This is an internal tool. It is not part of the wejdan.info site, and only I use it. It connects to my own Google account to read my project spreadsheets and add suggested rows to them.",
+    "When my calendar is connected, the tool automatically adds my own tasks and client follow-ups to my Google Calendar, plus any other event I confirm, with its title, description and time. It doesn’t edit or delete events, and it doesn’t send invitations.",
+    "The data is used for these purposes only. I don’t sell it or share it for advertising. The access token is stored in n8n on my computer, and I can revoke it from my Google account settings.",
+    "The use of information received from Google APIs adheres to the following policy, including the Limited Use requirements:",
+  ],
+  ask: "Questions:",
+};
+---
+<Base locale={locale} path="/tool-privacy" title={t.title} description={t.desc} noindex>
+  <article class="container-wide pv">
+    <h1>{t.title}</h1>
+    {t.g.map((x) => <p>{x}</p>)}
+    <p><a href="https://developers.google.com/terms/api-services-user-data-policy" dir="ltr">Google API Services User Data Policy</a></p>
+    <p>{t.ask} <a href={`mailto:${SITE_CONTACT.email}`} dir="ltr">{SITE_CONTACT.email}</a></p>
+  </article>
+</Base>
+<style>
+  .pv { padding-block: clamp(2rem, 6vw, 5rem) var(--space-section); }
+  .pv > * { max-inline-size: 46rem; }
+  .pv h1 { margin: 0 0 var(--space-4); font-family: var(--font-heading); font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem); line-height: 1.35; }
+  .pv p { margin: 0 0 var(--space-4); line-height: 1.8; color: var(--text-secondary); }
+  .pv a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--text-accent); font-weight: 600; overflow-wrap: anywhere; }
+</style>
