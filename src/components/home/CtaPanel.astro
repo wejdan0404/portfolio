@@ -12,7 +12,7 @@ const ar = locale === "ar";
 const doors = [
   { i: "users", to: "cv", t: ar ? "عندي وظيفة" : "I have a role", d: ar ? "السيرة الذاتية في صفحة واحدة" : "My CV on one page" },
   { i: "send", to: "services", t: ar ? "عندي مشروع" : "I have a project", d: ar ? "الخدمة والحجم، ومسودة العرض" : "A service, a size and a draft quote" },
-  { i: "eye", to: "site-check", t: ar ? "عندي موقع شغّال" : "My site is live", d: ar ? "8 صور تبيّن أين يتعثّر الزائر" : "8 pictures show where visitors get stuck" },
+  { i: "eye", to: "site-check", t: ar ? "عندي موقع شغّال" : "My site is live", d: ar ? "8 مقارنات تبيّن أين يتعثّر الزائر" : "8 picture pairs show where visitors get stuck" },
 ];
 ---
 <section class="cta container-wide" aria-labelledby="cta-title">
@@ -42,7 +42,7 @@ const doors = [
   html[lang="ar"] .cta-h { line-height: 1.45; }
   .cta-h span { display: block; }
   .cta-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
-  @media (max-width: 559.98px) { .cta-top > :last-child { display: none; } }
+  @media (max-width: 559.98px) { .cta-top > :global(:last-child) { display: none; } }
   .cta-doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cta-doors a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 16px; block-size: 100%; padding: 16px 18px; border-radius: 22px; background: #bedaf7; color: #0e121c; text-decoration: none; transition: transform var(--motion-base) var(--ease-out); }
   .cta-doors li:nth-child(2) a { background: #6172b5; color: #fff; } .cta-doors li:nth-child(3) a { background: #fff; }
