@@ -21,7 +21,7 @@ const t = ar ? {
   who: "وجدان",
   title: "خدمات بحث وتصميم تجربة المستخدم",
   intro: "أبحث وأصمّم وأختبر، بالعربي والإنجليزي.",
-  cta: "طلب عرض سعر", see: "كيف يمشي المشروع",
+  quick: "فحص سريع بالصور قبل الطلب", cta: "طلب عرض سعر", see: "كيف يمشي المشروع",
   pick: "وين وصل مشروعك؟",
   other: "عندي شي ثاني", otherD: "وصف بسيط يكفي، وأقترح الحل.",
   size: "حجم العمل", from: "مع ", starts: "تبدأ من", negotiable: "هذه أحجام للبداية، والحجم النهائي يتحدد في العرض.",
@@ -35,7 +35,7 @@ const t = ar ? {
   who: "Wejdan",
   title: "UX research and design services",
   intro: "I research, design and test, in Arabic and English.",
-  cta: "Request a quote", see: "How a project runs",
+  quick: "A quick picture check first", cta: "Request a quote", see: "How a project runs",
   pick: "Where is your project now?",
   other: "I need something else", otherD: "A short description is enough.",
   size: "Size of the work", from: "With ", starts: "Starts from", negotiable: "These are starting sizes; the final size is set in the quote.",
@@ -119,6 +119,7 @@ const ld = {
                   <img src={img(`${o.img}-480`)} srcset={`${img(`${o.img}-480`)} 480w, ${img(o.img)} 880w`} sizes="(min-width: 960px) 460px, 80vw" width="880" height="761" alt="" loading="lazy" decoding="async" />
                 )}
                 <a class="sv-link" href={localePath(L, "work/" + o.proof.slug)}>{o.proof.t[L]}<Icon name="arrow" size={18} dir /></a>
+                {(o.id === "ux-audit" || o.id === "accessibility") && <a class="sv-link" href={localePath(L, "site-check")}>{t.quick}<Icon name="arrow" size={18} dir /></a>}
               </div>
 
               <div class="pq" data-palette="light" role="group" aria-labelledby={`p-${o.id}`}>

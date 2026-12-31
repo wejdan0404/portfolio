@@ -1,0 +1,247 @@
+---
+// Quick visual check: which of these two looks like your site? Eight picks, then a map of where a visitor gets stuck.
+// Nothing is sent or stored. The request link carries only ids from the fixed list in src/data/site-check.ts.
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { CHECKS, picture } from "../../data/site-check";
+import { localePath, localeFrom, localeStaticPaths } from "../../lib/i18n";
+export function getStaticPaths() { return localeStaticPaths(); }
+const locale = localeFrom(Astro.params.locale);
+const ar = locale === "ar", L = locale;
+const ranked = [...CHECKS].sort((a, b) => a.rank - b.rank);
+const STAR = "M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z";
+const t = ar ? {
+  title: "فحص سريع لموقعك", h: "أيّهما يشبه موقعك؟", intro: "ثماني مقارنات بالصور، وبعدها خريطة لأماكن تعثّر الزائر.", free: "بلا تسجيل، ولا يُحفظ أي شيء.",
+  unsure: "ما أدري", back: "السابق", of: "من", none: "ما ظهر تعثّر في اختياراتك", noneD: "الأساسيات الثماني موجودة. الخطوة التالية تجربة الموقع مع مستخدمين حقيقيين.",
+  one: "مكان واحد يتعثّر فيه الزائر", two: "مكانان يتعثّر فيهما الزائر", many: "أماكن يتعثّر فيها الزائر", order: "بالترتيب الذي أبدأ به.",
+  fix: "الحل", look: "تحتاج نظرة", lookD: "كانت الإجابة عنها «ما أدري».", unk: "الصورة ما اكتملت بعد", ask: "طلب مراجعة الموقع", again: "إعادة الفحص",
+  note: "هذا فحص ذاتي سريع، ولا يغني عن مراجعة كاملة أو اختبار مع مستخدمين.", map: "خريطة صفحة توضّح أماكن التعثّر بالأرقام نفسها في القائمة", nojs: "عرض النتيجة يحتاج تشغيل JavaScript. المقارنات كلها ظاهرة هنا.", crit: "معيار",
+} : {
+  title: "Quick check for your site", h: "Which one looks like your site?", intro: "Eight picture pairs, then a map of where visitors get stuck.", free: "No sign-up, and nothing is saved.",
+  unsure: "Not sure", back: "Back", of: "of", none: "Nothing got stuck in your picks", noneD: "The eight basics are there. The next step is trying the site with real users.",
+  one: "One place where visitors get stuck", two: "2 places where visitors get stuck", many: "places where visitors get stuck", order: "In the order I would start with.",
+  fix: "The fix", look: "Worth a look", lookD: "You answered “not sure” to these.", unk: "The picture is not complete yet", ask: "Request a site review", again: "Start again",
+  note: "This is a quick self-check. It does not replace a full review or a test with users.", map: "A page map marking the places with the same numbers as the list", nojs: "Showing the result needs JavaScript. All the pairs are visible here.", crit: "Criterion",
+};
+---
+<Base locale={locale} path="/site-check" title={t.title} description={`${t.intro} ${t.free}`}>
+  <div class="sc container-wide" data-sc data-many={t.many} data-one={t.one} data-two={t.two} data-none={t.none} data-unk={t.unk} data-contact={localePath(L, "contact")}>
+    <header class="sc-top" data-intro>
+      <h1>{t.h}</h1>
+      <p>{t.intro} <span>{t.free}</span></p>
+    </header>
+    <noscript><p class="sc-nojs">{t.nojs}</p></noscript>
+
+    <div class="sc-quiz" data-quiz>
+      <div class="sc-stars" aria-hidden="true">{CHECKS.map(() => <svg viewBox="0 0 24 24" data-star><path d={STAR} /></svg>)}</div>
+      {CHECKS.map((c, i) => {
+        const opts = c.badFirst ? [false, true] : [true, false];
+        return (
+          <section class="sc-q" data-q={c.id} data-a11y={c.a11y ? "" : undefined} aria-labelledby={`q-${c.id}`}>
+            <h2 id={`q-${c.id}`} tabindex="-1"><span class="sr-only">{i + 1} {t.of} {CHECKS.length}: </span>{c.when[L]}</h2>
+            <div class="sc-pair">
+              {opts.map((good) => (
+                <button type="button" class="sc-o" data-pick={good ? "good" : "bad"} aria-pressed="false">
+                  <span class={`mk mk-${c.id} ${good ? "is-good" : "is-bad"}`} aria-hidden="true" set:html={picture(c.id, good, ar)} />
+                  <span class="sc-cap">{(good ? c.good : c.bad)[L]}</span>
+                </button>
+              ))}
+            </div>
+            <div class="sc-nav">
+              <button type="button" class="sc-quiet" data-pick="unsure" aria-pressed="false">{t.unsure}</button>
+              {i > 0 && <button type="button" class="sc-quiet" data-back>{t.back}</button>}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <section class="sc-r" data-result hidden aria-labelledby="sc-rh">
+      <div class="sc-rh">
+        <h2 id="sc-rh" tabindex="-1" data-count></h2>
+        <p data-order>{t.order}</p><p data-none hidden>{t.noneD}</p>
+      </div>
+      <div class="sc-map" role="img" aria-label={t.map} data-map>
+        <span class="mp-bar"><i></i><i></i><i></i></span>
+        <span class="mp-hd"><i class="lg"></i><i></i><i></i><i></i></span>
+        <span class="mp-hero"><i class="a"></i><i class="b"></i><i class="btn"></i></span>
+        <span class="mp-txt"><i></i><i></i><i></i></span>
+        <span class="mp-form"><i></i><i></i><i class="btn"></i></span>
+        {ranked.map((c) => <b class="mp-pin" data-pin={c.id} style={`inset-inline-start:${c.pin[0]}%;inset-block-start:${c.pin[1]}%`} hidden></b>)}
+      </div>
+      <div class="sc-side">
+        <ol class="sc-list" role="list">
+          {ranked.map((c) => (
+            <li data-found={c.id} hidden>
+              <span class="sc-n" data-n></span>
+              <div>
+                <h3>{c.title[L]}</h3>
+                <p>{c.feel[L]}</p>
+                <p class="sc-fix"><b>{t.fix}:</b> {c.fix[L]}{c.wcag && <small>{t.crit} <bdi dir="ltr">WCAG {c.wcag}</bdi></small>}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="sc-look" data-look hidden>
+          <h3>{t.look}</h3><p>{t.lookD}</p>
+          <ul role="list">{ranked.map((c) => <li data-unsure={c.id} hidden>{c.when[L]}</li>)}</ul>
+        </div>
+        <div class="sc-act">
+          <a class="sc-btn" href={localePath(L, "contact") + "?service=ux-audit#request"} data-ask><Icon name="send" size={18} dir />{t.ask}</a>
+          <button type="button" class="sc-quiet" data-again>{t.again}</button>
+        </div>
+        <p class="sc-note">{t.note}</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  function init() {
+    const root = document.querySelector<HTMLElement>("[data-sc]");
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    const $ = <T extends HTMLElement>(s: string, r: ParentNode = root) => r.querySelector<T>(s)!;
+    const $$ = <T extends Element>(s: string, r: ParentNode = root) => Array.from(r.querySelectorAll<T>(s));
+    const qs = $$<HTMLElement>("[data-q]"), stars = $$("[data-star]"), result = $("[data-result]"), quiz = $("[data-quiz]");
+    const picks: Record<string, string> = {};
+    let at = 0;
+    const show = (n: number, focus = true) => {
+      at = n;
+      qs.forEach((q, i) => (q.hidden = i !== n));
+      stars.forEach((s, i) => { s.classList.toggle("on", i < n); s.classList.toggle("now", i === n); });
+      const done = n >= qs.length;
+      quiz.hidden = done; result.hidden = !done; $("[data-intro]").hidden = done;
+      if (done) finish();
+      if (!focus) return;
+      const h = done ? $("[data-count]") : $("h2", qs[n]);
+      h.focus({ preventScroll: true });
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (done || root.getBoundingClientRect().top < -200) scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    };
+    const finish = () => {
+      let n = 0, unsure = 0; const ids: string[] = [];
+      $$<HTMLElement>("[data-found]").forEach((li) => {
+        const id = li.dataset.found!, hit = picks[id] === "bad", pin = $(`[data-pin="${id}"]`);
+        li.hidden = pin.hidden = !hit;
+        if (hit) { n++; ids.push(id); $("[data-n]", li).textContent = pin.textContent = String(n); pin.style.setProperty("--d", `${n * 110}ms`); }
+      });
+      $$<HTMLElement>("[data-unsure]").forEach((li) => { li.hidden = picks[li.dataset.unsure!] !== "unsure"; if (!li.hidden) unsure++; });
+      const d = root.dataset;
+      $("[data-count]").textContent = n === 0 ? (unsure ? d.unk! : d.none!) : n === 1 ? d.one! : n === 2 ? d.two! : `${n} ${d.many}`;
+      $("[data-order]").hidden = n < 2; $("p[data-none]").hidden = n + unsure > 0; $("[data-look]").hidden = !unsure;
+      // Only accessibility findings go to the accessibility service; anything else is a UX review.
+      const onlyA11y = n > 0 && ids.every((id) => $(`[data-q="${id}"]`).hasAttribute("data-a11y"));
+      $<HTMLAnchorElement>("[data-ask]").href = `${d.contact}?service=${onlyA11y ? "accessibility" : "ux-audit"}${n ? `&check=${ids.join(",")}` : ""}#request`;
+    };
+    qs.forEach((q, i) => $$<HTMLButtonElement>("[data-pick]", q).forEach((b) => b.addEventListener("click", () => {
+      picks[q.dataset.q!] = b.dataset.pick!;
+      $$("[data-pick]", q).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      show(i + 1);
+    })));
+    $$("[data-back]").forEach((b) => b.addEventListener("click", () => show(at - 1)));
+    $("[data-again]").addEventListener("click", () => {
+      Object.keys(picks).forEach((k) => delete picks[k]);
+      $$("[data-pick]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      show(0);
+    });
+    root.classList.add("on");
+    show(0, false);
+  }
+  document.addEventListener("astro:page-load", init);
+</script>
+
+<style>
+  .sc { padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(3rem, 7vw, 6rem); --slab: var(--surface-subtle); }
+  .sc :is(h1, h2, h3, p, ol, ul) { margin: 0; padding: 0; } .sc :is(ol, ul) { list-style: none; }
+  .sc [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sc-top { text-align: center; display: grid; gap: .5rem; }
+  .sc h1 { font-weight: 700; font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.6rem); line-height: 1.35; text-wrap: balance; }
+  .sc-top p { color: var(--text-secondary); font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); line-height: 1.7; } .sc-top span { color: var(--text-muted); }
+  .sc-nojs { margin-block: 1rem !important; text-align: center; color: var(--text-secondary); }
+
+  .sc-quiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; max-inline-size: 56rem; margin: 1.6rem auto 0; }
+  .sc-stars { display: flex; justify-content: center; gap: 10px; }
+  .sc-stars svg { inline-size: 20px; block-size: 20px; fill: none; stroke: var(--text-muted); stroke-width: 1.6; transition: transform 320ms var(--ease-out), fill 200ms; }
+  .sc-stars .on { fill: var(--text-accent); stroke: var(--text-accent); } .sc-stars .now { stroke: var(--text-accent); transform: scale(1.45); }
+  .sc-q { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .sc-q h2 { text-align: center; font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.45; }
+  .sc h2:focus { outline: none; }
+  .sc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.4vw, 24px); }
+  .sc-o { display: grid; grid-template-rows: auto 1fr; gap: 12px; padding: clamp(8px, 1.4vw, 16px); border: 2px solid var(--border-strong); border-radius: 24px; background: var(--slab); color: var(--text-primary); font: inherit; cursor: pointer; transition: transform 220ms var(--ease-out), border-color 160ms, background-color 160ms; }
+  .sc-cap { align-self: center; padding: 2px 4px 6px; font-weight: 600; font-size: clamp(.95rem, .9rem + .3vw, 1.1rem); line-height: 1.55; text-align: center; text-wrap: balance; }
+  .sc-o[aria-pressed="true"] { border-color: var(--text-accent); background: color-mix(in oklab, var(--brand-primary) 34%, var(--slab)); }
+  .sc-o:active { transform: scale(.98); }
+  .sc-nav { display: flex; justify-content: center; gap: 12px; }
+  .sc-quiet { min-block-size: 48px; padding-inline: 22px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: none; color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+  .sc-quiet[aria-pressed="true"] { border-color: var(--text-accent); color: var(--text-accent); }
+  .on .sc-q { animation: sc-in 420ms var(--ease-out); }
+  @keyframes sc-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+
+  .sc-r { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .sc-rh { display: grid; gap: .3rem; } .sc-rh h2 { font-weight: 700; font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); line-height: 1.4; text-wrap: balance; }
+  .sc-r p { color: var(--text-secondary); line-height: 1.75; }
+  .sc-map { position: relative; display: flex; flex-direction: column; gap: 5%; aspect-ratio: 5 / 6; inline-size: 100%; max-inline-size: 26rem; margin-inline: auto; padding: 0 0 5%; border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid #9bc4ee; box-shadow: 0 34px 60px -34px rgb(5 8 14 / .8); }
+  .sc-map i { display: block; border-radius: 6px; background: #d9e4f2; }
+  .mp-bar { display: flex; gap: 6px; padding: 10px 14px; background: #bedaf7; } .mp-bar i { inline-size: 9px; block-size: 9px; border-radius: 50%; background: #6172b5; }
+  .mp-hd { display: flex; align-items: center; gap: 5%; padding-inline: 7%; } .mp-hd i { inline-size: 12%; block-size: 7px; } .mp-hd .lg { inline-size: 26px; block-size: 26px; background: #0e121c; margin-inline-end: auto; }
+  .mp-hero { display: grid; align-content: center; gap: 9%; flex: 1.5; margin-inline: 7%; padding: 5% 6%; border-radius: 16px; background: #e9f2fc; }
+  .mp-hero .a { inline-size: 62%; block-size: 14px; background: #3d4877; } .mp-hero .b { inline-size: 44%; block-size: 8px; background: #9bc4ee; }
+  .sc-map .btn { inline-size: 34%; block-size: 26px; border-radius: 99px; background: #6172b5; }
+  .mp-txt { display: grid; gap: 9px; padding-inline: 7%; } .mp-txt i { block-size: 8px; } .mp-txt i:nth-child(2) { inline-size: 88%; } .mp-txt i:nth-child(3) { inline-size: 60%; }
+  .mp-form { display: grid; align-content: space-between; gap: 8px; flex: 1.3; margin-inline: 7%; } .mp-form i:not(.btn) { block-size: 28px; border: 1.5px solid #9bc4ee; background: #fff; border-radius: 9px; }
+  .mp-pin { position: absolute; display: grid; place-items: center; inline-size: 40px; block-size: 40px; margin: -20px; border-radius: 50%; background: #0e121c; color: #fff; font-family: var(--font-latin); font-size: 1.05rem; box-shadow: 0 0 0 5px rgb(97 114 181 / .45), 0 10px 20px -6px rgb(5 8 14 / .6); animation: sc-pin 460ms var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+  @keyframes sc-pin { from { opacity: 0; transform: translateY(-34px) scale(.4); } }
+  .sc-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.5rem; }
+  .sc-list { display: grid; }
+  .sc-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding-block: 1.1rem; border-block-end: 1px solid var(--hairline); } .sc-list li:first-child { padding-block-start: 0; }
+  .sc-n { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--id-sky); color: #0e121c; font-family: var(--font-latin); font-weight: 700; }
+  .sc h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.5; }
+  .sc-fix { margin-block-start: .35rem !important; } .sc-fix b { color: var(--text-accent); } .sc-r .sc-fix { color: var(--text-primary); }
+  .sc-fix small { display: inline-block; margin-inline-start: 8px; padding: 1px 10px; border: 1px solid var(--border-strong); border-radius: 99px; font-size: .85rem; color: var(--text-secondary); }
+  .sc-look { padding: 1.1rem 1.3rem; border: 1.5px dashed var(--border-strong); border-radius: 20px; } .sc-look ul { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: .6rem; }
+  .sc-look li { padding: 5px 14px; border-radius: 99px; background: color-mix(in oklab, var(--brand-primary) 22%, transparent); color: var(--text-primary); }
+  .sc-act { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+  .sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 52px; padding-inline: 1.6rem; border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 700; text-decoration: none; }
+  :global(:root[data-theme="light"]) .sc-btn { color: #fff; }
+  .sc-r .sc-note { color: var(--text-muted); font-size: .95rem; }
+  :is(.sc-o, .sc-quiet, .sc-btn):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .sc-o:hover { transform: translateY(-6px); border-color: var(--text-accent); } .sc-btn:hover { background: var(--action-hover); } .sc-quiet:hover { border-color: var(--text-accent); } }
+  @media (min-width: 900px) {
+    .sc-r { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 4rem; } .sc-rh { grid-column: 1 / -1; }
+    .sc-map { position: sticky; inset-block-start: 6.5rem; align-self: start; margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .on .sc-q, .mp-pin { animation: none; } .sc-o, .sc-stars svg { transition: none; } .sc-o:hover, .sc-o:active { transform: none; } }
+</style>
+<style is:global>
+  /* The drawn pages. Sizes follow the picture's own width (cqi), so both columns read the same on a phone. */
+  .mk { position: relative; display: block; container-type: inline-size; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #fff; color: #0e121c; text-align: start; }
+  .mk > *, .mk .dir { display: flex; flex-direction: column; }
+  .mk i { display: block; flex: none; } .mk b, .mk em { font-style: normal; }
+  .mk .hd { display: flex; flex-direction: row; align-items: center; gap: 4cqi; padding: 4cqi 6cqi; border-block-end: 1px solid #d3e4f8; }
+  .mk .hd.tall { padding-block: 9cqi; gap: 5cqi; } .mk .lg { inline-size: 9cqi; block-size: 9cqi; border-radius: 2.6cqi; background: #0e121c; margin-inline-end: auto; }
+  .mk .nv { inline-size: 11cqi; block-size: 3cqi; border-radius: 2cqi; background: #9bc4ee; } .mk .tall .nv { inline-size: 15cqi; block-size: 5cqi; }
+  .mk .nv.on { outline: 1.2cqi solid #6172b5; outline-offset: 2cqi; background: #3d4877; }
+  .on .mk .nv.on { animation: mk-ring 900ms ease-out 2; } @keyframes mk-ring { 0% { outline-offset: 6cqi; outline-color: transparent; } 60%, 100% { outline-offset: 2cqi; } }
+  .mk .bd { gap: 4cqi; padding: 6cqi; align-items: flex-start; font-size: 6.4cqi; line-height: 1.6; }
+  .mk .big { font-size: 9.6cqi; line-height: 1.4; font-weight: 700; }
+  .mk .ln { block-size: 3cqi; border-radius: 2cqi; background: #d3deec; } .mk .ln.dk { block-size: 5cqi; background: #3d4877; }
+  .mk .bt { display: grid; place-items: center; min-inline-size: 26cqi; min-block-size: 11cqi; padding-inline: 5cqi; border-radius: 99px; background: #6172b5; color: #fff; font-style: normal; font-weight: 700; font-size: 5.8cqi; line-height: 1; }
+  .mk .bt.wide { min-inline-size: 48cqi; min-block-size: 14cqi; } .mk .lk { inline-size: 26cqi; block-size: 2.6cqi; border-radius: 2cqi; background: #9bc4ee; margin-inline-start: 11cqi; }
+  .mk .six { display: grid; grid-template-columns: repeat(3, 26cqi); gap: 4cqi; } .mk .six .bt { background: #bedaf7; border: .8cqi solid #6172b5; padding: 0; }
+  .mk .im { position: absolute; inset: 17.5cqi 0 0; display: grid; place-items: center; background: #bedaf7; font-size: 8cqi; text-align: center; }
+  .mk .im svg { position: absolute; inset: auto 0 0; inline-size: 100%; block-size: 60%; fill: #9bc4ee; } .mk .im b { position: relative; }
+  .mk .para { gap: 2cqi; line-height: 1.75; } .mk .para.pale { color: #cdd3dd; } .mk [data-w]::before { content: attr(data-w); }
+  .mk .dir { position: absolute; inset: 0; } .mk .dir .bd { display: flex; flex-direction: column; }
+  .mk .fm { display: grid; align-content: center; justify-items: stretch; block-size: 100%; gap: 4cqi; padding: 7cqi 12cqi; } .mk .fd { display: flex; align-items: center; block-size: 11cqi; padding-inline: 3cqi; border: .9cqi solid #9bc4ee; border-radius: 3cqi; background: #f2f7fe; }
+  .mk .fm .bt { justify-self: start; } .mk .fm.many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6cqi 4cqi; padding-block: 4cqi; } .mk .many .fd { block-size: 8cqi; } .mk .many .bt { min-block-size: 9cqi; }
+  .mk .fd.red { border-color: #a71a1e; background: #fff0f0; } .mk .er { display: block; margin-block-start: -2cqi; color: #a71a1e; font-weight: 700; font-size: 5.8cqi; line-height: 1.4; } .mk .er.top { margin: 0; padding: 2cqi 4cqi; border-radius: 3cqi; background: #fff0f0; text-align: center; }
+  .mk .key { align-self: center; padding: 2cqi 7cqi; border-radius: 3cqi; background: #0e121c; color: #fff; font-family: var(--font-latin); font-weight: 700; font-size: 7cqi; box-shadow: 0 1.6cqi 0 #6172b5; }
+  .mk-mobile { background: #e9f2fc; } .mk .ph { position: absolute; inset: 6cqi 29cqi -6cqi; border: 2cqi solid #0e121c; border-radius: 7cqi 7cqi 0 0; background: #fff; overflow: hidden; }
+  .mk .col { display: flex; flex-direction: column; gap: 3.4cqi; padding: 4cqi; } .mk .bx { inline-size: 100%; block-size: 18cqi; border-radius: 3cqi; background: #bedaf7; } .mk .col .bt { min-inline-size: 100%; min-block-size: 9cqi; padding: 0; }
+  .mk .wd { display: grid; grid-template-columns: repeat(3, 24cqi); gap: 3cqi; padding: 4cqi; } .mk .wd .bx { block-size: 20cqi; } .mk .wd .ln { inline-size: 100%; } .mk .xs { block-size: 1.6cqi; }
+  .mk .sc { position: absolute; inset-block-end: 9cqi; inset-inline-start: 4cqi; inline-size: 18cqi; block-size: 2.4cqi; border-radius: 2cqi; background: #6172b5; }
+  .on .mk .wd { animation: mk-drag 2200ms ease-in-out 1; } @keyframes mk-drag { 50% { transform: translateX(var(--drag, -26cqi)); } } [dir="rtl"] .mk .wd { --drag: 26cqi; }
+  @media (prefers-reduced-motion: reduce) { .on .mk .nv.on, .on .mk .wd { animation: none; } }
+</style>

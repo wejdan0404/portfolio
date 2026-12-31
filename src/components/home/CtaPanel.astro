@@ -7,30 +7,52 @@ import Icon from "../ui/Icon.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
+const ar = locale === "ar";
+// Three reasons people come, each with its own next step (hiring and clients weigh the same).
+const doors = [
+  { i: "users", to: "cv", t: ar ? "عندي وظيفة" : "I have a role", d: ar ? "السيرة الذاتية في صفحة واحدة" : "My CV on one page" },
+  { i: "send", to: "services", t: ar ? "عندي مشروع" : "I have a project", d: ar ? "الخدمة والحجم، ومسودة العرض" : "A service, a size and a draft quote" },
+  { i: "eye", to: "site-check", t: ar ? "عندي موقع شغّال" : "My site is live", d: ar ? "8 صور تبيّن أين يتعثّر الزائر" : "8 pictures show where visitors get stuck" },
+];
 ---
 <section class="cta container-wide" aria-labelledby="cta-title">
   <div class="cta-panel" data-reveal>
-    <div class="cta-copy">
+    <div class="cta-top">
       <h2 id="cta-title" class="cta-h">{H.ctaH[locale].map((l, n) => <Fragment>{n > 0 && <span class="sr-only">&nbsp;</span>}<span>{l}</span></Fragment>)}</h2>
-      <div class="cta-actions">
-        <a class="cta-btn" href={`mailto:${SITE_CONTACT.email}`}><Icon name="mail" size={18} />{H.ctaBtn[locale]}</a>
-        <a class="cta-link" href={localePath(locale, "contact")}>{locale === "ar" ? "للتوظيف أو لمشروع" : "For a role or a project"}</a>
-      </div>
+      <Logo locale={locale} size={64} decorative />
     </div>
-    <Logo locale={locale} size={64} decorative />
+    <ul class="cta-doors" role="list">
+      {doors.map((d) => (
+        <li><a href={localePath(locale, d.to)}>
+          <span class="cta-i" aria-hidden="true"><Icon name={d.i} size={24} /></span>
+          <span class="cta-t"><b>{d.t}</b><span class="sr-only">{ar ? "، " : ". "}</span><span>{d.d}</span></span>
+          <Icon name="arrow" size={20} dir />
+        </a></li>
+      ))}
+    </ul>
+    <a class="cta-link" href={`mailto:${SITE_CONTACT.email}`}><Icon name="mail" size={18} />{H.ctaBtn[locale]}</a>
   </div>
 </section>
 <style>
   .cta { padding-block: var(--space-6) var(--space-8); }
-  .cta-panel { display: flex; flex-direction: column; gap: var(--space-6); justify-content: space-between; align-items: flex-start;
+  .cta-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6);
     background: var(--surface-subtle); border-radius: var(--radius-16); padding: clamp(28px, 5vw, 56px); }
   :global(:root[data-theme="light"]) .cta-panel { background: #0e121c; color: #fff; --text-primary: #fff; --text-accent: #bedaf7; }
-  @media (min-width: 760px) { .cta-panel { flex-direction: row; align-items: center; } }
   .cta-h { margin: 0; font-family: var(--font-serif); font-weight: 700; color: var(--text-primary); font-size: clamp(1.9rem, 1.1rem + 2.8vw, 3.4rem); line-height: 1.25; }
   html[lang="ar"] .cta-h { line-height: 1.45; }
   .cta-h span { display: block; }
-  .cta-actions { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; margin-block-start: var(--space-6); }
-  .cta-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding-inline: 26px; border-radius: var(--radius-pill); background: linear-gradient(180deg, #fff, #bedaf7); color: #0e121c; font-weight: 600; text-decoration: none; }
-  .cta-link { display: inline-flex; align-items: center; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
+  .cta-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  @media (max-width: 559.98px) { .cta-top > :last-child { display: none; } }
+  .cta-doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cta-doors a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 16px; block-size: 100%; padding: 16px 18px; border-radius: 22px; background: #bedaf7; color: #0e121c; text-decoration: none; transition: transform var(--motion-base) var(--ease-out); }
+  .cta-doors li:nth-child(2) a { background: #6172b5; color: #fff; } .cta-doors li:nth-child(3) a { background: #fff; }
+  .cta-i { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: 16px; background: #0e121c; color: #fff; }
+  .cta-t { display: grid; gap: 2px; line-height: 1.55; } .cta-t b { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.4; }
+  .cta-doors a:active { transform: scale(.98); }
+  .cta-doors a:focus-visible, .cta-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (min-width: 960px) { .cta-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .cta-doors a { grid-template-columns: minmax(0, 1fr) auto; padding: 24px; row-gap: 22px; align-items: end; } .cta-i { grid-column: 1 / -1; } }
+  @media (hover: hover) and (pointer: fine) { .cta-doors a:hover { transform: translateY(-6px) rotate(-.6deg); } }
+  @media (prefers-reduced-motion: reduce) { .cta-doors a { transition: none; } .cta-doors a:hover { transform: none; } }
+  .cta-link { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
   .cta-link:hover { color: var(--text-primary); }
 </style>

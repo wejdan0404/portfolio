@@ -2,8 +2,8 @@
 // method; the service type is asked only for a project.
 // Sends to the owner-approved Web3Forms endpoint with the public access key and shows success only when the
 // server answers { success: true }. Without a key it is a preview: it never claims anything was sent.
-// Nothing the visitor types goes into the URL; the only query values read are ?service=<service id> and
-// ?level=1|2|3, both picked from fixed lists on /services/.
+// Nothing the visitor types goes into the URL; the only query values read are ?service=<service id>,
+// ?level=1|2|3 (from /services/) and ?check=<ids> (from /site-check/), all matched against fixed lists.
 import { useEffect, useRef, useState } from "react";
 import { iconSvg } from "../../lib/icons";
 const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
@@ -44,6 +44,9 @@ export default function ContactForm({ t, email, formKey, privacyHref }) {
     setKind("project"); setService(id);
     const n = Number(q.get("level"));
     if (picked.levels?.[n - 1]) setLevel(n);
+    // From the quick check: the findings start the message, and stay editable.
+    const found = (q.get("check") || "").split(",").filter((k) => Object.hasOwn(t.checks, k)).map((k) => `- ${t.checks[k]}`);
+    if (found.length) setIdea((v) => v || `${t.checkIntro}\n${[...new Set(found)].join("\n")}\n`);
   }, []);
 
   // Move focus once the new state is on the page. A requestAnimationFrame after setState could run before React
