@@ -1,13 +1,14 @@
 ---
-// Work page: the project archive (same files as home), then the remaining work as small
-// closed folders, then a call to action. Identity tones only; logical properties.
+// Work page: the project archive (same files as home), then the remaining work, all as small
+// folders with their screens inside. The footer panel is the one call to action (no second one here). Identity tones only; logical properties.
 import { getCollection } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
 import "../../../styles/archive.css";
 import { SHOWCASE } from "../../../data/archive";
+import { srcsetFor } from "../../../lib/srcset";
 import Icon from "../../../components/ui/Icon.astro";
-import { type Locale, localePath, localeFrom, localeStaticPaths } from "../../../lib/i18n";
+import { type Locale, localePath, withBase, localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
 
 type Copy = Record<Locale, string>;
@@ -22,6 +23,19 @@ const KIND: Record<string, Copy> = {
   "vui": { ar: "مفهوم مساعد صوتي · خطة اختبار", en: "Voice assistant concept · test plan" },
   "masar": { ar: "موقع تعليمي · منفّذ", en: "Learning site · built" },
 };
+// What each folder holds: real screens of the project, or a scene from its own case page.
+// Decorative here (the link text names the project), so every image has an empty alt.
+type Pic = { img: string; w: number; h: number };
+type Look = { kind: "phone" | "browser" | "scene"; pics: Pic[]; at?: string };
+const cover = (n: string, w: number, h: number, at = "50%"): Look => ({ kind: "scene", at, pics: [{ img: `/img/projects/work-covers/${n}-${locale}.webp`, w, h }] });
+const mh = (n: string, w: number, h: number): Pic => ({ img: `/img/projects/mental-health/${n}.webp`, w, h });
+const LOOKS: Record<string, Look> = {
+  "nusuk-accessibility": cover("nusuk", 760, 469),
+  "mental-health-platforms": { kind: "phone", pics: [mh("estenarh-calendar", 386, 836), mh("tetamman-list", 298, 551), mh("estenarh-slots", 736, 1600)] },
+  "vui": cover("vui", 1240, 413, "72%"),
+  "masar": cover("masar", 1240, 413, "80%"),
+};
+const SIZES = { phone: "(max-width: 619px) 28vw, 160px", browser: "300px", scene: "(max-width: 619px) 90vw, 620px" };
 const TONES = ["sky", "violet", "white", "ink"];
 const order = ["nusuk-accessibility", "mental-health-platforms", "vui", "masar"];
 const others = order.flatMap((slug) => {
@@ -34,19 +48,17 @@ const others = order.flatMap((slug) => {
 // Main projects as small files too (owner's call, 2026-12-11): category line, title, my part.
 // Latin runs inside Arabic text are isolated so a trailing period does not jump to the line start.
 const iso = (x: string) => x.replace(/[A-Za-z][A-Za-z0-9 .+#-]*[A-Za-z0-9+#]/g, (m) => `<bdi>${m}</bdi>`);
-const mains = SHOWCASE.map((f) => ({ slug: f.slug, title: f.title, sub: { ar: iso(f.role.ar), en: f.role.en }, kind: f.cat, href: f.page === false ? f.live : null }));
+const mains = SHOWCASE.map((f) => ({ slug: f.slug, title: f.title, sub: { ar: iso(f.role.ar), en: f.role.en }, kind: f.cat, look: { kind: f.kind, pics: f.kind === "browser" ? [{ img: f.img, w: f.w, h: f.h }] : [{ img: f.img, w: f.w, h: f.h }, ...f.more] } as Look, href: f.page === false ? f.live : null }));
 const groups = [
   // One list for every project, no split (owner's call, 2026-12-11).
-  { id: "all-work", title: null as Copy | null, intro: null as Copy | null, items: [...mains, ...others.map((o) => ({ ...o, href: null }))], start: 1 },
+  { id: "all-work", title: null as Copy | null, intro: null as Copy | null, items: [...mains, ...others.map((o) => ({ ...o, look: LOOKS[o.slug], href: null }))], start: 1 },
 ];
 const t = ar ? {
   title: "الأعمال", kicker: "ملف الأعمال", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",
   selected: "كل الأعمال", more: "أعمال أخرى", moreIntro: "تقييمات وتجارب أصغر، كل ملف يفتح على صفحته.",
-  cta: "عندك مشروع مشابه؟", request: "طلب عرض سعر",
 } : {
   title: "Work", kicker: "Portfolio", intro: "A look at each project and my part in it. The project page has the screens, decisions and testing.",
   selected: "All work", more: "More work", moreIntro: "Smaller evaluations and experiments; each file opens its own page.",
-  cta: "Working on a similar project?", request: "Request a quote",
 };
 ---
 <Base locale={locale} title={t.title} description={t.intro} path="/work">
@@ -67,7 +79,11 @@ const t = ar ? {
             <li class="mini" data-tone={TONES[(g.start - 1 + i) % TONES.length]}>
               <a class="mini-file" href={p.href ?? localePath(locale, "work/" + p.slug)}>
                 <span class="mini-tab" aria-hidden="true"><b dir="ltr">{String(g.start + i).padStart(2, "0")}</b></span>
-                <span class="mini-sheet" aria-hidden="true"></span>
+                <span class:list={["mini-in", `mini-in-${p.look.kind}`]} aria-hidden="true" style={p.look.at ? `--at:${p.look.at}` : undefined}>
+                  {p.look.pics.map((x) => (
+                    <img src={withBase(x.img)} srcset={srcsetFor(x.img, x.w)} sizes={srcsetFor(x.img, x.w) ? SIZES[p.look.kind] : undefined} width={x.w} height={x.h} alt="" loading={i < 4 ? "eager" : "lazy"} decoding="async" />
+                  ))}
+                </span>
                 <span class="mini-body">
                   <span class="mini-kind"><Icon name="star" size={12} />{p.kind[locale]}</span><span class="sr-only">&nbsp;</span>
                   <h3 class="mini-title">{p.title[locale]}</h3><span class="sr-only">&nbsp;</span>
@@ -81,10 +97,6 @@ const t = ar ? {
       </section>
     ))}
 
-    <aside class="work-cta">
-      <h2>{t.cta}</h2>
-      <a class="cta-btn" href={localePath(locale, "contact")}><Icon name="mail" size={18} />{t.request}</a>
-    </aside>
   </div>
 </Base>
 <style>
@@ -98,25 +110,34 @@ const t = ar ? {
   .work-archive { margin-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 10vw, 7rem); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  /* Small closed folders: a tab, a sheet that peeks out on hover, and the brief on the cover. */
+  /* Small open folders: a tab, the project's screens standing inside, and the brief on the front pocket. */
   .minis-intro { margin-block: .5rem var(--space-6); }
   #more-work { margin-block-start: clamp(3rem, 8vw, 6rem); }
   #more-work h2 { margin-block-end: .25rem; }
   .mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6) var(--space-5);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-  .mini-file { position: relative; display: grid; grid-template-rows: 30px auto; color: var(--on); text-decoration: none; block-size: 100%;
+    grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 620px) { .mini-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Ten files on four columns: the last two hold wide scenes, so they take two columns each and the grid closes evenly. */
+  @media (min-width: 1100px) { .mini-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mini:nth-last-child(-n + 2) { grid-column: span 2; } .mini:nth-last-child(-n + 2) .mini-file { grid-template-rows: 30px 210px auto; } }
+  .mini-file { position: relative; display: grid; grid-template-rows: 30px 168px auto; color: var(--on); text-decoration: none; block-size: 100%;
     transition: transform var(--motion-base) var(--ease-out); }
   .mini-tab { grid-row: 1; justify-self: start; display: flex; align-items: center; padding-inline: 14px; min-inline-size: 72px;
     background: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); border-start-start-radius: 12px; border-start-end-radius: 12px; font-size: .8rem; }
   [data-tone="ink"] .mini-tab { background: color-mix(in oklab, var(--tone) 86%, var(--id-white)); }
-  .mini-sheet { position: absolute; z-index: 0; inset-block-start: 30px; inset-inline: 11%; block-size: 44px;
-    background: var(--id-white); border-radius: 8px 8px 0 0; box-shadow: 0 -4px 12px -6px rgb(5 8 14 / .4);
-    transform: translateY(-5px); transition: transform var(--motion-base) var(--ease-out); }
-  .mini-body { grid-row: 2; grid-column: 1; position: relative; z-index: 1; display: grid; gap: 8px; align-content: start; block-size: 100%;
-    padding: 22px 22px 24px; border-radius: 0 16px 16px 16px; border: 1px solid color-mix(in oklab, var(--on) 20%, transparent);
+  .mini-in { grid-row: 2; grid-column: 1; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; gap: 4%;
+    padding: 16px 16px 0; margin-block-end: -18px; border-start-end-radius: 16px;
+    background: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); }
+  [data-tone="ink"] .mini-in { background: color-mix(in oklab, var(--tone) 86%, var(--id-white)); }
+  .mini-in img { display: block; block-size: auto; flex: none; border-radius: 10px; box-shadow: 0 10px 22px -10px rgb(5 8 14 / .55);
+    transition: transform var(--motion-base) var(--ease-out); }
+  .mini-in-phone img { inline-size: 29%; max-inline-size: 104px; }
+  .mini-in-browser img { inline-size: 86%; max-inline-size: 300px; }
+  .mini-in-scene { padding: 0; }
+  .mini-in-scene img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--at, 50%) 0; border-radius: 0; box-shadow: none; }
+  .mini-body { grid-row: 3; grid-column: 1; position: relative; z-index: 1; display: grid; gap: 8px; align-content: start; 
+    padding: 22px 22px 24px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--on) 20%, transparent);
     background: linear-gradient(180deg, var(--lit) 0%, var(--low) 40%);
-    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 22px 40px -28px rgb(5 8 14 / .8); }
-  [dir="rtl"] .mini-body { border-radius: 16px 0 16px 16px; }
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 40%, transparent), 0 22px 40px -28px rgb(5 8 14 / .8), 0 -8px 18px -10px rgb(5 8 14 / .45); }
   [data-tone="ink"] .mini-body { background: linear-gradient(180deg, color-mix(in oklab, var(--tone) 84%, var(--id-sky)) 0%, var(--tone) 45%); }
   .mini-kind { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; }
   .mini-title { font-family: var(--font-heading); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.4; color: var(--on); padding-inline-end: 44px; }
@@ -126,16 +147,9 @@ const t = ar ? {
   .mini-file:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 16px; }
   @media (hover: hover) and (pointer: fine) {
     .mini-file:hover { transform: translateY(-4px); }
-    .mini-file:hover .mini-sheet, .mini-file:focus-visible .mini-sheet { transform: translateY(-24px); }
+    .mini-file:hover .mini-in:not(.mini-in-scene) img { transform: translateY(-8px); }
+    .mini-file:hover .mini-in-scene img { transform: scale(1.03); }
   }
-  @media (prefers-reduced-motion: reduce) { .mini-file, .mini-sheet { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .mini-file, .mini-in img { transition: none; } .mini-file:hover, .mini-file:hover .mini-in img { transform: none !important; } }
 
-  .work-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
-    margin-block-start: clamp(3rem, 8vw, 6rem); padding: clamp(24px, 4vw, 40px); border-radius: 24px;
-    background: var(--surface-subtle); border: 1px solid var(--border-subtle); }
-  .cta-btn { display: inline-flex; align-items: center; gap: 10px; min-block-size: 52px; padding-inline: 26px; border-radius: var(--radius-pill);
-    background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
-  :global(:root[data-theme="light"]) .cta-btn { color: #fff; }
-  .cta-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-  @media (hover: hover) and (pointer: fine) { .cta-btn:hover { background: var(--action-hover); } }
 </style>

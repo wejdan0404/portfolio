@@ -26,9 +26,6 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
       {H.h1[locale].map((l, n) => <Fragment>{n > 0 && <span class="sr-only">&nbsp;</span>}<span class="hero-line">{l}</span></Fragment>)}
     </h1>
     <p class="hero-lede">{H.lede[locale]}</p>
-    <ul class="hero-tags" role="list" data-hero-item>
-      {H.tags.map((t) => <li>{t[locale]}</li>)}
-    </ul>
     <div class="hero-actions" data-hero-item>
       <a class="hero-cta" href={localePath(locale, "work")}>{H.cta1[locale]}<Icon name="arrow" size={18} dir /></a>
       <a class="hero-secondary" href={localePath(locale, "contact") + "#request"}>{ar ? "ابدأ مشروعك معي" : "Start your project with me"}<Icon name="send" size={18} dir /></a>
@@ -57,9 +54,6 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   .hero-line { display: block; }
   .hero-line:last-child { background: linear-gradient(90deg, var(--text-accent), var(--text-primary) 50%, var(--text-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero-lede { margin: 0; max-inline-size: 40em; color: var(--text-secondary); font-size: clamp(1.0625rem, 1rem + .4vw, 1.3rem); line-height: 1.8; text-wrap: pretty; }
-  .hero-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .hero-tags li { min-height: 32px; display: inline-flex; align-items: center; padding-inline: 12px; border-radius: var(--radius-pill);
-    background: color-mix(in oklab, var(--brand-primary) 18%, transparent); color: var(--text-primary); font-size: .875rem; font-weight: 500; }
   .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-5); align-items: center; }
   .hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding-inline: 28px; border-radius: var(--radius-pill);
     background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none;

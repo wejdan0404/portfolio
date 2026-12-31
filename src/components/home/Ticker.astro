@@ -2,7 +2,7 @@
 /**
  * What I do, as two calm lines. Static: nothing moves and nothing is cropped, so every word reads at a glance.
  * (It used to scroll sideways at display size, which pulled the eye away from the buttons above it.)
- * Decorative: the same skills are listed on the About page, so the strip is aria-hidden.
+ * This is the only skills list on the home page (the hero no longer repeats it), so it is a real list for screen readers.
  */
 import type { Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; }
@@ -16,18 +16,18 @@ const b = ar
   : ["Interactive prototypes", "Design systems", "UX evaluation", "Information architecture", "Product design"];
 const STAR = "M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z";
 ---
-<div class="tk container-wide" aria-hidden="true">
+<div class="tk container-wide" role="group" aria-label={ar ? "مجالات عملي" : "What I do"}>
   {[a, b].map((row, r) => (
-    <p class={`tk-row tk-row-${r}`}>
+    <ul role="list" class={`tk-row tk-row-${r}`}>
       {row.map((w) => (
-        <span class="tk-i"><span>{w}</span><svg viewBox="0 0 24 24" class="tk-star"><path d={STAR} /></svg></span>
+        <li class="tk-i"><span>{w}</span><svg viewBox="0 0 24 24" class="tk-star" aria-hidden="true"><path d={STAR} /></svg></li>
       ))}
-    </p>
+    </ul>
   ))}
 </div>
 <style>
   .tk { display: grid; gap: 6px; padding-block: clamp(28px, 6vw, 64px); user-select: none; }
-  .tk-row { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
+  .tk-row { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; }
   .tk-i { display: inline-flex; align-items: center; gap: clamp(10px, 1.6vw, 18px); padding-inline-end: clamp(10px, 1.6vw, 18px);
     font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.05rem, .95rem + .5vw, 1.4rem); line-height: 1.8; }
   .tk-i:last-child { padding-inline-end: 0; }
