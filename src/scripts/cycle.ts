@@ -87,7 +87,7 @@ export function startCycle(box: HTMLElement, onTurn: (i: number) => void): { to:
   const front = () => ((Math.round(goal) % 4) + 4) % 4;
   const layout = () => {
     const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(W, H, false);
-    cam.aspect = W / H; const far = cam.aspect > 1.15 ? 20.5 : Math.max(17.5, 14.5 / Math.min(1, cam.aspect * 0.86)); cam.position.set(0, far * 0.34, far); cam.lookAt(0, 0.95, 1.2); cam.updateProjectionMatrix(); wake();
+    cam.aspect = W / H; const far = W > 480 ? (20.5 * 1.4) / Math.min(1.4, cam.aspect) : Math.max(17.5, 14.5 / Math.min(1, cam.aspect * 0.86)); cam.position.set(0, far * 0.34, far); cam.lookAt(0, 0.95, 1.2); cam.updateProjectionMatrix(); wake();
   };
   const setFront = () => { const i = front(); if (i !== now) { now = i; onTurn(i); } };
   const ray = new Raycaster(), ndc = new Vector2();

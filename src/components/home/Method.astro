@@ -20,7 +20,7 @@ const TOOLS_AR: Record<string, string> = {
   "SUS": "مقياس SUS", "Iteration": "تحسين متكرر",
 };
 const P: { n: string; slug: string; verb: L; title: L; desc: L; tools: string[]; project: L; proof: L }[] = [
-  { n: "01", slug: "mishkat", verb: { ar: "أفهم", en: "Understand" },
+  { n: "01", slug: "mishkat", verb: { ar: "أفهم", en: "Listen" },
     title: { ar: "الفهم والاستكشاف", en: "Understand & Explore" },
     desc: { ar: "مَن المستخدم، وما الذي يحاول إنجازه؟", en: "Who is the user, and what are they trying to get done?" },
     tools: ["User Interviews", "Surveys", "Contextual Research", "Desk Research", "Competitive Analysis", "User Needs"],
@@ -118,7 +118,7 @@ const t = ar ? {
   @media (min-width: 960px) {
     .meth[data-live] .meth-board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto auto; align-content: center; column-gap: 24px; row-gap: 28px; }
     .meth[data-live] .meth-top { align-self: end; }
-    .meth[data-live] .meth-ring { grid-column: 2; grid-row: 1 / 3; block-size: clamp(500px, 72vh, 680px); margin-inline: 0 -48px; }
+    .meth[data-live] .meth-ring { grid-column: 2; grid-row: 1 / 3; block-size: clamp(500px, 72vh, 680px); margin-inline: 0; }
     .meth[data-live] .meth-side { grid-column: 1; }
   }
   @media (prefers-reduced-motion: reduce) { .meth[data-live] .meth-panel { transition: none; translate: none; } }
