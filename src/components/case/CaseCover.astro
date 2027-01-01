@@ -18,6 +18,14 @@ const tone = file?.tone ?? "violet";
 // The lead screen sits in front, so it comes second in the row.
 const pics = (look.kind === "browser" && file ? [...look.pics, ...file.more] : look.pics).slice(0, 3);
 // A title with a subtitle after a colon keeps the name large and the rest as its own line.
+// Pieces of the project itself, cut from its own screens: they float around the phones and carry its mood.
+type Bit = { img: string; w: number; h: number; card?: boolean };
+const BITS: Record<string, Bit[]> = {
+  mishkat: [{ img: "/img/projects/bits/mishkat-joy.webp", w: 260, h: 272 }, { img: "/img/projects/bits/mishkat-sad.webp", w: 264, h: 276 }, { img: "/img/projects/bits/mishkat-angry.webp", w: 250, h: 296 }],
+  arcadea: ["ff16", "p5r", "sh2"].map((n) => ({ img: `/img/projects/arcadea/play/cuts/cover-${n}.webp`, w: 148, h: 177, card: true })),
+  wraf: [{ img: "/img/projects/bits/wraf-cup.webp", w: 300, h: 300 }, { img: "/img/projects/bits/wraf-pea.webp", w: 240, h: 240 }, { img: "/img/projects/bits/wraf-peach.webp", w: 240, h: 240 }],
+};
+const bits = BITS[slug] ?? [];
 const [name, sub] = title.split(/:\s*/);
 ---
 <header class:list={["cover", `cover-${look.kind}`]} data-tone={tone}>
@@ -28,8 +36,15 @@ const [name, sub] = title.split(/:\s*/);
       <p class="cover-lede" set:html={lede} />
       {meta && <p class="cover-meta">{meta}</p>}
     </div>
-    <div class="cover-art" aria-hidden="true">
-      {pics.map((x, i) => <img class={`cover-pic cover-pic-${i}`} src={withBase(x.img)} srcset={srcsetFor(x.img, x.w)} sizes={srcsetFor(x.img, x.w) ? (look.kind === "browser" ? "(max-width: 859px) 90vw, 640px" : "(max-width: 859px) 34vw, 280px") : undefined} width={x.w} height={x.h} alt="" decoding="async" fetchpriority={i === 0 ? "high" : undefined} />)}
+    <div class="cover-art" data-cover-art>
+      <div class="cover-world">
+        {bits.map((b, i) => <img class:list={["cover-bit", `cover-bit-${i}`, b.card && "is-card"]} src={withBase(b.img)} width={b.w} height={b.h} alt="" decoding="async" />)}
+        {pics.map((x, i) => (
+          <button type="button" class="cover-pic" data-pos={i} aria-pressed={i === 0} aria-label={ar ? `عرض الشاشة ${i + 1} من ${pics.length} في المقدمة` : `Bring screen ${i + 1} of ${pics.length} to the front`}>
+            <img src={withBase(x.img)} srcset={srcsetFor(x.img, x.w)} sizes={srcsetFor(x.img, x.w) ? (look.kind === "browser" ? "(max-width: 859px) 90vw, 640px" : "(max-width: 859px) 34vw, 320px") : undefined} width={x.w} height={x.h} alt="" decoding="async" fetchpriority={i === 0 ? "high" : undefined} />
+          </button>
+        ))}
+      </div>
     </div>
     <div class="cover-facts">
       <CaseGlance locale={locale} slug={slug} class="cover-glance" />
@@ -59,34 +74,66 @@ const [name, sub] = title.split(/:\s*/);
   .cover-live:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) { .cover-live:hover { box-shadow: 0 0 0 5px var(--edge); } }
 
-  /* The screens: the lead one in front, its neighbours a step behind. They run off the bottom edge like papers in a pocket. */
-  .cover-art { position: relative; block-size: 200px; margin-block-start: 16px; overflow: hidden; border-block-end: 1px solid var(--edge); }
-  .cover-pic { position: absolute; block-size: auto; max-inline-size: none; }
-  .cover-phone .cover-pic { border: 5px solid var(--id-ink); border-radius: clamp(20px, 2.6vw, 38px); background: var(--id-ink); box-shadow: 0 26px 44px -22px rgb(5 8 14 / .7); }
-  .cover-phone .cover-pic-0 { z-index: 2; inline-size: 34%; inset-inline-start: 33%; inset-block-start: 8px; }
-  .cover-phone .cover-pic-1 { inline-size: 30%; inset-inline-start: 5%; inset-block-start: 44px; }
-  .cover-phone .cover-pic-2 { inline-size: 30%; inset-inline-end: 5%; inset-block-start: 44px; }
-  .cover-browser .cover-pic { border-radius: 14px; box-shadow: 0 26px 44px -22px rgb(5 8 14 / .7); }
-  .cover-browser .cover-pic-0 { z-index: 3; inline-size: 78%; inset-inline-start: 5%; inset-block-start: 60px; }
-  .cover-browser .cover-pic-1 { z-index: 2; inline-size: 70%; inset-inline-start: 17%; inset-block-start: 34px; }
-  .cover-browser .cover-pic-2 { inline-size: 62%; inset-inline-start: 31%; inset-block-start: 10px; }
+  /* The screens: the lead one in front, its neighbours a step behind. They run off the bottom edge like papers in a pocket.
+     The whole group leans toward the cursor; choosing a screen behind brings it forward. */
+  .cover-art { position: relative; block-size: 210px; margin-block-start: 16px; overflow: hidden; border-block-end: 1px solid var(--edge); perspective: 1400px; }
+  .cover-world { position: absolute; inset: 0; pointer-events: none; /* its plane would cover the screens behind it */ transform-style: preserve-3d; transform: rotateX(calc(var(--ry, 0) * -5deg)) rotateY(calc(var(--rx, 0) * 9deg)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .cover-pic { pointer-events: auto; position: absolute; inset-block-start: 0; inset-inline-start: 0; display: block; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .75s cubic-bezier(.16, 1, .3, 1); transform: translate3d(calc(var(--x) * var(--dir)), var(--y), var(--z)) rotate(calc(var(--r) * var(--dir))); --dir: 1; }
+  :global(html[dir="rtl"]) .cover-pic { --dir: -1; }
+  .cover-pic img { display: block; inline-size: 100%; block-size: auto; transition: filter .5s ease; }
+  .cover-pic:focus-visible { outline: none; }
+  .cover-pic:focus-visible img { outline: 3px solid var(--on); outline-offset: 4px; }
+  .cover-phone .cover-pic { inline-size: 34%; }
+  .cover-phone .cover-pic img { border: clamp(5px, .5vw, 7px) solid var(--id-ink); border-radius: clamp(20px, 2.6vw, 38px); background: var(--id-ink); box-shadow: 0 26px 44px -22px rgb(5 8 14 / .7); }
+  .cover-browser .cover-pic { inline-size: 76%; }
+  .cover-browser .cover-pic img { border-radius: 14px; box-shadow: 0 26px 44px -22px rgb(5 8 14 / .7); }
+  .cover-phone .cover-pic[data-pos="0"] { z-index: 3; --x: 97%; --y: 10px; --z: 60px; --r: 0deg; }
+  .cover-phone .cover-pic[data-pos="1"] { z-index: 2; --x: 12%; --y: 48px; --z: -40px; --r: -5deg; }
+  .cover-phone .cover-pic[data-pos="2"] { z-index: 1; --x: 182%; --y: 48px; --z: -40px; --r: 5deg; }
+  .cover-browser .cover-pic[data-pos="0"] { z-index: 3; --x: 6%; --y: 66px; --z: 50px; --r: 0deg; }
+  .cover-browser .cover-pic[data-pos="1"] { z-index: 2; --x: 17%; --y: 38px; --z: 0px; --r: 0deg; }
+  .cover-browser .cover-pic[data-pos="2"] { z-index: 1; --x: 28%; --y: 10px; --z: -50px; --r: 0deg; }
+  @media (hover: hover) and (pointer: fine) { .cover-pic:not([data-pos="0"]):hover { --z: 30px; } }
+  .cover-bit { position: absolute; z-index: 4; block-size: auto; inline-size: clamp(46px, 7.4vw, 112px); filter: drop-shadow(0 16px 16px rgb(5 8 14 / .32)); translate: calc(var(--rx, 0) * var(--k)) calc(var(--ry, 0) * var(--k)); transition: translate .7s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+  .cover-bit.is-card { border-radius: 10px; inline-size: clamp(38px, 5.6vw, 84px); }
+  .cover-bit-0 { --k: 34px; inset-block-start: 4%; inset-inline-start: 4%; }
+  .cover-bit-1 { --k: -26px; inset-block-start: 8%; inset-inline-end: 3%; }
+  .cover-bit-2 { --k: 46px; inset-block-end: 6%; inset-inline-start: 1%; }
   @media (prefers-reduced-motion: no-preference) {
-    .cover-pic { animation: cover-rise .9s cubic-bezier(.16, 1, .3, 1) both; }
-    .cover-pic-1 { animation-delay: .07s; } .cover-pic-2 { animation-delay: .14s; }
-    @keyframes cover-rise { from { transform: translateY(70px); } to { transform: none; } }
+    .cover-world { animation: cover-rise 1s cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes cover-rise { from { translate: 0 90px; } to { translate: 0 0; } }
+    .cover-bit { animation: bit-float 4.5s ease-in-out 3 alternate both; }
+    .cover-bit-1 { animation-delay: -1.6s; } .cover-bit-2 { animation-delay: -3s; }
+    @keyframes bit-float { from { transform: translateY(-7px) rotate(-7deg); } to { transform: translateY(9px) rotate(7deg); } }
   }
+  @media (prefers-reduced-motion: reduce) { .cover-world, .cover-pic, .cover-bit { transition: none; } .cover-world { transform: none; } .cover-bit { translate: none; } }
   @media (min-width: 860px) {
     .cover-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; min-block-size: clamp(540px, 74vh, 680px); }
     .cover-head { grid-column: 1; padding: clamp(36px, 4vw, 60px) clamp(36px, 4.4vw, 68px) 0; }
     .cover-facts { grid-column: 1; align-self: end; padding: 28px clamp(36px, 4.4vw, 68px) clamp(36px, 4vw, 56px); }
     .cover-live { margin-block-start: 16px; }
     .cover-art { grid-column: 2; grid-row: 1 / 3; block-size: auto; margin: 0; border: 0; overflow: visible; }
-    .cover-phone .cover-pic-0 { inline-size: 47%; inset-inline-start: 25%; inset-block-start: 52px; }
-    .cover-phone .cover-pic-1 { inline-size: 40%; inset-inline-start: 1%; inset-block-start: 130px; }
-    .cover-phone .cover-pic-2 { inline-size: 40%; inset-inline-end: 4%; inset-block-start: 130px; }
-    .cover-phone .cover-pic { border-width: 7px; }
-    .cover-browser .cover-pic-0 { inline-size: 108%; inset-inline-start: 2%; inset-block-start: 46%; }
-    .cover-browser .cover-pic-1 { inline-size: 100%; inset-inline-start: 12%; inset-block-start: 26%; }
-    .cover-browser .cover-pic-2 { inline-size: 92%; inset-inline-start: 22%; inset-block-start: 7%; }
+    .cover-phone .cover-pic { inline-size: 46%; }
+    .cover-phone .cover-pic[data-pos="0"] { --x: 56%; --y: 56px; --z: 70px; }
+    .cover-phone .cover-pic[data-pos="1"] { --x: 7%; --y: 138px; --z: -70px; }
+    .cover-phone .cover-pic[data-pos="2"] { --x: 110%; --y: 138px; --z: -70px; }
+    .cover-browser .cover-pic { inline-size: 100%; }
+    .cover-browser .cover-pic[data-pos="0"] { --x: 2%; --y: clamp(230px, 34vh, 320px); }
+    .cover-browser .cover-pic[data-pos="1"] { --x: 12%; --y: clamp(130px, 19vh, 180px); }
+    .cover-browser .cover-pic[data-pos="2"] { --x: 22%; --y: 40px; }
   }
 </style>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const art = document.querySelector<HTMLElement>("[data-cover-art]"); const box = art?.closest<HTMLElement>(".cover");
+    if (!art || !box) return;
+    const pics = [...art.querySelectorAll<HTMLButtonElement>(".cover-pic")];
+    const front = (i: number) => pics.forEach((b, k) => { const pos = (k - i + pics.length) % pics.length; b.dataset.pos = String(pos); b.setAttribute("aria-pressed", String(pos === 0)); });
+    // The front screen passes the turn to the next one, so every press shows something new.
+    pics.forEach((b, i) => b.addEventListener("click", () => front(b.dataset.pos === "0" ? (i + 1) % pics.length : i)));
+    if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); art.style.setProperty("--rx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3)); art.style.setProperty("--ry", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3)); });
+      box.addEventListener("pointerleave", () => { art.style.setProperty("--rx", "0"); art.style.setProperty("--ry", "0"); });
+    }
+  });
+</script>

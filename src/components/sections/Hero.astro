@@ -1,6 +1,6 @@
 ---
-// Home hero: centred statement, no pattern and no project screens.
-// Identity: one soft halo as the light source and a few twinkling stars.
+// Home hero: a centred statement, no pattern and no project screens, inside a 3D scene (src/scripts/world.ts).
+// Loose pieces gather into a product while the visitor scrolls. The words come first and never depend on it.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
 import Icon from "../ui/Icon.astro";
@@ -8,18 +8,15 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
 const ar = locale === "ar";
-const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9], [94, 86, 8], [6, 50, 7]];
+const steps = ar ? ["أسمع الناس", "أرتّب ما فهمته", "أصمّم المنتج"] : ["I listen to people", "I arrange what I learn", "I design the product"];
 ---
-<section class="hero" aria-labelledby="hero-title" data-hero>
+<section class="hero" aria-labelledby="hero-title" data-hero data-hero-world>
+ <div class="hero-pin">
   <div class="hero-sky" aria-hidden="true">
     <span class="hero-halo"></span>
-    {stars.map(([x, y, s], i) => (
-      <svg class="wj-star hero-star" viewBox="0 0 24 24" style={`inset-inline-start:${x}%;inset-block-start:${y}%;inline-size:${s}px;animation-delay:${i * 0.7}s;--depth:${s * 3 - 6}`}>
-        <path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" />
-      </svg>
-    ))}
   </div>
-  <div class="container-wide hero-c">
+  <div class="hero-world" data-world aria-hidden="true"></div>
+  <div class="container-wide hero-c" data-hero-words>
     <p class="hero-label" data-hero-item>{H.kicker[locale]}</p>
     <h1 id="hero-title" class="hero-title">
       {/* Two block lines have no character between them, so a screen reader joins the words; a hidden no-break space keeps them apart. */}
@@ -33,13 +30,41 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     </div>
     <p class="hero-status" data-hero-item><span class="hero-dot" aria-hidden="true"></span>{H.status[locale]}</p>
   </div>
+  <ol class="hero-steps" role="list">
+    {steps.map((x, i) => <li data-step data-on={i === 0 ? "" : undefined}>{x}</li>)}
+  </ol>
+ </div>
 </section>
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(48px, 9vh, 112px) clamp(48px, 8vh, 96px); }
+  .hero { position: relative; }
+  .hero-pin { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; min-block-size: calc(100svh - var(--header-h, 72px)); padding-block: 24px 88px; }
+  .hero-world { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s ease; }
+  .hero-world[data-ready] { opacity: 1; }
+  .hero-world :global(canvas) { display: block; inline-size: 100%; block-size: 100%; }
+  /* The three steps name what the pieces are doing; the lit one follows the scroll. */
+  .hero-steps { position: absolute; inset-inline: 0; inset-block-end: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(6px, 1vw, 12px); margin: 0; padding: 0 16px; list-style: none; pointer-events: none; }
+  .hero-steps li { padding: 5px 14px; border: 1.5px solid var(--border-subtle); border-radius: var(--radius-pill); background: var(--surface-default); color: var(--text-muted); font-size: clamp(1rem, .95rem + .3vw, 1.2rem); font-weight: 600; transition: color .3s ease, border-color .3s ease; }
+  .hero-steps li[data-on] { color: var(--text-primary); border-color: var(--text-accent); }
+  @media (max-width: 420px) { .hero-steps li { font-size: .9375rem; padding-inline: 10px; } }
+  /* The pinned stretch exists only where it can play, decided in CSS so the page never jumps. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .hero:not([data-flat]) { block-size: 255svh; }
+    .hero:not([data-flat]) .hero-pin { position: sticky; inset-block-start: 0; block-size: 100svh; min-block-size: 560px; margin-block-start: calc(var(--header-h, 72px) * -1); padding-block-start: var(--header-h, 72px); }
+    /* Words move to the reading side and leave the other half to the product. */
+    @media (min-width: 860px) {
+      .hero:not([data-flat]) :is(.hero-c, .hero-steps) { --m: clamp(0, (var(--p, 0) - .2) * 4, 1); translate: calc(var(--m) * 22.5vw) 0; }
+      .hero:not([data-flat]) .hero-c { scale: calc(1 - var(--m) * .25); }
+      html[dir="ltr"] .hero:not([data-flat]) :is(.hero-c, .hero-steps) { translate: calc(var(--m) * -22.5vw) 0; }
+    }
+    @media (max-width: 859.98px) {
+      .hero:not([data-flat]) .hero-pin { align-content: start; padding-block-start: calc(var(--header-h, 72px) + 20px); }
+      .hero:not([data-flat]) .hero-c { --m: clamp(0, (var(--p, 0) - .04) * 3.4, 1); translate: 0 calc(var(--m) * -46svh); opacity: calc(1 - var(--m) * 1.15); }
+      .hero:not([data-flat]) .hero-c[data-gone] { visibility: hidden; }
+    }
+  }
   .hero-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero-halo { position: absolute; inset-inline: 0; inset-block-start: -30%; margin-inline: auto; inline-size: min(1100px, 120vw); aspect-ratio: 1.6;
     background: radial-gradient(closest-side, color-mix(in oklab, var(--glow-accent) 30%, transparent), transparent 70%); filter: blur(10px); }
-  .hero-star { position: absolute; fill: var(--glow-accent); opacity: .7; }
   .hero-c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-5); }
   .hero-status { margin: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding-inline: 14px;
     border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-secondary); font-size: .9375rem; font-weight: 500;
@@ -52,7 +77,7 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   html[lang="en"] .hero-title { letter-spacing: -0.015em; }
   html[lang="ar"] .hero-title { line-height: 1.45; }
   .hero-line { display: block; }
-  .hero-line:last-child { background: linear-gradient(90deg, var(--text-accent), var(--text-primary) 50%, var(--text-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-line:last-child { color: var(--text-accent); }
   .hero-lede { margin: 0; max-inline-size: 40em; color: var(--text-secondary); font-size: clamp(1.0625rem, 1rem + .4vw, 1.3rem); line-height: 1.8; text-wrap: pretty; }
   .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-5); align-items: center; }
   .hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding-inline: 28px; border-radius: var(--radius-pill);
@@ -76,7 +101,6 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--action-hover); } .hero-link:hover { color: var(--text-primary); } }
   /* min-inline-size keeps short labels such as "CV" at a 44px touch target (WCAG 2.5.8 needs 24px). */
   .hero-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-inline-size: 44px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
-  @media (prefers-reduced-motion: reduce) { .hero-star { animation: none !important; } }
 </style>
 <script>
   // WCAG 2.2.2: the twinkling stars stop after 5 seconds (see .wj-still in globals.css).
@@ -87,4 +111,23 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
     clearTimeout(stillTimer);
     stillTimer = window.setTimeout(() => document.documentElement.classList.add("wj-still"), 5000);
   });
+</script>
+<script>
+  // The scene loads after the words are on screen. Without WebGL the section falls back to its normal height.
+  let stop: (() => void) | null = null, turn = 0;
+  const boot = () => {
+    stop?.(); stop = null; const mine = ++turn;
+    const el = document.querySelector<HTMLElement>("[data-hero-world]"); if (!el) return;
+    const words = el.querySelector<HTMLElement>("[data-hero-words]");
+    const go = async () => {
+      try { const { startWorld } = await import("../../scripts/world"); if (mine !== turn || !el.isConnected) return; stop = startWorld(el); } catch { stop = null; }
+      if (!stop) el.setAttribute("data-flat", "");
+    };
+    // On a phone the words leave with the scroll; once gone they must not take focus or taps.
+    const gone = () => words?.toggleAttribute("data-gone", innerWidth < 860 && Number(el.style.getPropertyValue("--p")) > 0.34);
+    addEventListener("scroll", () => requestAnimationFrame(gone), { passive: true });
+    "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200);
+  };
+  document.addEventListener("astro:page-load", boot);
+  document.addEventListener("astro:before-swap", () => { turn++; stop?.(); stop = null; });
 </script>
