@@ -1,10 +1,8 @@
 ---
 // Home: «كيف أتّخذ قرارات التصميم؟» — four activities of human-centred design (ISO 9241-210).
 // This is my own way of working, built on that framework. It is not an ISO text, and I did not use every tool in every project.
-// Each step shows the real thing it produced: survey answers, two roles, a design system, test findings. Every proof line matches that project's own page.
-// Without JavaScript the four steps read one after the other.
-import { type Locale, localePath, withBase } from "../../lib/i18n";
-import Icon from "../ui/Icon.astro";
+// Four steps in plain words. Project evidence lives on the project pages, not here.
+import type { Locale } from "../../lib/i18n";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
@@ -19,33 +17,24 @@ const TOOLS_AR: Record<string, string> = {
   "Usability Testing": "اختبار الاستخدام", "Heuristic Evaluation": "تقييم الخبير", "Accessibility Evaluation": "تقييم إمكانية الوصول",
   "SUS": "مقياس SUS", "Iteration": "تحسين متكرر",
 };
-const P: { n: string; slug: string; verb: L; title: L; desc: L; tools: string[]; project: L; proof: L }[] = [
-  { n: "01", slug: "mishkat", verb: { ar: "أفهم", en: "Listen" },
+const P: { verb: L; title: L; desc: L; tools: string[] }[] = [
+  { verb: { ar: "أفهم", en: "Listen" },
     title: { ar: "الفهم والاستكشاف", en: "Understand & Explore" },
     desc: { ar: "مَن المستخدم، وما الذي يحاول إنجازه؟", en: "Who is the user, and what are they trying to get done?" },
-    tools: ["User Interviews", "Surveys", "Contextual Research", "Desk Research", "Competitive Analysis", "User Needs"],
-    project: { ar: "مِشكاة", en: "Mishkat" }, proof: { ar: "استبيان بـ287 ردًا معتمدًا و15 مقابلة مع طلبة، وكل قرار في الواجهة مربوط بما وُثّق منها.", en: "A survey with 287 validated responses and 15 interviews with students; each interface decision is tied to what they documented." } },
-  { n: "02", slug: "rafiq", verb: { ar: "أحدّد", en: "Define" },
+    tools: ["User Interviews", "Surveys", "Contextual Research", "Desk Research", "Competitive Analysis", "User Needs"] },
+  { verb: { ar: "أحدّد", en: "Define" },
     title: { ar: "التحليل وتحديد المتطلبات", en: "Define Requirements" },
     desc: { ar: "ما المشكلة التي يحلّها التصميم أولًا؟", en: "Which problem should the design solve first?" },
-    tools: ["Affinity Mapping", "Problem Definition", "User Requirements", "Personas", "Journey Mapping", "Task Analysis"],
-    project: { ar: "سِراج", en: "Siraj" }, proof: { ar: "فصلت احتياجات الحاج عن احتياجات قائد المجموعة في تطبيق واحد، ووثّقتها في 393 شاشة.", en: "I separated the pilgrim’s needs from the group leader’s in one app, and documented them in 393 screens." } },
-  { n: "03", slug: "arcadea", verb: { ar: "أصمّم", en: "Design" },
+    tools: ["Affinity Mapping", "Problem Definition", "User Requirements", "Personas", "Journey Mapping", "Task Analysis"] },
+  { verb: { ar: "أصمّم", en: "Design" },
     title: { ar: "التصميم والنمذجة", en: "Design & Prototype" },
     desc: { ar: "كيف تصبح الحاجة شاشة قابلة للتجربة؟", en: "How does a need become a screen people can try?" },
-    tools: ["Information Architecture", "User Flows", "Wireframes", "Interaction Design", "UI Design", "Prototyping", "Design Systems"],
-    project: { ar: "Arcadea", en: "Arcadea" }, proof: { ar: "بدأت بنظام التصميم، ثم 23 شاشة في ثلاثة مسارات، وبنيت التطبيق بـ Flutter.", en: "I started with the design system, then 23 screens in three flows, and built the app in Flutter." } },
-  { n: "04", slug: "wraf", verb: { ar: "أقيّم", en: "Evaluate" },
+    tools: ["Information Architecture", "User Flows", "Wireframes", "Interaction Design", "UI Design", "Prototyping", "Design Systems"] },
+  { verb: { ar: "أقيّم", en: "Evaluate" },
     title: { ar: "التقييم والتحسين", en: "Evaluate & Iterate" },
     desc: { ar: "أين يتعثّر المستخدم، وما الذي أحسّنه؟", en: "Where do people get stuck, and what do I improve?" },
-    tools: ["Usability Testing", "Heuristic Evaluation", "Accessibility Evaluation", "SUS", "Iteration"],
-    project: { ar: "ورف", en: "WRAF" }, proof: { ar: "اختبار مع 7 مشاركين: في 4 من 7 سجلات ظهرت مشكلة في التنقل.", en: "A test with 7 participants: in 4 of 7 records a navigation problem appeared." } },
+    tools: ["Usability Testing", "Heuristic Evaluation", "Accessibility Evaluation", "SUS", "Iteration"] },
 ];
-const im = (f: string) => withBase(`/img/projects/${f}.webp`);
-const x = (a: string, e: string) => (ar ? a : e);
-// 287 answers, 21 to a row; 225 of them said protecting their information matters (Mishkat survey).
-const rows = Array.from({ length: 14 }, (_, r) => Array.from({ length: Math.min(21, 287 - r * 21) }, (_, c) => ({ c, on: r * 21 + c < 225 })));
-const found: [number, string][] = [[4, x("التنقّل صعب", "Navigation was hard")], [2, x("علامة «+» غير واضحة", "The “+” sign was unclear")], [1, x("زر البحث غير ظاهر", "Search was hard to spot")], [1, x("السعر بعيد عن الكمية", "Price sat far from quantity")]];
 const t = ar ? {
   k: "طريقة عملي", h: "كيف أتّخذ قرارات التصميم؟",
   tools: "أدواتي في هذه المرحلة",
@@ -58,41 +47,19 @@ const t = ar ? {
   a11y: "Accessibility is a constant consideration across all four phases.",
 };
 ---
-<section class="meth" aria-labelledby="method-title" data-meth>
+<section class="meth" aria-labelledby="method-title">
   <div class="container-wide">
-    <div class="meth-board">
-      <div class="meth-top">
-        <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{t.k}</p>
-        <h2 id="method-title" class="meth-h">{t.h}</h2>
-      </div>
-      <div class="meth-tabs" role="tablist" aria-label={t.k}>
-        {P.map((p, i) => <button type="button" role="tab" id={`meth-t${i}`} aria-controls={`meth-p${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i ? -1 : 0}>{p.verb[locale]}</button>)}
-      </div>
-      <div class="meth-panels">
-        {P.map((p, i) => (
-          <div class="meth-panel" id={`meth-p${i}`} data-on={i === 0 ? "" : undefined}>
-            <div class="meth-txt">
-              <h3>{p.desc[locale]}</h3>
-              <p class="meth-pf">{p.proof[locale]}</p>
-              <a class="meth-go" href={localePath(locale, "work/" + p.slug)}>{ar ? "من مشروع" : "From"} <bdi>{p.project[locale]}</bdi><Icon name="arrow" size={18} dir /></a>
-            </div>
-            <figure class={`meth-fig g${i}`}>
-              {i === 0 && <><svg class="g-dots" viewBox="0 0 420 280" aria-hidden="true" focusable="false">{rows.map((row, r) => <g style={`--r:${r}`}>{row.map((d) => <circle cx={(ar ? 20 - d.c : d.c) * 20 + 10} cy={r * 20 + 10} r="6.5" class={d.on ? "on" : ""} />)}</g>)}</svg>
-                <figcaption><b>{x("225 من 287", "225 of 287")}</b> {x("رأوا أن حماية معلوماتهم الشخصية مهمة. كل نقطة ردّ واحد.", "said protecting their personal information matters. Each dot is one answer.")}</figcaption></>}
-              {i === 1 && <><div class="g-two">
-                <div><p>{x("الحاج", "The pilgrim")}</p><img src={im("rafiq/v6/home-light")} width="402" height="874" loading="lazy" decoding="async" alt={x("شاشة الحاج: اطمئنان على الرحلة، وزر «أحتاج مساعدة»", "The pilgrim’s screen: reassurance about the trip and an “I need help” button")} /></div>
-                <div><p>{x("قائد المجموعة", "The group leader")}</p><img src={im("rafiq/v6/leader-home-light")} width="402" height="874" loading="lazy" decoding="async" alt={x("شاشة القائد: حالة المجموعة ومن يحتاج مراجعة", "The leader’s screen: the group’s status and who needs attention")} /></div></div>
-                <figcaption>{x("حاجتان مختلفتان، فصارت لكل واحد شاشته.", "Two different needs, so each has their own screen.")}</figcaption></>}
-              {i === 2 && <><div class="g-sys"><img class="parts" src={im("arcadea/components")} width="908" height="668" loading="lazy" decoding="async" alt={x("أجزاء نظام تصميم Arcadea: أزرار وتصنيفات وحقول ونافذة حذف", "Parts of the Arcadea design system: buttons, filters, fields and a delete dialog")} /><img class="whole" src={im("arcadea/library-all")} width="402" height="874" loading="lazy" decoding="async" alt={x("شاشة مكتبة الألعاب المبنية من هذه الأجزاء", "The game library screen built from those parts")} /></div>
-                <figcaption>{x("الأجزاء أولًا، ثم الشاشة التي تجمعها.", "The parts first, then the screen that brings them together.")}</figcaption></>}
-              {i === 3 && <><ul class="g-found" role="list">{found.map(([n, name]) => <li><span>{name}</span><span class="d" aria-hidden="true">{Array.from({ length: 7 }, (_, k) => <i class={k < n ? "on" : ""} style={`--r:${k}`}></i>)}</span><b>{x(`${n} من 7`, `${n} of 7`)}</b></li>)}</ul>
-                <figcaption>{x("كل مربع مشارك واحد من 7.", "Each box is one of the 7 participants.")}</figcaption></>}
-            </figure>
-            <ul class="meth-tools" role="list" aria-label={`${t.tools}: ${p.title[locale]}`}>{p.tools.map((x) => <li>{ar ? TOOLS_AR[x] : x}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </div>
+    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{t.k}</p>
+    <h2 id="method-title" class="meth-h">{t.h}</h2>
+    <ol class="meth-list" role="list">
+      {P.map((p) => (
+        <li>
+          <h3>{p.verb[locale]}</h3>
+          <p class="meth-q">{p.desc[locale]}</p>
+          <p class="meth-tools"><span class="sr-only">{t.tools}: </span>{p.tools.map((x) => (ar ? TOOLS_AR[x] : x)).join(ar ? "، " : ", ")}</p>
+        </li>
+      ))}
+    </ol>
     <p class="meth-loop">{t.loop} {t.a11y}</p>
   </div>
 </section>
@@ -100,76 +67,12 @@ const t = ar ? {
   .meth { padding-block: var(--space-8); }
   .meth-h { margin: var(--space-3) 0 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem); line-height: 1.25; text-wrap: balance; }
   html[lang="ar"] .meth-h { line-height: 1.45; }
-  .meth-board { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .meth-top { margin-block-end: var(--space-5); }
-  .meth-tabs { display: none; }
-  .meth-panels { display: grid; gap: var(--space-8); }
-  .meth-panel { display: grid; gap: 28px; align-items: center; min-inline-size: 0; }
-  .meth-txt { min-inline-size: 0; }
-  .meth-fig { display: grid; align-content: center; gap: 18px; margin: 0; min-inline-size: 0; padding: clamp(20px, 3vw, 36px); border-radius: 28px; background: var(--surface-subtle); }
-  .meth-fig figcaption { color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.7; }
-  .meth-fig figcaption b { color: var(--text-primary); font-size: 1.375rem; }
-  .meth-fig img { display: block; block-size: auto; }
-  .g-dots { inline-size: 100%; max-block-size: 330px; }
-  .g-dots circle { fill: none; stroke: var(--border-strong); stroke-width: 1.4; }
-  .g-dots circle.on { fill: var(--action-default); stroke: var(--action-default); }
-  .g-two { display: flex; justify-content: center; gap: clamp(16px, 4vw, 44px); }
-  .g-two > div { inline-size: min(44%, 186px); }
-  .g-two p { margin: 0 0 10px; text-align: center; color: var(--text-primary); font-weight: 600; line-height: 1.5; }
-  .g-two img { inline-size: 100%; border-radius: 20px; border: 1px solid var(--border-default); }
-  .g-sys { display: flex; align-items: center; justify-content: center; gap: 0; }
-  .g-sys img { border-radius: 18px; border: 1px solid var(--border-default); }
-  .g-sys .parts { inline-size: 66%; }
-  .g-sys .whole { inline-size: 31%; margin-inline-start: -5%; box-shadow: 0 18px 40px -16px rgb(14 18 28 / .6); }
-  .g-found { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
-  .meth-panel .g-found li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 0; border: 0; border-radius: 0; border-block-end: 1px solid var(--border-subtle); font-size: 1.125rem; }
-  .g-found .d { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 8px; }
-  .g-found .d i { flex: 1; block-size: 12px; border-radius: 6px; border: 1.4px solid var(--border-strong); }
-  .g-found .d i.on { background: var(--action-default); border-color: var(--action-default); }
-  .meth-panel h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.35rem); line-height: 1.35; text-wrap: balance; }
-  html[lang="ar"] .meth-panel h3 { line-height: 1.5; }
-  .meth-pf { margin: 12px 0 0; max-inline-size: 34em; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.8; }
-  .meth-go { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 6px; color: var(--text-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .meth-go bdi { margin-inline-start: -2px; }
-  .meth-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
-  .meth-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .meth-tools li { padding: 5px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-primary); font-size: .9375rem; line-height: 1.6; }
+  .meth-list { margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+  .meth-list li { display: grid; gap: 6px; padding-block: clamp(24px, 3vw, 36px); border-block-start: 1px solid var(--border-subtle); }
+  .meth-list li:last-child { border-block-end: 1px solid var(--border-subtle); }
+  .meth-list h3 { margin: 0; color: var(--text-accent); font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.25rem, 1.6rem + 3vw, 4.25rem); line-height: 1.3; }
+  .meth-q { margin: 0; color: var(--text-primary); font-weight: 600; font-size: clamp(1.1875rem, 1.1rem + .5vw, 1.5rem); line-height: 1.6; text-wrap: balance; }
+  .meth-tools { margin: 0; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.8; }
   .meth-loop { margin: var(--space-5) 0 0; max-inline-size: 52em; color: var(--text-secondary); line-height: 1.8; }
-  .meth[data-live] .meth-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-block-end: var(--space-5); padding: 5px; border-radius: 18px; background: var(--surface-subtle); }
-  .meth-tabs button { min-block-size: 48px; padding-inline: 6px; border: 0; border-radius: 14px; background: none; color: var(--text-secondary); font: inherit; font-weight: 600; font-size: clamp(.9375rem, .9rem + .3vw, 1.0625rem); cursor: pointer; transition: background-color .25s ease, color .25s ease; }
-  .meth-tabs button[aria-selected="true"] { background: var(--action-default); color: var(--text-inverse); }
-  :global(:root[data-theme="light"]) .meth-tabs button[aria-selected="true"] { color: #fff; }
-  .meth-tabs button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-  @media (hover: hover) and (pointer: fine) { .meth-tabs button:not([aria-selected="true"]):hover { color: var(--text-primary); background: color-mix(in oklab, var(--text-accent) 14%, transparent); } .meth-go:hover { color: var(--text-primary); } }
-  /* All four share one cell, so changing the step never moves the page. */
-  .meth[data-live] .meth-panels > * { grid-area: 1 / 1; }
-  .meth[data-live] .meth-panel { transition: opacity .35s ease, translate .5s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
-  .meth[data-live] .meth-panel:not([data-on]) { visibility: hidden; opacity: 0; translate: 0 18px; transition: opacity .15s ease, visibility 0s .15s, translate 0s .15s; }
-  /* The evidence draws itself in when its step is chosen. */
-  .meth[data-live] .g-dots g { transition: opacity .4s ease calc(var(--r) * 35ms); }
-  .meth[data-live] .meth-panel:not([data-on]) .g-dots g { opacity: 0; transition: none; }
-  .meth[data-live] .g-found i.on { transition: scale .35s cubic-bezier(.23, 1, .32, 1) calc(var(--r) * 80ms + .1s); }
-  .meth[data-live] .meth-panel:not([data-on]) .g-found i.on { scale: .4 1; transition: none; }
-  .meth[data-live] .g-sys .whole { transition: translate .7s cubic-bezier(.23, 1, .32, 1) .1s; }
-  .meth[data-live] .meth-panel:not([data-on]) .g-sys .whole { translate: 0 28px; transition: none; }
-  @media (min-width: 960px) {
-    .meth-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto; gap: 18px 56px; } .meth-fig { grid-column: 2; grid-row: 1 / 3; } .meth-txt { align-self: end; } .meth-tools { align-self: start; grid-column: 1; grid-row: 2; align-content: start; }
-    .meth[data-live] .meth-board { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: end; }
-    .meth[data-live] .meth-tabs { min-inline-size: 460px; }
-    .meth[data-live] .meth-panels { grid-column: 1 / -1; }
-    .meth[data-live] .meth-panel { align-items: stretch; }
-  }
-  @media (prefers-reduced-motion: reduce) { .meth[data-live] .meth-panel, .meth[data-live] :is(.g-dots g, .g-found i.on, .g-sys .whole) { transition: none !important; translate: none !important; } }
+  @media (min-width: 900px) { .meth-list li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; } }
 </style>
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const sec = document.querySelector<HTMLElement>("[data-meth]"); if (!sec || sec.hasAttribute("data-live")) return;
-    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('[role="tab"]')], panels = [...sec.querySelectorAll<HTMLElement>(".meth-panel")], rtl = document.documentElement.dir === "rtl";
-    sec.setAttribute("data-live", ""); panels.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", `meth-t${i}`); });
-    const pick = (i: number) => { const now = (i + 4) % 4; tabs.forEach((b, k) => { b.setAttribute("aria-selected", String(k === now)); b.tabIndex = k === now ? 0 : -1; }); panels.forEach((p, k) => p.toggleAttribute("data-on", k === now)); return now; };
-    tabs.forEach((b, i) => {
-      b.addEventListener("click", () => pick(i));
-      b.addEventListener("keydown", (e) => { const k = e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? i + 1 : e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? i + 3 : e.key === "Home" ? 0 : e.key === "End" ? 3 : -1; if (k < 0) return; e.preventDefault(); tabs[pick(k)].focus(); });
-    });
-  });
-</script>
