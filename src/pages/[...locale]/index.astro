@@ -22,8 +22,8 @@ const description = locale === "ar"
 ---
 
 <Base locale={locale} title={title} description={description} path="">
-  {/* Clipped sideways only: a star near the edge must not widen the page on a phone. */}
-  <div style="overflow-x:clip">
+  {/* The stars sit over the whole greeting; clipped sideways only, so one near the edge never widens a phone page. */}
+  <div style="position:relative;overflow-x:clip">
     <Hero locale={locale} />
     <Sky locale={locale} />
   </div>
