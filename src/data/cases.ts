@@ -247,7 +247,7 @@ export const CASES: Record<string, CaseData> = {
     title: { ar: "تقييم منصات الصحة النفسية", en: "Mental health platforms: three platforms, seven methods" },
     lede: {
       ar: "يصل مستخدم هذه المنصات وهو متوتر غالبًا، وأي غموض في الحجز يكلّفه أكثر من غيره. لذلك تتبّعت لحظة الحجز بسبع طرق، من رأي الخبير إلى حركة العين.",
-      en: "People often reach these platforms already stressed, so anything unclear in booking costs them more. I followed the moment of booking with seven methods, from expert review to eye movement.",
+      en: "I followed the moment of booking with seven methods, from expert review to eye movement.",
     },
     chips: [{ ar: "تقييم قابلية الاستخدام", en: "Usability evaluation" }, { ar: "موقع وتطبيقان", en: "A website and two apps" }, { ar: "2024", en: "2024" }],
     status: { ar: "تقييم أُجري في 2024 ونتائجه من وقتها", en: "Carried out in 2024; results are from that time" },

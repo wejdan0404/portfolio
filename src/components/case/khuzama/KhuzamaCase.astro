@@ -10,7 +10,9 @@ import { withBase } from "../../../lib/i18n";
 import raw from "./khuzama.html?raw";
 import "./khuzama.css";
 const IMG = withBase("/img/projects/khuzama/case");
-const html = raw.replaceAll("%IMG%", IMG);
+const [before, after] = raw.replaceAll("%IMG%", IMG).split("%GLANCE%");
+const glance = await Astro.slots.render("glance");
+const html = before + glance + after;
 ---
 <div class="kz" id="kz" data-img={IMG} set:html={html} />
 <script>

@@ -1,19 +1,50 @@
 ---
-// The closing link of every case page. Order lives in src/data/project-order.ts.
-import { type Locale, localePath } from "../../lib/i18n";
+// The closing link of every case page: the next project with its picture and kind, so the
+// visitor can decide. Order lives in src/data/project-order.ts.
+import { type Locale, localePath, withBase } from "../../lib/i18n";
 import { nextProject } from "../../data/project-order";
+import { lookFor, kindFor } from "../../data/looks";
+import { srcsetFor } from "../../lib/srcset";
+import Icon from "../ui/Icon.astro";
 export interface Props { locale: Locale; slug: string; }
 const { locale, slug } = Astro.props;
 const next = nextProject(slug, locale);
+const look = lookFor(next.slug, locale);
 ---
-<a class="case-next" href={localePath(locale, `work/${next.slug}`)}>
-  <span class="container-wide case-next-inner"><span>{locale === "ar" ? "المشروع التالي" : "Next project"}</span><span class="sr-only">&nbsp;</span><strong>{next.title}</strong></span>
-</a>
+<div class="container-wide case-next-wrap">
+  <a class="case-next" href={localePath(locale, `work/${next.slug}`)}>
+    <span class="case-next-text">
+      <span class="case-next-k">{locale === "ar" ? "المشروع التالي" : "Next project"}</span><span class="sr-only">: </span>
+      <strong><bdi>{next.title}</bdi></strong><span class="sr-only">. </span>
+      <span class="case-next-kind">{kindFor(next.slug, locale)}</span>
+      <span class="case-next-go" aria-hidden="true"><Icon name="arrow" size={20} dir /></span>
+    </span>
+    <span class:list={["case-next-pic", `is-${look.kind}`]} aria-hidden="true" style={look.at ? `--at:${look.at}` : undefined}>
+      {look.pics.map((x) => <img src={withBase(x.img)} srcset={srcsetFor(x.img, x.w)} sizes={srcsetFor(x.img, x.w) ? (look.kind === "phone" ? "160px" : "(max-width: 719px) 90vw, 560px") : undefined} width={x.w} height={x.h} alt="" loading="lazy" decoding="async" />)}
+    </span>
+  </a>
+</div>
 <style>
-  .case-next { position: relative; display: block; overflow: hidden; background: var(--surface-subtle); border-radius: var(--radius-16); color: var(--text-primary); text-decoration: none; }
-  .case-next:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; }
-  .case-next-inner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5); padding-block: var(--space-9); color: var(--text-secondary); }
-  .case-next-inner strong { font-family: var(--font-serif); font-size: var(--fs-h1); color: var(--text-primary); }
-  /* hover only with a real pointer: on touch it sticks after a tap (mobile-native §1) */
-  @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-underline-offset: 6px; } }
+  .case-next-wrap { margin-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .case-next { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; background: var(--surface-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-20); color: var(--text-primary); text-decoration: none; }
+  .case-next:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+  .case-next-text { display: grid; align-content: center; justify-items: start; gap: .35rem; padding: 1.25rem; min-width: 0; }
+  .case-next-k { color: var(--text-accent); font-weight: 600; font-size: 1rem; }
+  .case-next strong { font-family: var(--font-heading); font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1.35; }
+  .case-next-kind { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; }
+  .case-next-go { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-block-start: .5rem; border-radius: 50%; background: var(--action-default); color: var(--text-inverse); }
+  .case-next-pic { display: flex; justify-content: center; gap: 4%; block-size: 190px; overflow: hidden; background: color-mix(in srgb, var(--brand-secondary) 26%, var(--surface-default)); }
+  .case-next-pic img { display: block; max-inline-size: none; }
+  .case-next-pic.is-phone { padding: 20px 8% 0; align-items: flex-start; }
+  .case-next-pic.is-phone img { flex: 1 1 0; min-width: 0; max-inline-size: 150px; block-size: auto; border-radius: 14px; }
+  .case-next-pic.is-phone img:nth-child(2) { margin-block-start: 26px; }
+  .case-next-pic.is-browser { padding: 20px 8% 0; }
+  .case-next-pic.is-browser img { inline-size: 100%; block-size: auto; align-self: flex-start; border-radius: 10px 10px 0 0; }
+  .case-next-pic.is-scene img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--at, 50%) 50%; }
+  @media (min-width: 720px) {
+    .case-next { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+    .case-next-text { padding: clamp(1.5rem, 4vw, 3rem); }
+    .case-next-pic { block-size: 300px; }
+  }
+  @media (hover: hover) and (pointer: fine) { .case-next:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; } }
 </style>

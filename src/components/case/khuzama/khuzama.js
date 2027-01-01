@@ -392,9 +392,9 @@ function summary(focus){
 }
 function restart(){Object.assign(st,{guess:[],skin:null,scanned:false,badges:false,flip:null,ret:false});st.removed.clear();st.kept.clear();$('#inci').innerHTML='<span>مكوّنات أي منتج تظهر هنا عند الضغط عليه.</span>';go(1)}
 function bloom(){
-  const b=$('#bloom'),h=$('#hero .ht');
+  const b=$('#bloom'),h=$('#time-h');
   if(calm()){h.scrollIntoView();h.focus({preventScroll:true});return}
-  b.classList.add('on');setTimeout(()=>{$('#hero').scrollIntoView({behavior:'auto'});h.focus({preventScroll:true});setTimeout(()=>b.classList.remove('on'),300)},1700);
+  b.classList.add('on');setTimeout(()=>{$('#time').scrollIntoView({behavior:'auto'});h.focus({preventScroll:true});setTimeout(()=>b.classList.remove('on'),300)},1700);
 }
 
 let endRain=null;
@@ -431,7 +431,8 @@ function rain(){
   on(window,'keydown',stop,true);GAME.addEventListener('pointerdown',stop);
 }
 applyTxt();go(1,false);
-if(!calm()&&(!location.hash||location.hash==='#play')&&scrollY<80)rain();
+/* The game comes after the explanation, so its short opening runs once, when the visitor reaches it. */
+const rio=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;rio.disconnect();if(!calm()&&st.scene===1)rain()},{rootMargin:'0px 0px -65% 0px'});rio.observe(GAME);ac.signal.addEventListener('abort',()=>rio.disconnect());
 ac.signal.addEventListener('abort',()=>{if(endRain)endRain()});
 
 /* scroll: reveal, counters, bars, chapters */

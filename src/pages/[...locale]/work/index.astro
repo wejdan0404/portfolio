@@ -6,6 +6,7 @@ import Base from "../../../layouts/Base.astro";
 import { FEATURED } from "../../../data/featured";
 import "../../../styles/archive.css";
 import { SHOWCASE } from "../../../data/archive";
+import { KIND, lookFor } from "../../../data/looks";
 import { srcsetFor } from "../../../lib/srcset";
 import Icon from "../../../components/ui/Icon.astro";
 import { type Locale, localePath, withBase, localeFrom, localeStaticPaths } from "../../../lib/i18n";
@@ -16,25 +17,6 @@ const locale = localeFrom(Astro.params.locale);
 const ar = locale === "ar";
 const all = await getCollection("case-studies");
 const projects = new Map(all.map(({ data }) => [data.slug, data]));
-// The kind of work each remaining project shows (what a reader skims for).
-const KIND: Record<string, Copy> = {
-  "nusuk-accessibility": { ar: "تدقيق إمكانية الوصول", en: "Accessibility audit" },
-  "mental-health-platforms": { ar: "تقييم تجربة · 3 منصات", en: "UX evaluation · 3 platforms" },
-  "vui": { ar: "مفهوم مساعد صوتي · خطة اختبار", en: "Voice assistant concept · test plan" },
-  "masar": { ar: "موقع تعليمي · منفّذ", en: "Learning site · built" },
-};
-// What each folder holds: real screens of the project, or a scene from its own case page.
-// Decorative here (the link text names the project), so every image has an empty alt.
-type Pic = { img: string; w: number; h: number };
-type Look = { kind: "phone" | "browser" | "scene"; pics: Pic[]; at?: string };
-const cover = (n: string, w: number, h: number, at = "50%"): Look => ({ kind: "scene", at, pics: [{ img: `/img/projects/work-covers/${n}-${locale}.webp`, w, h }] });
-const mh = (n: string, w: number, h: number): Pic => ({ img: `/img/projects/mental-health/${n}.webp`, w, h });
-const LOOKS: Record<string, Look> = {
-  "nusuk-accessibility": cover("nusuk", 760, 469),
-  "mental-health-platforms": { kind: "phone", pics: [mh("estenarh-calendar", 386, 836), mh("tetamman-list", 298, 551), mh("estenarh-slots", 736, 1600)] },
-  "vui": cover("vui", 1240, 413, "72%"),
-  "masar": cover("masar", 1240, 413, "80%"),
-};
 const SIZES = { phone: "(max-width: 619px) 28vw, 160px", browser: "300px", scene: "(max-width: 619px) 90vw, 620px" };
 const TONES = ["sky", "violet", "white", "ink"];
 const order = ["nusuk-accessibility", "mental-health-platforms", "vui", "masar"];
@@ -48,10 +30,10 @@ const others = order.flatMap((slug) => {
 // Main projects as small files too (owner's call, 2026-12-11): category line, title, my part.
 // Latin runs inside Arabic text are isolated so a trailing period does not jump to the line start.
 const iso = (x: string) => x.replace(/[A-Za-z][A-Za-z0-9 .+#-]*[A-Za-z0-9+#]/g, (m) => `<bdi>${m}</bdi>`);
-const mains = SHOWCASE.map((f) => ({ slug: f.slug, title: f.title, sub: { ar: iso(f.role.ar), en: f.role.en }, kind: f.cat, look: { kind: f.kind, pics: f.kind === "browser" ? [{ img: f.img, w: f.w, h: f.h }] : [{ img: f.img, w: f.w, h: f.h }, ...f.more] } as Look, href: f.page === false ? f.live : null }));
+const mains = SHOWCASE.map((f) => ({ slug: f.slug, title: f.title, sub: { ar: iso(f.role.ar), en: f.role.en }, kind: f.cat, look: lookFor(f.slug, locale), href: f.page === false ? f.live : null }));
 const groups = [
   // One list for every project, no split (owner's call, 2026-12-11).
-  { id: "all-work", title: null as Copy | null, intro: null as Copy | null, items: [...mains, ...others.map((o) => ({ ...o, look: LOOKS[o.slug], href: null }))], start: 1 },
+  { id: "all-work", title: null as Copy | null, intro: null as Copy | null, items: [...mains, ...others.map((o) => ({ ...o, look: lookFor(o.slug, locale), href: null }))], start: 1 },
 ];
 const t = ar ? {
   title: "الأعمال", kicker: "ملف الأعمال", intro: "لمحة عن كل مشروع ودوري فيه. صفحة المشروع فيها الشاشات والقرارات والاختبار.",

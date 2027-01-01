@@ -5,7 +5,7 @@ import { CASES } from "./cases";
 
 export const PROJECT_ORDER = [
   "mishkat", "arcadea", "wraf", "wejdan-studio", "khuzama", "rafiq",
-  "nusuk-accessibility", "mental-health-platforms",
+  "nusuk-accessibility", "mental-health-platforms", "vui", "masar",
 ];
 
 /** Next slug and name. A project outside the list (indexOf = -1) continues to the first one. */

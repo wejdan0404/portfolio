@@ -4,14 +4,14 @@
 // Colours are fixed identity primitives, not the theme tokens: the dark and light bands are part of
 // the story and stay the same in both site themes.
 import { withBase, localePath } from "../../lib/i18n";
-import { nextProject } from "../../data/project-order";
+import CaseGlance from "./CaseGlance.astro";
+import NextProject from "./NextProject.astro";
 import { W_MONOGRAM_PATH } from "../../lib/logo";
 import StudioArrow from "./StudioArrow.astro";
 import StudioIcon from "./StudioIcon.astro";
 const IMG = withBase("/img/projects/wejdan-studio/");
 const GUIDE = "https://wejdan0404.github.io/wejdan-studio/guide/";
 const STUDIO = "https://wejdan0404.github.io/wejdan-studio/";
-const next = nextProject("wejdan-studio", "ar");
 const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z";
 ---
 <div class="ws" data-ws>
@@ -23,6 +23,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       <p class="ws-over">هوية بصرية ← موقع</p>
       <h1 class="ws-title" data-ws-title><span>أخذت</span> <span>هويتي،</span> <span>وسوّيتها</span> <span>موقع.</span></h1>
       <p class="sr-only">كانت هويتي ملف تصميم ما يفتحه إلا أنا. حوّلتها لموقعين، وصرت أطلّع منشوراتي بثواني بدل ما أبدأ كل مرة من الصفر. وأقدر أسوي نفس الشي لهويتك.</p>
+      <CaseGlance locale="ar" slug="wejdan-studio" />
       <div class="ws-viz ws-viz-hero ws-rv" aria-hidden="true">
         <div class="ws-vi"><div class="ws-vfile"><bdi class="ws-en">Figma</bdi><img src={IMG + "viz-file.webp"} width="360" height="252" alt="" decoding="async" /></div><span>ملف</span></div>
         <StudioArrow />
@@ -32,7 +33,6 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       </div>
       <div class="ws-meta ws-rv">
         <span><b>النوع:</b> مشروع شخصي</span>
-        <span><b>دوري:</b> التصميم والبناء</span>
         <span><b>الأدوات:</b> <bdi class="ws-en">Figma · HTML · CSS · JavaScript</bdi></span>
       </div>
     </div>
@@ -242,10 +242,10 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
       <div class="ws-card ws-rv"><h3>وش يوصلك</h3><ul><li>دليل هوية على رابط، يفتح من أي جهاز.</li><li>استوديو منشورات بقوالب على هويتك.</li><li>تعديل النص وتحميل الصورة بدون برنامج تصميم.</li></ul></div>
       <div class="ws-card ws-rv"><h3>لمين ينفع</h3><ul><li>صاحب مشروع أو متجر ينشر باستمرار.</li><li>مستقل يبي حضوره مرتّب في كل مكان.</li><li>فريق صغير ما عنده مصمم دائم.</li></ul></div>
     </div>
-    <div class="ws-next"><span>المشروع التالي</span><a href={localePath("ar", `work/${next.slug}`)}>{next.title} <svg data-ws-nextstar width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg></a></div>
   </div>
 </section>
 </div>
+<NextProject locale="ar" slug="wejdan-studio" />
 
 <script is:inline define:vars={{ STAR }}>
 (() => {
@@ -481,17 +481,6 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
     }, 70);
   }), { threshold: 0.5 });
   demoIO.observe(post);
-
-  // A star lands on the next project.
-  const ns = $('[data-ws-nextstar]');
-  if (!RM && ns.animate) {
-    const nsIO = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      nsIO.disconnect();
-      ns.animate([{ transform: 'translateY(-160px) rotate(-180deg) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1200, easing: 'cubic-bezier(.2,0,0,1)' });
-    }), { threshold: 1 });
-    nsIO.observe(ns);
-  }
 
   // Star trail behind the cursor, fine pointers only.
   if (!RM && matchMedia('(pointer: fine)').matches) {
@@ -735,10 +724,6 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
 .ws .ws-u{display:block;direction:ltr;text-align:end;font-family:var(--font-latin);font-size:14px;color:var(--ws-sky300);margin-block-start:16px;overflow-wrap:anywhere}
 .ws .ws-learn h3{font-size:24px;line-height:1.6}
 .ws .ws-learn ul{margin-block-start:12px;padding-inline-start:22px;color:var(--ws-n300);font-size:18px;line-height:1.9;list-style:disc}
-.ws .ws-next{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:48px;border-block-start:1px solid rgb(255 255 255 / .1);margin-block-start:96px}
-.ws .ws-next > span{color:var(--ws-n400);font-size:15px}
-.ws .ws-next a{font-family:var(--font-heading);font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.5;color:var(--ws-white);text-decoration:none;display:flex;align-items:center;gap:16px}
-.ws .ws-next svg{fill:var(--ws-sky200);flex:none}
 .ws .ws-trail{position:fixed;top:0;left:0;width:10px;height:10px;z-index:70;pointer-events:none;fill:var(--ws-sky300);animation:ws-fade .8s forwards} /* rtl-check: ignore — follows pointer coordinates */
 
 @keyframes ws-slide{from{opacity:0;transform:translateX(40%)}}
@@ -761,7 +746,7 @@ const STAR = "M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8
   .ws .ws-last{padding-block-start:24px}
   .ws .ws-hero{padding-block:104px 72px}
   .ws .ws-hero-grid,.ws .ws-lab,.ws .ws-bas,.ws .ws-flow,.ws .ws-links,.ws .ws-learn{grid-template-columns:minmax(0,1fr)}
-  .ws .ws-stage{max-width:320px;margin-inline:auto;order:-1;width:100%}
+  .ws .ws-stage{max-width:320px;margin-inline:auto;width:100%}
   .ws .ws-scrollhint{display:none}
   .ws .ws-bastage{padding:20px}
   .ws .ws-figcanvas,.ws .ws-scrollshot{--ws-h:240px}

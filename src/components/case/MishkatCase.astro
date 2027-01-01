@@ -79,7 +79,6 @@ const t = ar ? {
     "التطبيق غير منشور في المتاجر، وله نسخة تجريبية على الويب.",
     "التقرير يذكر تقنيات إقناعية (مثل تقليل الجهد والاقتراح في الوقت المناسب) كنيّة تصميمية. وتحليل تلوي لـ92 تجربة لم يجد ارتباطًا دالًا بين مبادئ التصميم الإقناعي وفاعلية التطبيقات أو التفاعل معها، فلا أنسب لها مكسبًا.",
   ],
-  next: "المشروع التالي", nextName: "Arcadea",
   evTested: "مُختبَر", evPlanned: "غير مُختبَر",
 } : {
   back: "All work", kicker: "Graduation project · progressive web app", live: "Try the project", liveSr: " (opens in a new tab)",
@@ -122,7 +121,6 @@ const t = ar ? {
     "The app is not on the app stores; there is a web demo.",
     "The report lists persuasive techniques (such as reducing effort and suggesting at the right moment) as design intent. A meta-analysis of 92 trials found no significant link between persuasive design principles and app efficacy or engagement, so I credit them with no gain.",
   ],
-  next: "Next project", nextName: "Arcadea",
   evTested: "Tested", evPlanned: "Not tested",
 };
 type Dec = { h: string; lvl: "tested" | "early" | "planned"; basis: string; lit?: string; limit: string };
@@ -209,6 +207,8 @@ const refsExtra = [
   "Zainal and Newman (2023). A randomized controlled trial of a 14-day mindfulness ecological momentary intervention (MEMI) for generalized anxiety disorder. European Psychiatry 66(1):e12. doi:10.1192/j.eurpsy.2023.2",
 ];
 const ids = { map: "mishkat-map", games: "mishkat-games", mind: "mishkat-mind", research: "mishkat-research" };
+import CaseGlance from "./CaseGlance.astro";
+import NextProject from "./NextProject.astro";
 import Reflection from "./Reflection.astro";
 import LoopVideo from "./mishkat/LoopVideo.astro";
 import MoodMap from "./mishkat/MoodMap.astro";
@@ -222,6 +222,7 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
     <p class="mk-kicker"><Icon name="star" size={12} />{t.kicker}</p>
     <h1 transition:name="title-mishkat">{ar ? "مِشكاة" : "Mishkat"}</h1>
     <p class="mk-lede">{t.lede}</p>
+    <CaseGlance locale={locale} slug="mishkat" />
     <div class="mk-actions">
       <a class="mk-live" href="https://www.mishkat.us/" target="_blank" rel="noopener">{t.live}<span aria-hidden="true"> ↗</span><span class="sr-only">{t.liveSr}</span></a>
     </div>
@@ -341,16 +342,14 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
     <ReviewFlag locale={locale} required={["contribution_gp1_gp2"]} />
   </section>
   <Reflection locale={locale} slug="mishkat" />
-  <section class="mk-ch">
-    <a class="mk-next" href={localePath(locale, "work/arcadea")}><span>{t.next}</span><strong>{t.nextName}</strong><Icon name="arrow" size={18} dir /></a>
-  </section>
 </article>
+<NextProject locale={locale} slug="mishkat" />
 
 <style>
   .mk { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
   .mk-back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); text-decoration: none; }
   .mk-back :global(svg) { rotate: 180deg; }
-  .mk-back:focus-visible, .mk-live:focus-visible, .mk-next:focus-visible, .mk summary:focus-visible, .mk-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .mk-back:focus-visible, .mk-live:focus-visible, .mk summary:focus-visible, .mk-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .mk-head { display: grid; gap: var(--space-4); max-inline-size: 46rem; margin-block-start: calc(var(--space-5) * -1); }
   .mk-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--text-accent); font-weight: 600; }
   .mk-head h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1.1; }
@@ -448,10 +447,6 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
   .mk-nums dt { color: var(--text-secondary); }
   .mk-nums dd { margin: 0; font-family: var(--font-latin); font-weight: 700; font-size: 1.15rem; color: var(--text-primary); white-space: nowrap; }
 
-  .mk-next { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-block-size: 56px; padding-inline: 24px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); color: var(--text-primary); text-decoration: none; }
-  .mk-next span { color: var(--text-secondary); }
-  .mk-next strong { font-family: var(--font-latin); }
-  @media (hover: hover) and (pointer: fine) { .mk-next:hover { background: var(--action-default); color: var(--text-inverse); border-color: transparent; } .mk-next:hover span { color: inherit; } }
 </style>
 <script>
   // Chapter scroll-spy (aria-current on the chapter in view) + review mode (?review=1 or #review).

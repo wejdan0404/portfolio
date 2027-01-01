@@ -300,10 +300,30 @@ const L = (o: { ar: string; en: string }) => o[locale];
   .to-top :global(svg) { transition: transform 160ms ease; }
   @media (prefers-reduced-motion: no-preference) { .to-top:hover :global(svg) { transform: translateY(-2px); } }
 
+  /* Phones: the same content in far fewer screens. Two columns of links, and a compact credential. */
+  @media (max-width: 759px) {
+    .site-footer { margin-top: 3rem; padding-block: 2rem 1.5rem; }
+    .panel-wrap { margin-block-end: 2rem; }
+    .panel { padding: 1.25rem; }
+    .panel-copy { gap: .75rem; }
+    .panel-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .panel-actions .btn { inline-size: 100%; padding-inline: .5rem; }
+    .panel-actions .btn-primary { grid-column: 1 / -1; }
+    .footer-inner { gap: 1.5rem; }
+    .brand-line { max-inline-size: none; margin-block-start: .5rem; }
+    .list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+    .social { gap: .6rem; }
+    .soc-val { display: none; } /* long addresses broke mid-word here; the link name still says them */
+    .cred-body { gap: .15rem; }
+    .cred-wrap { margin-block-start: 1.5rem; }
+    .cred, .cred-main { padding: 1rem; }
+    .seal { display: none; }
+    .cred-meta { gap: .25rem; }
+    .meta { margin-block-start: 1.5rem; }
+    .meta-row { margin-block-start: 1rem; }
+  }
   @media (max-width: 480px) {
-    .cred { flex-direction: column; align-items: flex-start; }
-    .cred-main { padding: 1.5rem; }
-    .panel-actions .btn { inline-size: 100%; }
+    .cred { flex-direction: column; align-items: flex-start; gap: .5rem; }
   }
 </style>
 

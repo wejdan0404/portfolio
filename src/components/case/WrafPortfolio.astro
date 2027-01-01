@@ -729,6 +729,8 @@ const maxNav = 203;
   .wr-block h2 { font-family: var(--font-serif); font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: var(--tr-h1); font-weight: 700; } /* rtl-check: ignore — tracking is 0 for Arabic via token */
   .wr-kicker { font-size: var(--fs-label); letter-spacing: 0; }
   .wr-card, .wr-ba, .wr-facts li { background: var(--sheet); border: 1px solid var(--hairline); border-radius: var(--radius-20); }
+  /* 320px phones: the compare frame shrinks with the card instead of pushing the page sideways. */
+  @media (max-width: 379px) { .wr-ba, .wr-ba [role="tabpanel"], .wr-cpanel { grid-template-columns: minmax(0, 1fr); } .wr-cmp { inline-size: 100%; } .wr-ba .wr-seg { max-inline-size: 100%; } }
   .wr-ba { border-radius: var(--radius-l); box-shadow: 0 40px 80px -40px rgb(97 114 181 / .35); }
   .wr { gap: var(--space-9); }
   .wr-dlg { inline-size: min(64rem, 100vw - 2rem); max-block-size: calc(100dvh - 2rem); margin: auto; padding: 0; border: 1px solid var(--border-subtle); border-radius: 1.5rem; background: var(--surface-default); color: var(--text-primary); overflow: auto; overscroll-behavior: contain; }

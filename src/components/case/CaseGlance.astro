@@ -1,0 +1,34 @@
+---
+// Problem, my part, result: the same three rows at the top of every project page.
+// Colours follow the surrounding band (currentColor), because some case pages have fixed palettes.
+import type { Locale } from "../../lib/i18n";
+import { GLANCE, LEVELS } from "../../data/glance";
+export interface Props { locale: Locale; slug: string; class?: string; }
+const { locale, slug, class: cls } = Astro.props;
+const g = GLANCE[slug];
+const ar = locale === "ar";
+// Latin runs and figures inside Arabic are isolated so punctuation stays on the right side.
+const iso = (x: string) => ar ? x.replace(/[A-Za-z][A-Za-z ]*[A-Za-z]|\d[\d.,]*\d%?|\d%?/g, (m) => `<bdi>${m}</bdi>`) : x;
+const problemLabel = slug === "masar" ? (ar ? "الفكرة" : "The idea") : (ar ? "المشكلة" : "The problem");
+const roleLabel = g.roleLabel?.[locale] ?? (ar ? "دوري" : "My role");
+---
+<div class:list={["glance", cls]}>
+  <dl class="glance-rows">
+    <div><dt>{problemLabel}</dt><dd set:html={iso(g.problem[locale])} /></div>
+    <div><dt>{roleLabel}</dt><dd set:html={iso(g.role[locale])} /></div>
+    <div><dt>{ar ? "النتيجة" : "The result"}</dt><dd><span set:html={iso(g.result[locale])} />{g.level && <> <span class="glance-level">{LEVELS[g.level][locale]}</span></>}</dd></div>
+  </dl>
+</div>
+<style>
+  .glance { container-type: inline-size; inline-size: 100%; margin-block: 1.25rem; color: inherit; text-align: start; font-family: var(--font-body); }
+  .glance-rows { display: grid; margin: 0; padding: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  .glance-rows > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .25rem 1rem; margin: 0; padding: .7rem 0; border: 0; border-block-end: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  .glance-rows dt { margin: 0; font-size: .9375rem; line-height: 1.7; font-weight: 700; color: inherit; }
+  .glance-rows dd { margin: 0; font-size: 1rem; line-height: 1.7; font-weight: 400; color: inherit; }
+  .glance-level { display: inline-block; font-size: .875rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+  @container (min-width: 760px) {
+    .glance-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-end: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+    .glance-rows > div { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1rem 0; padding-inline-end: 1.5rem; border: 0; }
+    .glance-level { display: block; margin-block-start: .35rem; }
+  }
+</style>

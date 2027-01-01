@@ -5,6 +5,8 @@ import { type Locale, localePath, withBase } from "../../lib/i18n";
 import CaseJourney from "./CaseJourney.astro";
 import Reflection from "./Reflection.astro";
 import NextProject from "./NextProject.astro";
+import CaseGlance from "./CaseGlance.astro";
+import { GLANCE } from "../../data/glance";
 
 export interface Props { locale: Locale; data: CaseData; demoTitle: { ar: string; en: string }; }
 const { locale, data, demoTitle } = Astro.props;
@@ -26,6 +28,9 @@ const t = {
   mine: locale === "ar" ? "مساهمتي" : "My contribution",
 };
 // A page that tells its own process in the "story" slot replaces the generic decisions, journey, results and status bands.
+// The role sits in the opening rows; the facts list does not repeat it word for word.
+const glance = GLANCE[data.slug];
+const facts = data.facts.filter((f) => L(f.v) !== glance?.role[locale]);
 const story = Astro.slots.has("story");
 ---
 <article class="case">
@@ -35,6 +40,7 @@ const story = Astro.slots.has("story");
     <div class="case-hero">
       <h1 class="case-title" transition:name={`title-${data.slug}`}>{L(data.title)}</h1>
       <p class="case-lede" set:html={L(data.lede)} />
+      {glance && <CaseGlance locale={locale} slug={data.slug} />}
       <div class="case-chips">
         {data.chips.filter((chip) => publicText(L(chip))).map((c) => <span class="chip">{L(c)}</span>)}
         <span class="chip chip-status">{L(data.status)}</span>
@@ -53,7 +59,7 @@ const story = Astro.slots.has("story");
       </nav>
     )}
     <dl class="case-facts">
-      {data.facts.map((f) => (<div id={f === roleFact ? "case-role" : undefined}><dt>{L(f.k)}</dt><dd>{L(f.v)}</dd></div>))}
+      {facts.map((f) => (<div id={f === roleFact ? "case-role" : undefined}><dt>{L(f.k)}</dt><dd>{L(f.v)}</dd></div>))}
     </dl>
   </section>
 

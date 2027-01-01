@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { withBase } from "../../../lib/i18n";
+import CaseGlance from "../../../components/case/CaseGlance.astro";
 import NextProject from "../../../components/case/NextProject.astro";
 import { APPS, ORDER, renderEvaluation } from "../../../components/case/mental/evaluation";
 import "../../../components/case/mental/evaluation.css";
@@ -19,7 +20,8 @@ const IMG = withBase("/img/projects/mental-health/");
   <div>
     <div class="k">دراسة حالة · تقييم قابلية الاستخدام · 2024</div>
     <h1><span style="animation-delay:.1s">ثلاث</span> <span style="animation-delay:.2s">منصات</span> <span style="animation-delay:.3s">نفسية،</span><br><span style="animation-delay:.5s"><em>سبع</em></span> <span style="animation-delay:.6s"><em>طرق</em></span> <span style="animation-delay:.7s">لفهمها</span></h1>
-    <p class="lead">يصل مستخدم هذه المنصات وهو متوتر غالبًا، وأي غموض في الحجز يكلّفه أكثر من غيره. لذلك تتبّعت لحظة الحجز بسبع طرق، من رأي الخبير إلى حركة العين.</p>
+    <p class="lead">تتبّعت لحظة حجز الجلسة بسبع طرق، من رأي الخبير إلى حركة العين.</p>
+    <CaseGlance locale="ar" slug="mental-health-platforms" />
     <svg class="pulse" viewBox="0 0 440 60"><path d="M0 30 H140 l14 -22 l16 44 l14 -32 l10 10 H440"/></svg>
   </div>
   <div class="stage">

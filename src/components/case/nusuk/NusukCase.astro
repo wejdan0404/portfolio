@@ -1,4 +1,5 @@
 ---
+import CaseGlance from "../CaseGlance.astro";
 // Nusuk audit: one sketch of the page, looked at seven ways. Each station draws the check that was really done.
 // Counts: WAVE as reported; Silktide follows the tool's own screenshot (10 / 5 / 5 / 4). Six recommendations, as in the report.
 import { type Locale } from "../../../lib/i18n";
@@ -76,7 +77,8 @@ const speaker = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><
     <div>
       <p class="nk-k">{t("دراسة حالة · تدقيق إمكانية الوصول · 2024", "Case study · Accessibility audit · 2024")}</p>
       <h1>{ar ? <>تدقيق إمكانية الوصول لموقع <em>نُسك</em></> : <>An accessibility audit of <em>Nusuk</em></>}</h1>
-      <p class="nk-lead">{t("في 2024 راجعت موقع نُسك وحدي في مقرر التصميم الشامل: فحصته بثلاث أدوات، ثم راجعته بقارئ الشاشة ولوحة المفاتيح، وكتبت توصيات إصلاحه.", "In 2024 I reviewed the Nusuk website on my own for an inclusive design course: I scanned it with three tools, went through it with a screen reader and the keyboard, then wrote recommendations to fix it.")}</p>
+      <p class="nk-lead">{t("مراجعة أجريتها في 2024 ضمن مقرر التصميم الشامل.", "A review I carried out in 2024 for an inclusive design course.")}</p>
+      <CaseGlance locale={locale} slug="nusuk-accessibility" />
     </div>
     <figure class="nk-stage">
       <svg class="wide" viewBox={`0 0 ${WIDE.w} ${WIDE.h}`} role="img" aria-label={say.sketch}><use href="#nk-page" /><g class="nk-hop" style={`--step:${ar ? 42 : -42}px`} set:html={focusRing(locale, 233, 279, 47, 46, 13)} /></svg>

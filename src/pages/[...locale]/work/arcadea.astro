@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import ArcadeaGame from "../../../components/case/arcadea/ArcadeaGame.astro";
+import CaseGlance from "../../../components/case/CaseGlance.astro";
 import NextProject from "../../../components/case/NextProject.astro";
 import { localeFrom, localeStaticPaths } from "../../../lib/i18n";
 export function getStaticPaths() { return localeStaticPaths(); }
@@ -10,6 +11,7 @@ const ar = locale === "ar";
 <Base locale={locale} title={ar ? "Arcadea: تطبيق لمتابعة قائمة الألعاب" : "Arcadea: a game backlog tracker app"} description={ar ? "تطبيق Flutter يرتّب ألعابك في ثلاث حالات ويذكّرك وين وقفت. صمّمته وبنيته واختبرته مع خمسة مستخدمين." : "A Flutter app that sorts your games into three statuses and reminds you where you stopped. Designed, built and tested with five users."} path="/work/arcadea">
   <div class="ag-page">
     <h1 class="ag-h1"><span lang="en" dir="ltr">Arcadea</span><span class="ag-h1-sub">{ar ? "تطبيق لمتابعة قائمة الألعاب" : "A game backlog tracker"}</span></h1>
+    <CaseGlance locale={locale} slug="arcadea" />
     <div class="ag-demo">
       <a class="ag-demo-link" href="/demos/arcadea/">{ar ? "تجربة تطبيق Arcadea" : "Try the Arcadea app"}</a>
       <p class="sr-only">{ar ? "نسخة Flutter الفعلية في المتصفح، بدون حساب. اللعبة التفاعلية أدناه جزء من دراسة الحالة." : "The actual Flutter app in your browser, no account required. The interactive game below is part of the case study."}</p>

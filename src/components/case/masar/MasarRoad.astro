@@ -1,4 +1,5 @@
 ---
+import CaseGlance from "../CaseGlance.astro";
 /**
  * Masar: the project page as one road the visitor drives, from night to morning.
  * Pictures (public/img/projects/masar/road) hold no text except the project's name; every sign, question and panel is real text.
@@ -46,8 +47,7 @@ const signalValue = [s("6 من 6", "6 of 6"), s("28 من 28", "28 of 28"), s("ن
         <a class="mr-back" href={localePath(locale, "work")}>{s("كل الأعمال", "All work")}</a>
         <div class="mr-intro">
           <h1 class="sr-only">{L(d.title)}</h1>
-          <p class="mr-lede">{s("موقع عربي شخصي لمذاكرة القيادة النظرية في السعودية، بمسار من 16 أسبوعًا وأسئلة تقييم ومراجعة.", "A personal Arabic site for studying Saudi driving theory, with a 16-week path and assessment and review questions.")}</p>
-          <ul class="mr-chips" role="list">{[...d.chips.map(L), L(d.status)].map((c) => <li>{c}</li>)}</ul>
+          <CaseGlance locale={locale} slug="masar" class="mr-glance" />
           <a class="mr-btn" href={d.live} target="_blank" rel="noopener">{s("جرّب المشروع", "Try the project")}<span aria-hidden="true">↗</span><span class="sr-only">{s("، يفتح في نافذة جديدة", ", opens in a new tab")}</span></a>
         </div>
       </div>
