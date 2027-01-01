@@ -1,9 +1,10 @@
 ---
 // Home: «كيف أتّخذ قرارات التصميم؟» — four activities of human-centred design (ISO 9241-210).
 // This is my own way of working, built on that framework. It is not an ISO text, and I did not use every tool in every project.
-// Each phase shows one real screen from the project that evidences it, and every proof line matches that project's own page.
+// Shown as a turning ring of four 3D stations (src/scripts/cycle.ts), because the work is a cycle. Every proof line matches that project's own page.
+// Without JavaScript or WebGL the four steps read as a plain list.
 import { type Locale, localePath } from "../../lib/i18n";
-import { srcsetFor } from "../../lib/srcset";
+import Icon from "../ui/Icon.astro";
 export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const ar = locale === "ar";
@@ -18,107 +19,133 @@ const TOOLS_AR: Record<string, string> = {
   "Usability Testing": "اختبار الاستخدام", "Heuristic Evaluation": "تقييم الخبير", "Accessibility Evaluation": "تقييم إمكانية الوصول",
   "SUS": "مقياس SUS", "Iteration": "تحسين متكرر",
 };
-const P: { n: string; slug: string; img: string; w: number; h: number; title: L; desc: L; tools: string[]; project: L; proof: L; alt: L }[] = [
-  { n: "01", slug: "mishkat", img: "/img/projects/mishkat/mood-match-color.webp", w: 393, h: 852,
+const P: { n: string; slug: string; verb: L; title: L; desc: L; tools: string[]; project: L; proof: L }[] = [
+  { n: "01", slug: "mishkat", verb: { ar: "أفهم", en: "Understand" },
     title: { ar: "الفهم والاستكشاف", en: "Understand & Explore" },
     desc: { ar: "مَن المستخدم، وما الذي يحاول إنجازه؟", en: "Who is the user, and what are they trying to get done?" },
     tools: ["User Interviews", "Surveys", "Contextual Research", "Desk Research", "Competitive Analysis", "User Needs"],
-    project: { ar: "مِشكاة", en: "Mishkat" }, proof: { ar: "استبيان بـ287 ردًا معتمدًا و15 مقابلة مع طلبة، وكل قرار في الواجهة مربوط بما وُثّق منها.", en: "A survey with 287 validated responses and 15 interviews with students; each interface decision is tied to what they documented." },
-    alt: { ar: "مِشكاة: لعبة مطابقة الشعور باللون", en: "Mishkat: match a feeling to a colour" } },
-  { n: "02", slug: "rafiq", img: "/img/projects/rafiq/v6/home-light.webp", w: 402, h: 874,
+    project: { ar: "مِشكاة", en: "Mishkat" }, proof: { ar: "استبيان بـ287 ردًا معتمدًا و15 مقابلة مع طلبة، وكل قرار في الواجهة مربوط بما وُثّق منها.", en: "A survey with 287 validated responses and 15 interviews with students; each interface decision is tied to what they documented." } },
+  { n: "02", slug: "rafiq", verb: { ar: "أحدّد", en: "Define" },
     title: { ar: "التحليل وتحديد المتطلبات", en: "Define Requirements" },
     desc: { ar: "ما المشكلة التي يحلّها التصميم أولًا؟", en: "Which problem should the design solve first?" },
     tools: ["Affinity Mapping", "Problem Definition", "User Requirements", "Personas", "Journey Mapping", "Task Analysis"],
-    project: { ar: "سِراج", en: "Siraj" }, proof: { ar: "فصلت احتياجات الحاج عن احتياجات قائد المجموعة في تطبيق واحد، ووثّقتها في 393 شاشة.", en: "I separated the pilgrim’s needs from the group leader’s in one app, and documented them in 393 screens." },
-    alt: { ar: "سِراج: الرئيسية للحاج", en: "Siraj: pilgrim home" } },
-  { n: "03", slug: "arcadea", img: "/img/projects/arcadea/library-all.webp", w: 402, h: 874,
+    project: { ar: "سِراج", en: "Siraj" }, proof: { ar: "فصلت احتياجات الحاج عن احتياجات قائد المجموعة في تطبيق واحد، ووثّقتها في 393 شاشة.", en: "I separated the pilgrim’s needs from the group leader’s in one app, and documented them in 393 screens." } },
+  { n: "03", slug: "arcadea", verb: { ar: "أصمّم", en: "Design" },
     title: { ar: "التصميم والنمذجة", en: "Design & Prototype" },
     desc: { ar: "كيف تصبح الحاجة شاشة قابلة للتجربة؟", en: "How does a need become a screen people can try?" },
     tools: ["Information Architecture", "User Flows", "Wireframes", "Interaction Design", "UI Design", "Prototyping", "Design Systems"],
-    project: { ar: "Arcadea", en: "Arcadea" }, proof: { ar: "بدأت بنظام التصميم، ثم 23 شاشة في ثلاثة مسارات، وبنيت جزءًا منها بـ Flutter.", en: "I started with the design system, then 23 screens in three flows, and built part of them in Flutter." },
-    alt: { ar: "Arcadea: مكتبة الألعاب", en: "Arcadea: the game library" } },
-  { n: "04", slug: "wraf", img: "/img/projects/wraf/recipes-grid.webp", w: 428, h: 958,
+    project: { ar: "Arcadea", en: "Arcadea" }, proof: { ar: "بدأت بنظام التصميم، ثم 23 شاشة في ثلاثة مسارات، وبنيت التطبيق بـ Flutter.", en: "I started with the design system, then 23 screens in three flows, and built the app in Flutter." } },
+  { n: "04", slug: "wraf", verb: { ar: "أقيّم", en: "Evaluate" },
     title: { ar: "التقييم والتحسين", en: "Evaluate & Iterate" },
     desc: { ar: "أين يتعثّر المستخدم، وما الذي أحسّنه؟", en: "Where do people get stuck, and what do I improve?" },
     tools: ["Usability Testing", "Heuristic Evaluation", "Accessibility Evaluation", "SUS", "Iteration"],
-    project: { ar: "ورف", en: "WRAF" }, proof: { ar: "اختبار مع 7 مشاركين: في 4 من 7 سجلات ظهرت مشكلة في التنقل.", en: "A test with 7 participants: in 4 of 7 records a navigation problem appeared." },
-    alt: { ar: "ورف: شاشة الوصفات", en: "WRAF: the recipes screen" } },
+    project: { ar: "ورف", en: "WRAF" }, proof: { ar: "اختبار مع 7 مشاركين: في 4 من 7 سجلات ظهرت مشكلة في التنقل.", en: "A test with 7 participants: in 4 of 7 records a navigation problem appeared." } },
 ];
 const t = ar ? {
   k: "طريقة عملي", h: "كيف أتّخذ قرارات التصميم؟",
-  s: "أبدأ بفهم المستخدم وسياق استخدامه، وأحوّل النتائج إلى متطلبات وقرارات تصميم، ثم أختبر الحلول وأطوّرها بحسب ما أتعلمه.",
   tools: "أدواتي في هذه المرحلة",
   loop: "أعمل بدورات متكررة: نتائج التقييم تعيدني إلى التحليل أو التصميم.",
   a11y: "إمكانية الوصول اعتبار مستمر في المراحل الأربع.",
 } : {
   k: "How I work", h: "How do I make design decisions?",
-  s: "I start by understanding users and their context, turn findings into requirements and design decisions, then test solutions and develop them from what I learn.",
   tools: "My tools in this phase",
   loop: "I work in cycles: evaluation results send me back to analysis or design.",
   a11y: "Accessibility is a constant consideration across all four phases.",
 };
 ---
-<section class="meth" aria-labelledby="method-title">
+<section class="meth" aria-labelledby="method-title" data-meth>
   <div class="container-wide">
-    <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{t.k}</p>
-    <h2 id="method-title" class="meth-h">{t.h}</h2>
-    <p class="meth-s sec-rule">{t.s}</p>
-    <ol class="meth-grid" role="list">
-      {P.map((p) => (
-        <li class="meth-card">
-          <div class="meth-pic"><img src={p.img} srcset={srcsetFor(p.img, p.w)} sizes="(max-width: 899px) 110px, 170px" width={p.w} height={p.h} alt={p.alt[locale]} loading="lazy" decoding="async" /></div>
-          <div class="meth-txt">
-            <h3><span class="meth-n" dir="ltr">{p.n}</span>{p.title[locale]}</h3>
-            <p class="meth-d">{p.desc[locale]}</p>
-            <p class="meth-pf"><a class="meth-go" href={localePath(locale, "work/" + p.slug)}>{p.project[locale]}</a><span class="sr-only">: </span><span>{p.proof[locale]}</span></p>
-          </div>
-          <details class="meth-tools">
-            <summary>{t.tools}<span class="sr-only"> — {p.title[locale]}</span></summary>
-            <ul role="list">{p.tools.map((x) => <li>{ar ? TOOLS_AR[x] : x}</li>)}</ul>
-          </details>
-        </li>
-      ))}
-    </ol>
-    <p class="meth-loop"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="meth-loop-i"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4M20 12a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.loop}</p>
-    <p class="meth-a11y">{t.a11y}</p>
+    <div class="meth-board">
+      <div class="meth-top">
+        <p class="sec-k"><span class="sec-num" dir="ltr">02</span>{t.k}</p>
+        <h2 id="method-title" class="meth-h">{t.h}</h2>
+      </div>
+      <div class="meth-ring" data-ring aria-hidden="true"></div>
+      <div class="meth-side">
+        <div class="meth-tabs" role="tablist" aria-label={t.k}>
+          {P.map((p, i) => <button type="button" role="tab" id={`meth-t${i}`} aria-controls={`meth-p${i}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i ? -1 : 0}>{p.verb[locale]}</button>)}
+        </div>
+        <div class="meth-panels">
+          {P.map((p, i) => (
+            <div class="meth-panel" id={`meth-p${i}`} data-on={i === 0 ? "" : undefined}>
+              <h3>{p.desc[locale]}</h3>
+              <p class="meth-pf">{p.proof[locale]}</p>
+              <a class="meth-go" href={localePath(locale, "work/" + p.slug)}>{ar ? "من مشروع" : "From"} <bdi>{p.project[locale]}</bdi><Icon name="arrow" size={18} dir /></a>
+              <ul role="list" aria-label={`${t.tools}: ${p.title[locale]}`}>{p.tools.map((x) => <li>{ar ? TOOLS_AR[x] : x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <p class="meth-loop">{t.loop} {t.a11y}</p>
   </div>
 </section>
 <style>
   .meth { padding-block: var(--space-8); }
   .meth-h { margin: var(--space-3) 0 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem); line-height: 1.25; text-wrap: balance; }
   html[lang="ar"] .meth-h { line-height: 1.45; }
-  .meth-s { margin: var(--space-3) 0 var(--space-7); max-inline-size: 44em; color: var(--text-secondary); font-size: 1.125rem; line-height: 1.8; }
-  /* Phones: the screen beside the words. From 900px: four columns, the screen on top standing in its frame. */
-  .meth-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
-  .meth-card { display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 16px; align-content: start; overflow: hidden;
-    border-radius: var(--radius-20, 20px); background: var(--surface-subtle); border: 1px solid var(--border-subtle); min-inline-size: 0; }
-  .meth-pic { position: relative; overflow: hidden; background: color-mix(in oklab, var(--brand-primary) 42%, var(--surface-subtle)); }
-  .meth-pic img { position: absolute; inset-block-start: 18px; inset-inline-start: 14px; inline-size: calc(100% - 14px); max-inline-size: none; block-size: calc(100% - 18px); object-fit: cover; object-position: 50% 0; border-start-start-radius: 12px; box-shadow: 0 12px 28px -12px rgb(5 8 14 / .6); }
-  .meth-txt { display: grid; gap: 8px; align-content: start; padding-block: 18px 6px; padding-inline-end: 18px; }
-  .meth h3 { margin: 0; display: flex; align-items: baseline; gap: 10px; font-family: var(--font-heading); font-size: clamp(1.25rem, 1.1rem + .5vw, 1.45rem); line-height: 1.4; }
-  .meth-n { flex: none; color: var(--text-accent); font-family: var(--font-latin); font-weight: 600; font-size: .95rem; }
-  .meth-d { margin: 0; color: var(--text-primary); font-weight: 500; line-height: 1.7; }
-  .meth-pf { margin: 0; color: var(--text-secondary); line-height: 1.7; font-size: .95rem; }
-  .meth-go { display: flex; inline-size: fit-content; align-items: center; min-block-size: 36px; color: var(--text-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-  .meth-go:focus-visible, .meth-tools summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
-  .meth-tools { grid-column: 1 / -1; border-block-start: 1px solid var(--border-subtle); }
-  .meth-tools summary { display: flex; align-items: center; justify-content: space-between; min-block-size: 48px; padding-inline: 18px; cursor: pointer; list-style: none; color: var(--text-secondary); font-size: .92rem; font-weight: 600; }
-  .meth-tools summary::-webkit-details-marker { display: none; }
-  .meth-tools summary::after { content: ""; inline-size: 8px; block-size: 8px; margin-block-start: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--motion-fast) var(--ease-out); }
-  .meth-tools[open] summary::after { transform: translateY(4px) rotate(225deg); }
-  .meth-tools ul { list-style: none; margin: 0; padding: 0 18px 18px; display: flex; flex-wrap: wrap; gap: 6px; }
-  .meth-tools li { padding: 4px 10px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--brand-primary) 16%, transparent); font-size: .85rem; color: var(--text-primary); }
-  @media (min-width: 700px) { .meth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) {
-    .meth-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
-    .meth-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: 230px 1fr auto; }
-    .meth-pic img { inset-inline: 0; margin-inline: auto; inset-block-start: 24px; inline-size: 170px; block-size: auto; border-radius: 16px; }
-    .meth-txt { padding: 20px 20px 14px; min-block-size: 15.5rem; }
-    html[lang="en"] .meth-txt { min-block-size: 20rem; }
+  .meth-board { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .meth-top { margin-block-end: var(--space-5); }
+  .meth[data-live] .meth-top { margin-block-end: 0; }
+  .meth-ring { display: none; position: relative; touch-action: pan-y; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .meth-ring :global(canvas) { display: block; inline-size: 100%; block-size: 100%; cursor: grab; touch-action: pan-y; }
+  .meth-ring :global(canvas:active) { cursor: grabbing; }
+  .meth-tabs { display: none; }
+  .meth-side { min-width: 0; }
+  .meth-panels { display: grid; gap: var(--space-6); }
+  .meth-panel h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.35rem); line-height: 1.35; text-wrap: balance; }
+  html[lang="ar"] .meth-panel h3 { line-height: 1.5; }
+  .meth-pf { margin: 12px 0 0; max-inline-size: 34em; color: var(--text-secondary); font-size: 1.0625rem; line-height: 1.8; }
+  .meth-go { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 6px; color: var(--text-accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .meth-go bdi { margin-inline-start: -2px; }
+  .meth-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+  .meth-panel ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .meth-panel li { padding: 5px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-primary); font-size: .9375rem; line-height: 1.6; }
+  .meth-loop { margin: var(--space-5) 0 0; max-inline-size: 52em; color: var(--text-secondary); line-height: 1.8; }
+  /* The ring and its buttons appear only once the scene runs. */
+  .meth[data-live] .meth-ring { display: block; block-size: clamp(300px, 86vw, 420px); margin-inline: -16px; }
+  .meth[data-live] .meth-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-block-end: var(--space-5); padding: 5px; border-radius: 18px; background: var(--surface-subtle); }
+  .meth-tabs button { min-block-size: 48px; padding-inline: 6px; border: 0; border-radius: 14px; background: none; color: var(--text-secondary); font: inherit; font-weight: 600; font-size: clamp(.9375rem, .9rem + .3vw, 1.0625rem); cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+  .meth-tabs button[aria-selected="true"] { background: var(--action-default); color: var(--text-inverse); }
+  :global(:root[data-theme="light"]) .meth-tabs button[aria-selected="true"] { color: #fff; }
+  .meth-tabs button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .meth-tabs button:not([aria-selected="true"]):hover { color: var(--text-primary); background: color-mix(in oklab, var(--text-accent) 14%, transparent); } .meth-go:hover { color: var(--text-primary); } }
+  /* All four share one cell, so changing the step never moves the page. */
+  .meth[data-live] .meth-panels > * { grid-area: 1 / 1; }
+  .meth[data-live] .meth-panel { transition: opacity .35s ease, translate .5s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+  .meth[data-live] .meth-panel:not([data-on]) { visibility: hidden; opacity: 0; translate: 0 18px; transition: opacity .15s ease, visibility 0s .15s, translate 0s .15s; }
+  @media (min-width: 700px) { .meth:not([data-live]) .meth-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) {
+    .meth[data-live] .meth-board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto auto; align-content: center; column-gap: 24px; row-gap: 28px; }
+    .meth[data-live] .meth-top { align-self: end; }
+    .meth[data-live] .meth-ring { grid-column: 2; grid-row: 1 / 3; block-size: clamp(500px, 72vh, 680px); margin-inline: 0 -48px; }
+    .meth[data-live] .meth-side { grid-column: 1; }
   }
-  @media (prefers-reduced-motion: reduce) { .meth-tools summary::after { transition: none; } }
-  .meth-loop { display: flex; align-items: center; gap: 10px; margin: var(--space-6) 0 0; color: var(--text-primary); font-weight: 600; line-height: 1.7; }
-  .meth-loop-i { flex: none; color: var(--text-accent); }
-  .meth-a11y { margin: var(--space-2) 0 0; color: var(--text-secondary); }
-  @media (hover: hover) and (pointer: fine) { .meth-go:hover { color: var(--text-primary); } }
+  @media (prefers-reduced-motion: reduce) { .meth[data-live] .meth-panel { transition: none; translate: none; } }
 </style>
+<script>
+  let ring: { to: (i: number) => void; stop: () => void } | null = null, near: IntersectionObserver | null = null;
+  const end = () => { near?.disconnect(); near = null; ring?.stop(); ring = null; };
+  const boot = () => {
+    end();
+    const sec = document.querySelector<HTMLElement>("[data-meth]"), box = sec?.querySelector<HTMLElement>("[data-ring]"); if (!sec || !box) return;
+    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('[role="tab"]')], panels = [...sec.querySelectorAll<HTMLElement>(".meth-panel")];
+    const show = (i: number) => { tabs.forEach((b, k) => { b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; }); panels.forEach((p, k) => p.toggleAttribute("data-on", k === i)); };
+    if (!document.createElement("canvas").getContext("webgl2")) return;
+    // Switched on before it is on screen, so nothing jumps under the reader.
+    sec.setAttribute("data-live", ""); panels.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", `meth-t${i}`); });
+    const pick = (i: number) => { show(i); ring?.to(i); };
+    tabs.forEach((b, i) => {
+      b.addEventListener("click", () => pick(i));
+      b.addEventListener("keydown", (e) => { const rtl = document.documentElement.dir === "rtl"; const k = e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? i + 1 : e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? i + 3 : e.key === "Home" ? 0 : e.key === "End" ? 3 : -1; if (k < 0) return; e.preventDefault(); pick(k % 4); tabs[k % 4].focus(); });
+    });
+    near = new IntersectionObserver(async (es) => {
+      if (!es.some((x) => x.isIntersecting)) return; near?.disconnect();
+      try { const { startCycle } = await import("../../scripts/cycle"); if (!box.isConnected) return; ring = startCycle(box, show); const at = tabs.findIndex((b) => b.getAttribute("aria-selected") === "true"); if (at > 0) ring?.to(at); } catch { ring = null; }
+      if (!ring) sec.removeAttribute("data-live");
+    }, { rootMargin: "700px 0px" });
+    near.observe(box);
+  };
+  document.addEventListener("astro:page-load", boot);
+  document.addEventListener("astro:before-swap", end);
+</script>

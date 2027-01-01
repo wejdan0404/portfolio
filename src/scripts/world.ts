@@ -3,10 +3,11 @@
    Real-time 3D in the identity colours. Everything here is an extra: the text, links and order of the
    page work without it, nothing in the scene navigates, and reduced motion gets a still frame. */
 import {
-  ACESFilmicToneMapping, AmbientLight, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshStandardMaterial,
-  PCFSoftShadowMap, PerspectiveCamera, Plane, PMREMGenerator, Quaternion, Raycaster, Scene, Shape, SphereGeometry, SRGBColorSpace, TorusGeometry,
+  ACESFilmicToneMapping, AmbientLight, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, Group, Mesh, MeshStandardMaterial,
+  PCFSoftShadowMap, PerspectiveCamera, Plane, PMREMGenerator, Quaternion, Raycaster, Scene, SphereGeometry, SRGBColorSpace, TorusGeometry,
   Vector2, Vector3, WebGLRenderer, Euler, type BufferGeometry, type Object3D,
 } from "three";
+import { arrow, bubble, slab, starShape } from "./clay";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 type Role = "sky" | "sky3" | "violet" | "deep" | "white" | "ink" | "mark" | "panel";
@@ -16,35 +17,6 @@ type Piece = {
 };
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
-
-function slab(w: number, h: number, r: number, d: number, bevel = 0.06): BufferGeometry {
-  const s = new Shape(), x = -w / 2 + bevel, y = -h / 2 + bevel, W = w - bevel * 2, H = h - bevel * 2, R = Math.min(r, W / 2, H / 2);
-  s.moveTo(x + R, y); s.lineTo(x + W - R, y); s.absarc(x + W - R, y + R, R, -Math.PI / 2, 0, false);
-  s.lineTo(x + W, y + H - R); s.absarc(x + W - R, y + H - R, R, 0, Math.PI / 2, false);
-  s.lineTo(x + R, y + H); s.absarc(x + R, y + H - R, R, Math.PI / 2, Math.PI, false);
-  s.lineTo(x, y + R); s.absarc(x + R, y + R, R, Math.PI, Math.PI * 1.5 - 0.06, false); // stops short: a doubled end point makes the bevel bulge
-  const g = new ExtrudeGeometry(s, { depth: Math.max(0.01, d - bevel * 2), bevelThickness: bevel, bevelSize: bevel, bevelSegments: 5, curveSegments: 14 });
-  g.translate(0, 0, -d / 2 + bevel); return g;
-}
-function starShape(R: number): BufferGeometry {
-  const s = new Shape(), k = 0.16 * R;
-  s.moveTo(0, R); s.quadraticCurveTo(k, k, R, 0); s.quadraticCurveTo(k, -k, 0, -R); s.quadraticCurveTo(-k, -k, -R, 0); s.quadraticCurveTo(-k, k, 0, R);
-  const g = new ExtrudeGeometry(s, { depth: R * 0.2, bevelThickness: R * 0.16, bevelSize: R * 0.1, bevelSegments: 5, curveSegments: 18 });
-  g.translate(0, 0, -R * 0.1); return g;
-}
-function bubble(w: number, h: number): BufferGeometry {
-  const s = new Shape(), x = -w / 2, y = -h / 2, r = h * 0.36;
-  s.moveTo(x + r, y); s.lineTo(x + w * 0.24, y); s.lineTo(x + w * 0.16, y - h * 0.26); s.lineTo(x + w * 0.44, y); s.lineTo(x + w - r, y);
-  s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h);
-  s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-  const g = new ExtrudeGeometry(s, { depth: 0.18, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 5, curveSegments: 14 });
-  g.translate(0, 0, -0.09); return g;
-}
-function arrow(k: number): BufferGeometry {
-  const s = new Shape(); s.moveTo(0, 0); s.lineTo(0.3 * k, -1 * k); s.lineTo(0.5 * k, -0.6 * k); s.lineTo(0.94 * k, -0.56 * k); s.closePath();
-  const g = new ExtrudeGeometry(s, { depth: 0.14, bevelThickness: 0.07, bevelSize: 0.08, bevelSegments: 5, curveSegments: 8 });
-  return g;
-}
 
 export function startWorld(section: HTMLElement): (() => void) | null {
   const stage = section.querySelector<HTMLElement>("[data-world]");
