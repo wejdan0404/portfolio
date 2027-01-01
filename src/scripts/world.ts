@@ -120,7 +120,7 @@ export function startWorld(section: HTMLElement): (() => void) | null {
   // What people said, and the tools: they stay around the finished product.
   const dots = [-0.42, 0, 0.42].map((x) => mesh(new SphereGeometry(0.13, 18, 14), "mark", x, 0.02, 0.2));
   add([mesh(bubble(1.9, 1.15), "sky"), ...dots], -2.75 * d, 3.35, 1.1, 1.2, { q: new Euler(0, 0.25 * d, 0.1 * d) });
-  add([mesh(bubble(1.5, 0.95), "white"), mesh(slab(0.9, 0.15, 0.07, 0.08, 0.03), "violet", 0, 0.14, 0.18), mesh(slab(0.6, 0.15, 0.07, 0.08, 0.03), "sky3", -0.15, -0.14, 0.18)], 2.95 * d, 0.5, 1.2, 1, { q: new Euler(0, -0.3 * d, -0.08 * d) });
+  add([mesh(bubble(1.5, 0.95), "white"), mesh(slab(0.9, 0.15, 0.07, 0.08, 0.03), "violet", 0, 0.14, 0.18), mesh(slab(0.6, 0.15, 0.07, 0.08, 0.03), "sky3", -0.15, -0.14, 0.18)], 2.7 * d, 3.1, 1.2, 1, { q: new Euler(0, -0.3 * d, -0.08 * d) });
   const lens = mesh(new TorusGeometry(0.62, 0.13, 18, 44), "violet"), grip = mesh(new CapsuleGeometry(0.13, 0.85, 8, 16), "deep", 0.82, -0.82, 0); grip.rotation.z = Math.PI / 4;
   add([lens, grip], -2.75 * d, -1.5, 1.3, 1.2, { q: new Euler(0.1, 0.3 * d, 0) });
   add([mesh(arrow(1.25), "white")], 0.7 * d, -3.25, 1.15, 0.9, { q: new Euler(0, 0, 0.1) });
