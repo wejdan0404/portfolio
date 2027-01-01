@@ -1,0 +1,96 @@
+---
+// «سماء وجدان»: ten stars, one per project. On arrival they are scattered around the greeting; as the page scrolls they
+// gather into the W of the logo: seven on the letter, and the three small stars above it. Pressing a star picks its project.
+// The stars can be pulled: the line follows like a string and springs back. Motion lives in src/scripts/sky.ts.
+// Without JavaScript, or with reduced motion, the finished W is simply there. No project screens here (owner’s rule).
+import { SHOWCASE } from "../../data/archive";
+import Icon from "../ui/Icon.astro";
+import { type Locale, localePath } from "../../lib/i18n";
+export interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ar = locale === "ar";
+const KIND: Record<string, string> = ar
+  ? { "nusuk-accessibility": "تدقيق إمكانية الوصول", "mental-health-platforms": "تقييم تجربة · 3 منصات", vui: "مفهوم مساعد صوتي · خطة اختبار", masar: "موقع تعليمي · منفّذ" }
+  : { "nusuk-accessibility": "Accessibility audit", "mental-health-platforms": "UX evaluation · 3 platforms", vui: "Voice assistant concept · test plan", masar: "Learning site · built" };
+const NAME: Record<string, string> = ar
+  ? { "nusuk-accessibility": "نُسك", "mental-health-platforms": "الصحة النفسية", vui: "المساعد الصوتي", masar: "مِسار" }
+  : { "nusuk-accessibility": "Nusuk", "mental-health-platforms": "Mental health", vui: "Voice assistant", masar: "Masar" };
+// x, y in % of the stage (mirrored in Arabic so the first project starts where reading starts);
+// then where each one waits around the greeting, in % of the hero: wide screens, then phones.
+type P = [number, number];
+const PLACE: Record<string, { w: P; wide: P; phone: P }> = {
+  mishkat: { w: [5, 12], wide: [11, 17], phone: [9, 4] },
+  arcadea: { w: [16.5, 52], wide: [5, 47], phone: [7, 86] },
+  wraf: { w: [28, 92], wide: [15, 78], phone: [13, 97] },
+  "wejdan-studio": { w: [50, 24], wide: [32, 93], phone: [50, 3] },
+  khuzama: { w: [72, 92], wide: [66, 94], phone: [87, 97] },
+  rafiq: { w: [83.5, 52], wide: [86, 74], phone: [93, 86] },
+  "nusuk-accessibility": { w: [95, 12], wide: [95, 44], phone: [91, 4] },
+  "mental-health-platforms": { w: [20, 20], wide: [23, 9], phone: [30, 6] },
+  vui: { w: [30, 2], wide: [76, 8], phone: [71, 6] },
+  masar: { w: [33.5, 40], wide: [88, 19], phone: [19, 80] },
+};
+const LETTER = 7;
+const order = [...SHOWCASE.map((f) => f.slug), "nusuk-accessibility", "mental-health-platforms", "vui", "masar"];
+const stars = order.map((slug) => {
+  const f = SHOWCASE.find((s) => s.slug === slug), p = PLACE[slug];
+  return { slug, name: f?.title[locale] ?? NAME[slug], kind: f?.cat[locale] ?? KIND[slug], ...p };
+});
+const mx = (x: number) => (ar ? 100 - x : x);
+const d = stars.slice(0, LETTER).map((s, i) => `${i ? "L" : "M"}${mx(s.w[0])} ${s.w[1]}`).join("");
+const STAR = "M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z";
+---
+<section class="sky container-wide" aria-labelledby="sky-h" data-sky data-letter={LETTER}>
+  <h2 id="sky-h">{ar ? "كل نجمة مشروع" : "Every star is a project"}</h2>
+  <div class="sky-stage" data-stage>
+    <svg class="sky-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={d} vector-effect="non-scaling-stroke" data-line /></svg>
+    {stars.map((s, i) => (
+      <button type="button" class:list={["sky-s", { top: i >= LETTER }]} aria-pressed={i === 0 ? "true" : "false"} aria-controls="sky-card" data-s
+        data-x={mx(s.w[0])} data-y={s.w[1]} data-wide={`${mx(s.wide[0])},${s.wide[1]}`} data-phone={`${mx(s.phone[0])},${s.phone[1]}`}
+        data-name={s.name} data-kind={s.kind} data-href={localePath(locale, "work/" + s.slug)} style={`left:${mx(s.w[0])}%;top:${s.w[1]}%;--i:${i}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={STAR} /></svg><span>{s.name}</span>
+      </button>
+    ))}
+  </div>
+  <div class="sky-card" id="sky-card" aria-live="polite" aria-atomic="true">
+    <p><b data-c-name>{stars[0].name}</b><span class="sr-only">{ar ? "، " : ". "}</span><span data-c-kind>{stars[0].kind}</span></p>
+    <a href={localePath(locale, "work/" + stars[0].slug)} data-c-link>{ar ? "استكشف دراسة الحالة" : "Explore the case study"}<span class="sr-only" data-c-sr>: {stars[0].name}</span><Icon name="arrow" size={18} dir /></a>
+  </div>
+</section>
+<script>import "../../scripts/sky";</script>
+<style>
+  .sky { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(1.6rem, 4vw, 2.6rem); padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 4rem); }
+  .sky h2 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem); line-height: 1.45; text-align: center; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sky-stage { position: relative; inline-size: min(100%, 900px); block-size: clamp(290px, 44vw, 430px); }
+  .sky-line { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+  .sky-line path { fill: none; stroke: var(--glow-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+  :global(:root[data-theme="light"]) .sky-line path { stroke: var(--brand-primary); }
+  .sky-s { position: absolute; display: grid; place-items: center; inline-size: 48px; block-size: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-primary); font: inherit; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .sky-s:active { cursor: grabbing; }
+  .sky-s svg { inline-size: 34px; block-size: 34px; fill: var(--glow-accent); transition: transform 260ms var(--ease-out), fill 200ms; }
+  .sky-s.top svg { inline-size: 24px; block-size: 24px; fill: var(--text-primary); }
+  :global(:root[data-theme="light"]) .sky-s svg { fill: var(--brand-primary); }
+  .sky-s::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--glow-accent) 46%, transparent), transparent); opacity: 0; transition: opacity 260ms; pointer-events: none; }
+  .sky-s[aria-pressed="true"] svg { transform: scale(1.5) rotate(90deg); fill: var(--text-primary); } .sky-s[aria-pressed="true"]::before { opacity: 1; }
+  .sky-s:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .sky-s span { position: absolute; inset-block-start: calc(100% + 2px); left: 50%; translate: -50% 0; padding: 1px 10px; border-radius: 99px; background: color-mix(in oklab, var(--surface-default) 82%, transparent); font-weight: 600; font-size: .95rem; line-height: 1.6; white-space: nowrap; pointer-events: none; transition: opacity 180ms; }
+  /* Around the greeting the names stay quiet until a star is hovered or focused. */
+  .sky.away .sky-s span { opacity: 0; } .sky.away .sky-s:focus-visible span { opacity: 1; }
+  .sky.away .sky-s[aria-pressed="true"] svg { transform: none; fill: var(--glow-accent); } .sky.away .sky-s[aria-pressed="true"]::before { opacity: 0; }
+  :global(:root[data-theme="light"]) .sky.away .sky-s[aria-pressed="true"] svg { fill: var(--brand-primary); }
+  @media (hover: hover) and (pointer: fine) { .sky-s:hover svg { transform: scale(1.3) rotate(45deg); } .sky-s:hover::before { opacity: .8; } .sky.away .sky-s:hover span { opacity: 1; } }
+  .sky.live .sky-s { left: 0 !important; top: 0 !important; will-change: transform; } /* rtl-check: ignore — the script places stars from the physical corner */
+  /* On the way down they pass over the buttons, so they let presses through until they arrive. */
+  .sky.fly .sky-s { pointer-events: none; }
+  .sky.live .sky-s svg { animation: sky-in 700ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 60ms); }
+  @keyframes sky-in { from { opacity: 0; transform: scale(.4) rotate(-90deg); } }
+  .sky-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.6rem; min-block-size: 64px; text-align: center; }
+  .sky-card p { margin: 0; display: grid; gap: 0; color: var(--text-secondary); line-height: 1.6; } .sky-card b { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.45; color: var(--text-primary); }
+  .sky-card a { display: inline-flex; align-items: center; gap: 10px; min-block-size: 50px; padding-inline: 24px; border-radius: var(--radius-pill); border: 1.5px solid var(--text-accent); color: var(--text-primary); font-weight: 600; text-decoration: none; }
+  .sky-card a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .sky-card a:hover { background: color-mix(in oklab, var(--text-accent) 16%, transparent); } }
+  /* Phones: ten names do not fit, so the card under the W carries the picked one. */
+  @media (max-width: 759.98px) { .sky-s span { opacity: 0; } .sky-s svg { inline-size: 28px; block-size: 28px; } .sky-s.top svg { inline-size: 20px; block-size: 20px; } .sky-card { flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { .sky-s svg, .sky-s::before { transition: none; } }
+</style>

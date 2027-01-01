@@ -1,6 +1,6 @@
 ---
 // Home hero: centred statement, no pattern and no project screens.
-// Identity: one soft halo as the light source and a few twinkling stars.
+// Identity: one soft halo as the light source. The stars around the text are the project stars of Sky.astro.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
 import Icon from "../ui/Icon.astro";
@@ -8,16 +8,10 @@ export interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const H = HOME;
 const ar = locale === "ar";
-const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9], [94, 86, 8], [6, 50, 7]];
 ---
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero-sky" aria-hidden="true">
     <span class="hero-halo"></span>
-    {stars.map(([x, y, s], i) => (
-      <svg class="wj-star hero-star" viewBox="0 0 24 24" style={`inset-inline-start:${x}%;inset-block-start:${y}%;inline-size:${s}px;animation-delay:${i * 0.7}s;--depth:${s * 3 - 6}`}>
-        <path d="M12 0C12.55 7.1 16.9 11.45 24 12C16.9 12.55 12.55 16.9 12 24C11.45 16.9 7.1 12.55 0 12C7.1 11.45 11.45 7.1 12 0Z" />
-      </svg>
-    ))}
   </div>
   <div class="container-wide hero-c">
     <p class="hero-label" data-hero-item>{H.kicker[locale]}</p>
@@ -39,7 +33,6 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   .hero-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .hero-halo { position: absolute; inset-inline: 0; inset-block-start: -30%; margin-inline: auto; inline-size: min(1100px, 120vw); aspect-ratio: 1.6;
     background: radial-gradient(closest-side, color-mix(in oklab, var(--glow-accent) 30%, transparent), transparent 70%); filter: blur(10px); }
-  .hero-star { position: absolute; fill: var(--glow-accent); opacity: .7; }
   .hero-c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-5); }
   .hero-status { margin: 0; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding-inline: 14px;
     border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-secondary); font-size: .9375rem; font-weight: 500;
@@ -76,7 +69,6 @@ const stars = [[12, 22, 10], [86, 18, 14], [22, 70, 8], [78, 64, 12], [50, 8, 9]
   @media (hover: hover) and (pointer: fine) { .hero-cta:hover { background: var(--action-hover); } .hero-link:hover { color: var(--text-primary); } }
   /* min-inline-size keeps short labels such as "CV" at a 44px touch target (WCAG 2.5.8 needs 24px). */
   .hero-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-inline-size: 44px; color: var(--text-accent); font-weight: 500; text-decoration: none; }
-  @media (prefers-reduced-motion: reduce) { .hero-star { animation: none !important; } }
 </style>
 <script>
   // WCAG 2.2.2: the twinkling stars stop after 5 seconds (see .wj-still in globals.css).
