@@ -1,0 +1,92 @@
+---
+// The opening of a case page: the project's own folder from the home page, opened up.
+// Same tone and screens as the folder, so the page reads as the inside of the file just clicked.
+// Words on one side, the real screens large on the other; on a phone the screens follow the title.
+import "../../styles/archive.css";
+import { type Locale, localePath, withBase } from "../../lib/i18n";
+import { ARCHIVE } from "../../data/archive";
+import { lookFor } from "../../data/looks";
+import { srcsetFor } from "../../lib/srcset";
+import Icon from "../ui/Icon.astro";
+import CaseGlance from "./CaseGlance.astro";
+export interface Props { locale: Locale; slug: string; title: string; lede: string; meta?: string; live?: string; liveLabel?: string; newTab?: boolean; }
+const { locale, slug, title, lede, meta, live, liveLabel, newTab = true } = Astro.props;
+const ar = locale === "ar";
+const look = lookFor(slug, locale);
+const file = ARCHIVE.find((f) => f.slug === slug);
+const tone = file?.tone ?? "violet";
+// The lead screen sits in front, so it comes second in the row.
+const pics = (look.kind === "browser" && file ? [...look.pics, ...file.more] : look.pics).slice(0, 3);
+// A title with a subtitle after a colon keeps the name large and the rest as its own line.
+const [name, sub] = title.split(/:\s*/);
+---
+<header class:list={["cover", `cover-${look.kind}`]} data-tone={tone}>
+  <a class="cover-tab" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{ar ? "كل الأعمال" : "All work"}</a>
+  <div class="cover-in">
+    <div class="cover-head">
+      <h1 transition:name={`title-${slug}`} class:list={[{ "is-long": name.length > 14 }]}>{name}{sub && <span class="cover-sub"><span class="sr-only">: </span>{sub}</span>}</h1>
+      <p class="cover-lede" set:html={lede} />
+      {meta && <p class="cover-meta">{meta}</p>}
+    </div>
+    <div class="cover-art" aria-hidden="true">
+      {pics.map((x, i) => <img class={`cover-pic cover-pic-${i}`} src={withBase(x.img)} srcset={srcsetFor(x.img, x.w)} sizes={srcsetFor(x.img, x.w) ? (look.kind === "browser" ? "(max-width: 859px) 90vw, 640px" : "(max-width: 859px) 34vw, 280px") : undefined} width={x.w} height={x.h} alt="" decoding="async" fetchpriority={i === 0 ? "high" : undefined} />)}
+    </div>
+    <div class="cover-facts">
+      <CaseGlance locale={locale} slug={slug} class="cover-glance" />
+      {live && <a class="cover-live" href={live} {...(newTab ? { target: "_blank", rel: "noopener" } : {})}>{liveLabel ?? (ar ? "جرّب المشروع" : "Try the project")}<Icon name={newTab ? "external" : "arrow"} size={18} dir />{newTab && <span class="sr-only">{ar ? "، يفتح في نافذة جديدة" : ", opens in a new tab"}</span>}</a>}
+    </div>
+  </div>
+</header>
+<style>
+  .cover { --edge: color-mix(in oklab, var(--on) 20%, transparent); --focus-ring: var(--on); position: relative; padding-block-start: 48px; margin-block: var(--space-4) var(--space-7); color: var(--on); }
+  .cover-tab { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: inline-flex; align-items: center; gap: 10px; block-size: 49px; padding-inline: 20px 24px; border-start-start-radius: 18px; border-start-end-radius: 18px; background: color-mix(in oklab, var(--tone) 80%, var(--id-ink)); color: var(--on); font-weight: 600; text-decoration: none; }
+  [data-tone="iris"] .cover-tab { color: var(--id-white); }
+  .cover-tab :global(svg) { rotate: 180deg; }
+  .cover-tab:focus-visible { outline: 3px solid var(--text-accent); outline-offset: 2px; }
+  .cover-in { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 0 0 28px 28px; border-start-end-radius: 28px; background: linear-gradient(180deg, var(--lit) 0%, var(--low) 60%); }
+  .cover-head { padding: 24px 20px 0; }
+  .cover h1 { margin: 0; color: var(--on); font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.75rem, 1.6rem + 5vw, 5.75rem); line-height: 1.12; text-wrap: balance; }
+  .cover h1.is-long { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); }
+  .cover-sub { display: block; margin-block-start: .35em; font-size: .5em; line-height: 1.3; font-weight: 600; }
+  :global(html[lang="ar"]) .cover h1 { line-height: 1.3; }
+  .cover-lede { margin: 6px 0 0; max-inline-size: 30em; color: var(--on); font-size: clamp(1.0625rem, 1rem + .5vw, 1.3125rem); line-height: 1.65; }
+  .cover-meta { margin: 8px 0 0; color: var(--on); font-size: 1rem; font-weight: 600; }
+  .cover-facts { padding: 0 20px 24px; }
+  .cover :global(.cover-glance) { margin-block: 0; }
+  .cover :global(.cover-glance dl > div:last-child) { border: 0; }
+  .cover-live { display: inline-flex; align-items: center; gap: 10px; min-block-size: 52px; margin-block-start: 8px; padding-inline: 26px; border-radius: var(--radius-pill); background: var(--on); color: var(--tone); font-weight: 700; text-decoration: none; transition: transform 160ms cubic-bezier(.23, 1, .32, 1), box-shadow 160ms ease; }
+  .cover-live:active { transform: scale(.97); }
+  .cover-live:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .cover-live:hover { box-shadow: 0 0 0 5px var(--edge); } }
+
+  /* The screens: the lead one in front, its neighbours a step behind. They run off the bottom edge like papers in a pocket. */
+  .cover-art { position: relative; block-size: 200px; margin-block-start: 16px; overflow: hidden; border-block-end: 1px solid var(--edge); }
+  .cover-pic { position: absolute; block-size: auto; max-inline-size: none; }
+  .cover-phone .cover-pic { border: 5px solid var(--id-ink); border-radius: clamp(20px, 2.6vw, 38px); background: var(--id-ink); box-shadow: 0 26px 44px -22px rgb(5 8 14 / .7); }
+  .cover-phone .cover-pic-0 { z-index: 2; inline-size: 34%; inset-inline-start: 33%; inset-block-start: 8px; }
+  .cover-phone .cover-pic-1 { inline-size: 30%; inset-inline-start: 5%; inset-block-start: 44px; }
+  .cover-phone .cover-pic-2 { inline-size: 30%; inset-inline-end: 5%; inset-block-start: 44px; }
+  .cover-browser .cover-pic { border-radius: 14px; box-shadow: 0 26px 44px -22px rgb(5 8 14 / .7); }
+  .cover-browser .cover-pic-0 { z-index: 3; inline-size: 78%; inset-inline-start: 5%; inset-block-start: 60px; }
+  .cover-browser .cover-pic-1 { z-index: 2; inline-size: 70%; inset-inline-start: 17%; inset-block-start: 34px; }
+  .cover-browser .cover-pic-2 { inline-size: 62%; inset-inline-start: 31%; inset-block-start: 10px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-pic { animation: cover-rise .9s cubic-bezier(.16, 1, .3, 1) both; }
+    .cover-pic-1 { animation-delay: .07s; } .cover-pic-2 { animation-delay: .14s; }
+    @keyframes cover-rise { from { transform: translateY(70px); } to { transform: none; } }
+  }
+  @media (min-width: 860px) {
+    .cover-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; min-block-size: clamp(540px, 74vh, 680px); }
+    .cover-head { grid-column: 1; padding: clamp(36px, 4vw, 60px) clamp(36px, 4.4vw, 68px) 0; }
+    .cover-facts { grid-column: 1; align-self: end; padding: 28px clamp(36px, 4.4vw, 68px) clamp(36px, 4vw, 56px); }
+    .cover-live { margin-block-start: 16px; }
+    .cover-art { grid-column: 2; grid-row: 1 / 3; block-size: auto; margin: 0; border: 0; overflow: visible; }
+    .cover-phone .cover-pic-0 { inline-size: 47%; inset-inline-start: 25%; inset-block-start: 52px; }
+    .cover-phone .cover-pic-1 { inline-size: 40%; inset-inline-start: 1%; inset-block-start: 130px; }
+    .cover-phone .cover-pic-2 { inline-size: 40%; inset-inline-end: 4%; inset-block-start: 130px; }
+    .cover-phone .cover-pic { border-width: 7px; }
+    .cover-browser .cover-pic-0 { inline-size: 108%; inset-inline-start: 2%; inset-block-start: 46%; }
+    .cover-browser .cover-pic-1 { inline-size: 100%; inset-inline-start: 12%; inset-block-start: 26%; }
+    .cover-browser .cover-pic-2 { inline-size: 92%; inset-inline-start: 22%; inset-block-start: 7%; }
+  }
+</style>

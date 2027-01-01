@@ -14,7 +14,7 @@ import { iconSvg } from "../../lib/icons";
 
 const Ic = ({ n, s = 18, d }) => <span className="ic" aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(n, s, d ? "icon-dir" : "") }} />;
 // Rendered width of a paper (see --pw in archive.css), so phones get the small copy of each screenshot.
-const SIZES = { phone: "(max-width: 720px) calc((100vw - 48px) * .28), 200px", browser: "(max-width: 720px) calc((100vw - 48px) * .29), 360px" };
+const SIZES = { phone: "(max-width: 720px) calc((100vw - 48px) * .28), 280px", browser: "(max-width: 720px) calc((100vw - 48px) * .29), 520px" };
 const SPRING = { type: "spring", stiffness: 240, damping: 22 };
 
 function Paper({ shot, k, enter, open, reduce, live, rtl, kind, dx }) {

@@ -5,7 +5,7 @@ import { type Locale, localePath, withBase } from "../../lib/i18n";
 import CaseJourney from "./CaseJourney.astro";
 import Reflection from "./Reflection.astro";
 import NextProject from "./NextProject.astro";
-import CaseGlance from "./CaseGlance.astro";
+import CaseCover from "./CaseCover.astro";
 import { GLANCE } from "../../data/glance";
 
 export interface Props { locale: Locale; data: CaseData; demoTitle: { ar: string; en: string }; }
@@ -19,7 +19,6 @@ const caseJumps = locale === "ar"
   ? [{ id: "case-role", label: "دوري في المشروع" }, { id: "dec-h", label: "قرارات التصميم" }, { id: "chk-h", label: "نتائج الاختبار" }]
   : [{ id: "case-role", label: "My role" }, { id: "dec-h", label: "Design decisions" }, { id: "chk-h", label: "Test results" }];
 const t = {
-  all: locale === "ar" ? "كل الأعمال" : "All work",
   decisions: locale === "ar" ? "القرارات" : "Decisions",
   checked: locale === "ar" ? "ما فُحص فعلًا" : "What was checked",
   status: locale === "ar" ? "المنجز والخطوة التالية" : "What is done and what is next",
@@ -31,22 +30,16 @@ const t = {
 // The role sits in the opening rows; the facts list does not repeat it word for word.
 const glance = GLANCE[data.slug];
 const facts = data.facts.filter((f) => L(f.v) !== glance?.role[locale]);
+// The cover carries one sentence; the rows under it say the rest.
+const firstSentence = (x: string) => x.match(/^.*?\.(?=\s|$)/)?.[0] ?? x;
+const COVER_LEDE: Record<string, { ar: string; en: string }> = {
+  "wejdan-studio": { ar: "دليل يعرض هويتي، واستوديو أصمّم فيه منشوراتي.", en: "A guide that presents my identity, and a studio where I make my posts." },
+};
 const story = Astro.slots.has("story");
 ---
 <article class="case">
   <section class="container-wide case-top">
-    <a class="case-back" href={localePath(locale, "work")}>{t.all}</a>
-    <div class="case-tab" aria-hidden="true"><span dir="ltr">{data.index}</span> · {L(data.title)}</div>
-    <div class="case-hero">
-      <h1 class="case-title" transition:name={`title-${data.slug}`}>{L(data.title)}</h1>
-      <p class="case-lede" set:html={L(data.lede)} />
-      {glance && <CaseGlance locale={locale} slug={data.slug} />}
-      <div class="case-chips">
-        {data.chips.filter((chip) => publicText(L(chip))).map((c) => <span class="chip">{L(c)}</span>)}
-        <span class="chip chip-status">{L(data.status)}</span>
-      </div>
-      {data.live && <a class="case-live" href={data.live} target="_blank" rel="noopener">{locale === "ar" ? "جرّب المشروع" : "Try the project"}<span aria-hidden="true"> ↗</span><span class="sr-only">{locale === "ar" ? "، يفتح في نافذة جديدة" : ", opens in a new tab"}</span></a>}
-    </div>
+    <CaseCover locale={locale} slug={data.slug} title={L(data.title)} lede={COVER_LEDE[data.slug]?.[locale] ?? firstSentence(L(data.lede))} meta={data.chips.map(L).filter(publicText).join(" · ")} live={data.live} />
     {data.slug === "mishkat" && <figure class="mishkat-cover">
       <div class="mishkat-device"><img src={withBase("/img/projects/mishkat/activities.webp")} alt={locale === "ar" ? "واجهة الأنشطة في تطبيق مشكاة" : "Mishkat activity screen"} fetchpriority="high" decoding="async" /></div>
       <figcaption>{locale === "ar" ? "واجهة الأنشطة من التطبيق. تعرض كل بطاقة نشاطًا يمكن للطالب اختياره." : "The original activity screen, with one card for each activity students can choose."}</figcaption>
@@ -126,17 +119,6 @@ const story = Astro.slots.has("story");
 
 <style>
   .case-top { padding-block: var(--space-6) var(--space-7); }
-  .case-back { display: inline-flex; min-height: 44px; align-items: center; color: var(--text-accent); text-decoration: none; margin-block-end: var(--space-4); }
-  .case-tab { display: inline-block; padding: 10px 18px; border-radius: var(--radius-m) 16px 0 0; background: var(--sheet); border: 1px solid var(--hairline); border-block-end: 0; font-size: var(--fs-label); color: var(--text-accent); }
-  .case-hero { position: relative; border-radius: 0; background: none; border: 0; border-bottom: 1px solid var(--brand-primary); padding: clamp(8px, 2vw, 24px) 0 var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
-  .case-title { margin: 0; font-family: var(--font-serif); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); font-weight: 700; } /* rtl-check: ignore — Arabic tracking is 0 via token / html[lang=ar] override; verified in browser */
-  .case-lede { margin: 0; max-width: 34em; color: var(--text-secondary); font-size: var(--fs-lede); line-height: var(--lh-lede); }
-  .case-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .case-live { align-self: flex-start; display: inline-flex; align-items: center; gap: .35em; margin-block-start: var(--space-4); min-height: 44px; padding-inline: 1.25rem; border-radius: var(--radius-pill); background: var(--action-default); color: var(--text-inverse); font-weight: 600; text-decoration: none; }
-  @media (hover: hover) and (pointer: fine) { .case-live:hover { background: var(--action-hover); } }
-  .case-live:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-  .chip { padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--fs-label); font-weight: 500; background: color-mix(in oklab, var(--star-b) 12%, transparent); color: var(--text-secondary); }
-  .chip-status { background: transparent; border: 1px solid var(--star-b); color: var(--text-accent); }
   .mishkat-cover { display: grid; justify-items: center; gap: 1rem; margin: clamp(1rem, 3vw, 2rem) 0; padding: clamp(1rem, 5vw, 3rem); border-radius: var(--radius-l); border: 1px solid var(--hairline); color: var(--text-secondary); text-align: center; background: radial-gradient(ellipse at center, color-mix(in oklab, var(--star-b) 23%, transparent), transparent 72%), var(--surface-subtle); }
   .mishkat-device { width: min(100%, 14rem); padding: .35rem; border-radius: 1.5rem; border: 1px solid var(--hairline); background: #172132; box-shadow: 0 14px 25px #11182742; }
   .mishkat-device img { display: block; width: 100%; height: auto; border-radius: 1.18rem; }

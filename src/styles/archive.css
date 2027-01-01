@@ -108,11 +108,37 @@
     .arc { gap: 56px; }
     .arc-item { --tab-h: 40px; }
     .arc:not(.arc-flat) .arc-item { position: relative; inset-block-start: auto; }
-    .file { grid-template-rows: var(--tab-h) 150px auto; transform-origin: 50% 0; }
+    .file { grid-template-rows: var(--tab-h) 200px auto; transform-origin: 50% 0; }
     .file-tab { font-size: .9rem; }
-    .file-papers { --pw: 29%; gap: 3%; inset-inline: 3%; padding-block-start: 18px; }
-    .file-papers-browser { --pw: 30%; gap: 2.5%; }
+    .file-papers { --pw: 31%; gap: 2%; inset-inline: 2%; padding-block-start: 18px; }
+    .file-papers-browser { display: block; padding: 0; }
+    .file-papers-browser .paper-slot { position: absolute; inline-size: 66%; }
+    .file-papers-browser .paper-slot-0 { z-index: 3; inset-inline-start: 4%; inset-block-start: 62px; }
+    .file-papers-browser .paper-slot-1 { z-index: 2; inset-inline-start: 16%; inset-block-start: 38px; }
+    .file-papers-browser .paper-slot-2 { z-index: 1; inset-inline-start: 28%; inset-block-start: 14px; }
+    .file-papers-browser .paper-clip { display: none; }
     .paper { padding: 5px; border-radius: 10px; }
     .file-role { font-size: 1rem; }
     .file-foot { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* Wide screens: the brief is a pocket on one side and the screens fill the other, large enough to read.
+     Before, three 200px screens showed only their top half above a full-width slab. */
+  @media (min-width: 961px) {
+    .file { grid-template-rows: var(--tab-h) clamp(400px, 60vh, 540px); }
+    .file-front { grid-row: 2; inline-size: 46%; min-inline-size: 0; gap: 14px; padding: clamp(28px, 3vw, 44px); }
+    .file-foot { margin-block-start: auto; flex-direction: column; align-items: flex-start; }
+    .file-papers { inset-inline: 46% 0; inset-block: calc(var(--tab-h) + 1px) 0; padding: 40px 3% 0; gap: 0; --pw: 39%; }
+    .paper { padding: 0; border: 6px solid var(--id-ink); border-radius: 32px; background: var(--id-ink); }
+    .paper img { border-radius: 26px; }
+    .paper-clip { display: none; }
+    .paper-slot-0, .paper-slot-2 { margin-block-start: 64px; }
+    .paper-slot-0 { margin-inline-end: -8%; } .paper-slot-2 { margin-inline-start: -8%; }
+    .file-papers-browser { display: block; padding: 0; }
+    .file-papers-browser .paper-slot { position: absolute; margin: 0; inline-size: 74%; }
+    .file-papers-browser .paper { border: 0; border-radius: 14px; }
+    .file-papers-browser .paper img { border-radius: 14px; }
+    .file-papers-browser .paper-slot-0 { z-index: 3; inset-inline-start: 5%; inset-block-start: 41%; }
+    .file-papers-browser .paper-slot-1 { z-index: 2; inset-inline-start: 13%; inset-block-start: 24%; }
+    .file-papers-browser .paper-slot-2 { z-index: 1; inset-inline-start: 21%; inset-block-start: 7%; }
   }

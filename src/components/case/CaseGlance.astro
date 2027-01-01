@@ -23,12 +23,13 @@ const roleLabel = g.roleLabel?.[locale] ?? (ar ? "دوري" : "My role");
   .glance { container-type: inline-size; inline-size: 100%; margin-block: 1.25rem; color: inherit; text-align: start; font-family: var(--font-body); }
   .glance-rows { display: grid; margin: 0; padding: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
   .glance-rows > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .25rem 1rem; margin: 0; padding: .7rem 0; border: 0; border-block-end: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+  :global(html[lang="en"]) .glance-rows > div { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .glance-rows dt { margin: 0; font-size: .9375rem; line-height: 1.7; font-weight: 700; color: inherit; }
   .glance-rows dd { margin: 0; font-size: 1rem; line-height: 1.7; font-weight: 400; color: inherit; }
   .glance-level { display: inline-block; font-size: .875rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
   @container (min-width: 760px) {
     .glance-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-end: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
-    .glance-rows > div { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1rem 0; padding-inline-end: 1.5rem; border: 0; }
+    .glance-rows > div, :global(html[lang="en"]) .glance-rows > div { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1rem 0; padding-inline-end: 1.5rem; border: 0; }
     .glance-level { display: block; margin-block-start: .35rem; }
   }
 </style>

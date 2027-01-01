@@ -207,7 +207,7 @@ const refsExtra = [
   "Zainal and Newman (2023). A randomized controlled trial of a 14-day mindfulness ecological momentary intervention (MEMI) for generalized anxiety disorder. European Psychiatry 66(1):e12. doi:10.1192/j.eurpsy.2023.2",
 ];
 const ids = { map: "mishkat-map", games: "mishkat-games", mind: "mishkat-mind", research: "mishkat-research" };
-import CaseGlance from "./CaseGlance.astro";
+import CaseCover from "./CaseCover.astro";
 import NextProject from "./NextProject.astro";
 import Reflection from "./Reflection.astro";
 import LoopVideo from "./mishkat/LoopVideo.astro";
@@ -216,17 +216,7 @@ import MishkatGames from "./mishkat/MishkatGames.astro";
 import MishkatMind from "./mishkat/MishkatMind.astro";
 ---
 <article class="mk container-wide" data-mishkat>
-  <a class="mk-back" href={localePath(locale, "work")}><Icon name="arrow" size={16} dir />{t.back}</a>
-
-  <header class="mk-head">
-    <p class="mk-kicker"><Icon name="star" size={12} />{t.kicker}</p>
-    <h1 transition:name="title-mishkat">{ar ? "مِشكاة" : "Mishkat"}</h1>
-    <p class="mk-lede">{t.lede}</p>
-    <CaseGlance locale={locale} slug="mishkat" />
-    <div class="mk-actions">
-      <a class="mk-live" href="https://www.mishkat.us/" target="_blank" rel="noopener">{t.live}<span aria-hidden="true"> ↗</span><span class="sr-only">{t.liveSr}</span></a>
-    </div>
-  </header>
+  <CaseCover locale={locale} slug="mishkat" title={ar ? "مِشكاة" : "Mishkat"} lede={t.lede} meta={t.kicker} live="https://www.mishkat.us/" />
 
   <section class="mk-made" aria-labelledby="mk-made-h">
     <h2 id="mk-made-h">{t.made.h}</h2>
@@ -346,18 +336,7 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
 <NextProject locale={locale} slug="mishkat" />
 
 <style>
-  .mk { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
-  .mk-back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; color: var(--text-accent); text-decoration: none; }
-  .mk-back :global(svg) { rotate: 180deg; }
-  .mk-back:focus-visible, .mk-live:focus-visible, .mk summary:focus-visible, .mk-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
-  .mk-head { display: grid; gap: var(--space-4); max-inline-size: 46rem; margin-block-start: calc(var(--space-5) * -1); }
-  .mk-kicker { margin: 0; display: inline-flex; align-items: center; gap: 8px; color: var(--text-accent); font-weight: 600; }
-  .mk-head h1 { margin: 0; font-family: var(--font-heading); font-size: clamp(2.6rem, 8vw, 5.4rem); line-height: 1.1; }
-  .mk-lede { margin: 0; font-size: clamp(1.05rem, .95rem + .6vw, 1.35rem); color: var(--text-secondary); line-height: 1.75; }
-  .mk-live { display: inline-flex; align-items: center; min-block-size: 48px; padding-inline: 22px; border-radius: var(--radius-pill); background: var(--action-default);
-    color: var(--text-inverse); font-weight: 600; text-decoration: none; }
-  :global(:root[data-theme="light"]) .mk-live { color: #fff; }
-  .mk-live:active { transform: scale(.97); }
+  .mk { padding-block: var(--space-5) clamp(3rem, 8vw, 6rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
 
   .mk-nav { position: sticky; inset-block-start: calc(var(--header-h) + 6px); z-index: 20; margin-block: calc(var(--space-5) * -1) calc(var(--space-4) * -1); }
   .mk-nav ul { list-style: none; margin: 0; padding: 6px; display: flex; gap: 4px; inline-size: fit-content; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none;
