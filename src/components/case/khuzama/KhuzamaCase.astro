@@ -9,6 +9,7 @@
 import { withBase } from "../../../lib/i18n";
 import raw from "./khuzama.html?raw";
 import "./khuzama.css";
+import "../../../styles/fold.css";
 const IMG = withBase("/img/projects/khuzama/case");
 const [before, after] = raw.replaceAll("%IMG%", IMG).split("%GLANCE%");
 const glance = await Astro.slots.render("glance");

@@ -159,3 +159,6 @@
 /* The name field capture is a thin strip, so cropping it to fill leaves it blank */
 .mh .deep .shots2 img[src$="name-field.webp"] { object-fit: contain; object-position: center; background: #F6F6FA; }
 .mh .deep .ev-mini img[src$="name-field.webp"] { object-fit: contain; object-position: center; background: #F6F6FA; }
+.mh .deep .ev-more { inline-size: 100%; min-block-size: 48px; margin-block: 12px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+.mh .deep .ev-more[hidden] { display: none; }
+.mh .deep .ev-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

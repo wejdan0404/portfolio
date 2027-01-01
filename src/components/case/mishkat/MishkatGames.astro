@@ -1,4 +1,5 @@
 ---
+import "../../../styles/fold.css";
 /**
  * Mishkat's two games, each with a loop from the live app, the idea, the skill it trains, its in-game language,
  * and the published research behind the direction (with its limit). Research claims were checked against the papers.
@@ -55,11 +56,14 @@ const games: Game[] = ar ? [
           <div><dt>{L.skill}</dt><dd>{g.skill}</dd></div>
           {g.voice && <div><dt>{L.voice}</dt><dd><ul role="list" class="mg-voice">{g.voice.map((v) => <li>{v}</li>)}</ul></dd></div>}
         </dl>
-        <div class="mg-lit">
-          <p class="mg-lit-h"><EvidenceDot status="early" locale={locale} small />{L.research}</p>
+        <details class="fold">
+          <summary>{L.research}</summary>
+          <div class="fold-body mg-lit">
+          <p><EvidenceDot status="early" locale={locale} small /></p>
           <p set:html={g.lit} />
           <p class="mg-lim"><b>{L.limit}</b> <span set:html={g.limit} /></p>
-        </div>
+          </div>
+        </details>
       </div>
     </article>
   ))}
@@ -77,9 +81,8 @@ const games: Game[] = ar ? [
   .mg-dl dd { margin: 0; color: var(--text-secondary); line-height: 1.8; }
   .mg-voice { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
   .mg-voice li { padding: 8px 12px; border-radius: var(--radius-12); background: var(--surface-default); border: 1px solid var(--border-subtle); line-height: 1.7; }
-  .mg-lit { display: grid; gap: var(--space-2); padding: 14px 16px; border-radius: var(--radius-16); background: var(--surface-default); border: 1px solid var(--border-subtle); }
+  .mg-lit { display: grid; gap: var(--space-2); }
   .mg-lit p { margin: 0; color: var(--text-secondary); line-height: 1.8; }
-  .mg-lit-h { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text-primary) !important; }
   .mg-lim { color: var(--text-muted) !important; font-size: .95rem; }
   .mg-lim b { color: var(--text-primary); font-weight: 650; }
 </style>

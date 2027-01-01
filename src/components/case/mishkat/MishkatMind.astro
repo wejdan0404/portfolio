@@ -1,4 +1,5 @@
 ---
+import "../../../styles/fold.css";
 /**
  * Mishkat's mindfulness experience: two paths, each with a loop from the live app, its steps as built,
  * the design decisions, and the research behind the direction (claims checked against the papers).
@@ -80,11 +81,14 @@ const paths: Path[] = ar ? [
           <p class="mi-sub">{L.decisions}</p>
           <ul class="mi-dec">{p.decisions.map((d) => <li set:html={d} />)}</ul>
         </>}
-        <div class="mi-lit">
-          <p class="mi-lit-h"><EvidenceDot status="early" locale={locale} small />{L.research}</p>
+        <details class="fold">
+          <summary>{L.research}</summary>
+          <div class="fold-body mi-lit">
+          <p><EvidenceDot status="early" locale={locale} small /></p>
           {p.lit.map((x) => <p set:html={x} />)}
           <p class="mi-lim"><b>{L.limit}</b> <span set:html={p.limit} /></p>
-        </div>
+          </div>
+        </details>
       </div>
     </article>
   ))}
@@ -105,9 +109,8 @@ const paths: Path[] = ar ? [
   .mi-steps strong { color: var(--text-primary); font-weight: 650; }
   .mi-dec { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 6px; color: var(--text-secondary); line-height: 1.8; }
   .mi-dec li::marker { color: var(--brand-secondary); }
-  .mi-lit { display: grid; gap: var(--space-2); padding: 14px 16px; border-radius: var(--radius-16); background: var(--surface-default); border: 1px solid var(--border-subtle); }
+  .mi-lit { display: grid; gap: var(--space-2); }
   .mi-lit p { margin: 0; color: var(--text-secondary); line-height: 1.8; }
-  .mi-lit-h { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text-primary) !important; }
   .mi-lim { color: var(--text-muted) !important; font-size: .95rem; }
   .mi-lim b { color: var(--text-primary); font-weight: 650; }
 </style>

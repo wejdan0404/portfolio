@@ -1,0 +1,9 @@
+/* «المزيد»: secondary detail on long case pages, in a native <details> so it works without JS,
+   with a keyboard and with find-in-page. Colours follow the surrounding band. */
+.fold { min-width: 0; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: 16px; }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 52px; padding: 10px 16px; border-radius: 16px; color: inherit; font-weight: 650; font-size: 1rem; line-height: 1.6; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; content: "+" / ""; flex: none; font-family: var(--font-latin); font-size: 1.4rem; line-height: 1; }
+.fold[open] > summary::after { content: "−"; content: "−" / ""; }
+.fold > summary:focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 2px; }
+.fold-body { padding: 4px 16px 16px; }

@@ -407,6 +407,14 @@ import MishkatMind from "./mishkat/MishkatMind.astro";
   .mk-made-grid b { font-family: var(--font-latin); font-size: .85rem; color: var(--text-accent); letter-spacing: .06em; }
   .mk-made-grid h3 { margin: 0; font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.35; }
   .mk-made-grid p { margin: 0; color: var(--text-secondary); line-height: 1.75; }
+  /* Phones: one list with hairlines instead of six boxed cards. */
+  @media (max-width: 599px) {
+    .mk-made-grid { gap: 0; }
+    .mk-made-grid li { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 8px; padding: 10px 0; border: 0; border-block-start: 1px solid var(--border-subtle); border-radius: 0; background: none; }
+    .mk-made-grid h3 { font-size: 1.1rem; }
+    .mk-made-grid b { line-height: 1.7; }
+    .mk-made-grid p { grid-column: 2; line-height: 1.65; }
+  }
   .mk-moodfig { margin: 0; display: grid; gap: var(--space-3); justify-items: center; }
   @media (min-width: 760px) { .mk-moodfig { grid-template-columns: minmax(200px, 260px) minmax(0, 24rem); align-items: center; justify-content: start; justify-items: start; } }
   .mk-moodfig figcaption { color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem; }

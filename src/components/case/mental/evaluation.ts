@@ -251,6 +251,7 @@ export function renderEvaluation(k: Key, img: string): string {
       <div class="ev-pair" aria-hidden="true"><div class="ev-side"><span class="lbl p">المشكلة</span>${x.pic[0]()}</div><span class="ev-to">←</span><div class="ev-side"><span class="lbl f">الحل</span>${x.pic[1]()}</div></div>
       <div class="ev-tx"><span class="sq s${x.s}"><span class="sr-only">الخطورة </span>${x.s}</span><p><b>${x.t}</b> <small>${x.p}${x.mine ? " · رصدته" : ""}</small></p></div>
       <p class="ev-fix">${x.fix}</p></li>`).join("")}</ul>
+    <button type="button" class="ev-more" hidden>عرض باقي المشكلات (${N - 3})</button>
     <p class="hint">الشاشات رسوم مبسّطة للمشكلة وحلها، واللقطات الحقيقية في «الأدلة».</p>
     <h4 class="vt2">ترتيب الإصلاح</h4><ol class="ev-prio">${A.prio.map((p, i) => `<li><b aria-hidden="true">${i + 1}</b>${p}</li>`).join("")}</ol>`, true);
 

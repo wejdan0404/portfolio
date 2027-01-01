@@ -63,7 +63,7 @@ export const GLANCE: Record<string, Glance> = {
   },
   vui: {
     problem: { ar: "سائق يداه على المقود وحوله ضجيج وطابور، وصوته وسيلته الوحيدة للطلب.", en: "A driver with both hands on the wheel, noise and a queue around them, and only their voice to order with." },
-    role: { ar: "صمّمت منطق المحادثة ضمن فريق: متى يتأكد، وكيف يصلح سوء الفهم، ومتى يسكت.", en: "I designed the conversation logic as part of a team: when it confirms, how it repairs a misunderstanding, and when it stays quiet." },
+    role: { ar: "صمّمت منطق المحادثة: متى يتأكد، وكيف يصلح سوء الفهم، ومتى يسكت.", en: "I designed the conversation logic: when it confirms, how it repairs a misunderstanding, and when it stays quiet." },
     result: { ar: "مواصفة تصميم من 22 صفحة، فيها خطة الاختبار.", en: "A 22-page design specification with a test plan." },
     level: "planned",
   },
