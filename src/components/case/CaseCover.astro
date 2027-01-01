@@ -18,14 +18,6 @@ const tone = file?.tone ?? "violet";
 // The lead screen sits in front, so it comes second in the row.
 const pics = (look.kind === "browser" && file ? [...look.pics, ...file.more] : look.pics).slice(0, 3);
 // A title with a subtitle after a colon keeps the name large and the rest as its own line.
-// Pieces of the project itself, cut from its own screens: they float around the phones and carry its mood.
-type Bit = { img: string; w: number; h: number; card?: boolean };
-const BITS: Record<string, Bit[]> = {
-  mishkat: [{ img: "/img/projects/bits/mishkat-joy.webp", w: 260, h: 272 }, { img: "/img/projects/bits/mishkat-sad.webp", w: 264, h: 276 }, { img: "/img/projects/bits/mishkat-angry.webp", w: 250, h: 296 }],
-  arcadea: ["ff16", "p5r", "sh2"].map((n) => ({ img: `/img/projects/arcadea/play/cuts/cover-${n}.webp`, w: 148, h: 177, card: true })),
-  wraf: [{ img: "/img/projects/bits/wraf-cup.webp", w: 300, h: 300 }, { img: "/img/projects/bits/wraf-pea.webp", w: 240, h: 240 }, { img: "/img/projects/bits/wraf-peach.webp", w: 240, h: 240 }],
-};
-const bits = BITS[slug] ?? [];
 const [name, sub] = title.split(/:\s*/);
 ---
 <header class:list={["cover", `cover-${look.kind}`]} data-tone={tone}>
@@ -38,7 +30,6 @@ const [name, sub] = title.split(/:\s*/);
     </div>
     <div class="cover-art" data-cover-art>
       <div class="cover-world">
-        {bits.map((b, i) => <img class:list={["cover-bit", `cover-bit-${i}`, b.card && "is-card"]} src={withBase(b.img)} width={b.w} height={b.h} alt="" decoding="async" />)}
         {pics.map((x, i) => (
           <button type="button" class="cover-pic" data-pos={i} aria-pressed={i === 0} aria-label={ar ? `عرض الشاشة ${i + 1} من ${pics.length} في المقدمة` : `Bring screen ${i + 1} of ${pics.length} to the front`}>
             <img src={withBase(x.img)} srcset={srcsetFor(x.img, x.w)} sizes={srcsetFor(x.img, x.w) ? (look.kind === "browser" ? "(max-width: 859px) 90vw, 640px" : "(max-width: 859px) 34vw, 320px") : undefined} width={x.w} height={x.h} alt="" decoding="async" fetchpriority={i === 0 ? "high" : undefined} />
@@ -94,19 +85,11 @@ const [name, sub] = title.split(/:\s*/);
   .cover-browser .cover-pic[data-pos="1"] { z-index: 2; --x: 17%; --y: 38px; --z: 0px; --r: 0deg; }
   .cover-browser .cover-pic[data-pos="2"] { z-index: 1; --x: 28%; --y: 10px; --z: -50px; --r: 0deg; }
   @media (hover: hover) and (pointer: fine) { .cover-pic:not([data-pos="0"]):hover { --z: 30px; } }
-  .cover-bit { position: absolute; z-index: 4; block-size: auto; inline-size: clamp(46px, 7.4vw, 112px); filter: drop-shadow(0 16px 16px rgb(5 8 14 / .32)); translate: calc(var(--rx, 0) * var(--k)) calc(var(--ry, 0) * var(--k)); transition: translate .7s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
-  .cover-bit.is-card { border-radius: 10px; inline-size: clamp(38px, 5.6vw, 84px); }
-  .cover-bit-0 { --k: 34px; inset-block-start: 4%; inset-inline-start: 4%; }
-  .cover-bit-1 { --k: -26px; inset-block-start: 8%; inset-inline-end: 3%; }
-  .cover-bit-2 { --k: 46px; inset-block-end: 6%; inset-inline-start: 1%; }
   @media (prefers-reduced-motion: no-preference) {
     .cover-world { animation: cover-rise 1s cubic-bezier(.16, 1, .3, 1) both; }
     @keyframes cover-rise { from { translate: 0 90px; } to { translate: 0 0; } }
-    .cover-bit { animation: bit-float 4.5s ease-in-out 3 alternate both; }
-    .cover-bit-1 { animation-delay: -1.6s; } .cover-bit-2 { animation-delay: -3s; }
-    @keyframes bit-float { from { transform: translateY(-7px) rotate(-7deg); } to { transform: translateY(9px) rotate(7deg); } }
   }
-  @media (prefers-reduced-motion: reduce) { .cover-world, .cover-pic, .cover-bit { transition: none; } .cover-world { transform: none; } .cover-bit { translate: none; } }
+  @media (prefers-reduced-motion: reduce) { .cover-world, .cover-pic { transition: none; } .cover-world { transform: none; } }
   @media (min-width: 860px) {
     .cover-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; min-block-size: clamp(540px, 74vh, 680px); }
     .cover-head { grid-column: 1; padding: clamp(36px, 4vw, 60px) clamp(36px, 4.4vw, 68px) 0; }

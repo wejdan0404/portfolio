@@ -462,6 +462,10 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .wj-cursor[data-on="dark"] { --cur-fill: var(--id-white); --cur-edge: var(--id-ink); }
 .wj-cursor[data-on="light"].is-hot { --cur-fill: var(--id-violet); --cur-edge: var(--id-white); }
 .wj-cursor[data-on="dark"].is-hot { --cur-fill: var(--id-sky); --cur-edge: var(--id-ink); }
+/* Over a control the star becomes an outline, so it never hides the label it points at. */
+.wj-cursor.is-hot path { fill-opacity: 0; stroke: currentColor; stroke-width: 1.1; filter: none; }
+.wj-cursor[data-on="light"].is-hot { color: var(--id-ink); }
+.wj-cursor[data-on="dark"].is-hot { color: var(--id-white); }
 html.wj-cursor-on, html.wj-cursor-on * { cursor: none !important; }
 html.wj-cursor-on :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="button"], [type="range"]), textarea, [contenteditable="true"]) { cursor: text !important; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .wj-cursor { display: none; } }

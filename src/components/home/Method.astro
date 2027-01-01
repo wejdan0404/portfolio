@@ -1,7 +1,7 @@
 ---
 // Home: «كيف أتّخذ قرارات التصميم؟» — four activities of human-centred design (ISO 9241-210).
 // This is my own way of working, built on that framework. It is not an ISO text, and I did not use every tool in every project.
-// Shown as a turning ring of four 3D stations (src/scripts/cycle.ts), because the work is a cycle. Every proof line matches that project's own page.
+// One bundle of threads takes four forms (src/scripts/threads.ts): gathered, sorted, drawn into a screen, and run back to the start. Every proof line matches that project's own page.
 // Without JavaScript or WebGL the four steps read as a plain list.
 import { type Locale, localePath } from "../../lib/i18n";
 import Icon from "../ui/Icon.astro";
@@ -102,7 +102,7 @@ const t = ar ? {
   .meth-panel ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
   .meth-panel li { padding: 5px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-pill); color: var(--text-primary); font-size: .9375rem; line-height: 1.6; }
   .meth-loop { margin: var(--space-5) 0 0; max-inline-size: 52em; color: var(--text-secondary); line-height: 1.8; }
-  /* The ring and its buttons appear only once the scene runs. */
+  /* The figure and its buttons appear only where it can run. */
   .meth[data-live] .meth-ring { display: block; block-size: clamp(300px, 86vw, 420px); margin-inline: -16px; }
   .meth[data-live] .meth-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-block-end: var(--space-5); padding: 5px; border-radius: 18px; background: var(--surface-subtle); }
   .meth-tabs button { min-block-size: 48px; padding-inline: 6px; border: 0; border-radius: 14px; background: none; color: var(--text-secondary); font: inherit; font-weight: 600; font-size: clamp(.9375rem, .9rem + .3vw, 1.0625rem); cursor: pointer; transition: background-color .25s ease, color .25s ease; }
@@ -124,25 +124,33 @@ const t = ar ? {
   @media (prefers-reduced-motion: reduce) { .meth[data-live] .meth-panel { transition: none; translate: none; } }
 </style>
 <script>
-  let ring: { to: (i: number) => void; stop: () => void } | null = null, near: IntersectionObserver | null = null;
-  const end = () => { near?.disconnect(); near = null; ring?.stop(); ring = null; };
+  import type { Threads } from "../../scripts/threads";
+  let live: Threads | null = null, near: IntersectionObserver | null = null;
+  const end = () => { near?.disconnect(); near = null; live?.stop(); live = null; };
   const boot = () => {
     end();
     const sec = document.querySelector<HTMLElement>("[data-meth]"), box = sec?.querySelector<HTMLElement>("[data-ring]"); if (!sec || !box) return;
     const tabs = [...sec.querySelectorAll<HTMLButtonElement>('[role="tab"]')], panels = [...sec.querySelectorAll<HTMLElement>(".meth-panel")];
-    const show = (i: number) => { tabs.forEach((b, k) => { b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; }); panels.forEach((p, k) => p.toggleAttribute("data-on", k === i)); };
     if (!document.createElement("canvas").getContext("webgl2")) return;
     // Switched on before it is on screen, so nothing jumps under the reader.
     sec.setAttribute("data-live", ""); panels.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", `meth-t${i}`); });
-    const pick = (i: number) => { show(i); ring?.to(i); };
+    let now = 0;
+    const pick = (i: number) => { now = (i + 4) % 4; tabs.forEach((b, k) => { b.setAttribute("aria-selected", String(k === now)); b.tabIndex = k === now ? 0 : -1; }); panels.forEach((p, k) => p.toggleAttribute("data-on", k === now)); live?.set(now); live?.spin(0); };
+    const rtl = document.documentElement.dir === "rtl";
     tabs.forEach((b, i) => {
       b.addEventListener("click", () => pick(i));
-      b.addEventListener("keydown", (e) => { const rtl = document.documentElement.dir === "rtl"; const k = e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? i + 1 : e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? i + 3 : e.key === "Home" ? 0 : e.key === "End" ? 3 : -1; if (k < 0) return; e.preventDefault(); pick(k % 4); tabs[k % 4].focus(); });
+      b.addEventListener("keydown", (e) => { const k = e.key === (rtl ? "ArrowLeft" : "ArrowRight") ? i + 1 : e.key === (rtl ? "ArrowRight" : "ArrowLeft") ? i + 3 : e.key === "Home" ? 0 : e.key === "End" ? 3 : -1; if (k < 0) return; e.preventDefault(); pick(k); tabs[now].focus(); });
     });
+    // Dragging turns the figure; a long enough drag moves to the next step.
+    let from: number | null = null;
+    box.addEventListener("pointerdown", (e) => { from = e.clientX; box.setPointerCapture(e.pointerId); });
+    box.addEventListener("pointermove", (e) => { if (from !== null) live?.spin((e.clientX - from) / 180); });
+    const drop = (e: PointerEvent) => { if (from === null) return; const dx = e.clientX - from; from = null; if (e.type === "pointerup" && Math.abs(dx) > 110) pick(now + (dx * (rtl ? 1 : -1) > 0 ? 1 : -1)); else live?.spin(0); };
+    box.addEventListener("pointerup", drop); box.addEventListener("pointercancel", drop);
     near = new IntersectionObserver(async (es) => {
       if (!es.some((x) => x.isIntersecting)) return; near?.disconnect();
-      try { const { startCycle } = await import("../../scripts/cycle"); if (!box.isConnected) return; ring = startCycle(box, show); const at = tabs.findIndex((b) => b.getAttribute("aria-selected") === "true"); if (at > 0) ring?.to(at); } catch { ring = null; }
-      if (!ring) sec.removeAttribute("data-live");
+      try { const { startThreads, gather, sort, product, again } = await import("../../scripts/threads"); if (!box.isConnected) return; live = startThreads(box, { figures: [gather, sort, product(1.02, () => [0, 0], 0.5), again], loose: [0.07, 0.05, 0.01, 0.06], tilt: [0, 0.16], gain: 1.1 }); live?.set(now, true); } catch { live = null; }
+      if (!live) sec.removeAttribute("data-live");
     }, { rootMargin: "700px 0px" });
     near.observe(box);
   };

@@ -1,6 +1,6 @@
 ---
-// Home hero: a centred statement, no pattern and no project screens, inside a 3D scene (src/scripts/world.ts).
-// Loose pieces gather into a product while the visitor scrolls. The words come first and never depend on it.
+// Home hero: a centred statement, no pattern and no project screens, among fine threads of light (src/scripts/threads.ts).
+// The tangled threads are combed into a product while the visitor scrolls. The words come first and never depend on it.
 import { type Locale, localePath } from "../../lib/i18n";
 import { HOME } from "../../data/home";
 import Icon from "../ui/Icon.astro";
@@ -130,21 +130,33 @@ const steps = ar ? ["أسمع الناس", "أرتّب ما فهمته", "أصم
   });
 </script>
 <script>
-  // The scene loads after the words are on screen. Without WebGL the section falls back to its normal height.
-  let stop: (() => void) | null = null, turn = 0;
+  // The threads load after the words are on screen. Without WebGL the section falls back to its normal height.
+  import type { Threads } from "../../scripts/threads";
+  let live: Threads | null = null, turn = 0, ac: AbortController | null = null;
+  const end = () => { turn++; ac?.abort(); live?.stop(); live = null; };
   const boot = () => {
-    stop?.(); stop = null; const mine = ++turn;
-    const el = document.querySelector<HTMLElement>("[data-hero-world]"); if (!el) return;
-    const words = el.querySelector<HTMLElement>("[data-hero-words]");
+    end(); const mine = turn, el = document.querySelector<HTMLElement>("[data-hero-world]"), box = el?.querySelector<HTMLElement>("[data-world]"); if (!el || !box) return;
+    const words = el.querySelector<HTMLElement>("[data-hero-words]"), steps = [...el.querySelectorAll<HTMLElement>("[data-step]")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const go = async () => {
-      try { const { startWorld } = await import("../../scripts/world"); if (mine !== turn || !el.isConnected) return; stop = startWorld(el); } catch { stop = null; }
-      if (!stop) el.setAttribute("data-flat", "");
+      try {
+        const { startThreads, tangle, current, product } = await import("../../scripts/threads"); if (mine !== turn || !el.isConnected) return;
+        const at = (v: { hw: number; rtl: number; phone: boolean }): [number, number] => (v.phone ? [0, 0.15] : [-v.hw * 0.48 * v.rtl, -0.2]);
+        live = startThreads(box, { area: el, figures: [tangle, current(at), product(1, at)], loose: [0.3, 0.12, 0.012], hole: (t, v) => (v.phone ? Math.max(0, 1 - t * 1.6) : 1 - 0.1 * Math.min(1, t)), holeAt: (t, v) => (v.phone ? [0, 0] : [0.5 * v.rtl * Math.min(1, t * 1.25), 0]), holeSize: (v) => (v.phone ? [1.35, 0.98] : [0.74, 0.86]) });
+      } catch { live = null; }
+      if (!live) { el.setAttribute("data-flat", ""); return; }
+      read(true);
     };
-    // On a phone the words leave with the scroll; once gone they must not take focus or taps.
-    const gone = () => words?.toggleAttribute("data-gone", innerWidth < 860 && Number(el.style.getPropertyValue("--p")) > 0.34);
-    addEventListener("scroll", () => requestAnimationFrame(gone), { passive: true });
+    const read = (jump = false) => {
+      const r = el.getBoundingClientRect(), span = r.height - innerHeight, p = still || span < 40 ? 0 : Math.min(1, Math.max(0, -r.top / (span * 0.86)));
+      el.style.setProperty("--p", p.toFixed(4)); live?.set(p < 0.5 ? p * 2 : 1 + Math.min(1, (p - 0.5) * 2.3), jump);
+      const k = p < 0.28 ? 0 : p < 0.7 ? 1 : 2; steps.forEach((x, n) => x.toggleAttribute("data-on", n === k));
+      // On a phone the words leave with the scroll; once gone they must not take focus or taps.
+      words?.toggleAttribute("data-gone", innerWidth < 860 && p > 0.34);
+    };
+    ac = new AbortController(); addEventListener("scroll", () => read(), { passive: true, signal: ac.signal }); read(true);
     "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200);
   };
   document.addEventListener("astro:page-load", boot);
-  document.addEventListener("astro:before-swap", () => { turn++; stop?.(); stop = null; });
+  document.addEventListener("astro:before-swap", end);
 </script>

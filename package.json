@@ -24,13 +24,11 @@
     "motion": "^15.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "tailwindcss": "^3.4.17",
-    "three": "^0.170.0"
+    "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@types/three": "^0.170.0",
     "typescript": "^5.9.3"
   },
   "engines": {
